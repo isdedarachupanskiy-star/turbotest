@@ -9,10 +9,13 @@
   <meta property="og:site_name" content="TurboTest">
   <meta property="og:title" content="TurboTest — Подготовка к экзамену ПДД">
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
+  <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./redesign.css">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></symbol><symbol id="icon-ticket" viewBox="0 0 24 24"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></symbol><symbol id="icon-progress" viewBox="0 0 24 24"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></symbol><symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 3 5v14c3-2 6-2 9 1 3-3 6-3 9-1V5c-3-2-6-2-9 1Zm0 0v14"/></symbol><symbol id="icon-check" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5m-6 9 2 2 4-4"/></symbol><symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v.1"/></symbol></svg>
   <div class="app" id="app">
     <header class="header">
       <div class="header-inner">
@@ -21,18 +24,22 @@
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 14h8M7 14l1.2-3.2A2 2 0 0 1 10.1 9.5h3.8a2 2 0 0 1 1.9 1.3L17 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="14.5" r="1" fill="currentColor"/><circle cx="15" cy="14.5" r="1" fill="currentColor"/></svg>
           </span>
           <span class="brand-text">
-            <button class="brand-title" id="goHome" type="button" aria-label="На главную">TurboTest</button>
+            <button class="brand-title" id="goHome" type="button" aria-label="На главную">TURBO<span>TEST</span></button>
             <a class="brand-powered" href="https://t.me/evk404" target="_blank" rel="noopener noreferrer">Powered by @evk404</a>
             <span class="brand-sub" id="i18nBrandSub">Подготовка к экзамену</span>
           </span>
         </div>
+        <nav class="desktop-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg><use href="#icon-home"/></svg><span>Главная</span></a><a href="#ticketsHead" data-nav="tickets"><svg><use href="#icon-ticket"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg><use href="#icon-progress"/></svg><span>Прогресс</span></a></nav>
         <button class="pro-button" id="btnHeaderPro" type="button" aria-label="PRO" title="PRO">PRO</button>
         <div class="header-actions">
-          <div class="lang-switch" id="langSwitch" title="Язык / Til" role="group" aria-label="Язык интерфейса">
+          <details class="language-menu" id="langSwitch">
+            <summary class="language-toggle" aria-label="Язык / Til"><span id="currentLanguage">RU</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 10 5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="lang-switch" role="group" aria-label="Язык интерфейса">
             <button class="chip chip-active" data-lang="ru" type="button" aria-pressed="true">RU</button>
             <button class="chip" data-lang="uz" id="langUzBtn" type="button" aria-pressed="false">UZ</button>
             <button class="chip" data-lang="uz_cyrl" id="langUzCyrlBtn" type="button" aria-pressed="false">ЎЗ</button>
-          </div>
+            </div>
+          </details>
           <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Тема">
             <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.5 3a7.5 7.5 0 1 0 6.5 10.8A7 7 0 0 1 14.5 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -49,29 +56,30 @@
             <p class="eyebrow" id="i18nEyebrow">Официальные вопросы экзамена</p>
             <h1 id="i18nHeroTitle">Тренируйтесь на реальных билетах</h1>
             <p class="hero-lead" id="i18nHeroLead">Все вопросы с вариантами ответов и правильными ответами. Ошибки сохраняются — можно повторить именно их.</p>
-            <div class="hero-stats" id="heroStats">
-              <div class="stat"><span class="stat-value" id="statTotal">—</span><span class="stat-label" id="i18nStatQuestions">вопросов</span></div>
-              <div class="stat"><span class="stat-value" id="statSolved">0</span><span class="stat-label" id="i18nStatSolved">решено билетов</span></div>
-              <div class="stat"><span class="stat-value" id="statErrors">0</span><span class="stat-label" id="i18nStatErrors">в «Моих ошибках»</span></div>
-              <div class="stat"><span class="stat-value" id="statAnswered">0</span><span class="stat-label" id="i18nStatAnswered">пройдено вопросов</span></div>
-              <div class="stat"><span class="stat-value" id="statAccuracy">0%</span><span class="stat-label" id="i18nStatAccuracy">точность ответов</span></div>
-            </div>
+            <div class="hero-numbers"><div class="hero-metric"><svg><use href="#icon-layers"/></svg><span><b id="heroQuestionCount">1287</b><small id="heroQuestionsLabel">вопросов</small></span></div><div class="hero-metric"><svg><use href="#icon-ticket"/></svg><span><b id="heroTicketCount">65</b><small id="heroTicketsLabel">билетов</small></span></div><div class="hero-metric"><svg><use href="#icon-target"/></svg><span><b id="heroAccuracy">0%</b><small id="heroAccuracyLabel">точность</small></span></div></div>
+            <button class="btn btn-primary hero-start" id="heroStart" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><span id="heroStartLabel">Начать экзамен</span></button>
+            <p class="hero-free" id="heroFree">Первые 5 билетов бесплатно</p>
           </div>
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="btnExam">
-              <span class="btn-icon" aria-hidden="true">⏱</span>
-              <span id="i18nBtnExam">Режим экзамена</span>
-            </button>
-            <button class="btn btn-secondary" id="btnRandomTicket">
-              <span class="btn-icon" aria-hidden="true">🎲</span>
-              <span id="i18nBtnRandom">Случайный билет</span>
-            </button>
-            <button class="btn btn-secondary" id="btnMyErrors">
-              <span class="btn-icon" aria-hidden="true">↺</span>
-              <span id="i18nBtnErrors">Мои ошибки</span>
-            </button>
-          </div>
+          <div class="hero-art" role="img" aria-label="Chevrolet Malibu EVK404"></div>
         </div>
+        <section class="home-modes" aria-labelledby="modesTitle"><h2 id="modesTitle">Режимы подготовки</h2>
+          <div class="hero-actions">
+            <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Режим экзамена</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
+            <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
+            <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
+          </div></section>
+        <section class="home-progress"><h2 id="progressTitle">Ваш прогресс</h2>
+            <div class="hero-stats" id="heroStats">
+              <span hidden><span id="statTotal">—</span><span id="i18nStatQuestions">вопросов</span></span>
+              <div class="stat"><svg class="stat-icon"><use href="#icon-book"/></svg><div><span class="stat-value" id="statAnswered">0</span><span class="stat-label" id="i18nStatAnswered">пройдено вопросов</span></div></div>
+              <div class="stat"><svg class="stat-icon stat-green"><use href="#icon-target"/></svg><div><span class="stat-value" id="statAccuracy">0%</span><span class="stat-label" id="i18nStatAccuracy">точность ответов</span></div></div>
+              <div class="stat"><svg class="stat-icon stat-red"><use href="#icon-alert"/></svg><div><span class="stat-value" id="statErrors">0</span><span class="stat-label" id="i18nStatErrors">в «Моих ошибках»</span></div></div>
+              <div class="stat"><svg class="stat-icon"><use href="#icon-check"/></svg><div><span class="stat-value" id="statSolved">0</span><span class="stat-label" id="i18nStatSolved">решено билетов</span></div></div>
+            </div>
+            <div class="accuracy-stat">
+              <div class="accuracy-track" id="homeAccuracyProgress" role="progressbar" aria-label="Точность ответов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="accuracy-fill" id="homeAccuracyFill"></div></div>
+            </div>
+        </section>
 
         <div class="toolbar">
           <div class="search-wrap">
@@ -145,9 +153,10 @@
           </div>
         </div>
 
+        <div class="quiz-question-nav" id="qDots" aria-label="Навигация по вопросам"></div>
+
         <div class="quiz-nav">
           <button class="btn btn-secondary" id="prevQ" type="button"><span id="i18nPrev">Назад</span></button>
-          <div class="quiz-nav-center" id="qDots"></div>
           <button class="btn btn-primary" id="nextQ" type="button"><span id="i18nNext">Дальше</span></button>
         </div>
       </section>
@@ -196,6 +205,7 @@
         </div>
       </section>
     </main>
+    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#ticketsHead" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
 
     <div class="subscription-backdrop" id="subscriptionModal" hidden>
       <section class="subscription-dialog" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">
@@ -204,20 +214,48 @@
         <h2 id="subscriptionTitle">Полный доступ TurboTest</h2>
         <p class="subscription-description" id="subscriptionDescription">Все билеты, экзамен, работа над ошибками</p>
         <p class="subscription-notice" id="subscriptionNotice" aria-live="polite"></p>
+        <div class="subscription-status-actions" id="subscriptionStatusActions" hidden>
+          <button class="btn btn-secondary" id="btnRetryAccess" type="button">Повторить</button>
+        </div>
+        <p class="pro-includes" id="proIncludes">В PRO входят все 65 билетов, экзамен и работа над ошибками.</p>
         <div class="subscription-plans" id="subscriptionPlans"></div>
         <section class="payment-panel" id="paymentPanel" hidden>
           <h3 id="paymentTitle">Оплата</h3>
-          <p class="payment-amount" id="paymentAmount"></p>
           <div class="card-number-row">
             <strong class="card-number" id="paymentCardNumber"></strong>
             <button class="btn btn-secondary" id="btnCopyCard" type="button">Скопировать номер карты</button>
           </div>
           <p class="cardholder-line"><span id="cardholderLabel">Владелец карты</span>: <strong id="paymentCardholder">AMIRXON K</strong></p>
+          <p class="payment-amount" id="paymentAmount"></p>
           <p class="payment-user" id="paymentUserId"></p>
-          <p class="payment-instruction" id="paymentInstruction">Оплатите на карту, затем нажмите «Отправить чек» и пришлите скриншот боту.</p>
+          <h4 class="payment-steps-title" id="paymentStepsTitle">Как оплатить</h4>
+          <ol class="payment-steps">
+            <li id="paymentStepOne">Переведите сумму выбранного тарифа на карту.</li>
+            <li id="paymentStepTwo">Нажмите «Отправить чек» и прикрепите скриншот.</li>
+            <li id="paymentStepThree">После проверки доступ откроется, обычно за несколько минут.</li>
+          </ol>
           <div class="payment-actions">
             <button class="btn btn-primary" id="btnSendReceipt" type="button">Отправить чек</button>
             <button class="btn btn-secondary" id="btnCheckAccess" type="button">Проверить доступ</button>
+          </div>
+        </section>
+        <section class="receipt-panel" id="receiptPanel" hidden>
+          <h3 id="receiptTitle">Отправить чек</h3>
+          <p class="receipt-plan" id="receiptPlanSummary"></p>
+          <label class="receipt-image-picker" for="receiptImageInput">
+            <span id="receiptChooseImage">Выбрать изображение</span>
+            <input id="receiptImageInput" type="file" accept="image/*">
+          </label>
+          <p class="receipt-file-note" id="receiptFileNote">Только изображение, до 5 МБ.</p>
+          <img class="receipt-preview" id="receiptPreview" alt="Предпросмотр чека" hidden>
+          <div class="receipt-contact-wrap" id="receiptContactWrap" hidden>
+            <label for="receiptContact" id="receiptContactLabel">Контакт для связи</label>
+            <input class="receipt-contact" id="receiptContact" type="text" autocomplete="off" maxlength="120" placeholder="Telegram, телефон или имя">
+          </div>
+          <p class="receipt-feedback" id="receiptFeedback" role="status" aria-live="polite"></p>
+          <div class="receipt-actions">
+            <button class="btn btn-primary" id="btnSubmitReceipt" type="button" disabled>Отправить на проверку</button>
+            <button class="btn btn-secondary" id="btnCancelReceipt" type="button">Назад к оплате</button>
           </div>
         </section>
       </section>

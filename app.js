@@ -11,6 +11,13 @@
   const EXAM_MINUTES = 25;
   const EXAM_MAX_ERRORS = 2;
 
+  function launchLanguage() {
+    const saved = readStorage(LANG_KEY);
+    if (['ru', 'uz', 'uz_cyrl'].includes(saved)) return saved;
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    return ['ru', 'uz'].includes(requested) ? requested : 'ru';
+  }
+
   const I18N = {
     ru: {
       brandSub:'Подготовка к экзамену ПДД',
@@ -22,6 +29,7 @@
       statErrors:'в «Моих ошибках»',
       statAnswered:'пройдено вопросов',
       statAccuracy:'точность ответов',
+      questionNavigation:'Навигация по вопросам',
       btnExam:'Режим экзамена',
       btnRandom:'Случайный билет',
       btnErrors:'Мои ошибки',
@@ -108,6 +116,7 @@
       statErrors:"«Xatolarim»da",
       statAnswered:'yechilgan savol',
       statAccuracy:'javoblar aniqligi',
+      questionNavigation:'Savollar bo‘yicha navigatsiya',
       btnExam:'Imtihon rejimi',
       btnRandom:'Tasodifiy bilet',
       btnErrors:'Xatolarim',
@@ -194,6 +203,7 @@
       statErrors:'«Хатоларим»да',
       statAnswered:'ечилган савол',
       statAccuracy:'жавоблар аниқлиги',
+      questionNavigation:'Саволлар бўйича навигация',
       btnExam:'Имтиҳон режими',
       btnRandom:'Тасодифий билет',
       btnErrors:'Хатоларим',
@@ -278,30 +288,48 @@
       freeStatus:'Бесплатно доступны билеты 1–5', accessChecking:'Проверяем подписку…', accessUntil:(date,days)=>`Доступ до ${date} · осталось ${days} дн.`,
       accessExpired:'Подписка не активна', subscribe:'Полный доступ', subTitle:'Полный доступ TurboTest', subDescription:'Все билеты, экзамен, работа над ошибками',
       notTelegram:'Для подписки откройте TurboTest в Telegram', apiError:'Не удалось проверить доступ, попробуйте позже', checking:'Проверяем доступ…',
-      activeNotice:(date)=>`Доступ открыт до ${date}`, pendingNotice:'Доступ пока не открыт. Мы проверяем ваш чек.', choosePlan:'Выберите тариф для оформления подписки.',
+      activeNotice:(date)=>`PRO активен до ${date}`, pendingNotice:'Доступ пока не открыт. Мы проверяем ваш чек.', choosePlan:'Выберите тариф для оформления подписки.',
+      pendingCheck:'Чек на проверке', statusCheckFailed:'Не удалось проверить статус подписки', retry:'Повторить',
       days7:'7 дней', days14:'14 дней', month1:'1 месяц', month3:'3 месяца', popular:'Популярный', value:'Выгодно', discount:(n)=>`Скидка ${n}%`,
       payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
-      instruction:'Оплатите на карту, затем нажмите «Отправить чек» и пришлите скриншот боту.', sendReceipt:'Отправить чек', checkAccess:'Проверить доступ',
+      proIncludes:'В PRO входят все 65 билетов, экзамен и работа над ошибками.', howToPay:'Как оплатить',
+      paymentStepOne:'Переведите сумму выбранного тарифа на карту.', paymentStepTwo:'Нажмите «Отправить чек» и прикрепите скриншот.', paymentStepThree:'После проверки доступ откроется, обычно за несколько минут.',
+      sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Только изображение, до 5 МБ.',
+      contactLabel:'Контакт для связи', contactPlaceholder:'Telegram, телефон или имя', submitReceipt:'Отправить на проверку', sendingReceipt:'Отправляем…', cancelReceipt:'Назад к оплате',
+      receiptSent:'Чек отправлен. Мы проверим и откроем доступ. Статус: на проверке.', receiptError:'Не удалось отправить, попробуйте ещё раз.',
+      receiptNeedImage:'Добавьте изображение чека.', receiptInvalidImage:'Можно отправить только изображение.', receiptTooLarge:'Размер изображения должен быть не больше 5 МБ.', contactRequired:'Укажите контакт для связи.',
       copied:'Номер карты скопирован', copyError:'Не удалось скопировать номер карты', locked:'Подписка', lockedTicket:(n)=>`Билет ${n} доступен по подписке`, close:'Закрыть'
     },
     uz: {
       freeStatus:'1–5-biletlar bepul', accessChecking:'Obuna tekshirilmoqda…', accessUntil:(date,days)=>`${date} gacha ochiq · ${days} kun qoldi`,
       accessExpired:'Obuna faol emas', subscribe:'To‘liq kirish', subTitle:'TurboTest to‘liq kirish', subDescription:'Barcha biletlar, imtihon va xatolar ustida ishlash',
       notTelegram:'Obuna uchun TurboTest’ni Telegram ichida oching', apiError:'Kirishni tekshirib bo‘lmadi, keyinroq urinib ko‘ring', checking:'Kirish tekshirilmoqda…',
-      activeNotice:(date)=>`Kirish ${date} gacha ochiq`, pendingNotice:'Kirish hali ochilmadi. Chekingiz tekshirilmoqda.', choosePlan:'Obuna uchun tarifni tanlang.',
+      activeNotice:(date)=>`PRO ${date} gacha faol`, pendingNotice:'Kirish hali ochilmadi. Chekingiz tekshirilmoqda.', choosePlan:'Obuna uchun tarifni tanlang.',
+      pendingCheck:'Chek tekshirilmoqda', statusCheckFailed:'Obuna holatini tekshirib bo‘lmadi', retry:'Qayta urinish',
       days7:'7 kun', days14:'14 kun', month1:'1 oy', month3:'3 oy', popular:'Ommabop', value:'Foydali', discount:(n)=>`${n}% chegirma`,
       payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
-      instruction:'Kartaga to‘lov qiling, keyin «Chekni yuborish»ni bosing va botga skrinshot yuboring.', sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish',
+      proIncludes:'PRO’da barcha 65 ta bilet, imtihon va xatolar ustida ishlash bor.', howToPay:'To‘lov tartibi',
+      paymentStepOne:'Tanlangan tarif summasini kartaga o‘tkazing.', paymentStepTwo:'«Chekni yuborish»ni bosing va skrinshotni biriktiring.', paymentStepThree:'Tekshiruvdan so‘ng kirish ochiladi, odatda bir necha daqiqada.',
+      sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'Faqat rasm, 5 MB gacha.',
+      contactLabel:'Bog‘lanish uchun kontakt', contactPlaceholder:'Telegram, telefon yoki ism', submitReceipt:'Tekshiruvga yuborish', sendingReceipt:'Yuborilmoqda…', cancelReceipt:'To‘lovga qaytish',
+      receiptSent:'Chek yuborildi. Tekshiramiz va kirishni ochamiz. Holati: tekshirilmoqda.', receiptError:'Yuborib bo‘lmadi, qayta urinib ko‘ring.',
+      receiptNeedImage:'Chek rasmini qo‘shing.', receiptInvalidImage:'Faqat rasm yuborish mumkin.', receiptTooLarge:'Rasm hajmi 5 MB dan oshmasligi kerak.', contactRequired:'Bog‘lanish uchun kontakt kiriting.',
       copied:'Karta raqami nusxalandi', copyError:'Karta raqamini nusxalab bo‘lmadi', locked:'Obuna', lockedTicket:(n)=>`${n}-bilet obuna bilan ochiladi`, close:'Yopish'
     },
     uz_cyrl: {
       freeStatus:'1–5-билетлар бепул', accessChecking:'Обуна текширилмоқда…', accessUntil:(date,days)=>`${date} гача очиқ · ${days} кун қолди`,
       accessExpired:'Обуна фаол эмас', subscribe:'Тўлиқ кириш', subTitle:'TurboTest тўлиқ кириш', subDescription:'Барча билетлар, имтиҳон ва хатолар устида ишлаш',
       notTelegram:'Обуна учун TurboTest’ни Telegram ичида очинг', apiError:'Киришни текшириб бўлмади, кейинроқ уриниб кўринг', checking:'Кириш текширилмоқда…',
-      activeNotice:(date)=>`Кириш ${date} гача очиқ`, pendingNotice:'Кириш ҳали очилмади. Чек текширилмоқда.', choosePlan:'Обуна учун тарифни танланг.',
+      activeNotice:(date)=>`PRO ${date} гача фаол`, pendingNotice:'Кириш ҳали очилмади. Чек текширилмоқда.', choosePlan:'Обуна учун тарифни танланг.',
+      pendingCheck:'Чек текширилмоқда', statusCheckFailed:'Обуна ҳолатини текшириб бўлмади', retry:'Қайта уриниш',
       days7:'7 кун', days14:'14 кун', month1:'1 ой', month3:'3 ой', popular:'Оммабоп', value:'Фойдали', discount:(n)=>`${n}% чегирма`,
       payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
-      instruction:'Картага тўлов қилинг, кейин «Чекни юбориш»ни босинг ва ботга скриншот юборинг.', sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш',
+      proIncludes:'PRO’да барча 65 та билет, имтиҳон ва хатолар устида ишлаш бор.', howToPay:'Тўлов тартиби',
+      paymentStepOne:'Танланган тариф суммасини картага ўтказинг.', paymentStepTwo:'«Чекни юбориш»ни босинг ва скриншотни бириктиринг.', paymentStepThree:'Текширувдан сўнг кириш очилади, одатда бир неча дақиқада.',
+      sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'Фақат расм, 5 MB гача.',
+      contactLabel:'Боғланиш учун контакт', contactPlaceholder:'Telegram, телефон ёки исм', submitReceipt:'Текширувга юбориш', sendingReceipt:'Юборилмоқда…', cancelReceipt:'Тўловга қайтиш',
+      receiptSent:'Чек юборилди. Текширамиз ва киришни очамиз. Ҳолати: текширилмоқда.', receiptError:'Юбориб бўлмади, қайта уриниб кўринг.',
+      receiptNeedImage:'Чек расмини қўшинг.', receiptInvalidImage:'Фақат расм юбориш мумкин.', receiptTooLarge:'Расм ҳажми 5 MB дан ошмаслиги керак.', contactRequired:'Боғланиш учун контакт киритинг.',
       copied:'Карта рақами нусхаланди', copyError:'Карта рақамини нусхалаб бўлмади', locked:'Обуна', lockedTicket:(n)=>`${n}-билет обуна билан очилади`, close:'Ёпиш'
     }
   };
@@ -325,14 +353,18 @@
   let QUESTIONS = [];
   let TICKETS = []; // array of arrays of question objects
   let byNumber = new Map();
-  let activeLang = readStorage(LANG_KEY, 'ru');
+  let activeLang = launchLanguage();
   if (!['ru','uz','uz_cyrl'].includes(activeLang)) activeLang = 'ru';
 
   // ---------- State ----------
   let progress = loadProgress();
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
-  let accessState = { status: 'loading', active: false, until: null, daysLeft: 0, notice: '' };
-  let selectedTariffCode = '';
+  let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
+  let selectedTariffCode = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS.find(plan => Number(plan.days) === 30) : null)?.code
+    || CONFIG.TARIFFS?.[0]?.code || '';
+  let receiptFormOpen = false;
+  let receiptSending = false;
+  let receiptPreviewUrl = '';
   let pendingLockedTicket = null;
   let telegramBackBound = false;
   let timerInterval = null;
@@ -380,11 +412,19 @@
     syncLangButtons();
     applyI18n();
     void refreshAccess();
+    if (new URLSearchParams(window.location.search).get('open') === 'pro') {
+      window.requestAnimationFrame(() => openSubscription());
+    }
   }
 
   function getTelegramWebApp() {
     try { return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null; }
     catch { return null; }
+  }
+
+  function isTelegramMiniApp() {
+    const telegram = getTelegramWebApp();
+    return Boolean(telegram && typeof telegram.initData === 'string' && telegram.initData.length > 0);
   }
 
   function initTelegramWebApp() {
@@ -475,6 +515,8 @@
   }
 
   function syncLangButtons() {
+    const selected = $('currentLanguage');
+    if (selected) selected.textContent = ({ru:'RU',uz:'UZ',uz_cyrl:'ЎЗ'})[activeLang] || 'RU';
     document.querySelectorAll('[data-lang]').forEach(btn => {
       btn.classList.toggle('chip-active', btn.dataset.lang === activeLang);
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === activeLang));
@@ -498,15 +540,33 @@
     if (openGraphTitle) openGraphTitle.content = document.title;
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const design = {
+      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:'Первые 5 билетов бесплатно',modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
+      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:'Birinchi 5 ta bilet bepul',modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
+      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:'Биринчи 5 та билет бепул',modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
+    }[activeLang];
     set('i18nBrandSub', t('brandSub'));
-    set('i18nEyebrow', t('eyebrow'));
-    set('i18nHeroTitle', t('heroTitle'));
-    set('i18nHeroLead', t('heroLead'));
+    set('i18nEyebrow', design.eyebrow);
+    const heroTitle = $('i18nHeroTitle');
+    if (heroTitle) {
+      const [first, second] = design.title.split('\n');
+      heroTitle.replaceChildren(document.createTextNode(first), document.createElement('br'));
+      const accent = document.createElement('span');
+      accent.textContent = second || '';
+      heroTitle.appendChild(accent);
+    }
+    set('i18nHeroLead', design.lead);
+    set('heroStartLabel', design.start); set('heroFree', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
+    set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
+    set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
+    document.querySelectorAll('[data-nav]').forEach(el => { const label = design.nav[['home','tickets','progress','settings'].indexOf(el.dataset.nav)]; const child = el.querySelector('span'); if (child) child.textContent = label; else el.textContent = label; });
     set('i18nStatQuestions', t('statQuestions'));
     set('i18nStatSolved', t('statSolved'));
     set('i18nStatErrors', t('statErrors'));
     set('i18nStatAnswered', t('statAnswered'));
     set('i18nStatAccuracy', t('statAccuracy'));
+    $('qDots').setAttribute('aria-label', t('questionNavigation'));
+    $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
     set('i18nBtnExam', t('btnExam'));
     set('i18nBtnRandom', t('btnRandom'));
     set('i18nBtnErrors', t('btnErrors'));
@@ -528,12 +588,25 @@
     set('i18nResWrong', t('resWrong'));
     set('i18nResTime', t('resTime'));
     set('i18nSubscribe', at('subscribe'));
+    $('proIncludes').textContent = at('proIncludes');
+    $('paymentStepsTitle').textContent = at('howToPay');
+    $('paymentStepOne').textContent = at('paymentStepOne');
+    $('paymentStepTwo').textContent = at('paymentStepTwo');
+    $('paymentStepThree').textContent = at('paymentStepThree');
+    $('receiptTitle').textContent = at('receiptTitle');
+    $('receiptChooseImage').textContent = at('chooseImage');
+    $('receiptFileNote').textContent = at('receiptFileNote');
+    $('receiptContactLabel').textContent = at('contactLabel');
+    $('receiptContact').placeholder = at('contactPlaceholder');
+    $('btnSubmitReceipt').textContent = receiptSending ? at('sendingReceipt') : at('submitReceipt');
+    $('btnCancelReceipt').textContent = at('cancelReceipt');
+    $('btnRetryAccess').textContent = at('retry');
     renderAccessStatus();
     renderSubscriptionUI();
   }
 
   function hasAccess() {
-    return accessState.status === 'active' && accessState.active === true
+    return (accessState.status === 'active' || accessState.status === 'pro') && accessState.active === true
       && Number.isFinite(Date.parse(accessState.until)) && Date.parse(accessState.until) > Date.now();
   }
 
@@ -566,6 +639,7 @@
     const label = $('premiumStatusText');
     if (!label) return;
     if (hasAccess()) label.textContent = at('accessUntil', formatAccessDate(accessState.until), accessState.daysLeft || 0);
+    else if (accessState.status === 'pending') label.textContent = at('pendingCheck');
     else if (accessState.status === 'checking') label.textContent = at('accessChecking');
     else label.textContent = at('freeStatus');
   }
@@ -573,12 +647,12 @@
   async function refreshAccess({ manual = false } = {}) {
     const telegram = getTelegramWebApp();
     const initData = typeof telegram?.initData === 'string' ? telegram.initData : '';
-    if (!telegram) {
+    if (!telegram || !initData) {
       accessState = { status: 'not-telegram', active: false, until: null, daysLeft: 0, notice: '' };
       renderAccessStatus(); renderSubscriptionUI();
       return false;
     }
-    if (!initData || !CONFIG.API_URL || String(CONFIG.API_URL).includes('YOUR-WORKER')) {
+    if (!CONFIG.API_URL || String(CONFIG.API_URL).includes('YOUR-WORKER')) {
       accessState = { status: 'error', active: false, until: null, daysLeft: 0, notice: '' };
       renderAccessStatus(); renderSubscriptionUI();
       return false;
@@ -590,17 +664,26 @@
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     try {
       if (controller) timeoutId = window.setTimeout(() => controller.abort(), 8000);
-      const response = await fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/access`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
+      const baseUrl = String(CONFIG.API_URL).replace(/\/$/, '');
+      let response = await fetch(`${baseUrl}/access?initData=${encodeURIComponent(initData)}`, {
+        method: 'GET', headers: { 'Accept': 'application/json' },
         ...(controller ? { signal: controller.signal } : {})
       });
+      if (response.status === 404 || response.status === 405) {
+        response = await fetch(`${baseUrl}/api/access`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
+          ...(controller ? { signal: controller.signal } : {})
+        });
+      }
       if (!response.ok) throw new Error(`access API ${response.status}`);
       const data = await response.json();
-      if (typeof data.active !== 'boolean') throw new Error('invalid access response');
+      const isActive = data.status === 'pro' || data.active === true;
+      const isPending = data.status === 'pending';
+      if (typeof data.active !== 'boolean' && !['free', 'pending', 'pro'].includes(data.status)) throw new Error('invalid access response');
       accessState = {
-        status: data.active ? 'active' : 'inactive', active: data.active,
+        status: isActive ? 'active' : (isPending ? 'pending' : 'free'), active: isActive, pending: isPending,
         until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),
-        notice: manual && !data.active ? 'pending' : ''
+        notice: ''
       };
       if (viewHome.style.display !== 'none') renderHome();
       renderAccessStatus(); renderSubscriptionUI();
@@ -616,6 +699,7 @@
 
   function openSubscription(ticketNumber) {
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
+    receiptFormOpen = false;
     $('subscriptionModal').hidden = false;
     document.body.classList.add('subscription-open');
     renderSubscriptionUI();
@@ -625,6 +709,7 @@
   function closeSubscription() {
     $('subscriptionModal').hidden = true;
     document.body.classList.remove('subscription-open');
+    receiptFormOpen = false;
   }
 
   function selectedTariff() {
@@ -650,21 +735,33 @@
     $('cardholderLabel').textContent = at('cardholder');
     $('paymentCardNumber').textContent = formatCardNumber(CONFIG.CARD_NUMBER);
     $('paymentCardholder').textContent = CONFIG.CARDHOLDER || '';
-    $('paymentInstruction').textContent = at('instruction');
     $('btnSendReceipt').textContent = at('sendReceipt');
     $('btnCheckAccess').textContent = at('checkAccess');
+    $('btnRetryAccess').textContent = at('retry');
+    $('btnSubmitReceipt').textContent = receiptSending ? at('sendingReceipt') : at('submitReceipt');
+    $('btnCancelReceipt').textContent = at('cancelReceipt');
+    $('receiptTitle').textContent = at('receiptTitle');
+    $('receiptChooseImage').textContent = at('chooseImage');
+    $('receiptFileNote').textContent = at('receiptFileNote');
+    $('receiptContactLabel').textContent = at('contactLabel');
+    $('receiptContact').placeholder = at('contactPlaceholder');
     const userId = telegramUserId();
     $('paymentUserId').textContent = userId ? at('userId', userId) : at('userIdMissing');
 
     const telegram = getTelegramWebApp();
+    const inTelegram = isTelegramMiniApp();
+    const active = hasAccess();
+    const pending = accessState.status === 'pending';
     let notice = at('choosePlan');
-    if (!telegram) notice = at('notTelegram');
-    else if (accessState.status === 'checking') notice = at('checking');
-    else if (accessState.status === 'error') notice = at('apiError');
-    else if (hasAccess()) notice = at('activeNotice', formatAccessDate(accessState.until));
-    else if (accessState.notice === 'pending') notice = at('pendingNotice');
+    if (!inTelegram) notice = at('notTelegram');
+    else if (active) notice = at('activeNotice', formatAccessDate(accessState.until));
+    else if (pending) notice = at('pendingCheck');
+    else if (accessState.status === 'error') notice = at('statusCheckFailed');
+    else if (accessState.status === 'checking' || accessState.status === 'loading') notice = at('checking');
     $('subscriptionNotice').textContent = notice;
     $('subscriptionNotice').classList.toggle('is-error', accessState.status === 'error');
+    $('subscriptionStatusActions').hidden = !inTelegram || !(active || pending || accessState.status === 'error');
+    $('proIncludes').hidden = active || pending;
 
     const plans = Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [];
     $('subscriptionPlans').innerHTML = plans.map(plan => {
@@ -680,13 +777,24 @@
     $('subscriptionPlans').querySelectorAll('[data-plan-code]').forEach(button => {
       button.addEventListener('click', () => {
         selectedTariffCode = button.getAttribute('data-plan-code') || '';
+          receiptFormOpen = false;
         renderSubscriptionUI();
       });
     });
 
     const plan = selectedTariff();
-    $('paymentPanel').hidden = !plan || !telegram;
+    $('subscriptionPlans').hidden = active || pending || receiptFormOpen;
+    $('paymentPanel').hidden = !plan || !inTelegram || active || pending || receiptFormOpen;
+    $('receiptPanel').hidden = !receiptFormOpen || !inTelegram || active || pending;
     if (plan) $('paymentAmount').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
+    if (plan) $('receiptPlanSummary').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
+    const username = String(telegram?.initDataUnsafe?.user?.username || '').trim();
+    const contactWrap = $('receiptContactWrap');
+    contactWrap.hidden = Boolean(username);
+    $('receiptContact').required = !username;
+    $('btnSubmitReceipt').disabled = receiptSending || !$('receiptImageInput').files?.[0]
+      || (!username && !$('receiptContact').value.trim());
+    $('btnSubmitReceipt').setAttribute('aria-busy', String(receiptSending));
   }
 
   async function copyPaymentCard() {
@@ -704,17 +812,158 @@
     } catch { $('subscriptionNotice').textContent = at('copyError'); }
   }
 
-  function sendReceiptToBot() {
+  function openReceiptForm() {
     const plan = selectedTariff();
-    if (!plan) { $('subscriptionNotice').textContent = at('choosePlan'); return; }
-    const username = String(CONFIG.BOT_USERNAME || '').replace(/^@/, '');
-    if (!username || username.includes('YOUR_')) { $('subscriptionNotice').textContent = at('apiError'); return; }
-    const url = `https://t.me/${encodeURIComponent(username)}?start=${encodeURIComponent(plan.code)}`;
     const telegram = getTelegramWebApp();
+    if (!plan) { $('subscriptionNotice').textContent = at('choosePlan'); return; }
+    if (!isTelegramMiniApp()) { $('subscriptionNotice').textContent = at('notTelegram'); return; }
+    receiptFormOpen = true;
+    $('receiptFeedback').textContent = '';
+    $('receiptFeedback').classList.remove('is-error');
+    renderSubscriptionUI();
+  }
+
+  function checkReceiptImage(file) {
+    if (!file) return at('receiptNeedImage');
+    if (!String(file.type || '').startsWith('image/')) return at('receiptInvalidImage');
+    if (file.size > 5 * 1024 * 1024) return at('receiptTooLarge');
+    return '';
+  }
+
+  function updateReceiptImage() {
+    const input = $('receiptImageInput');
+    const file = input.files && input.files[0];
+    const preview = $('receiptPreview');
+    if (receiptPreviewUrl) URL.revokeObjectURL(receiptPreviewUrl);
+    receiptPreviewUrl = '';
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    if (!file) {
+      $('receiptFeedback').textContent = '';
+      $('receiptFeedback').classList.remove('is-error');
+      renderSubscriptionUI();
+      return;
+    }
+    const error = checkReceiptImage(file);
+    if (error) {
+      input.value = '';
+      $('receiptFeedback').textContent = error;
+      $('receiptFeedback').classList.add('is-error');
+    } else {
+      receiptPreviewUrl = URL.createObjectURL(file);
+      preview.src = receiptPreviewUrl;
+      preview.alt = at('receiptTitle');
+      preview.hidden = false;
+      $('receiptFeedback').textContent = '';
+      $('receiptFeedback').classList.remove('is-error');
+    }
+    renderSubscriptionUI();
+  }
+
+  async function imageDimensions(file) {
+    if (typeof window.createImageBitmap === 'function') {
+      try {
+        const bitmap = await window.createImageBitmap(file);
+        return { source: bitmap, width: bitmap.width, height: bitmap.height, cleanup: () => bitmap.close?.() };
+      } catch {}
+    }
+    const url = URL.createObjectURL(file);
     try {
-      if (telegram && typeof telegram.openTelegramLink === 'function') telegram.openTelegramLink(url);
-      else window.open(url, '_blank', 'noopener,noreferrer');
-    } catch { window.open(url, '_blank', 'noopener,noreferrer'); }
+      const image = await new Promise((resolve, reject) => {
+        const element = new Image();
+        element.onload = () => resolve(element);
+        element.onerror = () => reject(new Error('image decode failed'));
+        element.src = url;
+      });
+      return { source: image, width: image.naturalWidth, height: image.naturalHeight, cleanup: () => URL.revokeObjectURL(url) };
+    } catch (error) {
+      URL.revokeObjectURL(url);
+      throw error;
+    }
+  }
+
+  async function compressReceiptImage(file) {
+    const image = await imageDimensions(file);
+    try {
+      const scale = Math.min(1, 1280 / image.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('canvas unavailable');
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image.source, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve, reject) => {
+        canvas.toBlob(value => value ? resolve(value) : reject(new Error('image compression failed')), 'image/jpeg', .8);
+      });
+      if (blob.size > 5 * 1024 * 1024) throw new Error('compressed image too large');
+      const baseName = String(file.name || 'receipt').replace(/\.[^.]+$/, '') || 'receipt';
+      return { blob, name: `${baseName}.jpg` };
+    } finally { image.cleanup(); }
+  }
+
+  async function submitReceipt() {
+    if (receiptSending) return;
+    const telegram = getTelegramWebApp();
+    const initData = typeof telegram?.initData === 'string' ? telegram.initData : '';
+    const userId = telegramUserId();
+    const plan = selectedTariff();
+    const file = $('receiptImageInput').files?.[0];
+    const username = String(telegram?.initDataUnsafe?.user?.username || '').trim();
+    const contact = $('receiptContact').value.trim();
+    const fileError = checkReceiptImage(file);
+    if (fileError) {
+      $('receiptFeedback').textContent = fileError;
+      $('receiptFeedback').classList.add('is-error');
+      return;
+    }
+    if (!plan || !initData || !userId || !CONFIG.API_URL) {
+      $('receiptFeedback').textContent = at('receiptError');
+      $('receiptFeedback').classList.add('is-error');
+      return;
+    }
+    if (!username && !contact) {
+      $('receiptFeedback').textContent = at('contactRequired');
+      $('receiptFeedback').classList.add('is-error');
+      return;
+    }
+
+    receiptSending = true;
+    $('receiptFeedback').textContent = '';
+    $('receiptFeedback').classList.remove('is-error');
+    renderSubscriptionUI();
+    try {
+      const compressed = await compressReceiptImage(file);
+      const form = new FormData();
+      form.append('photo', compressed.blob, compressed.name);
+      form.append('tariff_id', plan.code);
+      form.append('username', username || contact);
+      form.append('contact', username ? '' : contact);
+      form.append('user_id', userId);
+      form.append('initData', initData);
+      const response = await fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/receipt`, { method: 'POST', body: form });
+      if (!response.ok) throw new Error(`receipt API ${response.status}`);
+      const data = await response.json();
+      if (data.status !== 'pending' && data.pending !== true) throw new Error('invalid receipt response');
+      accessState = { status: 'pending', active: false, pending: true, until: null, daysLeft: 0, notice: '' };
+      receiptFormOpen = false;
+      if (receiptPreviewUrl) URL.revokeObjectURL(receiptPreviewUrl);
+      receiptPreviewUrl = '';
+      $('receiptPreview').removeAttribute('src');
+      $('receiptPreview').hidden = true;
+      $('receiptImageInput').value = '';
+      renderAccessStatus();
+      renderSubscriptionUI();
+      $('subscriptionNotice').textContent = at('receiptSent');
+    } catch {
+      $('receiptFeedback').textContent = at('receiptError');
+      $('receiptFeedback').classList.add('is-error');
+    } finally {
+      receiptSending = false;
+      renderSubscriptionUI();
+      if (accessState.status === 'pending' && !receiptFormOpen) $('subscriptionNotice').textContent = at('receiptSent');
+    }
   }
 
   async function checkAccessFromDialog() {
@@ -814,7 +1063,15 @@
     const answered = answerRecords.length;
     const correct = answerRecords.filter(answer => answer && answer.correct).length;
     $('statAnswered').textContent = String(answered);
-    $('statAccuracy').textContent = `${answered ? Math.round(correct / answered * 100) : 0}%`;
+    const accuracy = answered ? Math.round(correct / answered * 100) : 0;
+    $('statAccuracy').textContent = `${accuracy}%`;
+    $('heroAccuracy').textContent = `${accuracy}%`;
+    $('heroQuestionCount').textContent = String(QUESTIONS.length);
+    $('heroTicketCount').textContent = String(TICKETS.length);
+    const accuracyFill = $('homeAccuracyFill');
+    const accuracyTrack = $('homeAccuracyProgress');
+    if (accuracyFill) accuracyFill.style.width = `${accuracy}%`;
+    if (accuracyTrack) accuracyTrack.setAttribute('aria-valuenow', String(accuracy));
 
     ticketsMeta.textContent = t('ticketsMeta', TICKETS.length, QUESTIONS.length);
 
@@ -832,15 +1089,16 @@
       const first = ticket[0]?.ticket_order || ticket[0]?.number || (i * QUESTIONS_PER_TICKET + 1);
       const last = ticket[ticket.length - 1]?.ticket_order || ticket[ticket.length - 1]?.number || (first + ticket.length - 1);
       let statusHtml = '';
-      if (!unlocked) statusHtml = `<span class="ticket-lock" aria-hidden="true">🔒</span>${at('locked')}`;
+      if (!unlocked) statusHtml = 'PRO';
       else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
       else if (st.status === 'errors') statusHtml = `<span class="dot"></span>${st.wrong} ${t('errorsWord').toLowerCase()}`;
       else if (st.status === 'started') statusHtml = `<span class="dot"></span>${t('started')} (${st.answered}/${st.total})`;
-      else statusHtml = `<span class="dot"></span>${ticket.length} ${t('questionsN')}`;
+      else statusHtml = i < 5 ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
 
       btn.innerHTML = `
         <span class="ticket-num">${t('ticket')} ${i + 1}</span>
-        <span class="ticket-range">${t('questionsRange', first, last)}</span>
+        <svg class="ticket-access-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="${unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3'}"/></svg>
+        <span class="ticket-range">${ticket.length} ${t('questionsN')}</span>
         <span class="ticket-status">${statusHtml}</span>
       `;
       btn.setAttribute('aria-label', unlocked ? t('ticketN', i + 1) : at('lockedTicket', i + 1));
@@ -862,19 +1120,42 @@
   function bindGlobal() {
     $('goHome').addEventListener('click', goHome);
     $('btnExam').addEventListener('click', startExam);
+    $('heroStart').addEventListener('click', startExam);
+    document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
+      if (currentSession && document.body.classList.contains('is-quiz')) return;
+      document.querySelectorAll('[data-nav]').forEach(item => {
+        const active = item.dataset.nav === link.dataset.nav;
+        item.classList.toggle('nav-active', active);
+        if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
+      });
+      const target = link.getAttribute('href');
+      if ($('view-home').style.display === 'none') { event.preventDefault(); goHome(); document.querySelector(target)?.scrollIntoView({behavior:'smooth'}); }
+    }));
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
     $('btnMyErrors').addEventListener('click', startErrorsMode);
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
     $('btnHeaderPro').addEventListener('click', () => openSubscription());
     $('btnCloseSubscription').addEventListener('click', closeSubscription);
     $('btnCopyCard').addEventListener('click', copyPaymentCard);
-    $('btnSendReceipt').addEventListener('click', sendReceiptToBot);
+    $('btnSendReceipt').addEventListener('click', openReceiptForm);
     $('btnCheckAccess').addEventListener('click', checkAccessFromDialog);
+    $('btnRetryAccess').addEventListener('click', checkAccessFromDialog);
+    $('btnSubmitReceipt').addEventListener('click', submitReceipt);
+    $('btnCancelReceipt').addEventListener('click', () => {
+      receiptFormOpen = false;
+      renderSubscriptionUI();
+    });
+    $('receiptImageInput').addEventListener('change', updateReceiptImage);
+    $('receiptContact').addEventListener('input', renderSubscriptionUI);
     $('subscriptionModal').addEventListener('click', event => {
       if (event.target === $('subscriptionModal')) closeSubscription();
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !$('subscriptionModal').hidden) closeSubscription();
+      if (event.key === 'Escape') $('langSwitch').open = false;
+    });
+    document.addEventListener('click', event => {
+      if (!$('langSwitch').contains(event.target)) $('langSwitch').open = false;
     });
     $('themeToggle').addEventListener('click', toggleTheme);
 
@@ -882,6 +1163,7 @@
       btn.addEventListener('click', () => {
         if (btn.disabled) return;
         activeLang = btn.dataset.lang;
+        $('langSwitch').open = false;
         writeStorage(LANG_KEY, activeLang);
         syncLangButtons();
         applyI18n();
@@ -1008,6 +1290,7 @@
     viewHome.style.display = name === 'home' ? '' : 'none';
     viewQuiz.style.display = name === 'quiz' ? '' : 'none';
     viewResult.style.display = name === 'result' ? '' : 'none';
+    document.body.classList.toggle('is-quiz', name === 'quiz' || name === 'result');
     updateTelegramBackButton(name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1232,7 +1515,10 @@
       if (s.answers[i] !== undefined) {
         b.classList.add(isCorrect(q, s.answers[i]) ? 'answered-ok' : 'answered-bad');
       }
-      b.title = `Вопрос ${i + 1}`;
+      b.textContent = String(i + 1);
+      b.title = `${t('question')} ${i + 1}`;
+      b.setAttribute('aria-label', `${t('question')} ${i + 1}`);
+      b.setAttribute('aria-current', i === s.index ? 'step' : 'false');
       b.addEventListener('click', () => goToQuestion(i));
       wrap.appendChild(b);
     });
