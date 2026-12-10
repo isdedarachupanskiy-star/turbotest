@@ -1,0 +1,106 @@
+[
+  {
+    "text": "Bu belgilarning ta'sir oralig'ida qaysi avtomobil uchun to'xtashga ruxsat beriladi?",
+    "options": [
+      "Qizilga",
+      "Ikkala avtomobilga",
+      "Hech qaysi biriga",
+      "Sariq avtomobilga"
+    ],
+    "correct": 4,
+    "image": "/assets/pdd/demo/1_1.webp"
+  },
+  {
+    "text": "Yo'naltirgichlarning qaysilari bo'ylab harakatlanishga ruxsat etiladi?",
+    "options": [
+      "Faqat \"А\" yo'nalish bo'ylab",
+      "Faqat \"B\" yo'nalish bo'ylab",
+      "Faqat \"C\" yo'nalish bo'ylab",
+      "Faqat \"А\" va \"G\" yo'nalishlari bo'ylab",
+      "Faqat \"G\" yo'nalish bo'ylab"
+    ],
+    "correct": 4,
+    "image": "/assets/pdd/demo/1_2.webp"
+  },
+  {
+    "text": "Tibbiyot qutichasi va o't o'chirgich bo'lmagan qanday transport vositalaridan foydalanish taqiqlanadi?",
+    "options": [
+      "Faqat \"M1\" toifali transport vositasi",
+      "Faqat \"M2; M3; N1\" toifali transport vositasi",
+      "Faqat \"N2; N3\" toifali transport vositasi",
+      "Hamma sanab o'tilgan transport vositalaridan"
+    ],
+    "correct": 4,
+    "image": ""
+  },
+  {
+    "text": "Chorrahadan birinchi bo'lib o'tadi:",
+    "options": [
+      "Qizil avtomobil",
+      "Ko'k avtomobil",
+      "Sariq avtomobil",
+      "Yashil avtomobil"
+    ],
+    "correct": 4,
+    "image": "/assets/pdd/demo/1_4.webp"
+  },
+  {
+    "text": "Harakatlanish taqiqlanadi:",
+    "options": [
+      "Qizil va oq avtomobillarga",
+      "Ko'k, yashil va oq avtomobillarga",
+      "Oq, ko'k va sariq avtomobillarga"
+    ],
+    "correct": 2,
+    "image": "/assets/pdd/demo/1_5.webp"
+  },
+  {
+    "text": "Qaysi transport vositasining haydovchisi chorrahadan birinchi bo'lib o'tadi?",
+    "options": [
+      "Avtomobil va avtobus haydovchisi",
+      "Tramvay haydovchisi"
+    ],
+    "correct": 1,
+    "image": "/assets/pdd/demo/1_6.webp"
+  },
+  {
+    "text": "Shu joyda to'xtab turishga ruxsat etiladimi?",
+    "options": [
+      "Ruxsat etiladi",
+      "Taqiqlanadi"
+    ],
+    "correct": 1,
+    "image": "/assets/pdd/demo/1_7.webp"
+  },
+  {
+    "text": "Haydovchi harakatlanishni boshlashidan oldin qanday amallarni bajarishi kerak?",
+    "options": [
+      "Transport vositasining sozligini va to'la jihozlanganligini tekshirishi",
+      "Harakatlanish boshlanishi xavfsiz bo'lishiga va harakatning boshqa ishtirokchilariga xalaqit bermasligiga ishonch hosil qilishi kerak",
+      "Tegishli yo'nalishdagi burilishning yorug'lik ko'rsatkichi bilan ishora berishi",
+      "Sanab o'tilgan hamma harakatlarni bajarishi"
+    ],
+    "correct": 4,
+    "image": ""
+  },
+  {
+    "text": "Umurtqasining ko'krak qismi shikastlangan kishi transportda qanday tashiladi?",
+    "options": [
+      "Qattiq taxtada orqasi bilan yotgan holda",
+      "Yumshoq to'shamada orqasi bilan yotgan holda",
+      "Qattiq taxtada yoni bilan yotgan holda"
+    ],
+    "correct": 1,
+    "image": ""
+  },
+  {
+    "text": "Bunday taniqli belgisi bilan belgilanadigan transport vositasi:",
+    "options": [
+      "Og'ir vaznli va yirik o'lchamli yuklarni tashuvchi",
+      "Uzunligi yuk bilan yoki yuksiz 20 metrdan ortiq bo'lgan transport vositasi",
+      "Furgon yukxonasida odamlarni tashuvchi"
+    ],
+    "correct": 2,
+    "image": "/assets/pdd/demo/1_10.webp"
+  }
+]

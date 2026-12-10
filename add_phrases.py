@@ -1,0 +1,107 @@
+﻿import sys
+p='uz_translate.py'
+s=open(p,'r',encoding='utf-8').read()
+
+# Add more phrase mappings near PHRASES
+extra = r'''
+    ("Что означает мигание зеленого сигнала светофора?", "Svetoforning yashil chirog'i miltillashi nimani anglatadi?"),
+    ("Разрешено ли водителю ставить автомобиль на стоянку в указанном месте?", "Haydovchiga avtomobilni ko'rsatilgan joyda to'xtab turishga qo'yishga ruxsat etiladimi?"),
+    ("Вы намерены проехать перекресток в прямом направлении. Ваши действия?", "Siz chorrahani to'g'riga kesib o'tmoqchisiz. Qanday harakat qilasiz?"),
+    ("Что означает мигание", "Miltillashi nimani anglatadi"),
+    ("означает", "anglatadi"),
+    ("означают", "anglatadi"),
+    ("мигание", "miltillashi"),
+    ("зеленого сигнала светофора", "svetoforning yashil signalining"),
+    ("желтого сигнала светофора", "svetoforning sariq signalining"),
+    ("красного сигнала светофора", "svetoforning qizil signalining"),
+    ("зеленого сигнала", "yashil signalning"),
+    ("желтого сигнала", "sariq signalning"),
+    ("красного сигнала", "qizil signalning"),
+    ("сигнала светофора", "svetofor signalining"),
+    ("Разрешено ли водителю", "Haydovchiga ruxsat etiladimi"),
+    ("Разрешается ли водителю", "Haydovchiga ruxsat etiladimi"),
+    ("ставить автомобиль на стоянку", "avtomobilni to'xtab turishga qo'yish"),
+    ("в указанном месте", "ko'rsatilgan joyda"),
+    ("в указанном направлении", "ko'rsatilgan yo'nalishda"),
+    ("в прямом направлении", "to'g'ri yo'nalishda"),
+    ("проехать перекресток", "chorrahani kesib o'tish"),
+    ("Ваши действия?", "Qanday harakat qilasiz?"),
+    ("Ваши действия", "Sizning harakatingiz"),
+    ("Вы намерены", "Siz niyat qildingiz"),
+    ("Продолжить буксировку можно:", "Shataklashni davom ettirish mumkin:"),
+    ("Продолжить буксировку", "Shataklashni davom ettirish"),
+    ("буксировку", "shataklashni"),
+    ("можно:", "mumkin:"),
+    ("Это", "Bu"),
+    ("приближении к перекрестку", "chorrahaga yaqinlashayotganda"),
+    ("предупреждает о приближении к", "yaqinlashish haqida ogohlantiradi:"),
+    ("предупреждает о приближении", "yaqinlashish haqida ogohlantiradi"),
+    ("предупреждает", "ogohlantiradi"),
+    ("знака", "belgining"),
+    ("знаки", "belgilar"),
+    ("знак", "belgi"),
+    ("Предупреждает о неисправности светофора", "Svetofor nosozligi haqida ogohlantiradi"),
+    ("Разрешает движение и информирует о том, что вскоре будет включен запрещающий сигнал", "Harakatlanishga ruxsat beradi va tez orada taqiqlovchi signal yoqilishi haqida xabar beradi"),
+    ("Запрещает дальнейшее движение", "Keyingi harakatlanishni taqiqlaydi"),
+    ("Разрешает движение", "Harakatlanishga ruxsat beradi"),
+    ("информирует о том, что вскоре будет включен запрещающий сигнал", "tez orada taqiqlovchi signal yoqilishi haqida xabar beradi"),
+    ("вскоре будет включен запрещающий сигнал", "tez orada taqiqlovchi signal yoqiladi"),
+    ("запрещающий сигнал", "taqiqlovchi signal"),
+    ("Запрещает дальнейшее", "Keyingi harakatni taqiqlaydi"),
+    ("дальнейшее", "keyingi"),
+    ("неисправности", "nosozligi"),
+    ("неисправности светофора", "svetofor nosozligi"),
+'''
+# insert at start of PHRASES list
+marker = "PHRASES = ["
+if marker not in s:
+    print('no')
+    sys.exit(1)
+s=s.replace(marker, marker + extra, 1)
+
+# also add more general word/phrase replacements
+extra2 = r'''
+    ("Сигналы светофора обязательны для исполнения", "Svetofor signallariga rioya qilish majburiy"),
+    ("Сигналы светофора обязательны", "Svetofor signallari majburiy"),
+    ("при разрешающем сигнале водитель должен уступить дорогу пешеходам и ТС, завершающим движение.", "ruxsat etuvchi signalda haydovchi harakatni yakunlayotgan piyodalar va transport vositalariga yo'l berishi kerak."),
+    ("при разрешающем сигнале", "ruxsat etuvchi signalda"),
+    ("уступить дорогу пешеходам", "piyodalarga yo'l berish"),
+    ("пешеходам", "piyodalarga"),
+    ("завершающим движение", "harakatni yakunlayotgan"),
+    ("Остановка и стоянка разрешены в предусмотренных местах с учетом требований знаков/разметки; запрещены в местах, где создают помехи или опасность.", "To'xtash va to'xtab turish belgilangan joylarda belgilar/chiziqlar talablariga rioya qilgan holda ruxsat etiladi; xalaqit yoki xavf tug'diradigan joylarda taqiqlanadi."),
+    ("Остановка и стоянка разрешены в предусмотренных местах с учетом требований знаков/разметки", "To'xtash va to'xtab turish belgilangan joylarda belgilar/chiziqlar talablariga rioya qilgan holda ruxsat etiladi"),
+    ("запрещены в местах, где создают помехи или опасность", "xalaqit yoki xavf tug'diradigan joylarda taqiqlanadi"),
+    ("создают помехи или опасность", "xalaqit yoki xavf tug'diradi"),
+    ("с учетом требований знаков/разметки", "belgilar/chiziqlar talablariga rioya qilgan holda"),
+    ("в предусмотренных местах", "belgilangan joylarda"),
+    ("На равнозначном перекрестке действует правило помехи справа; при повороте налево/развороте уступают встречным ТС, движущимся прямо или направо.", "Teng ahamiyatli chorrahada o'ngdan xalaqit qoidasi amal qiladi; chapga burilish/aylanib olishda to'g'riga yoki o'ngga harakatlanayotgan qarama-qarshi TVga yo'l beriladi."),
+    ("На равнозначном перекрестке действует правило помехи справа", "Teng ahamiyatli chorrahada o'ngdan xalaqit qoidasi amal qiladi"),
+    ("при повороте налево/развороте уступают встречным ТС, движущимся прямо или направо", "chapga burilish/aylanib olishda to'g'riga yoki o'ngga harakatlanayotgan qarama-qarshi TVga yo'l beriladi"),
+    ("движущимся прямо или направо", "to'g'riga yoki o'ngga harakatlanayotgan"),
+    ("встречным ТС", "qarama-qarshi TVga"),
+    ("Горизонтальная разметка определяет порядок расположения ТС на проезжей части и границы маневров.", "Yotiq yo'l chizig'i transport vositalarining qatnov qismida joylashuv tartibini va manyovr chegaralarini belgilaydi."),
+    ("Горизонтальная разметка определяет порядок расположения ТС на проезжей части и границы маневров", "Yotiq yo'l chizig'i transport vositalarining qatnov qismida joylashuv tartibini va manyovr chegaralarini belgilaydi"),
+    ("Запрещающие знаки вводят или отменяют ограничения движения; их требования обязательны для исполнения.", "Taqiqlovchi belgilar harakatlanish cheklovlarini joriy etadi yoki bekor qiladi; ularning talablari bajarilishi majburiy."),
+    ("Запрещающие знаки вводят или отменяют ограничения движения", "Taqiqlovchi belgilar harakatlanish cheklovlarini joriy etadi yoki bekor qiladi"),
+    ("их требования обязательны для исполнения", "ularning talablari bajarilishi majburiy"),
+    ("Информационно-указательные знаки сообщают о расположении объектов, направлениях и режимах движения.", "Axborot-ko'rsatgich belgilari obyektlar joylashuvi, yo'nalishlar va harakatlanish tartiblari haqida xabar beradi."),
+    ("Информационно-указательные знаки сообщают о расположении объектов, направлениях и режимах движения", "Axborot-ko'rsatgich belgilari obyektlar joylashuvi, yo'nalishlar va harakatlanish tartiblari haqida xabar beradi"),
+    ("Знаки приоритета устанавливают очередность проезда перекрестков, пересечений проезжих частей и узких участков дороги.", "Ustunlik belgilari chorrahalar, qatnov qismlari kesishmalari va tor yo'l uchastkalaridan o'tish navbatini belgilaydi."),
+    ("Знаки приоритета устанавливают очередность проезда перекрестков, пересечений проезжих частей и узких участков дороги", "Ustunlik belgilari chorrahalar, qatnov qismlari kesishmalari va tor yo'l uchastkalaridan o'tish navbatini belgilaydi"),
+    ("Водитель должен оценивать дорожную обстановку, соблюдать безопасную дистанцию/скорость и принимать меры для предотвращения ДТП.", "Haydovchi yo'l holatini baholashi, xavfsiz masofa/tezlikni saqlashi va YTHning oldini olish uchun choralar ko'rishi kerak."),
+    ("Перед началом движения, перестроением, поворотом и разворотом водитель обязан уступить дорогу ТС и пешеходам, имеющим преимущество, и подавать сигнал поворота.", "Harakatni boshlashdan, qator almashishdan, burilish va aylanib olishdan oldin haydovchi ustunlikka ega bo'lgan TV va piyodalarga yo'l berishi hamda burilish signalini berishi shart."),
+    ("Общие положения ПДД определяют порядок дорожного движения, обязанности участников и основные термины.", "YHQning umumiy qoidalari yo'l harakati tartibini, ishtirokchilarning majburiyatlarini va asosiy atamalarni belgilaydi."),
+    ("В данной ситуации следует выбрать действие, которое обеспечивает безопасность участников движения и не создает помех.", "Bu holatda harakat ishtirokchilari xavfsizligini ta'minlaydigan va xalaqit tug'dirmaydigan harakatni tanlash kerak."),
+    ("При отсутствии знаков/разметки приоритет руководствуется общими правилами проезда и требованием уступить дорогу помехе справа.", "Belgilar/chiziqlar bo'lmaganda ustunlik umumiy o'tish qoidalari va o'ngdan kelayotgan xalaqitga yo'l berish talabiga muvofiq belgilanadi."),
+    ("Обгон разрешается только при безопасных условиях и при отсутствии запрета знаками/разметкой; завершить его нужно до начала сплошной линии/опасного участка.", "Quvib o'tish faqat xavfsiz sharoitda va belgilar/chiziqlar bilan taqiq bo'lmaganda ruxsat etiladi; uni uzluksiz chiziq/xavfli uchastka boshlanishidan oldin yakunlash kerak."),
+    ("На перекрестке приоритет определяется сигналами светофора/регулировщика, знаками приоритета и правилами проезда нерегулируемых перекрестков.", "Chorrahada ustunlik svetofor/tartibga soluvchi signallari, ustunlik belgilari va tartibga solinmagan chorrahalardan o'tish qoidalari bilan belgilanadi."),
+    ("Скорость выбирается с учетом дороги, видимости, ТС и груза; водитель не должен превышать установленные ограничения и должен обеспечивать безопасность.", "Tezlik yo'l, ko'rinish, TV va yukni hisobga olgan holda tanlanadi; haydovchi belgilangan cheklovlardan oshirmasligi va xavfsizlikni ta'minlashi kerak."),
+    ("Разрешается движение в направлениях, не противоречащих требованиям знаков, разметки и сигналов в данной ситуации.", "Bu holatda belgilar, chiziqlar va signallar talablariga zid bo'lmagan yo'nalishlarda harakatlanishga ruxsat etiladi."),
+    ("При дорожно-транспортном происшествии водитель обязан остановиться, включить аварийную сигнализацию, выставить знак и оказать помощь пострадавшим.", "Yo'l-transport hodisasida haydovchi to'xtashi, avariya signalizatsiyasini yoqishi, avariya belgisini qo'yishi va jabrlanganlarga yordam berishi shart."),
+    ("Эксплуатация транспортного средства запрещается при неисправностях, указанных в ПДД/перечне, создающих угрозу безопасности.", "Transport vositasidan foydalanish YHQ/ro'yxatda ko'rsatilgan, xavfsizlikka tahdid soluvchi nosozliklar mavjud bo'lganda taqiqlanadi."),
+    ("Предупреждающие знаки информируют о приближении к опасному участку дороги; водитель должен снизить скорость и повысить внимание.", "Ogohlantiruvchi belgilar xavfli yo'l uchastkasiga yaqinlashish haqida xabar beradi; haydovchi tezlikni pasaytirishi va e'tiborini kuchaytirishi kerak."),
+    ("Знаки особых предписаний вводят или отменяют особые режимы движения (населенный пункт, главная дорога, остановка и т.п.).", "Maxsus ko'rsatmalar belgilari harakatlanishning maxsus tartiblarini (aholi punkti, asosiy yo'l, to'xtash joyi va h.k.) joriy etadi yoki bekor qiladi."),
+'''
+s=s.replace(marker, marker + extra2, 1)
+open(p,'w',encoding='utf-8').write(s)
+print('ok')

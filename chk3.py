@@ -1,0 +1,17 @@
+﻿p='app.js'
+s=open(p,'r',encoding='utf-8').read()
+stack=[]
+pairs={'(':')','[':']','{':'}'}
+line=1
+for i,c in enumerate(s):
+    if c=='\n': line+=1
+    if c in pairs: stack.append((c,i,line))
+    elif c in pairs.values():
+        if not stack:
+            print('extra close', c, 'at line', line); break
+        o,_,ol=stack.pop()
+        if pairs[o]!=c:
+            print('mismatch', o, 'opened line', ol, 'got', c, 'at line', line); break
+else:
+    print('unbalanced', len(stack))
+    if stack: print('last open', stack[-1])

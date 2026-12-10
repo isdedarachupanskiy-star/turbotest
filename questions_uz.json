@@ -1,0 +1,5266 @@
+{
+  "meta": {
+    "source": "manual translation from RU questions (pddtest.uz)",
+    "note": "Questions 1-20 only, Uzbek Latin. Full sentence translation; no word-mixing. Explanations not translated."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "text_uz": "Svetoforning yashil chirogʻi miltillashi nimani anglatadi?",
+      "options_uz": [
+        "Svetofor nosozligi haqida ogohlantiradi",
+        "Harakatlanishga ruxsat beradi va tez orada taqiqlovchi signal yoqilishi haqida xabar beradi",
+        "Harakatni davom ettirishni taqiqlaydi"
+      ]
+    },
+    {
+      "number": 2,
+      "text_uz": "Haydovchiga koʻrsatilgan joyda avtomobilni toʻxtatib qoʻyishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 3,
+      "text_uz": "Siz chorrahani toʻgʻridan-toʻgʻri yoʻnalishda kesib oʻtmoqchisiz. Harakatingiz qanday boʻlishi kerak?",
+      "options_uz": [
+        "Yengil avtomobilga yoʻl berasiz, chunki u chorrahaga birinchi boʻlib kirgan",
+        "Yengil avtomobil yoʻl berayotganiga ishonch hosil qilib, chorrahani birinchi boʻlib kesib oʻtasiz"
+      ]
+    },
+    {
+      "number": 4,
+      "text_uz": "Siz chapga burilmoqchisiz. Kimga yoʻl berishingiz kerak?",
+      "options_uz": [
+        "Faqat avtobusga",
+        "Faqat yengil avtomobilga",
+        "Hech kimga"
+      ]
+    },
+    {
+      "number": 5,
+      "text_uz": "Qaysi hollarda qatnov qismini harakatlanish bandlariga ajratib turuvchi uzlukli yoʻl chiziqlarini bosib oʻtishingiz mumkin?",
+      "options_uz": [
+        "Faqat qatorni oʻzgartirganda",
+        "Faqat yoʻlda boshqa transport vositalari boʻlmaganda",
+        "Koʻrsatilgan hollarning barchasida"
+      ]
+    },
+    {
+      "number": 6,
+      "text_uz": "Ushbu vaziyatda mototsiklchi sizga yoʻl berishi shartmi?",
+      "options_uz": [
+        "Yoʻq",
+        "Ha"
+      ]
+    },
+    {
+      "number": 7,
+      "text_uz": "Quyidagi qaysi hollarda egiluvchan tirkamada shataklash taqiqlanadi?",
+      "options_uz": [
+        "Faqat togʻ yoʻllarida",
+        "Faqat sirgʻanchiq boʻlganida",
+        "Faqat qorongʻi vaqtda hamda koʻrinish yetarli boʻlmagan sharoitda",
+        "Koʻrsatilgan hollarning barchasida"
+      ]
+    },
+    {
+      "number": 8,
+      "text_uz": "Ushbu belgilarning qaysilari bir tomonlama harakatlanish yoʻlining boshida oʻrnatiladi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "\"B\" va \"G\"",
+        "\"B\" va \"G\""
+      ]
+    },
+    {
+      "number": 9,
+      "text_uz": "Ushbu yoʻl nechta harakatlanish bandiga ega?",
+      "options_uz": [
+        "Bir harakatlanish bandiga",
+        "Ikki harakatlanish bandiga",
+        "Uch harakatlanish bandiga"
+      ]
+    },
+    {
+      "number": 10,
+      "text_uz": "Qatnov qismidagi \"STOP\" yozuvi nimani anglatadi?",
+      "options_uz": [
+        "Tartibga solinadigan chorraha oldidagi toʻxtash chizigʻiga yaqinlashayotganingiz haqida ogohlantiradi",
+        "Toʻxtash chizigʻi va \"Toʻxtamasdan harakatlanish taqiqlangan\" belgisiga yaqinlashayotganingiz haqida ogohlantiradi",
+        "\"Yoʻl bering\" belgisiga yaqinlashayotganingiz haqida ogohlantiradi"
+      ]
+    },
+    {
+      "number": 11,
+      "text_uz": "Haydovchilardan qaysi biri toʻxtab turish qoidalarini buzgan?",
+      "options_uz": [
+        "Faqat mototsikl haydovchisi",
+        "Faqat trotuarda turgan avtomobil haydovchisi",
+        "Hech kim qoidani buzmagan"
+      ]
+    },
+    {
+      "number": 12,
+      "text_uz": "Turar-joy zonasida qaysi harakatlar taqiqlanadi?",
+      "options_uz": [
+        "Faqat oʻqitish uchun haydash",
+        "Faqat dvigatelni ishlatib toʻxtab turish",
+        "Yuqorida sanab oʻtilgan barcha harakatlar"
+      ]
+    },
+    {
+      "number": 13,
+      "text_uz": "Qattiq tirkamada shataklashda shataklovchi va shataklanayotgan transport vositalari orasida qancha masofa boʻlishi kerak?",
+      "options_uz": [
+        "4 m dan koʻp boʻlmagan",
+        "4 metrdan 6 metrgacha",
+        "Qoidalar bilan belgilanmagan"
+      ]
+    },
+    {
+      "number": 14,
+      "text_uz": "Qaysi holatda transport vositasidan foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Tashqi yoritish asboblari ifloslangan",
+        "Faralar rostlanishi buzilgan",
+        "Old qismida oq yoki sariq tumanga qarshi faralar oʻrnatilgan"
+      ]
+    },
+    {
+      "number": 15,
+      "text_uz": "Sirgʻanchiq yoʻlda rulni keskin burganda avtomobilning sirpanib ketishi xavfli oqibatlarini oldini olish uchun haydovchi nima qilishi kerak?",
+      "options_uz": [
+        "Rulni tez, lekin silliq ravishda sirpanish tomoniga burish, soʻng rulga oldindan ta'sir qilib avtomobil harakat yoʻnalishini tekislash kerak",
+        "Ilashishni uzish kerak",
+        "Tormoz pedalini bosish kerak"
+      ]
+    },
+    {
+      "number": 16,
+      "text_uz": "Qaysi belgilar faqat qatnov qismi qoplamasi hoʻl boʻlgan paytda amal qiladi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"A\" va \"B\"",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 17,
+      "text_uz": "Yuk avtomobili haydovchisi toʻxtab turish (parkovka) qoidalarini buzganmi?",
+      "options_uz": [
+        "Buzgan",
+        "Agar avtomobilning ruxsat etilgan eng katta massasi 3,5 t dan ortiq boʻlsa, buzgan",
+        "Buzmagan"
+      ]
+    },
+    {
+      "number": 18,
+      "text_uz": "Aholi punktlarida tovush signallaridan qaysi hollarda foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat quvib oʻtish niyatini bildirish uchun",
+        "Faqat yoʻl-transport hodisasining oldini olish uchun",
+        "Koʻrsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 19,
+      "text_uz": "Qaysi belgilar sizga avtomobilda yashash joyingizga borishga ruxsat beradi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "Faqat \"A\" va \"B\"",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 20,
+      "text_uz": "Agar siz chorrahaga kirganingizdan soʻng yoʻl harakatini tartibga soluvchi qoʻlini yuqoriga koʻtarsa, harakatni davom ettirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etilmaydi",
+        "Ruxsat etiladi, faqat oʻngga burilayotgan boʻlsangiz",
+        "Ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 21,
+      "text_uz": "Koʻrinish sharoitlarini hisobga olganda, boshqa haydovchilar tomonidan oʻz vaqtida sezib qolish qiyin boʻlgan joylarda majburiy toʻxtaganda transport vositasini belgilash uchun qaysi belgi ishlatiladi?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"V\""
+      ]
+    },
+    {
+      "number": 22,
+      "text_uz": "Avtomobil haydovchisi chapga burilishda qaysi trayektoriya boʻylab harakatlanib qoidalarni buzgan?",
+      "options_uz": [
+        "Faqat \"A\" trayektoriya boʻylab",
+        "Faqat \"B\" trayektoriya boʻylab",
+        "Koʻrsatilgan trayektoriyalarning istalgan biri boʻylab"
+      ]
+    },
+    {
+      "number": 23,
+      "text_uz": "Orqaga yurish bilan hovliga kirib, aylanib olishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Agar bu boshqa harakat ishtirokchilariga xalal bermasa, ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 24,
+      "text_uz": "Qoidalarga koʻra \"yonlama oraliq\" deganda qaysi masofa tushuniladi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "Faqat \"V\"",
+        "\"A\" va \"V\""
+      ]
+    },
+    {
+      "number": 25,
+      "text_uz": "Tumanga qarshi old va orqa chiroqlar bir vaqtning oʻzida yoqilishi mumkinmi?",
+      "options_uz": [
+        "Koʻrinish cheklangan sharoitda",
+        "Koʻrinish yetarli boʻlmagan sharoitda"
+      ]
+    },
+    {
+      "number": 26,
+      "text_uz": "Agar avtomobil ABS blokirovkaga qarshi tormoz tizimi bilan jihozlangan boʻlsa, favqulodda tormozlashni qanday toʻgʻri bajarish kerak?",
+      "options_uz": [
+        "Tormoz pedalini uzlukli bosish orqali",
+        "Tormoz pedalini oxirigacha bosib, avtomobil toʻliq toʻxtaguncha ushlab turish orqali",
+        "Toʻxtash tormoz tizimidan foydalanish orqali"
+      ]
+    },
+    {
+      "number": 27,
+      "text_uz": "Harakatlanish vaqtida haydovchiga telefondan foydalanishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Faqat qoʻllardan foydalanmasdan suhbatlash imkonini beruvchi texnik qurilmadan foydalangandagina ruxsat etiladi",
+        "Faqat tezlik 20 km/soat dan kam boʻlganda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 28,
+      "text_uz": "Ushbu belgi siz yaqinlashayotgan chorrahada quyidagicha ekanini ogohlantiradi:",
+      "options_uz": [
+        "Siz ustunlik bilan oʻtish huquqiga egasiz",
+        "Kesishayotgan yoʻl boʻylab harakatlanayotgan barcha transport vositalariga yoʻl berishingiz kerak",
+        "Faqat oʻng tomondan yaqinlashayotgan transport vositalariga yoʻl berishingiz kerak"
+      ]
+    },
+    {
+      "number": 29,
+      "text_uz": "Shataklashni davom ettirish mumkin:",
+      "options_uz": [
+        "Faqat \"A\" yoʻnalishida",
+        "Faqat \"B\" yoʻnalishida",
+        "Koʻrsatilgan yoʻnalishlarning istalgan birida"
+      ]
+    },
+    {
+      "number": 30,
+      "text_uz": "Koʻrsatilgan belgilarning qaysi biri reversiv harakatlanish yoʻli boshlanishi haqida xabar beradi?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"V\""
+      ]
+    },
+    {
+      "number": 31,
+      "text_uz": "108 km/soat tezlikda harakatlanayotgan transport vositasi bir soniyada qancha masofani bosib oʻtadi?",
+      "options_uz": [
+        "15 m",
+        "25 m",
+        "30 m"
+      ]
+    },
+    {
+      "number": 32,
+      "text_uz": "Ruxsat etilgan eng katta massasi 3,5 t dan ortiq yuk avtomobilida sizga quyidagi yoʻnalishlarda harakatni davom ettirishga ruxsat etiladi:",
+      "options_uz": [
+        "Faqat toʻgʻriga",
+        "Toʻgʻriga va oʻngga",
+        "Barcha yoʻnalishlarda"
+      ]
+    },
+    {
+      "number": 33,
+      "text_uz": "M3 toifasidagi avtotransport vositasini belgilangan sinov sharoitida tekshirganda rul boshqaruvidagi yigʻindi boʻsh yurish quyidagi qiymatlardan oshmasligi kerak:",
+      "options_uz": [
+        "10°",
+        "20°",
+        "25°"
+      ]
+    },
+    {
+      "number": 34,
+      "text_uz": "Ushbu belgi quyidagini bildiradi:",
+      "options_uz": [
+        "Siz oʻngga yoki chapga burilishingiz kerak",
+        "Kesishayotgan yoʻlda reversiv harakat tashkil etilgan",
+        "Chorrahadan oʻngga va chapga bir tomonlama harakat tashkil etilgan"
+      ]
+    },
+    {
+      "number": 35,
+      "text_uz": "Ushbu yoʻl chizigʻi mavjud boʻlganda qaysi manyovrni bajarish taqiqlanadi?",
+      "options_uz": [
+        "Quvib oʻtish",
+        "Aylanib oʻtish",
+        "Aylanib olish",
+        "Koʻrsatilgan manyovrlarning barchasiga ruxsat beradi"
+      ]
+    },
+    {
+      "number": 36,
+      "text_uz": "Svetofor signallari qaysi yoʻl belgilarining amalini bekor qiladi?",
+      "options_uz": [
+        "Ustunlik belgilari",
+        "Taqiqlovchi belgilar",
+        "Buyuruvchi belgilar",
+        "Koʻrsatilgan belgilarlarning barchasi"
+      ]
+    },
+    {
+      "number": 37,
+      "text_uz": "Aholi punktida kunduzi harakatlanayotganda quvib oʻtilayotgan avtomobil haydovchisining e'tiborini jalb qilish mumkin:",
+      "options_uz": [
+        "Faqat tovush signali bilan",
+        "Faqat yaqin yorugʻlikni uzoq yorugʻlikka qisqa vaqtga almashtirish bilan",
+        "Faqat tovush va yorugʻlik signallarini birgalikda berish bilan",
+        "Koʻrsatilgan usullarning istalgan biri bilan"
+      ]
+    },
+    {
+      "number": 38,
+      "text_uz": "Qaysi holatda transport vositasidan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "Yoqilgʻi sathi ko'rsatkichi ishlamayapti",
+        "Oʻt oldirish tizimi buzilgan",
+        "Dvigatelni ishga tushirish qiyinlashgan",
+        "Tovush signali ishlamayapti"
+      ]
+    },
+    {
+      "number": 39,
+      "text_uz": "72 km/soat tezlikda harakatlanayotgan transport vositasi bir soniyada qancha masofani bosib oʻtadi?",
+      "options_uz": [
+        "15 m",
+        "20 m",
+        "25 m"
+      ]
+    },
+    {
+      "number": 40,
+      "text_uz": "Sizga qaysi yoʻnalishlarda harakatni davom ettirish mumkin?",
+      "options_uz": [
+        "Faqat oʻngga",
+        "Chapga va teskari yoʻnalishda",
+        "Oʻngga, chapga va teskari yoʻnalishda"
+      ]
+    },
+    {
+      "number": 41,
+      "text_uz": "Kunduzi quyidagi hollarda yaqin yorugʻlikdagi faralar yoqilgan boʻlishi kerak:",
+      "options_uz": [
+        "Uyushtirilgan transport kolonnasida harakatlanganda",
+        "Xavfli, yirik oʻlchamli va ogʻir yuklarni tashiyotganda",
+        "Mototsikl va mopedlarda",
+        "Koʻrsatilgan hollarning barchasida"
+      ]
+    },
+    {
+      "number": 42,
+      "text_uz": "Quyidagilardan qaysi biri boʻlmasa, yengil avtomobildan foydalanish huquqiga egasiz?",
+      "options_uz": [
+        "Dori qutisi",
+        "Oʻt oʻchirgich",
+        "Favqulodda toʻxtash belgisi",
+        "Gʻildirak ostiga qoʻyiladigan tayanchlar"
+      ]
+    },
+    {
+      "number": 43,
+      "text_uz": "Haydovchi charchaganining odatiy belgilari qanday?",
+      "options_uz": [
+        "Uyquchanlik, boʻshashish, e'tiborning susayishi",
+        "Taranish, asabiylashish",
+        "Bosh aylanishi, koʻzlarga qum tushgandek achishish va qichishish alomatlari"
+      ]
+    },
+    {
+      "number": 44,
+      "text_uz": "Chorrahadagi uzlukli yoʻl chiziqlari nimani bildiradi?",
+      "options_uz": [
+        "Chorrahada harakatlanishning majburiy yoʻnalishini",
+        "Chorrahada harakatlanish bandlarining chegaralarini"
+      ]
+    },
+    {
+      "number": 45,
+      "text_uz": "Quvib oʻtishni bajarayotganda chapga burilish koʻrsatkichlarini qachon oʻchirishga majbursiz?",
+      "options_uz": [
+        "Manyovr tugashi bilanoq",
+        "Quvib oʻtilayotgan transport vositasidan oʻtib ketganingizdan soʻng",
+        "Oʻz xohishingizga koʻra"
+      ]
+    },
+    {
+      "number": 46,
+      "text_uz": "Turar-joy zonasida piyodalar qayerda harakatlanishi mumkin?",
+      "options_uz": [
+        "Faqat trotuarlarda",
+        "Trotuarlarda va qatnov qismining chetida bir qatorda",
+        "Trotuarlarda va qatnov qismida"
+      ]
+    },
+    {
+      "number": 47,
+      "text_uz": "Yoʻl-transport hodisasiga aloqador haydovchilar birinchi navbatda nima qilishlari shart?",
+      "options_uz": [
+        "Qatnov qismini boʻshatish",
+        "Zudlik bilan toʻxtash, avariya chiroq signalini yoqish va favqulodda toʻxtash belgisini oʻrnatish",
+        "YTH haqida YHXBga xabar berish"
+      ]
+    },
+    {
+      "number": 48,
+      "text_uz": "Qaysi belgilar chapga burilishni taqiqlaydi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"A\" va \"B\"",
+        "Faqat \"A\" va \"G\"",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 49,
+      "text_uz": "Yoʻl belgisidan keyin ushbu yoʻlda qaysi harakatlanish bandlari boʻylab yurish mumkin?",
+      "options_uz": [
+        "Istalgan band boʻylab",
+        "Oʻng band boʻylab",
+        "Faqat chap band boʻylab"
+      ]
+    },
+    {
+      "number": 50,
+      "text_uz": "Burilish bajarayotgan haydovchilardan qaysi biri Qoidalarni buzmoqda?",
+      "options_uz": [
+        "Faqat yengil avtomobil haydovchisi",
+        "Faqat mototsiklchi",
+        "Ikkalasi ham buzmoqda"
+      ]
+    },
+    {
+      "number": 51,
+      "text_uz": "Aholi punktining yoritilgan yoʻl uchastkalarida qorongʻu vaqtda harakatlanayotganda qaysi tashqi yoritish vositalaridan foydalanishingiz kerak?",
+      "options_uz": [
+        "Gabarit chiroqlari",
+        "Yaqin yorugʻlikdagi faralar",
+        "Yaqin yoki uzoq yorugʻlikdagi faralar"
+      ]
+    },
+    {
+      "number": 52,
+      "text_uz": "Qaysi holatda yengil avtomobil burilishda agʻdarilib ketishga nisbatan barqarorroq boʻladi?",
+      "options_uz": [
+        "Yuksiz va yoʻlovchisiz",
+        "Yoʻlovchilar bilan, lekin yuksiz",
+        "Yoʻlovchisiz, lekin ustki bagajnikda yuk bilan"
+      ]
+    },
+    {
+      "number": 53,
+      "text_uz": "Qaysi hollarda faralar va orqa gabarit chiroqlari nosozligi sababli yonmayotgan boʻlsa, ta'mir yoki toʻxtab turish joyigacha boʻlsa ham harakatni davom ettirish taqiqlanadi?",
+      "options_uz": [
+        "Faqat koʻrinish yetarli boʻlmagan sharoitda",
+        "Faqat qorongʻu vaqtda",
+        "Koʻrsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 54,
+      "text_uz": "Qaysi belgilar qarama-qarshi yoʻnalishda oʻtish qiyin boʻlsa, siz yoʻl berishingiz kerakligini talab qiladi?",
+      "options_uz": [
+        "Faqat \"V\"",
+        "\"A\" va \"V\"",
+        "\"B\" va \"V\"",
+        "\"B\" va \"G\""
+      ]
+    },
+    {
+      "number": 55,
+      "text_uz": "Qaysi holatda siz majburiy toʻxtashni amalga oshirasiz?",
+      "options_uz": [
+        "Piyodaga yoʻl berish uchun piyodalar oʻtish joyi oldida toʻxtaganda",
+        "Avtomobilning texnik nosozligi sababli qatnov qismida toʻxtaganda",
+        "Koʻrsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 56,
+      "text_uz": "Qaysi belgi piyodalar yoʻlakchasini bildiradi?",
+      "options_uz": [
+        "Faqat \"B\"",
+        "Faqat \"B\" va \"V\"",
+        "Barcha belgilar"
+      ]
+    },
+    {
+      "number": 57,
+      "text_uz": "Transport vositasini birinchi uzatma yoqilgan holda uzoq tezlatish yoqilgʻi sarfiga qanday ta'sir qiladi?",
+      "options_uz": [
+        "Yoqilgʻi sarfi ortadi",
+        "Yoqilgʻi sarfi kamayadi",
+        "Yoqilgʻi sarfi oʻzgarmaydi"
+      ]
+    },
+    {
+      "number": 58,
+      "text_uz": "Qaysi qoʻshimcha axborot belgilari oʻzi bilan qoʻllaniladigan belgilar amal qilish zonasining uzunligini koʻrsatadi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "\"B\" va \"V\""
+      ]
+    },
+    {
+      "number": 59,
+      "text_uz": "Aholi punktidan tashqarida kunduzi harakatlanayotganda quvib oʻtilayotgan avtomobil haydovchisining e'tiborini qanday jalb qilishingiz mumkin?",
+      "options_uz": [
+        "Faqat tovush signali bilan",
+        "Faqat faralarni yaqin yorugʻlikdan uzoq yorugʻlikka qisqa vaqtga almashtirish bilan",
+        "Koʻrsatilgan usullarning istalgan biri bilan, shu jumladan bu signallarni birgalikda berish bilan"
+      ]
+    },
+    {
+      "number": 60,
+      "text_uz": "Quyidagi transport vositalarining qaysi biridan oʻt oʻchirgichsiz foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Avtomobillar",
+        "Avtobuslar",
+        "Barcha mototsikllar",
+        "Faqat yonilgʻisi boʻlmagan mototsikllar"
+      ]
+    },
+    {
+      "number": 61,
+      "text_uz": "Temir yoʻl kesishmasiga kirishingizga ruxsat etiladimi?",
+      "options_uz": [
+        "Ha",
+        "Ha, agar yaqinlashib kelayotgan poyezd boʻlmasa",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 62,
+      "text_uz": "Qaysi belgi barcha transport vositalari uchun, istisnosiz, harakatni davom ettirishni taqiqlaydi?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"V\""
+      ]
+    },
+    {
+      "number": 63,
+      "text_uz": "Chorrahaga kirayotganda siz:",
+      "options_uz": [
+        "Faqat mototsiklga yoʻl berishingiz kerak",
+        "Ikkala transport vositasiga ham yoʻl berishingiz kerak",
+        "Harakatlanishda ustunlik huquqiga egasiz"
+      ]
+    },
+    {
+      "number": 64,
+      "text_uz": "Qattiq yoki egiluvchan tirkamada shataklashda shataklovchi yuk avtomobili kuzovida odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 65,
+      "text_uz": "Tik burilishni oʻtayotganda avtomobilning sirpanib ketishining oldini olish uchun haydovchi nima qilishi kerak?",
+      "options_uz": [
+        "Burilishdan oldin tezlikni pasaytirib, avtomobil burilishda erkin yurishi uchun ilashishni uzish kerak",
+        "Burilishdan oldin tezlikni pasaytirish, zarur boʻlsa pastroq uzatmani yoqish, burilishda esa tezlikni keskin oshirmaslik va tormozlamaslik kerak",
+        "Koʻrsatilgan harakatlarning istalgan biriga ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 66,
+      "text_uz": "Tormoz tizimi boʻlmagan tirkama ulangan yengil avtomobil harakatlanayotganda tormoz yoʻli qanday oʻzgaradi?",
+      "options_uz": [
+        "Tormoz yoʻli qisqaradi, chunki tirkama harakatga qoʻshimcha qarshilik koʻrsatadi",
+        "Tormoz yoʻli uzayadi",
+        "Tormoz yoʻli oʻzgarmaydi"
+      ]
+    },
+    {
+      "number": 67,
+      "text_uz": "Qorongʻu vaqtda va bulutli ob-havoda qarama-qarshi yoʻnalishdan kelayotgan avtomobil tezligi qanday qabul qilinadi?",
+      "options_uz": [
+        "Haqiqiydan pastroq",
+        "Haqiqiydan yuqoriroq",
+        "Tezlikni idrok etish oʻzgarmaydi"
+      ]
+    },
+    {
+      "number": 68,
+      "text_uz": "\"Quvib oʻtish\" atamasi nimani anglatadi?",
+      "options_uz": [
+        "Bir yoki bir nechta transport vositasidan oʻzib ketish",
+        "Bir yoki bir nechta transport vositasidan oʻzib ketish boʻlib, bunda qarama-qarshi harakatlanish uchun moʻljallangan bandga (qatnov qismi tomoniga) chiqish va keyin avval egallangan bandga (qatnov qismi tomoniga) qaytish bilan bogʻliq boʻladi",
+        "Oldinda harakatlanayotgan transport vositasidan egallab turgan banddan chiqib oʻzib ketish"
+      ]
+    },
+    {
+      "number": 69,
+      "text_uz": "Yoʻl koʻrinishi 300 m dan kam boʻlgan tumanda harakatlanayotganda transport vositasini belgilash uchun kunduzgi yurish chiroqlarini yoqish kifoyami?",
+      "options_uz": [
+        "Kifoya",
+        "Kifoya emas"
+      ]
+    },
+    {
+      "number": 70,
+      "text_uz": "Qaysi hollarda haydovchi orqa tomondagi vaziyatni baholashi kerak?",
+      "options_uz": [
+        "Faqat keskin tormozlashda",
+        "Faqat qoplamasi hoʻl yoki sirgʻanchiq yoʻlda tormozlashda",
+        "Har qanday tormozlashda"
+      ]
+    },
+    {
+      "number": 71,
+      "text_uz": "Qaysi belgilar ruxsat etilgan eng katta massasi 3,5 t gacha boʻlgan yuk avtomobili haydovchisini oʻngga burilishga majbur qiladi?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "\"A\" va \"B\"",
+        "\"B\" va \"V\""
+      ]
+    },
+    {
+      "number": 72,
+      "text_uz": "Avariya chiroq signali yoʻq boʻlganda yoki u ishlamayotganda shataklanayotgan avtomobil qanday belgilanishi kerak?",
+      "options_uz": [
+        "Gabarit chiroqlarini yoqish",
+        "Orqa tumanga qarshi chiroqni yoqish",
+        "Shataklanayotgan avtomobilning orqa qismiga favqulodda toʻxtash belgisini oʻrnatish"
+      ]
+    },
+    {
+      "number": 73,
+      "text_uz": "Blokirovkaga qarshi tormoz tizimi (ABS) burilishni oʻtayotganda sirpanish yoki yon tomonlarga siljish yuzaga kelishi ehtimolini bartaraf etadimi?",
+      "options_uz": [
+        "Faqat sirpanish yuzaga kelish ehtimolini toʻliq bartaraf etadi",
+        "Faqat yon tomonlarga siljish yuzaga kelish ehtimolini toʻliq bartaraf etadi",
+        "Siljish yoki sirpanish yuzaga kelish ehtimolini bartaraf etmaydi"
+      ]
+    },
+    {
+      "number": 74,
+      "text_uz": "90 km/soat tezlikda harakatlanayotgan transport vositasi bir soniyada qancha masofani bosib oʻtadi?",
+      "options_uz": [
+        "15 m",
+        "25 m",
+        "35 m"
+      ]
+    },
+    {
+      "number": 75,
+      "text_uz": "Qiyalikda joydan qoʻzgʻalayotganda toʻxtash tormozini qaysi paytda boʻshatishni boshlash kerak?",
+      "options_uz": [
+        "Harakat boshlanishidan oldin",
+        "Harakat boshlanganidan keyin",
+        "Harakat boshlanishi bilan bir vaqtda"
+      ]
+    },
+    {
+      "number": 76,
+      "text_uz": "Chorrahada koʻrsatilgan joyda toʻxtashingizga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar transport vositangizdan yoʻl chizigʻigacha boʻlgan masofa kamida 3 m boʻlsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 77,
+      "text_uz": "Yengil avtomobilning orqa oynasiga pardalar yoki jalyuzilar oʻrnatishga ruxsat etiladimi?",
+      "options_uz": [
+        "Taqiqlanadi",
+        "Ruxsat etiladi, lekin faqat ikkala tomonda orqani koʻrish oynalari boʻlgandagina"
+      ]
+    },
+    {
+      "number": 78,
+      "text_uz": "Siz chapga burilmoqchisiz. Kimga yoʻl berishingiz kerak?",
+      "options_uz": [
+        "Faqat avtobusga",
+        "Faqat yuk avtomobiliga",
+        "Ikkala transport vositasiga ham"
+      ]
+    },
+    {
+      "number": 79,
+      "text_uz": "Koʻrsatilgan joylarning qaysi birida toʻxtashni amalga oshirishingiz mumkin?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "Faqat \"B\" va \"V\"",
+        "Hech qaysisida"
+      ]
+    },
+    {
+      "number": 80,
+      "text_uz": "Siz qarama-qarshidan kelayotgan yuk avtomobiliga yoʻl berishingiz shartmi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 81,
+      "text_uz": "Tekis va keng yoʻlda uzoq vaqt katta tezlikda harakatlanganda haydovchi oʻz avtomobilining tezligini qanday qabul qiladi?",
+      "options_uz": [
+        "Haqiqiydan pastroqdek tuyuladi",
+        "Haqiqiydan yuqoriroqdek tuyuladi",
+        "Tezlikni idrok etish oʻzgarmaydi"
+      ]
+    },
+    {
+      "number": 82,
+      "text_uz": "Yoʻlning qaysi uchastkasida harakatlanayotganda kuchli yon shamolning ta'siri eng xavfli boʻladi?",
+      "options_uz": [
+        "Ochiq uchastkada",
+        "Daraxtlar bilan toʻlangan yopiq uchastkada",
+        "Yopiq uchastkadan ochiq uchastkaga chiqishda"
+      ]
+    },
+    {
+      "number": 83,
+      "text_uz": "Aholi punktidan tashqarida kunduzi harakatlanayotganda quvib oʻtilayotgan avtomobil haydovchisining e'tiborini qanday jalb qilishingiz mumkin?",
+      "options_uz": [
+        "Faqat tovush signali bilan",
+        "Faqat faralarni yaqin yorugʻlikdan uzoq yorugʻlikka qisqa vaqtga almashtirish bilan",
+        "Koʻrsatilgan usullarning istalgan biri bilan, shu jumladan bu signallarni birgalikda berish bilan"
+      ]
+    },
+    {
+      "number": 84,
+      "text_uz": "Ushbu vaziyatda siz:",
+      "options_uz": [
+        "Belgi yonida toʻxtashingiz kerak",
+        "Toʻxtash chizigʻi yonida toʻxtashingiz kerak",
+        "Boshqa transport vositalari boʻlmasa, chorrahani toʻxtamasdan kesib oʻtishingiz mumkin"
+      ]
+    },
+    {
+      "number": 85,
+      "text_uz": "Koʻrinish cheklangan joylarda orqaga yurish bilan harakatlanishda xavfsizlikni ta'minlash uchun quyidagilar zarur:",
+      "options_uz": [
+        "Tovush signalini berish",
+        "Avariya chiroq signalini yoqish",
+        "Boshqa shaxslarning yordamidan foydalanish"
+      ]
+    },
+    {
+      "number": 86,
+      "text_uz": "Quvib oʻtgandan soʻng oʻrta bandda harakatni davom ettirishingiz mumkinmi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 87,
+      "text_uz": "Yonlama oraliqni tanlash harakat tezligiga bogʻliqmi?",
+      "options_uz": [
+        "Yonlama oraliqni tanlash harakat tezligiga bogʻliq emas",
+        "Harakat tezligi oshganda yonlama oraliqni kattalashtirish kerak"
+      ]
+    },
+    {
+      "number": 88,
+      "text_uz": "Yengil avtomobilda koʻrsatilgan joyda toʻxtashingizga ruxsat etiladimi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 89,
+      "text_uz": "Yoʻlni kesib oʻtayotganda piyodalar toʻxtab turgan avtobus va trolleybusni qaysi tomondan aylanib oʻtishlari shart?",
+      "options_uz": [
+        "Old tomondan",
+        "Orqa tomondan",
+        "Istalgan tomondan"
+      ]
+    },
+    {
+      "number": 90,
+      "text_uz": "Belgilangan bekat joyi boʻlmagan trotuardan yoʻlga chiqayotgan marshrut transport vositasiga yoʻl berishingiz shartmi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 91,
+      "text_uz": "Agar tormoz tizimi ishlamaydigan avtomobilning haqiqiy massasi sizning avtomobilingiz haqiqiy massasining yarmidan ortiq boʻlsa, uni shataklab olib ketishingizga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Ruxsat etilmaydi",
+        "Faqat shataklash tezligi 30 km/soatdan oshmasa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 92,
+      "text_uz": "Harakatni keskin tezlatish natijasida yuzaga kelgan sirpanish paytida haydovchi yoqilgʻi berish pedali (gaz pedali)ga qanday ta'sir qilishi kerak?",
+      "options_uz": [
+        "Pedalni bosishni kuchaytirish",
+        "Pedalni bosish kuchini oʻzgartirmaslik",
+        "Pedalni bosishni kamaytirish"
+      ]
+    },
+    {
+      "number": 93,
+      "text_uz": "Asfalt-beton qoplamali quruq yoʻlda harakatlanayotganda yomgʻir tomchilay boshlasa, haydovchi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "Tezlikni pasaytirib, ayniqsa ehtiyot boʻlish kerak",
+        "Tezlikni oʻzgartirmagan holda harakatni davom ettirish kerak",
+        "Tezlikni oshirib, kuchli yomgʻir boshlanguncha imkon qadar koʻproq masofani bosib oʻtishga urinish kerak"
+      ]
+    },
+    {
+      "number": 94,
+      "text_uz": "Yengil avtomobilda qaysi yoʻnalishlarda harakatni davom ettirishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat toʻgʻriga",
+        "Faqat chapga yoki oʻngga",
+        "Istalgan yoʻnalishda"
+      ]
+    },
+    {
+      "number": 95,
+      "text_uz": "Ushbu belgi amal qiladigan zonada yoʻlovchilarni tushirish-chiqarishga yoki transport vositasini yuklash-tushirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 96,
+      "text_uz": "Qaysi belgilar aylanib olishni bajarishga ruxsat beradi?",
+      "options_uz": [
+        "Faqat \"B\"",
+        "Faqat \"B\" va \"G\"",
+        "Faqat \"A\", \"B\" va \"V\"",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 97,
+      "text_uz": "Burilish koʻrsatkichlari signali qachon toʻxtatilishi kerak?",
+      "options_uz": [
+        "Manyovr boshlanishidan bevosita oldin",
+        "Manyovr tugashi bilanoq",
+        "Manyovrni bajarish jarayonida"
+      ]
+    },
+    {
+      "number": 98,
+      "text_uz": "Aholi punktlariga taalluqli Qoidalar talablari qayerdan amal qila boshlaydi?",
+      "options_uz": [
+        "Faqat oq fondagi aholi punkti nomi yozilgan 5.22 yoʻl belgisi oʻrnatilgan joydan",
+        "Oq fondagi 5.22 yoki koʻk fondagi 5.24 aholi punkti nomi yozilgan yoʻl belgisi oʻrnatilgan joydan",
+        "Yoʻlga bevosita tutashgan qurilishlar mavjud hududning boshidan"
+      ]
+    },
+    {
+      "number": 99,
+      "text_uz": "Nosoz transport vositasini shataklayotgan yengil avtomobil salonida odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 100,
+      "text_uz": "Kim toʻxtab turish qoidasini buzgan?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "\"A\" va \"B\""
+      ]
+    },
+    {
+      "number": 101,
+      "text_uz": "Piyodalar oʻtish joyi bu...",
+      "options_uz": [
+        "Yoʻlning piyodalar oʻtishi uchun moʻljallangan, 5.16.1, 5.16.2 yoʻl belgilari va 1.14.1-1.14.3 yoʻl chiziqlari bilan belgilangan qismi.",
+        "Yoʻlning piyodalar harakatlanishi uchun moʻljallangan va transport vositalari harakatlanishi taqiqlangan qismi.",
+        "Yoʻlning qatnov qismiga tutashgan yoki undan maysazor, bordyur, maxsus toʻsiqlar bilan ajratilgan va piyodalar harakatlanishi uchun moʻljallangan qismi."
+      ]
+    },
+    {
+      "number": 102,
+      "text_uz": "Ushbu belgi...",
+      "options_uz": [
+        "Transport vositalarining intensiv harakati haqida ogohlantiradi.",
+        "Oldinda tirbandlik borligi haqida ogohlantiradi.",
+        "Oldinda ketayotgan avtomobillar orasida xavfsiz masofani ta'minlash zarurligi haqida ogohlantiradi"
+      ]
+    },
+    {
+      "number": 103,
+      "text_uz": "Ushbu gorizontal chiziq nimani anglatadi?",
+      "options_uz": [
+        "Velosiped yoʻlkasi",
+        "Yoʻlning sun'iy notekisligi",
+        "Taksi toʻxtaydigan joy"
+      ]
+    },
+    {
+      "number": 104,
+      "text_uz": "Avtomobilni qanday boshqarish yoqilgʻi sarfini tejaydi?",
+      "options_uz": [
+        "Tez tezlash va yumshoq (silliq) tormozlashda",
+        "Silliq tezlash va keskin tormozlashda",
+        "Silliq tezlash va silliq tormozlashda"
+      ]
+    },
+    {
+      "number": 105,
+      "text_uz": "Svetoforning qizil yoki sariq signali bilan bir vaqtda qoʻshimcha boʻlimning yashil signali yoqilganda harakatlanayotgan transport vositasi haydovchisi kimga yoʻl berishi kerak?",
+      "options_uz": [
+        "Boshqa yoʻnalishlardan harakatlanayotgan transport vositalariga yoʻl berishi kerak.",
+        "Oʻng tomondan yaqinlashayotgan transport vositalariga.",
+        "Qarama-qarshi yoʻnalishda oʻngga yoki toʻgʻriga harakatlanayotgan transport vositalariga."
+      ]
+    },
+    {
+      "number": 106,
+      "text_uz": "Chorrahada chapga burilayotganda qaysi transport vositasiga yoʻl berish kerak?",
+      "options_uz": [
+        "Avtobusga",
+        "Yengil avtomobilga",
+        "Hech kimga"
+      ]
+    },
+    {
+      "number": 107,
+      "text_uz": "Harakatlanishga ruxsat etiladi:",
+      "options_uz": [
+        "Qizil, koʻk, yashil va sariq avtomobillarga",
+        "Qizil va sariq avtomobillarga",
+        "Qizil, sariq va yashil avtomobillarga"
+      ]
+    },
+    {
+      "number": 108,
+      "text_uz": "Moped haydovchilariga quyidagilarga ruxsat etiladi:",
+      "options_uz": [
+        "Yoʻlning eng oʻng harakatlanish bandi boʻylab oʻng tomonda bir qatorda harakatlanish",
+        "Piyodalarga xalal bermasa, faqat yoʻl cheti boʻylab harakatlanish",
+        "Koʻrsatilgan hollarning barchasida"
+      ]
+    },
+    {
+      "number": 109,
+      "text_uz": "Koʻrsatilgan belgilarning qaysi biri haydovchini boshqa xavf-xatarlar haqida ogohlantiradi?",
+      "options_uz": [
+        "A",
+        "B",
+        "V"
+      ]
+    },
+    {
+      "number": 110,
+      "text_uz": "Yoʻl-transport hodisasi -",
+      "options_uz": [
+        "Yoʻlda transport vositasining harakati vaqtida sodir boʻlib, fuqarolarning halok boʻlishi yoki sogʻligʻiga zarar yetishi, transport vositalari, inshootlar, yuklarga shikast yetishi yoki boshqa moddiy zarar keltirgan hodisa",
+        "Yoʻl harakati ishtirokchilarining yoʻl-transport hodisalari va ularning oqibatlaridan himoyalanganlik darajasini aks ettiruvchi yoʻl harakati holati"
+      ]
+    },
+    {
+      "number": 111,
+      "text_uz": "Qaysi rasmda ikki qatnov qismiga ega yoʻl tasvirlangan?",
+      "options_uz": [
+        "Birinchi rasmda",
+        "Ikkinchi rasmda",
+        "Ikkala rasmda ham"
+      ]
+    },
+    {
+      "number": 112,
+      "text_uz": "Quyidagi yoʻl belgilarining qaysi biri ilgari taqiqlovchi belgilar bilan oʻrnatilgan barcha cheklovlarni bekor qiladi?",
+      "options_uz": [
+        "V",
+        "A va B",
+        "V va G",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 113,
+      "text_uz": "Ushbu belgilarning qaysi biri yashash yoki ish joyigacha borishni taqiqlamaydi?",
+      "options_uz": [
+        "A",
+        "V",
+        "S",
+        "V va S"
+      ]
+    },
+    {
+      "number": 114,
+      "text_uz": "N toifasidagi avtotransport vositalari yuklangan holatda, toʻliq yuk bilan qiyalikning qanchasida toʻxtash tormoz tizimi avtomobilni qoʻzgʻalmas holatda ushlab tura olmasa, undan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "25 foizdan kam",
+        "16 foizdan kam",
+        "31 foizdan kam",
+        "20 foizdan kam"
+      ]
+    },
+    {
+      "number": 115,
+      "text_uz": "Mexanik uzatmalar qutisiga ega avtomobil qiyalikda qisqa muddat toʻxtaganda orqaga sirgʻalib ketishining oldini olish uchun:",
+      "options_uz": [
+        "Toʻxtash tormozidan foydalanish kerak.",
+        "Birinchi uzatmani yoki orqaga yurish uzatmasini yoqish kerak",
+        "Uzatmalar qutisi dastagini neytral holatga qoʻyish kerak."
+      ]
+    },
+    {
+      "number": 116,
+      "text_uz": "Qaysi belgi yoʻlning tor uchastkalarida qarama-qarshi yoʻnalishdagi transport vositasiga yoʻl berish zarurligini koʻrsatadi?",
+      "options_uz": [
+        "A",
+        "B",
+        "B va V",
+        "A va G",
+        "G"
+      ]
+    },
+    {
+      "number": 117,
+      "text_uz": "Piyodalar yoʻlkasi bu...",
+      "options_uz": [
+        "Yoʻlning piyodalar harakatlanishi uchun moʻljallangan, 5.16.1, 5.16.2 belgilari va 1.14.1-1.14.3 yoʻl chiziqlari bilan ajratilgan qismi.",
+        "Piyodalar uchun moʻljallangan, transport vositalari harakati taqiqlangan yoʻl uchastkasi.",
+        "Yoʻlning qatnov qismiga tutashgan yoki undan maysazor, ariqlar, maxsus toʻsiqlar bilan ajratilgan va piyodalar harakatlanishi uchun moʻljallangan qismi."
+      ]
+    },
+    {
+      "number": 118,
+      "text_uz": "Gʻildiraklar yoʻl bilan ilashishini yoʻqotganda (kuchli yomgʻir yoki yoʻl uchastkasi suv ostida qolganda) haydovchi:",
+      "options_uz": [
+        "Tezlikni oshirishi kerak.",
+        "Tormoz pedalini keskin bosib, tezlikni pasaytirishi kerak.",
+        "Tezlikni pasaytirib, dvigatel tormozidan foydalanishi kerak."
+      ]
+    },
+    {
+      "number": 119,
+      "text_uz": "Bosh miya shikastlanishi quyidagi asosiy belgilar bilan tavsiflanadi:",
+      "options_uz": [
+        "Hushning yoʻqolishi bir necha soniyadan bir necha soatgacha davom etishi mumkin",
+        "Ikki-uch marta qusish, ogʻir hollarda undan koʻproq",
+        "Amneziya - olingan jarohat bilan bogʻliq xotira yoʻqolishi va hayotdagi ayrim voqealarning esdan chiqishi",
+        "Yuqorida sanab oʻtilgan holatlarning barchasi"
+      ]
+    },
+    {
+      "number": 120,
+      "text_uz": "Qaysi belgi tartibga solinmagan piyodalar oʻtish joyiga yaqinlashish haqida ogohlantiradi?",
+      "options_uz": [
+        "Faqat A",
+        "A va B",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 121,
+      "text_uz": "Chorraha bu...",
+      "options_uz": [
+        "Yoʻlga bevosita tutashgan va transport vositalarining toʻgʻridan-toʻgʻri oʻtishi uchun moʻljallanmagan hudud.",
+        "Yoʻllarning bir sathda kesishgan, tutashgan yoki tarmoqlangan joyi.",
+        "Relsiz transport vositalari harakatlanishi uchun moʻljallangan yoʻl qismi"
+      ]
+    },
+    {
+      "number": 122,
+      "text_uz": "Qaysi belgi \"Xavfli yuklarni tashiydigan transport vositalarining harakatlanishi taqiqlangan\" deb nomlanadi?",
+      "options_uz": [
+        "A",
+        "V",
+        "S"
+      ]
+    },
+    {
+      "number": 123,
+      "text_uz": "Agar haydovchi keskin tormozlamasdan harakatni toʻxtata olmasa, svetoforning sariq signalida harakatni davom ettirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 124,
+      "text_uz": "Ushbu belgi qaysi transport vositalarining toʻxtamasdan oʻtishini taqiqlaydi?",
+      "options_uz": [
+        "Yuk avtomobillari",
+        "Yengil avtomobillar",
+        "Barcha turdagi transport vositalari"
+      ]
+    },
+    {
+      "number": 125,
+      "text_uz": "Transport vositalari orasidagi masofani koʻrsating.",
+      "options_uz": [
+        "A va V",
+        "V",
+        "B"
+      ]
+    },
+    {
+      "number": 126,
+      "text_uz": "Qaysi belgi velosiped yoʻlkasiʻni bildiradi?",
+      "options_uz": [
+        "A",
+        "V",
+        "S"
+      ]
+    },
+    {
+      "number": 127,
+      "text_uz": "Quvib oʻtish bilan bogʻliq belgilarni koʻrsating.",
+      "options_uz": [
+        "A va B",
+        "B va S",
+        "A va S"
+      ]
+    },
+    {
+      "number": 128,
+      "text_uz": "Shok belgilari:",
+      "options_uz": [
+        "Terining va shilliq qavatning oqarib ketishi",
+        "Kuchli terlash",
+        "Ogʻiz qurishi, chanqash, nafas olishning tezlashishi",
+        "Yuqorida aytilganlarning barchasi"
+      ]
+    },
+    {
+      "number": 129,
+      "text_uz": "Yoʻl harakati xavfsizligini ta'minlash -",
+      "options_uz": [
+        "Yoʻl-transport hodisalari sabablarini oldini olishga va ularning ogʻir oqibatlarini kamaytirishga qaratilgan faoliyat",
+        "Yoʻllarda harakatni boshqarish boʻyicha huquqiy, tashkiliy-texnik chora-tadbirlar va boshqaruv harakatlari majmui"
+      ]
+    },
+    {
+      "number": 130,
+      "text_uz": "Qaysi belgi toʻxtash chizigʻi oldida, u boʻlmagan taqdirda esa qatnov qismlari kesishish chizigʻi oldida toʻxtamasdan harakatlanishni taqiqlaydi?",
+      "options_uz": [
+        "A",
+        "B",
+        "B va V",
+        "A va G",
+        "G"
+      ]
+    },
+    {
+      "number": 131,
+      "text_uz": "Qatnov qismining kengaytirilmagan uchastkalarida transport vositalarini qanday tartibda toʻxtab turishga qoʻyishga ruxsat etiladi?",
+      "options_uz": [
+        "Burchak ostida",
+        "Parallel holda",
+        "Har qanday holatda"
+      ]
+    },
+    {
+      "number": 132,
+      "text_uz": "Svetoforning miltillovchi sariq signali nimadan ogohlantiradi?",
+      "options_uz": [
+        "Harakatlanishga ruxsat beradi",
+        "Chorraha tartibga solinmaganligi haqida",
+        "Barcha javoblar toʻgʻri"
+      ]
+    },
+    {
+      "number": 133,
+      "text_uz": "Qaysi belgilar yuk avtomobillarini quvib oʻtish taqiqlangan hudud tugashini bildiradi?",
+      "options_uz": [
+        "A",
+        "B",
+        "A va B",
+        "A, B, V"
+      ]
+    },
+    {
+      "number": 134,
+      "text_uz": "Yoʻlda hayvonlarni haydab oʻtishga asosan qachon ruxsat etiladi:",
+      "options_uz": [
+        "Kunduzi.",
+        "Qorongʻu vaqtda.",
+        "Istalgan vaqtda."
+      ]
+    },
+    {
+      "number": 135,
+      "text_uz": "Chorrahadan tashqarida tartibga solinmagan velosiped yoʻlkasi bilan kesishuvda kim yoʻl berishi kerak?",
+      "options_uz": [
+        "Transport vositalari haydovchilari",
+        "Velosiped yoʻlkasi boʻylab harakatlanayotgan velosiped va moped haydovchilari"
+      ]
+    },
+    {
+      "number": 136,
+      "text_uz": "Bosh miya shikastlanishi quyidagi belgilar bilan tavsiflanadi:",
+      "options_uz": [
+        "Hushdan ketish bir necha soniyadan bir soatgacha davom etishi mumkin.",
+        "Qusish bir yoki ikki marta, ogʻir hollarda tez-tez boʻlishi mumkin.",
+        "Amneziya - jarohat bilan bogʻliq xotira yoʻqolishi va hayotdagi ayrim voqealarning esdan chiqishi.",
+        "Yuqorida sanab oʻtilganlarning barchasi."
+      ]
+    },
+    {
+      "number": 137,
+      "text_uz": "Qatnov qismining yoʻl chiziqlari bilan belgilangan yoki belgilanmagan, bir qatorda harakatlanish uchun yetarli kenglikka ega boʻlgan har qanday boʻlama yoʻlakchasi qanday nomlanadi?",
+      "options_uz": [
+        "Qatnov qismi",
+        "Harakatlanish bandi",
+        "Yoʻl cheti",
+        "Yondosh hudud"
+      ]
+    },
+    {
+      "number": 138,
+      "text_uz": "Ushbu chorrahada kim yoʻl berishi kerak?",
+      "options_uz": [
+        "Koʻk avtomobil",
+        "Mototsikl va sariq avtomobil"
+      ]
+    },
+    {
+      "number": 139,
+      "text_uz": "Qaysi yoʻnalishda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Harakatlanish taqiqlangan",
+        "Faqat toʻgʻriga",
+        "Faqat toʻgʻriga va oʻngga",
+        "Barcha yoʻnalishlarda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 140,
+      "text_uz": "Ushbu vaziyatda qaysi transport vositasi yoʻl berishi kerak?",
+      "options_uz": [
+        "Yengil avtomobil",
+        "Avtobus"
+      ]
+    },
+    {
+      "number": 141,
+      "text_uz": "Quyidagi ta'rif qaysi atamaga tegishli? Transport vositasining texnik nosozligi, tashilayotgan yuk, haydovchi va yoʻlovchilarning holati, yoʻldagi toʻsiq yoki ob-havo sharoitlari tufayli transport vositasi harakatining toʻxtashi.",
+      "options_uz": [
+        "Yoʻl-transport hodisasi",
+        "Yoʻl harakati xavfsizligini ta'minlash",
+        "Majburiy toʻxtash"
+      ]
+    },
+    {
+      "number": 142,
+      "text_uz": "Qattiq tirkamada shataklashda avtobus yoki trolleybusda odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Taqiqlanadi",
+        "Ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 143,
+      "text_uz": "Qaysi belgi favqulodda holatlarda kirish uchun moʻljallangan yoʻlni koʻrsatadi?",
+      "options_uz": [
+        "A va D",
+        "V",
+        "S"
+      ]
+    },
+    {
+      "number": 144,
+      "text_uz": "Qaysi belgi svetoforning (tartibga soluvchining) taqiqlovchi signalida transport vositalarining toʻxtash joyini koʻrsatadi?",
+      "options_uz": [
+        "A",
+        "B",
+        "V",
+        "G"
+      ]
+    },
+    {
+      "number": 145,
+      "text_uz": "Chap qoʻlni yon tomonga choʻzish yoki oʻng qoʻlni tirsakdan toʻgʻri burchak ostida bukib yuqoriga koʻtarish ishorasi nimani anglatadi?",
+      "options_uz": [
+        "Chapga burilish yoki aylanib olish.",
+        "Oʻngga burilish yoki aylanib olish.",
+        "Toʻxtash."
+      ]
+    },
+    {
+      "number": 146,
+      "text_uz": "Koʻrsatilgan belgilarning qaysi biri yoʻlning juda sirgʻanchiq uchastkasini koʻrsatadi?",
+      "options_uz": [
+        "A",
+        "A va B",
+        "V"
+      ]
+    },
+    {
+      "number": 147,
+      "text_uz": "Avtomobilni boshqarishning qaysi usuli yoqilgʻi sarfini tejaydi?",
+      "options_uz": [
+        "Tez tezlash va silliq tormozlash bilan",
+        "Silliq tezlash va keskin tormozlash bilan",
+        "Silliq tezlash va silliq tormozlash bilan"
+      ]
+    },
+    {
+      "number": 148,
+      "text_uz": "Arterial qon ketish belgilari:",
+      "options_uz": [
+        "Pushti rangli qon tomirlardan kuchli pulsatsiya bilan otilib chiqadi.",
+        "Toʻq qizil qon tomirlardan oqib chiqadi.",
+        "Mayda qon tomirlaridan ichki a'zolarga qon quyilishi"
+      ]
+    },
+    {
+      "number": 149,
+      "text_uz": "\"Ustunlik\" atamasiga toʻgʻri ta'rif qaysi javobda berilgan?",
+      "options_uz": [
+        "Oʻtish huquqiga ega boʻlgan boshqa yoʻl harakati ishtirokchisini harakat yoʻnalishini yoki tezligini oʻzgartirishga majbur qilishi mumkin boʻlgan hollarda harakatni davom ettirish yoki boshlash, biror manyovr qilish mumkin emasligi haqidagi talab",
+        "Boshqa harakat ishtirokchilariga nisbatan moʻljallangan yoʻnalishda birinchi boʻlib harakatlanish huquqi"
+      ]
+    },
+    {
+      "number": 150,
+      "text_uz": "Qarama-qarshi yoʻnalishda oʻtish qiyin boʻlsa, kim yoʻl berishi kerak?",
+      "options_uz": [
+        "Toʻsiq boʻlmagan tomonidagi haydovchi.",
+        "Toʻsiq boʻlgan tomonidagi haydovchi."
+      ]
+    },
+    {
+      "number": 151,
+      "text_uz": "Avtomobil burilish markaziga tomon burilganda tirkamaning harakat trayektoriyasi qanday boʻladi?",
+      "options_uz": [
+        "Burilish markazidan chetga siljiydi.",
+        "Siljimaydi",
+        "Burilish markaziga tomon siljiydi"
+      ]
+    },
+    {
+      "number": 152,
+      "text_uz": "Ushbu belgilarning qaysi biri harakat yoʻnalishini qarama-qarshi tomonga oʻzgartirish mumkin boʻlgan yoʻl uchastkasi boshlanishini koʻrsatadi?",
+      "options_uz": [
+        "A",
+        "B",
+        "V"
+      ]
+    },
+    {
+      "number": 153,
+      "text_uz": "Turar-joy zonasidan chiqayotganda haydovchi:",
+      "options_uz": [
+        "Boshqa harakat ishtirokchilariga yoʻl berishi shart",
+        "Boshqa harakat ishtirokchilariga nisbatan ustunlikka ega"
+      ]
+    },
+    {
+      "number": 154,
+      "text_uz": "\"Suv xanjar\"i hosil boʻlishi tufayli gʻildiraklar yoʻl bilan ilashishini yoʻqotganda haydovchi quyidagilarni qilishi kerak:",
+      "options_uz": [
+        "Tezlikni oshirish",
+        "Tormoz pedalini keskin bosib, tezlikni pasaytirish",
+        "Dvigatel bilan tormozlab, tezlikni pasaytirish"
+      ]
+    },
+    {
+      "number": 155,
+      "text_uz": "Venoz qon ketish belgilari",
+      "options_uz": [
+        "Pushti qon tomirlardan pulsatsiya bilan otilib chiqadi",
+        "Tomirlardan toʻq qizil qon oqib chiqadi",
+        "Mayda tomirlardan ichki a'zolarga qon oqishi kuzatiladi"
+      ]
+    },
+    {
+      "number": 156,
+      "text_uz": "Chorrahada qaysi avtomobil yoʻl berishi kerak?",
+      "options_uz": [
+        "Koʻk avtomobil",
+        "Qizil avtomobil"
+      ]
+    },
+    {
+      "number": 157,
+      "text_uz": "Tormozlash bandi boʻlgan yoʻllarda burilmoqchi boʻlgan haydovchi qachon tormozlashni boshlashi kerak?",
+      "options_uz": [
+        "Tormozlash bandiga oʻtmaguncha",
+        "Tormozlash bandiga chiqqandan keyin"
+      ]
+    },
+    {
+      "number": 158,
+      "text_uz": "Qaysi belgi haydovchini temir yoʻl kesishmasi toʻsiq qurilmasi bilan jihozlanganligi haqida ogohlantiradi?",
+      "options_uz": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "number": 159,
+      "text_uz": "Qorongʻu vaqtda yoritilmagan yoʻl uchastkalarida yaqin yoki uzoq yorugʻlikdagi faralar bilan birga foydalanish mumkinmi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 160,
+      "text_uz": "Ushbu vaziyatda qaysi transport vositasi yoʻl berishi kerak?",
+      "options_uz": [
+        "Yengil avtomobil",
+        "Yuk avtomobili"
+      ]
+    },
+    {
+      "number": 161,
+      "text_uz": "Yoʻl harakati qoidalariga koʻra yoʻl belgilari nechta guruhga boʻlinadi?",
+      "options_uz": [
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "number": 162,
+      "text_uz": "Ushbu belgi nimadan ogohlantiradi?",
+      "options_uz": [
+        "Oldinda tik koʻtarilish bor",
+        "Oldinda ochiladigan koʻprik bor",
+        "Yoʻlning sun'iy notekisligi"
+      ]
+    },
+    {
+      "number": 163,
+      "text_uz": "Tirkamali yuk avtomobillari aholi punktlaridan tashqarida qanday tezlikda harakatlanishi mumkin?",
+      "options_uz": [
+        "80 km/soat",
+        "70 km/soat",
+        "90 km/soat",
+        "60 km/soat"
+      ]
+    },
+    {
+      "number": 164,
+      "text_uz": "Ushbu belgilarning qaysi biri \"Notekis yoʻl\" deb nomlanadi?",
+      "options_uz": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "number": 165,
+      "text_uz": "Tormoz yoʻli deb nimaga aytiladi?",
+      "options_uz": [
+        "Xavfni sezgan paytdan boshlab avtomobil toʻliq toʻxtaguncha transport vositasi bosib oʻtgan masofa.",
+        "Tormoz pedalini bosgan paytdan boshlab toʻliq toʻxtaguncha transport vositasi bosib oʻtgan masofa"
+      ]
+    },
+    {
+      "number": 166,
+      "text_uz": "Bu holatda koʻk avtomobil haydovchisi kimga yoʻl berishi kerak?",
+      "options_uz": [
+        "Faqat avtobusga",
+        "Hech kimga",
+        "Faqat yengil avtomobilga"
+      ]
+    },
+    {
+      "number": 167,
+      "text_uz": "Avtomobilga qaysi yoʻnalishlarda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat oldinga",
+        "Faqat oʻngga yoki chapga",
+        "Istalgan yoʻnalishda"
+      ]
+    },
+    {
+      "number": 168,
+      "text_uz": "Mexanik transport vositasi...",
+      "options_uz": [
+        "Odamlarni, yuklarni tashish yoki maxsus vazifalarni bajarish uchun moʻljallangan qurilma.",
+        "Mexanik transport vositasi tarkibida harakatlanish uchun moʻljallangan, dvigatel bilan jihozlanmagan transport vositasi. Bu atama yarim tirkamalar va oʻzgaruvchan tirkamalarga ham tatbiq etiladi",
+        "Dvigatel yordamida harakatga keltiriladigan transport vositasi. Bu atama har qanday traktorlar va oʻziyurar mexanizmlarga ham tatbiq etiladi"
+      ]
+    },
+    {
+      "number": 169,
+      "text_uz": "Harakat tezligi oshishi bilan haydovchining koʻrish maydoni qanday oʻzgaradi?",
+      "options_uz": [
+        "Kengayadi",
+        "Oʻzgarmaydi",
+        "Torayadi"
+      ]
+    },
+    {
+      "number": 170,
+      "text_uz": "Qorin boʻshligʻi shikastlangan odamga ovqat, suv, dori berish mumkinmi?",
+      "options_uz": [
+        "Ha",
+        "Yoʻq"
+      ]
+    },
+    {
+      "number": 171,
+      "text_uz": "Yondosh hudud - ...",
+      "options_uz": [
+        "Yo‘lga bevosita tutashgan va transport vositalarining to‘g‘ridan-to‘g‘ri o‘tishi uchun mo‘ljallanmagan hudud.",
+        "Yo‘llarning bir sathda kesishgan va tarmoqlangan joyi",
+        "Relsiz transport vositalari harakatlanishi uchun mo‘ljallangan yo‘l qismi"
+      ]
+    },
+    {
+      "number": 172,
+      "text_uz": "M3 toifasidagi avtomobillar uchun rul boshqaruvidagi ruxsat etilgan eng katta bo‘sh yurish qancha:",
+      "options_uz": [
+        "10 daraja",
+        "20 daraja",
+        "25 daraja"
+      ]
+    },
+    {
+      "number": 173,
+      "text_uz": "Ushbu yo‘l belgisi qanday maqsadda qo‘llaniladi?",
+      "options_uz": [
+        "Harakat tezligini majburan pasaytirish uchun.",
+        "To‘xtamasdan harakatlanish taqiqlanadi",
+        "Ehtiyot choralarini ko‘rish uchun"
+      ]
+    },
+    {
+      "number": 174,
+      "text_uz": "Ushbu vertikal yo‘l chizig‘i nimani anglatadi?",
+      "options_uz": [
+        "Temir yo‘l kesishmasiga yaqinlashishni",
+        "Xavfli chorrahaga yaqinlashishni",
+        "Kichik radiusli burilishlarda, tik nishablarda va yo‘lning boshqa xavfli uchastkalarida to‘siqlarning yon sirtlarini belgilaydi"
+      ]
+    },
+    {
+      "number": 175,
+      "text_uz": "Haydovchiga ushbu chorrahada ko‘rsatilgan manyovrni orqaga yurish orqali bajarishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 176,
+      "text_uz": "Haydovchining o‘rtacha reaktsiya vaqti:",
+      "options_uz": [
+        "Taxminan 0,2 soniya.",
+        "Taxminan 1 soniya",
+        "Taxminan 5 soniya"
+      ]
+    },
+    {
+      "number": 177,
+      "text_uz": "Ushbu yo‘l belgisi nimani anglatadi?",
+      "options_uz": [
+        "Xavfli yuklarni tashiydigan transport vositalarining harakatlanishini taqiqlaydi.",
+        "Og‘ir yuklarni tashiydigan transport vositalarining harakatlanishini taqiqlaydi",
+        "Portlovchi va tez yonuvchi yuklarni tashiydigan transport vositalarining harakatlanishini taqiqlaydi"
+      ]
+    },
+    {
+      "number": 178,
+      "text_uz": "Burilishda oldi yetakchi avtomobil o‘qining sirpanishi yuzaga keldi. Sizning harakatingiz?",
+      "options_uz": [
+        "Yoqilg‘i berishni kamaytirasiz, rul g‘ildiragi bilan harakatni barqarorlashtirasiz.",
+        "Tormozlab, rulni sirpanish tomoniga burasiz.",
+        "Rul g‘ildiragi bilan harakat yo‘nalishini tuzatib, yoqilg‘i berishni biroz oshirasiz.",
+        "Rul g‘ildiragi holatini o‘zgartirmay, yoqilg‘i berishni sezilarli darajada oshirasiz"
+      ]
+    },
+    {
+      "number": 179,
+      "text_uz": "Bosh jarohati, miya chayqalishi yoki bo‘yin shikastlanganda birinchi yordam",
+      "options_uz": [
+        "Jabrlanuvchi qattiq va tekis zambilga yotqiziladi, bo‘yni ostiga yostiq qo‘yiladi va qimirlatmasdan kasalxonaga yuboriladi",
+        "Jabrlanuvchini yonboshlab yotqizish, bo‘yni ostiga qattiq yostiq qo‘yish, qimirlatmasdan mahkam bog‘lash va kasalxonaga yuborish",
+        "Jabrlanuvchini tinchlantirish, shikastlangan joyni sovuq suv yoki muz bilan sovutish, og‘riq va qon ketishni kamaytirish"
+      ]
+    },
+    {
+      "number": 180,
+      "text_uz": "Qaysi yo‘l belgilari yo‘lning tor uchastkasida haydovchiga ustunlik beradi?",
+      "options_uz": [
+        "Faqat B",
+        "A va B",
+        "Faqat D",
+        "Faqat S"
+      ]
+    },
+    {
+      "number": 181,
+      "text_uz": "Qorong‘u vaqtda harakatlanayotganda transport vositalari haydovchisi tezlikni tanlashda nimani hisobga olish eng muhim?",
+      "options_uz": [
+        "YHQda belgilangan tezlik cheklovlarini",
+        "Transport vositasining texnik tavsifnomasida ko‘rsatilgan tezlik cheklovini",
+        "Ko‘rinish sharoitlarini"
+      ]
+    },
+    {
+      "number": 182,
+      "text_uz": "Avtomobilning o‘ng g‘ildiraklari mustahkamlanmagan ho‘l yo‘l chetiga chiqib ketganda tavsiya etiladi:",
+      "options_uz": [
+        "Tormozlash va transport vositasini to‘liq to‘xtatish",
+        "Avtomobilni tormozlab, asta-sekin qatnov qismiga qaytarish",
+        "Tormozlamasdan avtomobilni asta-sekin qatnov qismiga yo‘naltirish"
+      ]
+    },
+    {
+      "number": 183,
+      "text_uz": "M2 toifasidagi transport vositalari rul boshqaruvidagi ruxsat etilgan eng katta bo‘sh yurish miqdori qancha:",
+      "options_uz": [
+        "10 daraja",
+        "20 daraja",
+        "3,25 daraja"
+      ]
+    },
+    {
+      "number": 184,
+      "text_uz": "Ushbu chorrahada avtobus haydovchisi kimga yo‘l berishi kerak?",
+      "options_uz": [
+        "Hech kimga",
+        "Qizil avtomobilga",
+        "Ko‘k avtomobilga"
+      ]
+    },
+    {
+      "number": 185,
+      "text_uz": "Haydovchi chapga burilayotgan joyda yo‘lni kesib o‘tayotgan piyodalarga yo‘l berish kerakmi?",
+      "options_uz": [
+        "Ha, barcha hollarda",
+        "Ha, agar piyodalar o‘tish joyi bo‘lsa"
+      ]
+    },
+    {
+      "number": 186,
+      "text_uz": "Ushbu qo‘shimcha belgi quyidagini ko‘rsatadi:",
+      "options_uz": [
+        "Trotuar yonidagi qatnov qismida barcha turdagi transport vositalarini to‘xtab turishga qo‘yish usulini.",
+        "Yengil avtomobillar to‘xtab turish joyi",
+        "Mexanik transport vositalarining to‘xtab turish joyi."
+      ]
+    },
+    {
+      "number": 187,
+      "text_uz": "Aylanma harakatli chorrahada:",
+      "options_uz": [
+        "Harakatlanayotgan transport vositalari aylanmaga kirayotgan transport vositalariga nisbatan ustunlikka ega",
+        "Aylanmaga kirayotgan transport vositalari aylanma bo‘ylab harakatlanayotgan transport vositalariga nisbatan ustunlikka ega"
+      ]
+    },
+    {
+      "number": 188,
+      "text_uz": "Mushak va paylarning zo‘riqishi hamda cho‘zilishi qanday belgilarga ega?",
+      "options_uz": [
+        "Shikastlangan sohada og‘riq seziladi",
+        "Shikastlangan joyda shish paydo bo‘ladi, og‘riq seziladi, ba'zan bu sohada mayda kapillyar tomirlar yorilib, qon ketishi natijasida ko‘karishlar paydo bo‘ladi"
+      ]
+    },
+    {
+      "number": 189,
+      "text_uz": "\"Aholi punkti\" tushunchasiga qaysi ta'rif mos keladi?",
+      "options_uz": [
+        "Kirish va chiqish joylari 5.22 - 5.25 belgilar bilan belgilangan hudud.",
+        "Odamlar yashaydigan joy hududi.",
+        "Shahar va shaharcha hududi."
+      ]
+    },
+    {
+      "number": 190,
+      "text_uz": "Qorong‘u vaqtda yoritilmagan yo‘l uchastkalarida old tumanga qarshi faralarni uzoq yoki yaqin yorug‘lik bilan birga ishlatish mumkinmi?",
+      "options_uz": [
+        "Mumkin",
+        "Mumkin emas"
+      ]
+    },
+    {
+      "number": 191,
+      "text_uz": "Qaysi belgi haydovchini kesishayotgan yo‘ldan harakatlanayotgan transport vositalariga yo‘l berishga buyuradi?",
+      "options_uz": [
+        "A",
+        "B",
+        "V",
+        "G",
+        "B va G"
+      ]
+    },
+    {
+      "number": 192,
+      "text_uz": "Tik nishablarda dvigatel bilan tormozlashda nishablikka qarab qaysi uzatma tanlanadi?",
+      "options_uz": [
+        "Nishab qanchalik tik bo‘lsa, uzatma shunchalik yuqori tanlanadi",
+        "Nishab qanchalik tik bo‘lsa, uzatma shunchalik past tanlanadi",
+        "Uzatmani tanlash nishab tikligiga bog‘liq emas"
+      ]
+    },
+    {
+      "number": 193,
+      "text_uz": "Bu holatda kim yo‘l berishi kerak?",
+      "options_uz": [
+        "Avtomobil haydovchisi",
+        "Mototsikl haydovchisi"
+      ]
+    },
+    {
+      "number": 194,
+      "text_uz": "Yo‘l harakati xavfsizligini ta'minlash –",
+      "options_uz": [
+        "Yo‘l-transport hodisalari sabablarini oldini olishga va ularning og‘ir oqibatlarini kamaytirishga qaratilgan tadbirlar",
+        "Yo‘l harakatini tashkil etish bo‘yicha huquqiy, konstruktiv-texnik va boshqaruv tadbirlari majmui",
+        "Yo‘l harakati ishtirokchilarining yo‘l-transport hodisalari va ularning oqibatlaridan himoyalanganlik darajasini aks ettiruvchi yo‘l harakati holati"
+      ]
+    },
+    {
+      "number": 195,
+      "text_uz": "Avtomobilning o‘ng g‘ildiraklari ho‘l, nam yo‘l chetiga chiqib ketganda tavsiya etiladi:",
+      "options_uz": [
+        "Tormozlash va transport vositasini to‘liq to‘xtatish",
+        "Avtomobilni tormozlab, yumshoq burilish bilan qatnov qismiga qaytarish.",
+        "Tormozlamasdan avtomobilni yumshoq va silliq ravishda qatnov qismiga qaytarish"
+      ]
+    },
+    {
+      "number": 196,
+      "text_uz": "Shokning belgilari qanday?",
+      "options_uz": [
+        "Teri va shilliq qavatlarning yallig‘lanishi",
+        "Kuchli terlash",
+        "Og‘iz qurishi, chanqoqlik, tez nafas olish",
+        "Xotira yo‘qolishi, hushsizlik holati",
+        "Yuqorida aytilganlarning barchasi"
+      ]
+    },
+    {
+      "number": 197,
+      "text_uz": "Turar-joy zonalarida ruxsat etilgan eng yuqori tezlik qancha:",
+      "options_uz": [
+        "5 km/soat",
+        "20 km/soat",
+        "30 km/soat",
+        "40 km/soat"
+      ]
+    },
+    {
+      "number": 198,
+      "text_uz": "Ajratuvchi zona - …",
+      "options_uz": [
+        "Relsiz transport harakatlanishi uchun mo‘ljallangan yo‘l qismi",
+        "Yo‘l chiziqlari bilan belgilangan yoki belgilanmagan, transport vositalari bir qatorda harakatlanishi uchun yetarli kenglikdagi qatnov qismining har qanday bo‘ylama qismi",
+        "Yonma-yon joylashgan harakatlanish qismlarini ajratib turuvchi, yo‘l sathidan balandroq yoki maysazor, ariq, maxsus bordyur bilan ajratilgan, transport vositalarining harakati yoki to‘xtashi uchun mo‘ljallanmagan yo‘lning baland qismi"
+      ]
+    },
+    {
+      "number": 199,
+      "text_uz": "Ushbu belgilarning qaysi biri oldinda yo‘l qoplamasining sun'iy notekisligi borligi haqida ogohlantiradi?",
+      "options_uz": [
+        "A",
+        "V",
+        "S",
+        "A va S"
+      ]
+    },
+    {
+      "number": 200,
+      "text_uz": "Qaysi rasmda ajratuvchi maysazori bo‘lgan yo‘l tasvirlangan?",
+      "options_uz": [
+        "O‘ng rasmda",
+        "Chap rasmda",
+        "Ikkala rasmda ham"
+      ]
+    },
+    {
+      "number": 201,
+      "text_uz": "\"Ustunlik\" atamasiga ta'rif bering",
+      "options_uz": [
+        "O‘tish huquqiga ega bo‘lgan boshqa yo‘l harakati ishtirokchisini harakat yo‘nalishini yoki tezligini o‘zgartirishga majbur qilishi mumkin bo‘lgan hollarda harakatni davom ettirish yoki boshlash, biror manyovr qilish mumkin emasligi haqidagi talab",
+        "Boshqa harakat ishtirokchilariga nisbatan mo‘ljallangan yo‘nalishda birinchi bo‘lib harakatlanish huquqi"
+      ]
+    },
+    {
+      "number": 202,
+      "text_uz": "Qaysi belgi to‘siqni o‘ng yoki chap tomondan aylanib o‘tishga ruxsat etilishini ko‘rsatadi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 203,
+      "text_uz": "Qaysi hollarda 50 km/soatdan yuqori tezlikda harakatlanish taqiqlanadi?",
+      "options_uz": [
+        "Faqat yo‘l ho‘l bo‘lganda",
+        "Har qanday holatda"
+      ]
+    },
+    {
+      "number": 204,
+      "text_uz": "Yo‘lovchini tushirish yoki chiqarish uchun shu joyda to‘xtash mumkinmi?",
+      "options_uz": [
+        "Ha",
+        "Yo‘q"
+      ]
+    },
+    {
+      "number": 205,
+      "text_uz": "Bu vaziyatda siz:",
+      "options_uz": [
+        "To‘xtamasdan harakatni davom ettirishingiz mumkin",
+        "Belgi oldida to‘xtab, svetoforning ruxsat beruvchi signalini kutishingiz kerak"
+      ]
+    },
+    {
+      "number": 206,
+      "text_uz": "Qizil avtomobil chorrahani qachon kesib o‘tadi?",
+      "options_uz": [
+        "Oxirgi bo‘lib",
+        "Ikkinchi bo‘lib.",
+        "Birinchi bo‘lib"
+      ]
+    },
+    {
+      "number": 207,
+      "text_uz": "Quyidagi qaysi hollarda egiluvchan tirkamada shataklash taqiqlanadi?",
+      "options_uz": [
+        "Faqat tog‘ yo‘lida",
+        "Faqat sirg‘anchiq yo‘lda",
+        "Qorong‘u vaqtda va ko‘rinish yetarli bo‘lmagan sharoitda",
+        "Ko‘rsatilgan hollarning barchasida"
+      ]
+    },
+    {
+      "number": 208,
+      "text_uz": "Ushbu yo‘l belgisi qaysi transport vositalarining harakatlanishini taqiqlaydi?",
+      "options_uz": [
+        "Ruxsat etilgan to‘la massasi 3,5 tonnadan ortiq avtomobillar",
+        "Xavfli yuk tashiydigan transport vositalarining harakati",
+        "Barcha javoblar to‘g‘ri"
+      ]
+    },
+    {
+      "number": 209,
+      "text_uz": "Bu vaziyatda siz o‘ng bandda ketayapsiz, o‘z bandingizga qayta tizilayotgan transport vositasiga yo‘l berishingiz kerakmi?",
+      "options_uz": [
+        "Yo‘l berish shart emas",
+        "Yo‘l berish shart"
+      ]
+    },
+    {
+      "number": 210,
+      "text_uz": "Haydovchilardan qaysi biri to‘xtash qoidalarini buzgan?",
+      "options_uz": [
+        "Ikkalasi ham buzgan",
+        "Faqat ko‘k avtomobil haydovchisi",
+        "Faqat qizil avtomobil haydovchisi"
+      ]
+    },
+    {
+      "number": 211,
+      "text_uz": "Qaysi belgi ikkinchi darajali yo‘l bilan kesishuvni bildiradi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 212,
+      "text_uz": "Svetoforning miltillovchi sariq signali:",
+      "options_uz": [
+        "Tartibga solinmagan chorraha yoki piyodalar o‘tish joyi borligi haqida xabar beradi",
+        "Tartibga solinmagan chorraha borligi haqida xabar beradi",
+        "Svetofor signali rangining o‘zgarishi haqida xabar beradi"
+      ]
+    },
+    {
+      "number": 213,
+      "text_uz": "Yuk avtomobili haydovchisiga qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "O‘ngga va to‘g‘riga",
+        "O‘ngga va chapga",
+        "Faqat o‘ngga",
+        "Barcha yo‘nalishlarda"
+      ]
+    },
+    {
+      "number": 214,
+      "text_uz": "Bu vaziyatda o‘ngga burilayotganingizda siz:",
+      "options_uz": [
+        "Faqat transport vositalariga yo‘l berasiz",
+        "F2. Butun qatnov qismidagi piyodalarga yo‘l berasiz",
+        "Harakat yo‘nalishi bo‘yicha ko‘chani kesib o‘tayotgan piyodalarga va boshqa transport vositalariga yo‘l berasiz"
+      ]
+    },
+    {
+      "number": 215,
+      "text_uz": "Qaysi belgi ko‘rsatilgan yo‘nalishda yo‘l oxiri berk ko‘cha ekanini ko‘rsatadi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 216,
+      "text_uz": "Qaysi rasmda ikki qatnov qismli yo‘l tasvirlangan?",
+      "options_uz": [
+        "“A” rasmda",
+        "“B” rasmda",
+        "Hech qaysi rasmda emas"
+      ]
+    },
+    {
+      "number": 217,
+      "text_uz": "Ushbu yo‘l nechta qatnov qismiga ega?",
+      "options_uz": [
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "number": 218,
+      "text_uz": "Qaysi transport vositasiga harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Mototsiklga o‘ngga, yengil avtomobilga barcha yo‘nalishlarga",
+        "Yengil avtomobilga o‘ngga va to‘g‘riga",
+        "Mototsiklga o‘ngga, yengil avtomobilga to‘g‘riga va o‘ngga"
+      ]
+    },
+    {
+      "number": 219,
+      "text_uz": "Ushbu svetofor sizga qaysi yo‘nalishda harakatlanishga ruxsat beradi?",
+      "options_uz": [
+        "Faqat chapga",
+        "To‘g‘riga va o‘ngga",
+        "Faqat o‘ngga",
+        "To‘g‘riga va chapga"
+      ]
+    },
+    {
+      "number": 220,
+      "text_uz": "N1 toifasidagi avtotransport vositasini belgilangan sinov sharoitida tekshirganda rul boshqaruvidagi yig‘indi bo‘sh yurish quyidagi qiymatlardan oshmasligi kerak:",
+      "options_uz": [
+        "10 daraja",
+        "20 daraja",
+        "25 daraja"
+      ]
+    },
+    {
+      "number": 221,
+      "text_uz": "Qaysi hollarda nomarshrut transport vositalari \"A\" harfi bilan belgilangan o‘ng harakatlanish bandi bo‘ylab harakatlanishi mumkin?",
+      "options_uz": [
+        "O‘ngga burilganda",
+        "Yo‘lovchilarni tushirish va chiqarishda",
+        "Yuqorida sanab o‘tilgan barcha hollarda, agar marshrut transport vositalari harakatiga xalal bermasa."
+      ]
+    },
+    {
+      "number": 222,
+      "text_uz": "Turar-joy zonalarida harakatlanishning ruxsat etilgan eng yuqori tezligi qancha:",
+      "options_uz": [
+        "5 km/soat",
+        "40 km/soat",
+        "30 km/soat",
+        "20 km/soat"
+      ]
+    },
+    {
+      "number": 223,
+      "text_uz": "Ko‘k avtomobil chorrahani kesib o‘tadi:",
+      "options_uz": [
+        "Birinchi bo‘lib",
+        "Ikkinchi bo‘lib",
+        "Oxirgi bo‘lib"
+      ]
+    },
+    {
+      "number": 224,
+      "text_uz": "Ushbu qo‘shimcha belgi nimani anglatadi:",
+      "options_uz": [
+        "Obyektgacha bo‘lgan masofani",
+        "Belgi amal qilish zonasini"
+      ]
+    },
+    {
+      "number": 225,
+      "text_uz": "Avtomobilning o‘ng g‘ildiraklari mustahkamlanmagan ho‘l yo‘l chetiga chiqib ketganda tavsiya etiladi:",
+      "options_uz": [
+        "Tormozlab, to‘liq to‘xtash",
+        "Tormozlab, avtomobilni asta-sekin qatnov qismiga yo‘naltirish",
+        "Tormozga murojaat qilmasdan, avtomobilni asta-sekin qatnov qismiga yo‘naltirish"
+      ]
+    },
+    {
+      "number": 226,
+      "text_uz": "Qaysi belgi ikkinchi darajali yo‘lning tutashuvini bildiradi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 227,
+      "text_uz": "Ushbu qo‘shimcha belgi nimani anglatadi",
+      "options_uz": [
+        "Belgi amal qilish zonasida to‘xtab qolgan avtomobillarni majburan evakuatsiya qilishni ko‘rsatadi",
+        "Belgi amal qilish zonasida to‘xtab qolgan transport vositalarini evakuatsiya qilishga ruxsat beradi",
+        "Belgi amal qilish zonasida to‘xtab qolgan transport vositalarini evakuatsiya qilishni taqiqlaydi"
+      ]
+    },
+    {
+      "number": 228,
+      "text_uz": "Aylanma harakatli chorrahada:",
+      "options_uz": [
+        "Aylanma harakatli chorrahada harakatlanayotgan transport vositalari chorrahaga kirayotgan transport vositalariga nisbatan ustunlikka (imtiyozga) ega",
+        "Chorrahaga kirayotgan transport vositalari aylanma harakatli chorrahada harakatlanayotgan transport vositalariga nisbatan ustunlikka (imtiyozga) ega"
+      ]
+    },
+    {
+      "number": 229,
+      "text_uz": "Rasmda tasvirlangan -...",
+      "options_uz": [
+        "Tartibga solinmagan, teng ahamiyatli bo‘lmagan yo‘llar chorrahasi",
+        "Tartibga solinmagan, teng ahamiyatli yo‘llar chorrahasi",
+        "Tartibga solinadigan chorraha"
+      ]
+    },
+    {
+      "number": 230,
+      "text_uz": "Ushbu yo‘l belgisi qanday maqsadda qo‘llaniladi?",
+      "options_uz": [
+        "Harakat tezligini majburan pasaytirish uchun",
+        "Keskin tormozlash uchun",
+        "Ehtiyot choralarini ko‘rish uchun"
+      ]
+    },
+    {
+      "number": 231,
+      "text_uz": "Qaysi belgilar mavjud bo‘lganda, to‘siq tufayli qarama-qarshi yo‘nalishda o‘tish qiyin bo‘lsa, haydovchi ustunlikdan foydalanadi?",
+      "options_uz": [
+        "V",
+        "A va V",
+        "B va V",
+        "B va G"
+      ]
+    },
+    {
+      "number": 232,
+      "text_uz": "Qaysi belgilar axborot-ko‘rsatgich belgilari hisoblanadi?",
+      "options_uz": [
+        "1 va 2",
+        "3 va 4",
+        "2 va 3",
+        "1 va 4"
+      ]
+    },
+    {
+      "number": 233,
+      "text_uz": "Yo‘l to‘sig‘iga tushirilgan vertikal yo‘l chizig‘i sizni nimadan ogohlantiradi?",
+      "options_uz": [
+        "Temir yo‘l kesishmasiga yaqinlashishni bildiradi",
+        "Xavfli chorrahaga yaqinlashishni bildiradi",
+        "Kichik radiusli burilishlarda, tik nishablarda va yo‘lning boshqa xavfli uchastkalarida to‘siqlarning yon sirtlarini belgilaydi"
+      ]
+    },
+    {
+      "number": 234,
+      "text_uz": "Mototsikl haydovchisining yuqoriga ko‘tarilgan qo‘li sizni uning qaysi niyati haqida xabardor qiluvchi signal hisoblanadi:",
+      "options_uz": [
+        "To‘g‘riga harakatni davom ettirish",
+        "O‘ngga burilish",
+        "To‘xtash"
+      ]
+    },
+    {
+      "number": 235,
+      "text_uz": "Burilishda oldi yetakchi avtomobil o‘qining sirpanishi yuzaga keldi. Sizning harakatingiz?",
+      "options_uz": [
+        "Yoqilg‘i berishni kamaytirasiz, rul g‘ildiragi bilan harakatni barqarorlashtirasiz.",
+        "Tormozlab, rulni sirpanish tomoniga burasiz",
+        "Rul g‘ildiragi bilan harakat yo‘nalishini tuzatib, yoqilg‘i berishni biroz oshirasiz.",
+        "Rul g‘ildiragi holatini o‘zgartirmay, yoqilg‘i berishni sezilarli darajada oshirasiz"
+      ]
+    },
+    {
+      "number": 236,
+      "text_uz": "Avtomobilning ABS tizimi burilishda uning sirpanishi va yon tomonga siljishining oldini oladimi?",
+      "options_uz": [
+        "Faqat avtomobilning sirpanishining oldini oladi.",
+        "Faqat avtomobilning yon tomonga siljish ehtimolini oldini oladi.",
+        "Avtomobilning yon tomonga siljishi va sirpanishini istisno etmaydi"
+      ]
+    },
+    {
+      "number": 237,
+      "text_uz": "Qaysi belgi oldinda yo‘lning kichik radiusli burilishi borligi haqida ogohlantiradi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 238,
+      "text_uz": "Qaysi rasmda ajratuvchi zona ko‘rsatilgan?",
+      "options_uz": [
+        "A",
+        "B",
+        "A va B",
+        "Hech qaysi rasmda"
+      ]
+    },
+    {
+      "number": 239,
+      "text_uz": "Avtomobil haydovchisi aylanib olmoqchi:",
+      "options_uz": [
+        "Chorrahani birinchi bo‘lib kesib o‘tadi",
+        "Tramvayga yo‘l berib, aylanib oladi"
+      ]
+    },
+    {
+      "number": 240,
+      "text_uz": "Rasmda tasvirlangan:",
+      "options_uz": [
+        "Tartibga solinmagan, teng ahamiyatli bo‘lmagan yo‘llar chorrahasi",
+        "Tartibga solinmagan, teng ahamiyatli yo‘llar chorrahasi",
+        "Tartibga solinadigan chorraha"
+      ]
+    },
+    {
+      "number": 241,
+      "text_uz": "Haydovchi oldinda harakatlanayotgan transport vositasigacha qanday masofani saqlashi kerak?",
+      "options_uz": [
+        "20 m",
+        "50 m",
+        "Haydovchi oldinda harakatlanayotgan transport vositasigacha shunday masofani saqlashi kerakki, u favqulodda to‘xtaganda to‘qnashuvning oldini olishni kafolatlashi lozim"
+      ]
+    },
+    {
+      "number": 242,
+      "text_uz": "Ushbu yo‘l belgisi:",
+      "options_uz": [
+        "Qatnov qismida to‘suvchi qurilma borligini bildiradi",
+        "Oldinda boshqariladigan to‘suvchi qurilma borligini bildiradi",
+        "Chorraha oldida to‘suvchi qurilma borligini bildiradi"
+      ]
+    },
+    {
+      "number": 243,
+      "text_uz": "Yo‘lni kesib o‘tayotganda piyodalar to‘xtab turgan avtobus va trolleybusni qaysi tomondan aylanib o‘tishlari shart?",
+      "options_uz": [
+        "Old tomondan",
+        "Orqa tomondan",
+        "Istalgan tomondan"
+      ]
+    },
+    {
+      "number": 244,
+      "text_uz": "Qaysi transport vositasiga harakatlanish taqiqlangan?",
+      "options_uz": [
+        "Mototsiklga",
+        "Hech kimga taqiqlanmagan",
+        "Yuk avtomobiliga"
+      ]
+    },
+    {
+      "number": 245,
+      "text_uz": "Yengil avtomobil burilishda ag‘darilib ketishga nisbatan qachon barqarorroq bo‘ladi:",
+      "options_uz": [
+        "Yo‘lovchilar va yuksiz",
+        "Yo‘lovchisiz, lekin ustki bagajnikda yuk bilan",
+        "Yo‘lovchilar bilan, lekin yuksiz",
+        "Yo‘lovchilar va yuk bilan"
+      ]
+    },
+    {
+      "number": 246,
+      "text_uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Oq avtomobil sariq avtomobil bilan bir vaqtda",
+        "Sariq avtomobil"
+      ]
+    },
+    {
+      "number": 247,
+      "text_uz": "Chap tomondagi yondosh hududdan foydalanib aylanib olishning xavfsiz harakatni ta'minlaydigan usuli qaysi rasmda ko‘rsatilgan:",
+      "options_uz": [
+        "Faqat chap rasmda",
+        "Faqat o‘ng rasmda",
+        "Ikkala rasmda ham"
+      ]
+    },
+    {
+      "number": 248,
+      "text_uz": "108 km/soat tezlikda harakatlanayotgan avtomobil 1 soniyada qancha yo‘l bosadi?",
+      "options_uz": [
+        "15 m",
+        "25 m",
+        "30 m"
+      ]
+    },
+    {
+      "number": 249,
+      "text_uz": "Shataklanayotgan avtobusda odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Faqat o‘tirgan yo‘lovchilarga ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 250,
+      "text_uz": "Qaysi javobda orqaga yurish taqiqlangan joylar to‘g‘ri ko‘rsatilgan?",
+      "options_uz": [
+        "Piyodalar o‘tish joylarida",
+        "Tunnellarda",
+        "Chorraharda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 251,
+      "text_uz": "Agar yo‘l chiziqlari yoki yo‘l belgilari relsiz transport vositalari uchun harakatlanish bandlari sonini ko‘rsatmasa, haydovchi yo‘ldagi harakatlanish bandlari sonini qanday aniqlashi kerak?",
+      "options_uz": [
+        "Haydovchilarning o‘zlari qatnov qismi kengligini, transport vositalari gabaritlarini va ular orasidagi zarur oraliqlarni hisobga olgan holda",
+        "Bunday yo‘l ikki tomonlama harakat tashkil etilgan ikki polosali yo‘l sifatida qaralishi kerak"
+      ]
+    },
+    {
+      "number": 252,
+      "text_uz": "Yo‘lning qatnov qismi:",
+      "options_uz": [
+        "Relsiz transport vositalari harakatlanishi uchun mo‘ljallangan yo‘l qismi",
+        "Transport vositalari harakatlanishi uchun mo‘ljallangan yo‘l qismi",
+        "Avtomobillar harakatlanishi uchun mo‘ljallangan yo‘l qismi"
+      ]
+    },
+    {
+      "number": 253,
+      "text_uz": "Ushbu yo‘l belgisi qanday nomlanadi?",
+      "options_uz": [
+        "Xavfli yuk tashiydigan transport vositasining harakatlanishi taqiqlangan",
+        "Yirik gabaritli yuklarni tashish taqiqlangan",
+        "Yuk avtomobillarini quvib o‘tish taqiqlangan"
+      ]
+    },
+    {
+      "number": 254,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysilari chapga burilishni taqiqlaydi?",
+      "options_uz": [
+        "Faqat A",
+        "A va B",
+        "A va S",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 255,
+      "text_uz": "Sariq avtomobil chapga burilayotganda qaysi bandni egallashi kerak?",
+      "options_uz": [
+        "O‘ng bandni",
+        "Chap bandni",
+        "O‘rta bandni",
+        "Istalgan bandni"
+      ]
+    },
+    {
+      "number": 256,
+      "text_uz": "Qiyalikda to‘xtaganda, agar trotuar mavjud bo‘lsa, avtomobilning o‘z-o‘zidan sirg‘alib ketishining oldini olish uchun uning old g‘ildiraklarini qaysi holatga burish mumkin",
+      "options_uz": [
+        "A va D",
+        "B va C",
+        "A va C",
+        "B va D"
+      ]
+    },
+    {
+      "number": 257,
+      "text_uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Ko‘k avtomobil",
+        "Qizil avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 258,
+      "text_uz": "O‘ng tomondagi yondosh hududdan foydalanib aylanib olishning xavfsiz harakatni ta'minlaydigan usuli ko‘rsatilgan",
+      "options_uz": [
+        "Faqat chap rasmda",
+        "Faqat o‘ng rasmda",
+        "Ikkala rasmda ham"
+      ]
+    },
+    {
+      "number": 259,
+      "text_uz": "Qaysi rasmda yuk tashish qoidalarini buzayotgan avtomobil haydovchisi tasvirlangan?",
+      "options_uz": [
+        "A",
+        "B",
+        "A va B"
+      ]
+    },
+    {
+      "number": 260,
+      "text_uz": "M toifasidagi avtotransport vositasi:",
+      "options_uz": [
+        "Kamida to‘rtta g‘ildirakka ega va yo‘lovchilarni tashish uchun ishlatiladigan mexanik avtotransport vositalari",
+        "Yuk tashish uchun mo‘ljallangan, ruxsat etilgan eng katta massasi 3,5 t dan oshmaydigan avtotransport vositalari",
+        "F3. Tirkamalar (yarim tirkamalarni ham o‘z ichiga oladi)"
+      ]
+    },
+    {
+      "number": 261,
+      "text_uz": "Piyodalar yo‘lakchalari va trotuarlar bo‘lmaganda bolalar guruhini qanday olib borish kerak?",
+      "options_uz": [
+        "Kattalar hamrohligida qatnov qismining chetidan",
+        "Faqat kunduzi va kattalar hamrohligida yo‘l chetidan"
+      ]
+    },
+    {
+      "number": 262,
+      "text_uz": "Ushbu qo‘shimcha belgi qaysi yo‘l belgisi bilan qo‘llaniladi?",
+      "options_uz": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "number": 263,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysilari yo‘lovchilarni tushirish-chiqarish (yuk ortish-tushirish) vaqtida nomarshrut yengil taksilarga taalluqli emas?",
+      "options_uz": [
+        "Faqat A",
+        "Faqat B",
+        "Faqat B, C, D",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 264,
+      "text_uz": "Piyodalar o‘tish joyidan darhol keyin tirbandlik hosil bo‘lsa, haydovchi qayerda to‘xtashi kerak?",
+      "options_uz": [
+        "Piyodalar bo‘lmasa, piyodalar o‘tish joyida",
+        "Piyodalar o‘tish joyidan kamida 5 m oldin",
+        "Piyodalar o‘tish joyidan bevosita oldin"
+      ]
+    },
+    {
+      "number": 265,
+      "text_uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Velosiped",
+        "Avtobus",
+        "Avtomobil"
+      ]
+    },
+    {
+      "number": 266,
+      "text_uz": "Avtomagistralda to‘xtashga ruxsat etiladi:",
+      "options_uz": [
+        "Faqat qatnov qismi chetini belgilovchi yo‘l chizig‘idan o‘ngroqda",
+        "Qatnov qismidan tashqaridagi istalgan joylarda",
+        "Faqat tegishli belgilar (5.15 yoki 6.11) bilan belgilangan maxsus to‘xtab turish maydonchalarida."
+      ]
+    },
+    {
+      "number": 267,
+      "text_uz": "Qaysi rasmda kunduzi harakatlanayotganda yuk tashish qoidalarini buzayotgan avtomobil haydovchisi tasvirlangan?",
+      "options_uz": [
+        "A",
+        "Ikkala rasmda ham",
+        "Hech kim buzmayapti"
+      ]
+    },
+    {
+      "number": 268,
+      "text_uz": "Qaysi hollarda jabrlanuvchiga yurak-o‘pka reanimatsiyasini boshlash kerak?",
+      "options_uz": [
+        "Yurak sohasida og‘riq va nafas olish qiyinlashganda",
+        "Jabrlanuvchida nafas bor-yo‘qligidan qat'i nazar, hush bo‘lmaganda.",
+        "Jabrlanuvchida hush, nafas olish va qon aylanishi bo‘lmaganda."
+      ]
+    },
+    {
+      "number": 269,
+      "text_uz": "Ruxsat etilgan eng katta massasi 3,5 t dan oshmaydigan yuk avtomobillaridan quyidagilar bo‘lmaganda foydalanishga ruxsat etiladimi:",
+      "options_uz": [
+        "O‘t o‘chirgich",
+        "Dori qutisi",
+        "G‘ildirak diametriga mos keladigan g‘ildirak osti tayanchi (kamida 2 ta)",
+        "Favqulodda to‘xtash belgisi."
+      ]
+    },
+    {
+      "number": 270,
+      "text_uz": "Harakatlanish bandi:",
+      "options_uz": [
+        "Relsiz transport vositalari harakatlanishi uchun mo‘ljallangan yo‘l qismi",
+        "Yo‘l chiziqlari bilan belgilangan yoki belgilanmagan, avtomobillar bir qatorda harakatlanishi uchun yetarli kenglikdagi qatnov qismining har qanday bo‘ylama bandi",
+        "Harakatlanish uchun mo‘ljallanmagan, maysazor, ariq, maxsus bordyur bilan ajratilgan, yonma-yon joylashgan qatnov qismlarini ajratuvchi yo‘l elementi"
+      ]
+    },
+    {
+      "number": 271,
+      "text_uz": "Yo‘lovchilarga quyidagilar taqiqlanadi:",
+      "options_uz": [
+        "Harakat vaqtida transport vositasining eshiklarini ochish",
+        "Bortli yuk avtomobilida harakatlanayotganda bortlar ustida yoki bortlar sathida yoki undan balandroq joylashgan yuk ustida turish, o‘tirish",
+        "Harakat vaqtida haydovchini chalg‘itish yoki unga xalaqit berish",
+        "Yuqorida ko‘rsatilgan barcha javoblar to‘g‘ri"
+      ]
+    },
+    {
+      "number": 272,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi biri faqat o‘zi o‘rnatilgan harakatlanish bandigagina taalluqli?",
+      "options_uz": [
+        "\"B\" va \"V\"",
+        "Faqat \"B\"",
+        "Faqat \"A\""
+      ]
+    },
+    {
+      "number": 273,
+      "text_uz": "Svetofor signallari ustunlik yo‘l belgilari talablariga zid bo‘lsa, nima qilinadi?",
+      "options_uz": [
+        "Haydovchilar svetofor signallariga amal qilishlari kerak",
+        "Haydovchilar ustunlik belgilari talablariga amal qilishlari kerak"
+      ]
+    },
+    {
+      "number": 274,
+      "text_uz": "Turar-joy zonasidan chiqayotganda kimga yo‘l berish kerak?",
+      "options_uz": [
+        "Faqat o‘ng tomondan yaqinlashayotgan transport vositalariga",
+        "Faqat chap tomondan yaqinlashayotgan transport vositalariga",
+        "Faqat miltillovchi mayoqchasi yoqilgan transport vositalariga",
+        "Barcha transport vositalariga"
+      ]
+    },
+    {
+      "number": 275,
+      "text_uz": "Sariq avtomobil chorrahani kesib o‘tadi:",
+      "options_uz": [
+        "Uchinchi bo‘lib",
+        "Ikkinchi bo‘lib",
+        "Oxirgi bo‘lib"
+      ]
+    },
+    {
+      "number": 276,
+      "text_uz": "Temir yo‘l kesishmalarida va ularning yaqinida quvib o‘tishga oid qanday cheklovlar amal qiladi?",
+      "options_uz": [
+        "Kesishmada va undan kamida 100 m oldinda quvib o‘tish taqiqlanadi",
+        "Quvib o‘tish faqat kesishmadan keyin taqiqlanadi",
+        "Kesishmada hamda undan 100 m oldin va 100 m keyin quvib o‘tish taqiqlanadi"
+      ]
+    },
+    {
+      "number": 277,
+      "text_uz": "Egiluvchan bog‘lovda shataklashda kamida nechta ogohlantiruvchi moslama o‘rnatilishi kerak?",
+      "options_uz": [
+        "Kamida ikkita",
+        "Kamida uchta",
+        "Kamida bitta"
+      ]
+    },
+    {
+      "number": 278,
+      "text_uz": "To‘g‘ri yo‘nalishda harakatlanayotib, to‘satdan yo‘lning kichik sirg‘anchiq uchastkasiga tushib qoldingiz. Nima qilish kerak?",
+      "options_uz": [
+        "Sekin tormozlash",
+        "Bu uchastkadan chiqib ketish uchun rulni burish",
+        "Harakat yo‘nalishi va tezligini o‘zgartirmasdan o‘tib ketish"
+      ]
+    },
+    {
+      "number": 279,
+      "text_uz": "Harakatlanish bandidagi uchburchak shaklidagi yo‘l chizig‘i:",
+      "options_uz": [
+        "Yo‘lning xavfli uchastkasini bildiradi",
+        "Yo‘l berish kerak bo‘lgan joyga yaqinlashayotganingizni ogohlantiradi",
+        "To‘xtashingiz zarur bo‘lgan joyni ko‘rsatadi"
+      ]
+    },
+    {
+      "number": 280,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Tramvay",
+        "Mototsikl",
+        "Avtomobil"
+      ]
+    },
+    {
+      "number": 281,
+      "text_uz": "Transport vositasining ruxsat etilgan eng katta massasi deb nimaga aytiladi?",
+      "options_uz": [
+        "Ishlab chiqaruvchi korxona tomonidan belgilangan, yuk, haydovchi va yo‘lovchilar bilan jihozlangan transport vositasining eng katta massasi",
+        "Yuk, haydovchi va yo‘lovchilar bilan birga transport vositasining massasi",
+        "Ishlab chiqaruvchi korxona tomonidan belgilangan, yuksiz, haydovchisiz va yo‘lovchisiz jihozlangan transport vositasining eng katta massasi"
+      ]
+    },
+    {
+      "number": 282,
+      "text_uz": "Turar-joy zonasida piyodalar qayerda harakatlanishi mumkin?",
+      "options_uz": [
+        "Trotuarlar bo‘ylab va qatnov qismida",
+        "Faqat trotuarlar bo‘ylab",
+        "Qatnov qismining chetidan bir qatorda"
+      ]
+    },
+    {
+      "number": 283,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi biri texnik tavsifi yoki holatiga ko‘ra tezligi 40 km/soatdan kam bo‘lgan transport vositalarining harakatlanishini taqiqlaydi?",
+      "options_uz": [
+        "Faqat A",
+        "Faqat C",
+        "A va B"
+      ]
+    },
+    {
+      "number": 284,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi biri ruxsat etilgan eng katta massasi 3,5 t dan oshmaydigan yuk avtomobillarining harakatlanishiga ruxsat beradi?",
+      "options_uz": [
+        "Faqat A va C",
+        "Faqat C",
+        "A va B"
+      ]
+    },
+    {
+      "number": 285,
+      "text_uz": "Ustida “50” yozuvi bo‘lgan ushbu yo‘l chizig‘i nimani bildiradi?",
+      "options_uz": [
+        "Ushbu yo‘l uchastkasida ruxsat etilgan eng yuqori tezlikni",
+        "Yo‘l yoki marshrut raqamini",
+        "Ushbu yo‘l uchastkasida tavsiya etilgan harakat tezligini"
+      ]
+    },
+    {
+      "number": 286,
+      "text_uz": "Chorrahani birinchi bo‘lib kim kesib o‘tadi?",
+      "options_uz": [
+        "Yashil avtomobil",
+        "Qizil avtomobil",
+        "Ko‘k avtomobil"
+      ]
+    },
+    {
+      "number": 287,
+      "text_uz": "Qaysi avtomobil chorrahani uchinchi bo‘lib kesib o‘tadi?",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Yashil avtomobil",
+        "Ko‘k avtomobil"
+      ]
+    },
+    {
+      "number": 288,
+      "text_uz": "Aholi punktlarida qaysi hollarda tovush signalidan foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat yo‘l-transport hodisasining oldini olish uchun",
+        "Faqat quvib o‘tish niyati haqida ogohlantirish uchun",
+        "Ko‘rsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 289,
+      "text_uz": "Qaysi rasmda yuk tashish qoidalarini buzayotgan avtomobil haydovchisi tasvirlangan?",
+      "options_uz": [
+        "A",
+        "B",
+        "A va B"
+      ]
+    },
+    {
+      "number": 290,
+      "text_uz": "Oyoq-qo‘llar singanda transport shinalari va ularni yasash uchun qo‘l ostidagi vositalar bo‘lmasa, birinchi yordam qanday ko‘rsatiladi?",
+      "options_uz": [
+        "Tirsakdan bukilgan yuqori oyoq-qo‘l ro‘molchaga osiladi va tanaga bog‘lanadi. Pastki oyoq-qo‘llar bir-biriga bog‘lanadi, ular orasiga albatta yumshoq mato qo‘yiladi",
+        "Tana bo‘ylab cho‘zilgan yuqori oyoq-qo‘l tanaga bog‘lanadi. Pastki oyoq-qo‘llar orasiga yumshoq mato qo‘yib, bir-biriga bog‘lanadi",
+        "Tirsakdan bukilgan yuqori oyoq-qo‘l ro‘molchaga osiladi va tanaga bog‘lanadi. Pastki oyoq-qo‘llar bir-biriga qattiq qilib bog‘lanadi"
+      ]
+    },
+    {
+      "number": 291,
+      "text_uz": "Qaysi transport vositalari marshrut transport vositalariga kiradi?",
+      "options_uz": [
+        "Yo‘lovchilarni tashish uchun mo‘ljallangan, belgilangan marshrut va bekatlari (to‘xtash joylari) bo‘lgan umumiy foydalanishdagi transport vositasi (trolleybus, avtobus, tramvay, marshrut taksisi)",
+        "Avtobuslar",
+        "Yo‘lovchi tashiyotgan har qanday transport vositalari"
+      ]
+    },
+    {
+      "number": 292,
+      "text_uz": "Asosiy yo‘l:",
+      "options_uz": [
+        "Bruschatka bilan qoplangan yo‘lga nisbatan asfalt-beton qoplamali yo‘l",
+        "Ikki harakatlanish polosali yo‘lga nisbatan uch va undan ortiq harakatlanish polosali yo‘l",
+        "Tuproq yo‘lga nisbatan qattiq qoplamali yo‘l",
+        "Barcha javoblar to‘g‘ri"
+      ]
+    },
+    {
+      "number": 293,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi biri tartibga solinmagan chorrahalarda majburiy to‘xtashni talab qiladi?",
+      "options_uz": [
+        "Faqat A",
+        "Faqat B",
+        "B va C",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 294,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi birining talablari aynan ular o‘rnatilgan joydanoq kuchga kiradi?",
+      "options_uz": [
+        "Faqat B",
+        "A va B",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 295,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Yashil avtomobil",
+        "Yashil avtomobil tramvay bilan bir vaqtda"
+      ]
+    },
+    {
+      "number": 296,
+      "text_uz": "Chorrahani birinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Ko‘k avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 297,
+      "text_uz": "Qatnov qismi yo‘l chiziqlari bilan bo‘lingan bo‘lsa, qaysi hollarda haydovchilar belgilangan harakatlanish bandlari bo‘ylab harakatlanishi kerak?",
+      "options_uz": [
+        "Faqat harakat intensiv bo‘lganda",
+        "Faqat harakatlanish bandlari uzluksiz yo‘l chiziqlari bilan belgilangan bo‘lsa",
+        "Barcha hollarda"
+      ]
+    },
+    {
+      "number": 298,
+      "text_uz": "Faralar va orqa gabarit chiroqlari ishlamayotganda transport vositasining harakatini davom ettirish taqiqlanadi:",
+      "options_uz": [
+        "Faqat ko‘rinish yetarli bo‘lmagan sharoitda",
+        "Faqat qorong‘u vaqtda",
+        "Ko‘rsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 299,
+      "text_uz": "Qaysi belgi tartibga solinmagan piyodalar o‘tish joyiga yaqinlashish haqida ogohlantiradi?",
+      "options_uz": [
+        "Faqat A",
+        "A va B",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 300,
+      "text_uz": "Tormoz tizimi bo‘lmagan tirkama ulangan yengil avtomobil harakatlanayotganda tormoz yo‘li qanday o‘zgaradi?",
+      "options_uz": [
+        "Qisqaradi, chunki tirkama harakatga qo‘shimcha qarshilik ko‘rsatadi",
+        "O‘zgarmaydi",
+        "Uzayadi"
+      ]
+    },
+    {
+      "number": 301,
+      "text_uz": "Yengil avtomobil tomiga o‘rnatilgan bagajnikda yuk (maxsus moslamalar bilan velosiped tashish bundan mustasno) qancha balandlikdan oshmasligi kerak?",
+      "options_uz": [
+        "0,5 metr",
+        "1,0 metr",
+        "1,2 metr",
+        "1,5 metr"
+      ]
+    },
+    {
+      "number": 302,
+      "text_uz": "Quyidagi javoblardan qaysi biri “yo‘lovchi” atamasining to‘g‘ri ta'rifini beradi?",
+      "options_uz": [
+        "Transport vositasida bo‘lgan barcha shaxslar",
+        "Haydovchidan tashqari transport vositasida bo‘lgan, shuningdek transport vositasiga chiqayotgan (o‘tirayotgan) yoki undan tushayotgan shaxs",
+        "Ikkala ta'rif ham to‘g‘ri"
+      ]
+    },
+    {
+      "number": 303,
+      "text_uz": "Bir yo‘nalishda uch va undan ortiq harakatlanish polosali har qanday yo‘lda yuk avtomobillariga chap chekka polosa bo‘ylab harakatlanishga qachon ruxsat etiladi?",
+      "options_uz": [
+        "Quvib o‘tishda, chapga burilishda va aylanib olishda",
+        "Quvib o‘tishda va aylanib o‘tishda",
+        "Chapga burilishda va aylanib olishda",
+        "Barcha hollarda"
+      ]
+    },
+    {
+      "number": 304,
+      "text_uz": "Odamlarni tashish uchun mo‘ljallangan o‘rindiqlar yuk avtomobili kuzovi tubidan qancha balandlikda o‘rnatilishi kerak?",
+      "options_uz": [
+        "0,3 - 0,5 metr",
+        "0,6 - 0,7 metr",
+        "0,8 - 0,9 metr"
+      ]
+    },
+    {
+      "number": 305,
+      "text_uz": "Piyodalar o‘tish joyini belgilash uchun oq-qizil rangdagi yo‘l chizig‘i (zebra 1.14.4) qaysi joylarda chiziladi?",
+      "options_uz": [
+        "Piyodalar ko‘p to‘planadigan joylarda",
+        "Savdo, madaniy va maishiy xizmat ko‘rsatish binolari oldida",
+        "Maktablar va maktabgacha ta'lim muassasalari oldida",
+        "Barcha javoblar to‘g‘ri"
+      ]
+    },
+    {
+      "number": 306,
+      "text_uz": "Ushbu vaziyatda siz:",
+      "options_uz": [
+        "Birinchi bo‘lib o‘tish huquqiga egaman",
+        "Yaqinlashayotgan avtomobilga yo‘l beraman"
+      ]
+    },
+    {
+      "number": 307,
+      "text_uz": "Kesishib o‘tilayotgan qatnov qismi chetidan qanchadan yaqin masofada to‘xtash taqiqlanadi?",
+      "options_uz": [
+        "40 metr",
+        "45 metr",
+        "30 metr"
+      ]
+    },
+    {
+      "number": 308,
+      "text_uz": "Aylanib olish joylarida, shuningdek ulardan oldin yoki keyin qanchalik masofada transport vositalarini to‘xtatish taqiqlanadi?",
+      "options_uz": [
+        "40 metr",
+        "45 metr",
+        "30 metr",
+        "50 metr"
+      ]
+    },
+    {
+      "number": 309,
+      "text_uz": "Odamlarni tashish uchun mo‘ljallangan yuk avtomobili bortining balandligi qancha bo‘lishi kerak?",
+      "options_uz": [
+        "Kamida 0,7 metr",
+        "Kamida 1,0 metr",
+        "Kamida 1,3 metr",
+        "Kamida 1,5 metr"
+      ]
+    },
+    {
+      "number": 310,
+      "text_uz": "Maktab va maktabgacha ta'lim muassasalari atrofidagi yo‘llarda 300 metr masofagacha ruxsat etilgan eng yuqori tezlik qancha?",
+      "options_uz": [
+        "20 km/soat",
+        "30 km/soat",
+        "50 km/soat",
+        "60 km/soat"
+      ]
+    },
+    {
+      "number": 311,
+      "text_uz": "O‘rib o‘tish deb nimaga aytiladi?",
+      "options_uz": [
+        "Transport vositasining bir yo‘nalishda ketayotgan boshqa transport vositasidan kattaroq tezlikda harakatlanishi",
+        "Qarama-qarshi yo‘nalish harakati uchun mo‘ljallangan harakatlanish bandiga chiqib, so‘ng avval egallangan bandga qaytish",
+        "Yonidagi polosada past tezlikda harakatlanayotgan bir yoki bir nechta transport vositasidan o‘tib ketish"
+      ]
+    },
+    {
+      "number": 312,
+      "text_uz": "To‘siq nima?",
+      "options_uz": [
+        "Qatnov qismidagi qo‘zg‘almas obyekt",
+        "Tirbandlik tufayli qatnov qismida to‘xtab qolgan avtomobil",
+        "Yo‘l harakati xavfsizligiga tahdid soluvchi har qanday omil"
+      ]
+    },
+    {
+      "number": 313,
+      "text_uz": "Qayta tizilish nima?",
+      "options_uz": [
+        "Boshlang‘ich harakat yo‘nalishini saqlagan holda bir harakatlanish bandasidan boshqasiga o‘tish",
+        "5.35 - 5.37 yo‘l belgilari, 1.9 chizig‘i bilan belgilangan va reversiv svetofor bilan jihozlangan qatnov qismining maxsus ajratilgan bandida harakat yo‘nalishini teskari tomonga o‘zgartirish",
+        "Xavf yuzaga kelganda boshqa yo‘l harakati ishtirokchilariga xalaqit bermaslik maqsadida haydovchilar tomonidan bajariladigan harakat (manyovr)"
+      ]
+    },
+    {
+      "number": 314,
+      "text_uz": "Quyidagi javoblardan qaysi biri “xavf” atamasining to‘g‘ri ta'rifini beradi?",
+      "options_uz": [
+        "Yo‘l harakati xavfsizligiga tahdid soluvchi har qanday omil",
+        "Yo‘l harakati ishtirokchilarini harakat yo‘nalishini o‘zgartirishga majbur qiladigan har qanday to‘siq",
+        "Yo‘l harakati jarayonida yuzaga kelgan, ayni yo‘nalishda va o‘sha tezlikda harakatni davom ettirish yo‘l-transport hodisasi yuzaga kelish xavfini tug‘diradigan holat"
+      ]
+    },
+    {
+      "number": 315,
+      "text_uz": "Yengil avtomobil tomiga mahkamlangan yukni tashishda uning gabariti uzunligini ko‘pi bilan necha metrgacha oshirishga ruxsat etiladi?",
+      "options_uz": [
+        "2 metr",
+        "1 metr",
+        "1,2 metr",
+        "0,5 metr"
+      ]
+    },
+    {
+      "number": 316,
+      "text_uz": "Piyodalar o‘tish joyi oldidan kamida qancha masofada to‘xtash va to‘xtab turishga ruxsat etiladi?",
+      "options_uz": [
+        "3 metr",
+        "5 metr",
+        "10 metr"
+      ]
+    },
+    {
+      "number": 317,
+      "text_uz": "Bekatdan harakat yo‘nalishi bo‘yicha qancha masofada (yetib bormasdan va o‘tib ketgandan keyin) to‘xtash va to‘xtab turish taqiqlanadi?",
+      "options_uz": [
+        "25 metr",
+        "30 metr",
+        "15 metr",
+        "20 metr"
+      ]
+    },
+    {
+      "number": 318,
+      "text_uz": "Ushbu yo‘l belgisi:",
+      "options_uz": [
+        "Doimiy belgi",
+        "Vaqtinchalik belgi",
+        "Mavsumiy belgi"
+      ]
+    },
+    {
+      "number": 319,
+      "text_uz": "Ushbu yo‘l chizig‘i nimani bildiradi:",
+      "options_uz": [
+        "Ko‘rsatilgan yo‘nalishlarda harakatlanish taqiqlanadi",
+        "Chorrahada harakatlanish bandlari bo‘yicha ruxsat etilgan yo‘nalishlarni ko‘rsatadi",
+        "Barcha yo‘nalishlarda harakatlanishga ruxsat etilgan yo‘llar kesishmasiga yaqinlashishni bildiradi"
+      ]
+    },
+    {
+      "number": 320,
+      "text_uz": "Odamlarni tashish uchun mo‘ljallangan yuk avtomobili bortining balandligi qancha bo‘lishi kerak:",
+      "options_uz": [
+        "Kamida 0,70 metr",
+        "Kamida 1,0 metr",
+        "Kamida 1,3 metr",
+        "Kamida 1,5 metr"
+      ]
+    },
+    {
+      "number": 321,
+      "text_uz": "Ushbu belgilar amal qiladigan zonada qaysi avtomobilga to‘xtashga ruxsat etiladi?",
+      "options_uz": [
+        "Qizil avtomobilga",
+        "Ikkala avtomobilga ham",
+        "Hech qaysisiga",
+        "“Nogiron” taniqlik belgisi o‘rnatilgan sariq avtomobilga"
+      ]
+    },
+    {
+      "number": 322,
+      "text_uz": "Strelkalar bilan ko‘rsatilgan yo‘nalishlardan qaysilarida harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat \"A\" yo‘nalishida",
+        "Faqat \"B\" yo‘nalishida",
+        "Faqat \"C\" yo‘nalishida",
+        "Faqat \"A\" va \"G\" yo‘nalishlarida",
+        "Faqat \"G\" yo‘nalishida"
+      ]
+    },
+    {
+      "number": 323,
+      "text_uz": "Qaysi toifadagi transport vositalarida dori qutisi va o‘t o‘chirgich bo‘lmasa, ulardan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "Faqat \"M1\" toifadagi transport vositalari",
+        "Faqat \"M2, M3, N1\" toifadagi transport vositalari",
+        "Faqat \"N2, N3\" toifadagi transport vositalari",
+        "Ko‘rsatilgan barcha toifadagi transport vositalari"
+      ]
+    },
+    {
+      "number": 324,
+      "text_uz": "Chorrahani birinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Ko‘k avtomobil",
+        "Sariq avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 325,
+      "text_uz": "Harakatlanish taqiqlangan:",
+      "options_uz": [
+        "Qizil va oq avtomobillarga",
+        "Ko‘k, yashil va oq avtomobillarga",
+        "Oq, ko‘k va sariq avtomobillarga"
+      ]
+    },
+    {
+      "number": 326,
+      "text_uz": "Qaysi transport vositalari haydovchilari chorrahani birinchi bo‘lib kesib o‘tadi?",
+      "options_uz": [
+        "Avtomobil va avtobus haydovchilari",
+        "Tramvay haydovchisi"
+      ]
+    },
+    {
+      "number": 327,
+      "text_uz": "Bu yerda to‘xtab turishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 328,
+      "text_uz": "Haydovchi harakatni boshlashdan oldin nima qilishi shart?",
+      "options_uz": [
+        "Transport vositasining sozligi va butligini tekshirish",
+        "Harakat boshlanishi xavfsiz bo‘lishiga va boshqa harakat ishtirokchilariga xalaqit bermasligiga ishonch hosil qilish",
+        "Mos yo‘nalishdagi burilish chirog‘i bilan signal berish",
+        "Ko‘rsatilgan barcha harakatlarni bajarish"
+      ]
+    },
+    {
+      "number": 329,
+      "text_uz": "Umurtqa pog‘onasining ko‘krak bo‘limi shikastlangan jabrlanuvchini qanday tashish kerak?",
+      "options_uz": [
+        "Qattiq qalqon ustida chalqancha yotqizib",
+        "Yumshoq to‘shama ustida chalqancha yotqizib",
+        "Qattiq qalqon ustida yonboshlab yotqizib"
+      ]
+    },
+    {
+      "number": 330,
+      "text_uz": "Bunday taniqlik belgisi qaysi transport vositasini bildiradi:",
+      "options_uz": [
+        "Og‘ir va yirik gabaritli yuklarni tashiydigan",
+        "Yuk bilan yoki yuksiz uzunligi 20 m dan ortiq bo‘lgan transport vositasi",
+        "Kuzovi furgon bo‘lgan transport vositasida odam tashiydigan"
+      ]
+    },
+    {
+      "number": 331,
+      "text_uz": "To‘q sariq rangli miltillovchi mayoqchaning yoqilgan bo‘lishi harakatlanishda ustunlik beradimi?",
+      "options_uz": [
+        "Beradi",
+        "Bermaydi"
+      ]
+    },
+    {
+      "number": 332,
+      "text_uz": "Ushbu belgilar qaysi yo‘nalishda harakatlanishga ruxsat beradi:",
+      "options_uz": [
+        "Faqat chapga",
+        "Faqat to‘g‘riga",
+        "Faqat o‘ngga",
+        "To‘g‘riga, o‘ngga va teskari yo‘nalishda"
+      ]
+    },
+    {
+      "number": 333,
+      "text_uz": "Ushbu yo‘l chizig‘i nimadan ogohlantiradi?",
+      "options_uz": [
+        "Transport vositalarining majburiy to‘xtash joyiga yaqinlashishdan",
+        "“To‘xtamasdan harakatlanish taqiqlangan” belgisi bilan birga qo‘llanganda transport vositalarining “STOP-chizig‘i”ga yaqinlashishidan",
+        "Transport vositasi piyodalarga yo‘l berishi kerak bo‘lgan joyni ko‘rsatadi"
+      ]
+    },
+    {
+      "number": 334,
+      "text_uz": "Avtomagistralda quyidagilar taqiqlanadi:",
+      "options_uz": [
+        "Aylanib olish va ajratuvchi polosa oraliqlariga kirish",
+        "Orqaga qaytib harakatlanish",
+        "To‘xtab turish uchun maxsus maydonchalardan tashqari joylarda, “To‘xtab turish joyi” yoki “Dam olish joyi” belgilari bilan ko‘rsatilmagan joylarda to‘xtash",
+        "Ko‘rsatilgan barcha harakatlar"
+      ]
+    },
+    {
+      "number": 335,
+      "text_uz": "Qaysi transport vositalari haydovchilari to‘g‘riga harakatlanish huquqiga ega?",
+      "options_uz": [
+        "Avtobus va mototsikl haydovchilari",
+        "Yengil va yuk avtomobili haydovchilari",
+        "Yengil avtomobil haydovchisi"
+      ]
+    },
+    {
+      "number": 336,
+      "text_uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+      "options_uz": [
+        "Avtomobil haydovchisi",
+        "Tramvay haydovchisi"
+      ]
+    },
+    {
+      "number": 337,
+      "text_uz": "Transport vositasini orqaga qaytarib harakatlantirganda haydovchi nima qilishi kerak?",
+      "options_uz": [
+        "Boshqa harakat ishtirokchilariga xalaqit bermasligi kerak. Harakat xavfsizligini ta'minlash uchun zarurat tug‘ilganda boshqa shaxslarning yordamidan foydalanishi lozim",
+        "Boshqa shaxslar yordamidan foydalanish",
+        "Transport vositasida orqa tumanga qarshi chiroqlar bo‘lsa, ularni yoqish",
+        "Gabarit chiroqlarini yoqish"
+      ]
+    },
+    {
+      "number": 338,
+      "text_uz": "Qachon qarama-qarshi harakatlanish uchun mo‘ljallangan yo‘l tomoniga chiqish taqiqlanadi?",
+      "options_uz": [
+        "To‘rt va undan ortiq polosali ikki tomonlama harakat yo‘llarida",
+        "Transport oqimlarini qarama-qarshi yo‘nalishlarda ajratuvchi ikkita uzluksiz chiziq ko‘rinishidagi yo‘l chizig‘i mavjud bo‘lgan to‘rt polosali ikki tomonlama harakat yo‘llarida",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 339,
+      "text_uz": "Egri yo‘lda harakatlanayotganda avtomobil qaysi holatda barqarorroq bo‘ladi?",
+      "options_uz": [
+        "Uzatma yoqilgan holda",
+        "Uzatma o‘chirilgan holda",
+        "Tezlik oshirilganda"
+      ]
+    },
+    {
+      "number": 340,
+      "text_uz": "Qaysi hollarda transport vositalaridan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "Ishchi tormoz tizimi ishlamayotganda",
+        "Gidravlik tormoz tizimidan suyuqlik sizib chiqayotganda",
+        "Kompressor pnevmatik tormoz tizimida belgilangan bosimni ta'minlamayotganda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 341,
+      "text_uz": "Haydovchi harakat yo‘nalishidan qat'i nazar, o‘z transport vositasini kimga berishi shart?",
+      "options_uz": [
+        "Yo‘l xo‘jaligi xodimlariga",
+        "Tibbiyot xodimlariga, hayotiga xavf tug‘diradigan hollarda bemorni tashish uchun"
+      ]
+    },
+    {
+      "number": 342,
+      "text_uz": "Qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat \"B\"",
+        "Faqat \"A\"",
+        "\"A\" va \"B\"",
+        "\"A\", \"B\", \"V\" va \"G\"",
+        "\"A\", \"B\" va \"V\""
+      ]
+    },
+    {
+      "number": 343,
+      "text_uz": "Qaysi belgi qarama-qarshi harakatlanishning ustunligini bildiradi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 344,
+      "text_uz": "Qaysi belgi ushbu yo‘lda aholi punktlarida harakatlanish tartibini belgilovchi qoidalar talablari o‘z kuchini yo‘qotadigan joyni ko‘rsatadi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 345,
+      "text_uz": "O‘ngga burilishda ushbu belgi bilan belgilangan bandga kirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar band yo‘lning qolgan qismidan uzluksiz chiziq bilan ajratilmagan bo‘lsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 346,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Tramvay va avtobus, yengil avtomobil",
+        "Tramvay, yengil avtomobil, avtobus",
+        "Yengil avtomobil, tramvay va avtobus"
+      ]
+    },
+    {
+      "number": 347,
+      "text_uz": "Avtomobilning qaysi g‘ildiraklari “sirpanish bilan” tormozlanishga ko‘proq moyil?",
+      "options_uz": [
+        "Orqa g‘ildiraklar",
+        "Old g‘ildiraklar"
+      ]
+    },
+    {
+      "number": 348,
+      "text_uz": "Qaysi transport vositalarini qatnov qismida ikki qatorda to‘xtab turishga qo‘yishga ruxsat etiladi?",
+      "options_uz": [
+        "Yonilg‘isiz mototsikllar, mopedlar va velosipedlar",
+        "Yonilg‘ili mototsikllar",
+        "“Nogiron” belgisi bilan belgilangan avtomobillar",
+        "Bevosita trotuarlar bo‘ylab joylashgan savdo va boshqa korxonalarni xizmat ko‘rsatadigan, ruxsat etilgan eng katta massasi 3,5 t dan oshmaydigan yuk avtomobillari"
+      ]
+    },
+    {
+      "number": 349,
+      "text_uz": "Qo‘l jarohatlanganda kiyimni qanday to‘g‘ri kiyintirish kerak?",
+      "options_uz": [
+        "Kiyim avval jarohatlangan qo‘lga, keyin sog‘lom qo‘lga kiyiladi",
+        "Kiyim ikkala qo‘lga birdaniga kiyiladi",
+        "Kiyim avval sog‘lom qo‘lga, keyin jarohatlangan qo‘lga kiyiladi"
+      ]
+    },
+    {
+      "number": 350,
+      "text_uz": "Yuk transport vositasiga shunday joylashtirilishi kerakki, u:",
+      "options_uz": [
+        "Bortlar sathidan baland joylashmasin",
+        "Shovqin chiqarmasin, chang ko‘tarmasin va atrof-muhitni ifloslantirmasin",
+        "Transport vositasi gabaritidan orqaga tomon transport vositasining eng chekka orqa o‘lchamidan 0,8 m dan ortiq chiqib turmasin"
+      ]
+    },
+    {
+      "number": 351,
+      "text_uz": "Ushbu yo‘l belgisi nimani bildiradi:",
+      "options_uz": [
+        "Trotuar yoki piyodalar yo‘lakchasi mavjud bo‘lgan yo‘l uchastkasi",
+        "Piyodalar o‘tish joyi mavjud bo‘lgan yo‘l uchastkasi"
+      ]
+    },
+    {
+      "number": 352,
+      "text_uz": "Qaysi transport vositalariga to‘xtab turishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat mototsiklga",
+        "Faqat yuk avtomobiliga",
+        "Faqat yengil avtomobilga",
+        "Yengil avtomobil va mototsiklga",
+        "Barcha transport vositalariga"
+      ]
+    },
+    {
+      "number": 353,
+      "text_uz": "Ushbu yo‘l belgisi nimadan ogohlantiradi:",
+      "options_uz": [
+        "Bir yo‘lli temir yo‘l kesishmasiga yaqinlashishdan",
+        "Shlagbaumsiz bir yo‘lli temir yo‘l kesishmasidan",
+        "Shlagbaumsiz ikki yo‘lli temir yo‘l kesishmasidan"
+      ]
+    },
+    {
+      "number": 354,
+      "text_uz": "Yashil avtomobil chorrahani kesib o‘tadi:",
+      "options_uz": [
+        "Ikkinchi bo‘lib",
+        "Birinchi bo‘lib"
+      ]
+    },
+    {
+      "number": 355,
+      "text_uz": "Qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Mototsiklga",
+        "Yuk avtomobiliga",
+        "Avtobusga",
+        "Yengil avtomobilga",
+        "Yengil va yuk avtomobillariga"
+      ]
+    },
+    {
+      "number": 356,
+      "text_uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+      "options_uz": [
+        "Mototsikl haydovchisi",
+        "Avtomobil haydovchisi"
+      ]
+    },
+    {
+      "number": 357,
+      "text_uz": "Ikki tomonlama harakatli, uch polosali yo‘lda siz o‘ngga burilishingiz kerak. Bu manyovrni qaysi polosadan bajarasiz?",
+      "options_uz": [
+        "O‘ng polosadan",
+        "O‘rta polosadan",
+        "O‘ng yoki o‘rta polosadan",
+        "O‘rta polosadan, lekin faqat o‘ng polosa band bo‘lgandagina"
+      ]
+    },
+    {
+      "number": 358,
+      "text_uz": "Qaysi joylarda transport vositalarini qatnov qismi chetiga burchak ostida to‘xtab turishga qo‘yishga ruxsat etiladi?",
+      "options_uz": [
+        "Har bir yo‘nalishda ikki harakatlanish polosali yo‘llarda",
+        "Har bir yo‘nalishda uch va undan ortiq harakatlanish polosali yo‘llarda",
+        "Faqat bir tomonlama harakatli yo‘llarda",
+        "Qatnov qismining kengaytirilgan uchastkalarida, boshqa harakat ishtirokchilariga xalaqit berilmasligi sharti bilan"
+      ]
+    },
+    {
+      "number": 359,
+      "text_uz": "Suyaklar singanda immobilizatsiya qiluvchi shina sifatida qaysi materialdan foydalanish yaxshiroq?",
+      "options_uz": [
+        "Bint",
+        "Mato",
+        "Taxta bo‘lagi"
+      ]
+    },
+    {
+      "number": 360,
+      "text_uz": "Qorong‘u vaqtda sun'iy yoritish bo‘lmagan yo‘llarda yoki ko‘rinish yetarli bo‘lmagan sharoitda orqa gabarit chiroqlari yonmayotganda to‘xtab turish yoki ta'mirlash joyiga borishga ruxsat etiladimi?",
+      "options_uz": [
+        "Alohida ehtiyotkorlik bilan ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 361,
+      "text_uz": "Qaysi hollarda Qoidalar haydovchini o‘z transport vositasini ichki ishlar organlari xodimi ixtiyoriga berishga majbur qiladi?",
+      "options_uz": [
+        "Har qanday holatda",
+        "Kechiktirib bo‘lmaydigan xizmat topshiriqlarini bajarish uchun",
+        "Har qanday holatda ish joyiga borish uchun"
+      ]
+    },
+    {
+      "number": 362,
+      "text_uz": "Qaysi transport vositasi haydovchisi birinchi bo‘lib harakatlanish huquqiga ega?",
+      "options_uz": [
+        "Yuk avtomobili haydovchisi",
+        "Avtobus haydovchisi"
+      ]
+    },
+    {
+      "number": 363,
+      "text_uz": "Qaysi belgi transport vositalari orasidagi masofa belgida ko‘rsatilganidan kam bo‘lishi bilan harakatlanishni taqiqlaydi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 364,
+      "text_uz": "Ushbu vaziyatda avtobusga chorrahaga kirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar avtobus belgilangan marshrut bo‘ylab harakatlanayotgan bo‘lsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 365,
+      "text_uz": "Ko‘rsatilgan vaziyatda qaysi polosadan o‘ngga burilish kerak?",
+      "options_uz": [
+        "Faqat ikkinchi polosadan",
+        "Faqat \"A\" chizig‘i bilan belgilangan eng o‘ng polosadan"
+      ]
+    },
+    {
+      "number": 366,
+      "text_uz": "Tartibga soluvchining bu signali nimani anglatadi:",
+      "options_uz": [
+        "Ko‘k va yashil avtomobillarga harakatlanishga ruxsat etiladi. Qizil, sariq, oq avtomobillarga taqiqlanadi",
+        "Ko‘k, qizil, yashil avtomobillarga harakatlanishga ruxsat etiladi. Sariq, oq avtomobillarga taqiqlanadi"
+      ]
+    },
+    {
+      "number": 367,
+      "text_uz": "Aholi punktlaridan tashqaridagi yo‘l uchastkalarida yengil avtomobillar uchun ruxsat etilgan eng yuqori tezlik qancha?",
+      "options_uz": [
+        "110 km/soat.",
+        "100 km/soat.",
+        "90 km/soat",
+        "80 km/soat.",
+        "70 km/soat."
+      ]
+    },
+    {
+      "number": 368,
+      "text_uz": "Chorrahada aylanma harakat tashkil etilgan. Siz chorrahaga yaqinlashayotgan qatnov qismida harakatlanish uchun ikkita polosa bor. Chorrahaga kirishda burilish uchun qaysi polosani egallashingiz shart?",
+      "options_uz": [
+        "O‘ng polosani",
+        "Chap polosani",
+        "O‘ng yoki chap polosani"
+      ]
+    },
+    {
+      "number": 369,
+      "text_uz": "Svetoforning ruxsat beruvchi signalini kutib, qiyalikda to‘xtadingiz. Bu holda avtomobilni joyida ushlab turish uchun eng qulay usul:",
+      "options_uz": [
+        "To‘xtash tormozi bilan",
+        "Birinchi uzatma yoqilgan holda ilashishni sirpantirish hisobiga",
+        "Dvigatel o‘chirilgan, past uzatma yoqilgan holda",
+        "Ishchi tormoz bilan"
+      ]
+    },
+    {
+      "number": 370,
+      "text_uz": "Qaysi hollarda velosipedchilarga qatnov qismining o‘ng chetidan chiqishga ruxsat etiladi?",
+      "options_uz": [
+        "Yuk tashilganda",
+        "Chapga burilish yoki aylanib olish uchun ruxsat etilgan hollarda",
+        "Ko‘rsatilgan ikkala holatda ham"
+      ]
+    },
+    {
+      "number": 371,
+      "text_uz": "Piyodalarga yo‘lni piyodalar o‘tish joyidan tashqarida kesib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Ruxsat etiladi, agar piyodalar o‘tish joyi yoki chorraha ko‘rinish doirasida bo‘lmasa, yo‘l ajratuvchi polosasi va to‘siqlari bo‘lmagan yo‘llarda, har ikki tomonga ko‘rinish yaxshi bo‘lgan uchastkalarda qatnov qismini uning chetiga to‘g‘ri burchak ostida kesib o‘tishlari mumkin.",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 372,
+      "text_uz": "Shu joyda hovliga burilishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 373,
+      "text_uz": "Aholi punktlarida ushbu belgilar xavfli uchastka boshlanishidan qancha masofada o‘rnatiladi?",
+      "options_uz": [
+        "15-25 m",
+        "25-50 m",
+        "50-100 m",
+        "100-150 m",
+        "150-300 m"
+      ]
+    },
+    {
+      "number": 374,
+      "text_uz": "Avtomagistralda shataklashga ruxsat etiladimi?",
+      "options_uz": [
+        "50 km/soat tezlikda ruxsat etiladi",
+        "Taqiqlanadi",
+        "Faqat qisman yuklab yoki qattiq bog‘lovda shataklashga ruxsat etiladi",
+        "Egiluvchan bog‘lovda shataklashga ruxsat etiladi",
+        "Har qanday usulda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 375,
+      "text_uz": "Belgilangan marshrut bo‘ylab harakatlanayotgan avtobus haydovchisi ushbu vaziyatda yo‘l berishi shartmi?",
+      "options_uz": [
+        "Shart",
+        "Shart emas",
+        "Shart emas, chunki u to‘g‘riga harakatlanmoqda"
+      ]
+    },
+    {
+      "number": 376,
+      "text_uz": "Qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat qizil avtomobilga",
+        "Barcha transport vositalariga",
+        "Qizil, ko‘k va yashil avtomobillarga"
+      ]
+    },
+    {
+      "number": 377,
+      "text_uz": "Bunday yo‘l belgisi bilan belgilangan yo‘l uchastkalarida tirkamali yengil avtomobillar uchun ruxsat etilgan eng yuqori tezlik qancha?",
+      "options_uz": [
+        "60 km/soat",
+        "70 km/soat",
+        "80 km/soat",
+        "100 km/soat",
+        "110 km/soat"
+      ]
+    },
+    {
+      "number": 378,
+      "text_uz": "Qaysi holatda qoidalar ogohlantiruvchi signal berishni talab qilmaydi?",
+      "options_uz": [
+        "Qatnov qismi chetida to‘xtashdan oldin",
+        "“Xavfli burilish” belgisi bilan belgilangan yo‘l burilishidan oldin",
+        "Qo‘shni harakatlanish bandiga qayta tizilishdan oldin"
+      ]
+    },
+    {
+      "number": 379,
+      "text_uz": "Ushbu yo‘l belgisi nimani bildiradi:",
+      "options_uz": [
+        "Yuk ko‘tarish qobiliyati belgida ko‘rsatilganidan katta bo‘lgan yuk avtomobillari va transport vositalari tarkiblarining (tirkamali yuk avtomobillarining) harakatlanishi taqiqlanadi",
+        "Faktik umumiy massasi (yo‘lovchilar va yuk massasi bilan birga) belgida ko‘rsatilganidan katta bo‘lgan transport vositalari, shu jumladan tirkamali tortkichlarning harakatlanishi taqiqlanadi"
+      ]
+    },
+    {
+      "number": 380,
+      "text_uz": "M2 va M3 toifasidagi transport vositalari shinalari protektori rasmidagi qoldiq balandligi kamida qancha bo‘lishi kerak?",
+      "options_uz": [
+        "0,8 mm.",
+        "1,2 mm.",
+        "1,6 mm.",
+        "2 mm.",
+        "2,5 mm."
+      ]
+    },
+    {
+      "number": 381,
+      "text_uz": "Tushirish-chiqarish maydonchasi bo‘lmaganda yo‘lovchilarni tushirish va chiqarish joylari qaysi javobda eng to‘liq ko‘rsatilgan?",
+      "options_uz": [
+        "Qatnov qismida yoki trotuarda",
+        "Trotuarda",
+        "Yo‘l chetida yoki qatnov qismida",
+        "Trotuar yoki yo‘l cheti tomondan"
+      ]
+    },
+    {
+      "number": 382,
+      "text_uz": "Qaysi javobda harakatlanishning barcha ruxsat etilgan yo‘nalishlari to‘g‘ri ko‘rsatilgan?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"V\"",
+        "\"A\" va \"B\"",
+        "\"A\" va \"V\""
+      ]
+    },
+    {
+      "number": 383,
+      "text_uz": "Ushbu yo‘l belgisi nimani bildiradi:",
+      "options_uz": [
+        "Ruxsat etilgan eng katta massasi 3,5 t dan ortiq bo‘lgan transport vositalarining to‘xtab turish joyi. Qo‘shimcha belgi qatnov qismi chetida baland bordyur toshi borligini ko‘rsatadi",
+        "Transport vositalarining to‘xtab turish joyi; qo‘shimcha belgida ko‘rsatilgan avtomobilni qo‘yish usuli taqiqlanadi",
+        "Yengil avtomobillar va mototsikllarni to‘xtab turish joyiga qo‘yish joyi va usuli"
+      ]
+    },
+    {
+      "number": 384,
+      "text_uz": "Belgilangan marshrutlar bo‘ylab harakatlanayotgan marshrut transport vositalari haydovchilari piyodalar o‘tish joylaridan tashqarida oq tayoq bilan signal berayotgan ko‘zi ojiz piyodalarga yo‘l berishlari shartmi?",
+      "options_uz": [
+        "Barcha hollarda shart",
+        "Yo‘l berishlari shart emas"
+      ]
+    },
+    {
+      "number": 385,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Mototsikl, tramvay va avtomobil",
+        "Tramvay, mototsikl, avtomobil",
+        "Tramvay va avtomobil, mototsikl"
+      ]
+    },
+    {
+      "number": 386,
+      "text_uz": "Harakatlanishga ruxsat etiladi:",
+      "options_uz": [
+        "Barcha transport vositalariga",
+        "Mototsiklga",
+        "Avtomobil va mototsiklga"
+      ]
+    },
+    {
+      "number": 387,
+      "text_uz": "Strelkalar bilan ko‘rsatilgan yo‘nalishlardan qaysi birida harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat chapga",
+        "To‘g‘riga va o‘ngga",
+        "Faqat o‘ngga va chapga",
+        "Faqat to‘g‘riga"
+      ]
+    },
+    {
+      "number": 388,
+      "text_uz": "Agar transport vositasi gabaritlari yoki boshqa sabablarga ko‘ra burilishni chekka holatdan bajara olmasa, bu qoidadan chetga chiqib burilish qilishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etilmaydi",
+        "Ruxsat etiladi, agar bu boshqa transport vositalariga xalaqit bermasa. Harakat xavfsizligini ta'minlash uchun zarurat tug‘ilganda haydovchi boshqa shaxslarning yordamidan foydalanishi kerak",
+        "Aholi punktlaridan tashqaridagi yo‘llarda ruxsat etiladi",
+        "Ruxsat etiladi, lekin faqat chorrahada emas"
+      ]
+    },
+    {
+      "number": 389,
+      "text_uz": "Transport vositalari orasida qattiq bog‘lov qanchalik masofada ta'minlanishi kerak?",
+      "options_uz": [
+        "2 m",
+        "3 m",
+        "4 m",
+        "5 m",
+        "6 m"
+      ]
+    },
+    {
+      "number": 390,
+      "text_uz": "Velosipedchilarga trotuarlar bo‘ylab harakatlanishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Piyodalar bo‘lmasa, ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 391,
+      "text_uz": "Shataklanayotgan avtomobilda yo‘lovchilarni tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Avtobusda ruxsat etiladi",
+        "Yengil avtomobilda ruxsat etiladi",
+        "Qattiq bog‘lovda shataklanayotganda yuk avtomobilida ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 392,
+      "text_uz": "Bu joyda quvib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar quvib o‘tilayotgan avtomobil tezligi 40 km/soatdan kam bo‘lsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 393,
+      "text_uz": "Qaysi belgi T-simon chorrahada harakat yo‘nalishini ko‘rsatadi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 394,
+      "text_uz": "Siz tartibga solinmagan piyodalar o‘tish joyiga yaqinlashyapsiz, uning oldida transport vositasi to‘xtab qolgan. Siz:",
+      "options_uz": [
+        "Piyodalar o‘tish joyidan to‘xtamasdan o‘tishingiz kerak",
+        "Piyodalar o‘tish joyidan to‘xtamasdan, lekin alohida ehtiyotkorlik bilan o‘tishingiz kerak",
+        "To‘xtab turgan transport vositasi oldida piyodalar yo‘qligiga ishonch hosil qilgandan keyingina harakatni davom ettirishingiz kerak",
+        "Albatta to‘xtashingiz kerak. Piyodalar paydo bo‘lsa, ularni o‘tkazib yuborishingiz kerak"
+      ]
+    },
+    {
+      "number": 395,
+      "text_uz": "Qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Yashil, ko‘k va qora avtomobillarga",
+        "Qizil, sariq va yashil avtomobillarga",
+        "Yashil, ko‘k va qizil avtomobillarga"
+      ]
+    },
+    {
+      "number": 396,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Tramvay, avtobus va yengil avtomobil",
+        "Avtobus, yengil avtomobil, tramvay",
+        "Yengil avtomobil, tramvay, avtobus"
+      ]
+    },
+    {
+      "number": 397,
+      "text_uz": "Quvib o‘tish taqiqlanadi:",
+      "options_uz": [
+        "Tartibga solinadigan chorrahalarda",
+        "Tartibga solinmagan chorrahalarda ikkinchi darajali yo‘llarda",
+        "Teng ahamiyatli yo‘llar chorrahalarida",
+        "Yuqorida sanab o‘tilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 398,
+      "text_uz": "Kunduzgi vaqtda yaqin yorug‘likdagi faralarni yoqish ogohlantiruvchi signal hisoblanadimi?",
+      "options_uz": [
+        "Hisoblanadi",
+        "Hisoblanmaydi"
+      ]
+    },
+    {
+      "number": 399,
+      "text_uz": "Agar g‘ildiraklardagi tortish kuchi g‘ildiraklarning yo‘l bilan ilashish kuchidan oshib ketsa:",
+      "options_uz": [
+        "Dvigatel o‘chib qoladi",
+        "Ilashish detallari yeyilishi kuchayadi",
+        "Yetaklovchi g‘ildiraklar bukilib sirpanadi"
+      ]
+    },
+    {
+      "number": 400,
+      "text_uz": "Qaysi hollarda avtotransport vositalaridan foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Juftlashtirilgan shinalar orasida begona narsalar bor bo‘lsa",
+        "Shinalar o‘lchami yoki ruxsat etilgan yuklamasi bo‘yicha transport vositasi modeliga mos kelmasa",
+        "M1, M2, M3 toifadagi avtotransport vositalarining old o‘qiga birinchi ta'mirlash toifasiga mansub shinalar o‘rnatilgan bo‘lsa",
+        "Barcha hollarda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 401,
+      "text_uz": "Qaysi transport vositalariga ko‘rsatilgan yo‘nalishlarda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Avtomobil haydovchisiga",
+        "Avtomobil va mototsikl haydovchilariga",
+        "Tramvay va avtomobil haydovchilariga"
+      ]
+    },
+    {
+      "number": 402,
+      "text_uz": "Avtomobillarga qaysi yo‘nalishda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Qizil avtomobilga – to‘g‘riga, ko‘k avtomobilga – to‘g‘riga va chapga",
+        "Qizil va ko‘k avtomobillarga – to‘g‘riga",
+        "Qizil avtomobilga – to‘g‘riga, ko‘k avtomobilga – chapga yoki teskari yo‘nalishda"
+      ]
+    },
+    {
+      "number": 403,
+      "text_uz": "Ushbu vaziyatda quvib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar quvib o‘tilayotgan avtomobil 40 km/soatdan kam tezlikda harakatlanayotgan bo‘lsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 404,
+      "text_uz": "Ushbu svetofor quyidagilar harakatini tartibga solish uchun ishlatiladi:",
+      "options_uz": [
+        "Yo‘l qatnov qismining butun kengligi bo‘ylab",
+        "Harakati qarama-qarshi tomonga o‘zgaradigan qatnov qismi bandlari bo‘ylab",
+        "Faqat marshrut transport vositalari uchun mo‘ljallangan yo‘l uchastkalarida"
+      ]
+    },
+    {
+      "number": 405,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil, tramvay, yashil, ko‘k avtomobil",
+        "Tramvay, qizil, ko‘k, yashil avtomobillar",
+        "Tramvay, qizil, yashil, ko‘k avtomobillar"
+      ]
+    },
+    {
+      "number": 406,
+      "text_uz": "Ko‘rsatilgan avtosisternalarning qaysi biri burilishda barqarorroq?",
+      "options_uz": [
+        "75% suyuqlik bilan to‘ldirilgani",
+        "To‘liq suyuqlik bilan to‘ldirilgani"
+      ]
+    },
+    {
+      "number": 407,
+      "text_uz": "Bunday belgi o‘rnatilgan yo‘l uchastkasida ruxsat etilgan eng katta massasi 3,5 t dan oshmaydigan yuk avtomobillari qanday eng yuqori tezlikda harakatlanishi kerak?",
+      "options_uz": [
+        "110 km/soat",
+        "70 km/soat",
+        "100 km/soat",
+        "90 km/soat",
+        "60 km/soat"
+      ]
+    },
+    {
+      "number": 408,
+      "text_uz": "To‘xtab turgan avtomobil bilan uzluksiz yo‘l chizig‘i orasidagi masofa qancha bo‘lsa, to‘xtash taqiqlanadi?",
+      "options_uz": [
+        "6 m",
+        "5,5 m",
+        "4 m",
+        "3,5 m",
+        "2,5 m"
+      ]
+    },
+    {
+      "number": 409,
+      "text_uz": "Harakat tezligi ikki baravar oshsa, tormoz yo‘li necha baravar uzayadi?",
+      "options_uz": [
+        "Tormoz yo‘li uzunligi harakat tezligiga bog‘liq emas",
+        "Uch baravar",
+        "To‘rt baravar",
+        "Ikki baravar"
+      ]
+    },
+    {
+      "number": 410,
+      "text_uz": "Bitta tirkamali avtopoyezdning uzunligi ko‘pi bilan qancha bo‘lsa, YHXBB ruxsatisiz harakatlanishga yo‘l qo‘yiladi?",
+      "options_uz": [
+        "16 m",
+        "18 m",
+        "20 m",
+        "22 m",
+        "24 m"
+      ]
+    },
+    {
+      "number": 411,
+      "text_uz": "Miltillovchi mayoqchasi va maxsus tovush signali yoqilgan transport vositasi yaqinlashganda qizil avtomobil haydovchisi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "Harakat yo‘nalishini o‘zgartirmasdan, favqulodda to‘xtash signalini yoqib, joyida to‘xtashi kerak",
+        "Tezlikni pasaytirib, keskin manyovrlarsiz boshqa qatorga o‘tib, harakatni davom ettirishi kerak",
+        "Yo‘l berishi kerak"
+      ]
+    },
+    {
+      "number": 412,
+      "text_uz": "Ko‘rsatilgan belgilar bilan belgilangan hududda qanday cheklovlar o‘rnatilgan?",
+      "options_uz": [
+        "5 km/soatdan yuqori tezlikda harakatlanish taqiqlanadi",
+        "Transport vositalarini boshqarishni o‘rgatish",
+        "To‘g‘ridan-to‘g‘ri o‘tib ketish taqiqlanadi",
+        "Tunda yengil avtomobillarni to‘xtab turishga qo‘yish taqiqlanadi"
+      ]
+    },
+    {
+      "number": 413,
+      "text_uz": "Qaysi belgi teng ahamiyatli yo‘llar chorrahasiga yaqinlashishdan ogohlantiradi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 414,
+      "text_uz": "Svetoforning taqiqlovchi signali va shlagbaum ochiq bo‘lsa, haydovchi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "Yaqinlashib kelayotgan poyezd yo‘qligiga ishonch hosil qilib, temir yo‘lni kesib o‘tishi kerak",
+        "Shlagbaum holatiga asoslanib, temir yo‘lni kesib o‘tishi kerak",
+        "Shlagbaumdan 10 metrdan uzoq bo‘lmagan masofada to‘xtashi kerak",
+        "“Stop-chizig‘i” yoki “To‘xtamasdan harakatlanish taqiqlangan” belgisi oldida, ular bo‘lmasa — shlagbaumdan kamida 5 metr masofada to‘xtashi kerak"
+      ]
+    },
+    {
+      "number": 415,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Tramvay",
+        "Qizil avtomobil",
+        "Ko‘k avtomobil"
+      ]
+    },
+    {
+      "number": 416,
+      "text_uz": "Qaysi hollarda shataklanayotgan transport vositasida haydovchi bo‘lmaganda uni shataklashga ruxsat etiladi?",
+      "options_uz": [
+        "Barcha hollarda",
+        "Egiluvchan yoki qattiq shatakka olish moslamasi yordamida shataklashda",
+        "Qattiq bog‘lov konstruksiyasi shataklanayotgan transport vositasining shataklovchi transport vositasi trayektoriyasi bo‘ylab harakatlanishini ta'minlagan taqdirda",
+        "Qattiq bog‘lovda shataklashda"
+      ]
+    },
+    {
+      "number": 417,
+      "text_uz": "Ushbu vaziyatda quvib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 418,
+      "text_uz": "Qaysi signallar ogohlantiruvchi hisoblanadi?",
+      "options_uz": [
+        "Burilish chiroqlari yoki qo‘l bilan beriladigan signallar",
+        "Tovush signallari",
+        "Faralar yorug‘ligini almashtirish va kunduzgi vaqtda yaqin yorug‘likdagi faralarni yoqish",
+        "Yuqorida sanab o‘tilgan barcha signallar"
+      ]
+    },
+    {
+      "number": 419,
+      "text_uz": "O‘quv transport vositasi qanday jihozlanadi?",
+      "options_uz": [
+        "Ushbu Qoidalarning talablariga muvofiq taniqlik belgilari bilan",
+        "Qo‘shimcha tormoz va ilashish pedallari bilan",
+        "O‘qituvchi uchun orqani ko‘rish oynasi bilan",
+        "Yuqorida sanab o‘tilgan barcha belgilar va jihozlar bilan"
+      ]
+    },
+    {
+      "number": 420,
+      "text_uz": "Qaysi hollarda transport vositalaridan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "Tormozlarning pnevmatik yuritmasi manometri ishlamayotganda",
+        "Mototsiklning rul dempferi nosoz bo‘lganda",
+        "M1 toifadagi transport vositasi rul boshqaruvidagi yig‘indi bo‘sh yurish 10 darajadan ortiq bo‘lganda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 421,
+      "text_uz": "Avtomobil qaysi yo‘nalishlarda harakatlanishi mumkin?",
+      "options_uz": [
+        "Faqat o‘ngga",
+        "To‘xtab, svetoforning yashil signalini kutish",
+        "Faqat to‘g‘riga",
+        "Barcha yo‘nalishlarda"
+      ]
+    },
+    {
+      "number": 422,
+      "text_uz": "Ushbu belgi nimani bildiradi?",
+      "options_uz": [
+        "Qarama-qarshi yo‘nalishdagi transport vositalariga nisbatan ustunlik beradi",
+        "Haydovchini qarama-qarshi yo‘nalishdagi transport vositalariga yo‘l berishga majbur qiladi",
+        "Bir tomonlama harakat yo‘li uchastkasi tugaganini bildiradi"
+      ]
+    },
+    {
+      "number": 423,
+      "text_uz": "Yengil avtomobil haydovchisiga ko‘rsatilgan trayektoriyalar bo‘ylab harakatlanib manyovr qilishga ruxsat etiladimi?",
+      "options_uz": [
+        "Faqat \"A\" bo‘yicha ruxsat etiladi",
+        "Faqat \"B\" bo‘yicha ruxsat etiladi",
+        "Ikkalasi bo‘yicha ham ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 424,
+      "text_uz": "Ushbu svetofor harakatni taqiqlaydi:",
+      "options_uz": [
+        "Faqat chapga",
+        "To‘g‘riga va chapga",
+        "To‘g‘riga va o‘ngga",
+        "Faqat o‘ngga"
+      ]
+    },
+    {
+      "number": 425,
+      "text_uz": "Qizil avtomobil:",
+      "options_uz": [
+        "Ko‘k avtomobilga nisbatan ustunlikka ega, chunki asosiy yo‘l bo‘ylab ketmoqda",
+        "Ko‘k avtomobilga nisbatan ustunlikka ega, chunki aylanma harakat yo‘li bo‘ylab ketmoqda",
+        "Chorrahaga o‘ng tomondan yaqinlashgan ko‘k avtomobilga yo‘l berishi kerak"
+      ]
+    },
+    {
+      "number": 426,
+      "text_uz": "Yoritilmagan yo‘l uchastkalarida ko‘rinish yetarli bo‘lmagan sharoitda to‘xtaganda yoki to‘xtab turganda mexanik transport vositasi haydovchisi:",
+      "options_uz": [
+        "Tumanga qarshi faralarni yoki yaqin yorug‘likdagi faralarni yoqishi kerak",
+        "Uzoq yorug‘likdagi faralarni yoqishi kerak",
+        "Gabarit chiroqlarini yoqishi kerak"
+      ]
+    },
+    {
+      "number": 427,
+      "text_uz": "Transport vositasi qachon faqat eng o‘ng harakatlanish bandi bo‘ylab harakatlanishi shart?",
+      "options_uz": [
+        "Og‘ir va yirik gabaritli yuklar tashilganda",
+        "Haydovchi o‘zini yomon his qilganda",
+        "Harakat vaqtida yuk mahkamlanishi bo‘shashganda",
+        "Transport vositasi texnik sabablarga ko‘ra 40 km/soatdan yuqori tezlikda harakatlana olmasa"
+      ]
+    },
+    {
+      "number": 428,
+      "text_uz": "Ogohlantiruvchi signal berish haydovchiga harakatlanishda ustunlik huquqini beradimi?",
+      "options_uz": [
+        "Bermaydi",
+        "Manyovr tugagach beradi",
+        "Manyovr boshlanishida beradi",
+        "Barcha hollarda beradi"
+      ]
+    },
+    {
+      "number": 429,
+      "text_uz": "Qoidalarga ko‘ra shataklashda biriktirilgan transport vositalari poyezdining umumiy uzunligi qancha bo‘lishi mumkin?",
+      "options_uz": [
+        "20 m",
+        "21 m",
+        "22 m",
+        "23 m",
+        "24 m"
+      ]
+    },
+    {
+      "number": 430,
+      "text_uz": "Qoidalarga ko‘ra yengil avtomobillarni necha yoshdan boshqarishga ruxsat etiladi?",
+      "options_uz": [
+        "14 yoshdan",
+        "16 yoshdan",
+        "18 yoshdan"
+      ]
+    },
+    {
+      "number": 431,
+      "text_uz": "Bir yo‘nalishda uchtadan kam harakatlanish polosasi bo‘lgan yo‘llarda qaysi hollarda to‘xtab turish taqiqlanadi?",
+      "options_uz": [
+        "Ko‘priklar, estakadalar va yo‘lo‘tkazgichlarda",
+        "Ko‘priklar, estakadalar va osma yo‘llar ostida",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 432,
+      "text_uz": "Tormozlash natijasida sirpanish yuzaga kelganda haydovchi:",
+      "options_uz": [
+        "Boshlangan tormozlashni to‘xtatishi kerak",
+        "Ilashishni uzishi kerak",
+        "Tormoz pedalini oxirigacha bosishi kerak",
+        "Ilashishni uzib, to‘xtash tormozi bilan tormozlashi kerak"
+      ]
+    },
+    {
+      "number": 433,
+      "text_uz": "Haydovchiga transport vositalarining to‘xtab turish joylari chegarasini belgilovchi uzluksiz yo‘l chizig‘ini kesib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "To‘xtash uchun ruxsat etiladi",
+        "Taqiqlanadi",
+        "Kirish va chiqish uchun ruxsat etiladi",
+        "To‘xtab turish joyida boshqa transport vositalari bo‘lmasa, har qanday holatda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 434,
+      "text_uz": "Shlagbaum yopiq bo‘lganda temir yo‘l kesishmasi oldida to‘xtab turgan transport vositalarini aylanib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Qarama-qarshi yo‘nalishdagi transport vositalari bo‘lmasa, ruxsat etiladi",
+        "Faqat yonilg‘isiz mototsikllarga ruxsat etiladi",
+        "Aylanib o‘tayotgan transport vositasi tezligi 8 km/soatdan kam bo‘lsa, taqiqlanadi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 435,
+      "text_uz": "Chorrahani uchinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Yashil avtomobil",
+        "Qizil avtomobil",
+        "Ko‘k avtomobil",
+        "Sariq avtomobil"
+      ]
+    },
+    {
+      "number": 436,
+      "text_uz": "Haydovchi qachon piyodalarga yo‘l berishi kerak?",
+      "options_uz": [
+        "Hovlidan chiqayotganda",
+        "Hovliga kirayotganda",
+        "Yoqilg‘i quyish shoxobchasidan chiqayotganda",
+        "To‘xtab turish joyidan yo‘lga chiqayotganda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 437,
+      "text_uz": "Ko‘rsatilgan vaziyatda yengil avtomobilni to‘xtab turishga qo‘yishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 438,
+      "text_uz": "Yuk tashish taqiqlanadi, agar:",
+      "options_uz": [
+        "Yukning kenglik bo‘yicha chekka nuqtasi old yoki orqa gabarit chirog‘ining tashqi chetidan 0,4 metrdan ortiq masofada joylashsa (chiqib tursa)",
+        "Yuk avtomobil gabaritidan 1 metrdan ortiq chiqib tursa",
+        "Yuk og‘irligi ushbu yuk avtomobili uchun belgilangan me'yordan ortiq bo‘lsa",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 439,
+      "text_uz": "Avtomobilning yon tomonga sirpanishiga nima sabab bo‘lishi mumkin?",
+      "options_uz": [
+        "Faqat keskin burilish",
+        "Faqat keskin tormozlash",
+        "Keskin tezlash va keskin tormozlash",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 440,
+      "text_uz": "Qoidalarga ko‘ra N2, N3 toifadagi avtotransport vositalari uchun rul boshqaruvidagi eng katta yig‘indi bo‘sh yurish qancha ruxsat etiladi?",
+      "options_uz": [
+        "16°",
+        "20°",
+        "25°",
+        "26°",
+        "30°"
+      ]
+    },
+    {
+      "number": 441,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Ko‘k avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 442,
+      "text_uz": "Qaysi transport vositalari haydovchilari to‘xtash qoidalarini buzgan?",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "Faqat \"V\"",
+        "\"B\" va \"V\"",
+        "\"A\" va \"B\""
+      ]
+    },
+    {
+      "number": 443,
+      "text_uz": "Qaysi belgi kesishayotgan yo‘l bo‘ylab harakatlanayotgan transport vositalariga yo‘l berishga majbur qiladi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 444,
+      "text_uz": "Temir yo‘l kesishmasida umumiy xavf tovush signali qanday seriyadan iborat?",
+      "options_uz": [
+        "Ikkita uzun va ikkita qisqa signaldan",
+        "Bitta uzun va uchta qisqa signaldan",
+        "Uchta uzun va uchta qisqa signaldan",
+        "Uchta uzun va bitta qisqa signaldan"
+      ]
+    },
+    {
+      "number": 445,
+      "text_uz": "Qaysi javobda chorrahani kesib o‘tish navbati to‘g‘ri ko‘rsatilgan?",
+      "options_uz": [
+        "Avtobus, avtomobil, velosiped",
+        "Avtomobil, avtobus, velosiped",
+        "Velosiped, avtobus, avtomobil"
+      ]
+    },
+    {
+      "number": 446,
+      "text_uz": "Orqa yetaklovchi avtomobilning orqa o‘qi sirpana boshlaganda haydovchi nima qilishi kerak?",
+      "options_uz": [
+        "Rulni sirpanish tomoniga qarama-qarshi yo‘nalishda burish",
+        "Rulni boshlangan sirpanish tomoniga burish",
+        "Tormoz pedalini bosish"
+      ]
+    },
+    {
+      "number": 447,
+      "text_uz": "Aholi punktidan tashqaridagi yo‘lda quvib o‘tilayotgan haydovchining e'tiborini jalb qilish uchun faralar yorug‘ligini almashtirish va tovush signalidan foydalangan haydovchi to‘g‘ri harakat qildimi?",
+      "options_uz": [
+        "Noto‘g‘ri",
+        "To‘g‘ri"
+      ]
+    },
+    {
+      "number": 448,
+      "text_uz": "Jabrlanuvchining umrov suyagi singanda nima qilish kerak?",
+      "options_uz": [
+        "Singan joyga sovuq kompress qo‘yib, mahkam bog‘lash",
+        "Qo‘ltiq ostiga shina qo‘yib, yozilgan qo‘lni tanaga bog‘lash",
+        "Qo‘ltiq ostiga paxta yoki bintdan yostiqcha qo‘yib, tirsakdan bukilgan qo‘lni tanaga bog‘lash"
+      ]
+    },
+    {
+      "number": 449,
+      "text_uz": "Yengil avtomobilga nechta tumanga qarshi fara o‘rnatishga ruxsat etiladi?",
+      "options_uz": [
+        "Ikkita",
+        "To‘rtta",
+        "Haydovchining xohishiga ko‘ra"
+      ]
+    },
+    {
+      "number": 450,
+      "text_uz": "Sonning yumshoq to‘qimalari shikastlanganda qanday birinchi tibbiy yordam ko‘rsatiladi?",
+      "options_uz": [
+        "Shikastlangan joyga siqib bog‘lov qo‘yish, 15-20 daqiqa muzli xaltacha qo‘yish kerak. Shikastlangan oyoq-qo‘lni ko‘tarib, tinch holat ta'minlash kerak",
+        "Shikastlanmagan oyoqni pastdan yuqoriga bog‘lash; singanda qilinadiganidek shina qo‘yish. Ichishga oziq sodasi solingan bir stakan choy berish. Kasalxonaga jo‘natish",
+        "Oyoqni yumshoq narsaga qo‘yish"
+      ]
+    },
+    {
+      "number": 451,
+      "text_uz": "Yo‘l uchastkasi boshida ushbu belgi turgan bo‘lsa, qatnov qismining eng chap polosiga kirish mumkinmi?",
+      "options_uz": [
+        "Chapga burilish uchun mumkin",
+        "Quvib o‘tish uchun mumkin, agar qarama-qarshi harakat bo‘lmasa va polosa qatnov qismining qolgan qismidan uzlukli chiziq bilan ajratilgan bo‘lsa",
+        "Hech qanday holatda mumkin emas"
+      ]
+    },
+    {
+      "number": 452,
+      "text_uz": "Qaysi transport vositalariga harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Yengil va yuk avtomobillariga",
+        "Mototsikl, yengil va yuk avtomobillariga",
+        "Yengil avtomobil va mototsiklga"
+      ]
+    },
+    {
+      "number": 453,
+      "text_uz": "Avtomobillar chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Ko‘k, yashil, qizil",
+        "Ko‘k yashil bilan bir vaqtda, qizil",
+        "Yashil, qizil ko‘k bilan bir vaqtda"
+      ]
+    },
+    {
+      "number": 454,
+      "text_uz": "Qaysi tormozlash usuli sirg‘anchiq yo‘lda orqa yetaklovchi avtomobilni xavfsiz to‘xtatishni ta'minlaydi?",
+      "options_uz": [
+        "Ilashishni uzmasdan tormoz pedalini keskin bosish",
+        "Ilashishni uzmasdan uzlukli tormozlash",
+        "Ilashish uzilgan holda tormozlash"
+      ]
+    },
+    {
+      "number": 455,
+      "text_uz": "Avtomobilning bir o‘qiga har xil protektor rasmiga ega shinalarni o‘rnatishga ruxsat etiladimi?",
+      "options_uz": [
+        "Faqat old o‘qqa ruxsat etiladi",
+        "Old yetaklovchi avtomobilda faqat orqa o‘qqa ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 456,
+      "text_uz": "Quvib o‘tishda uzoq yorug‘likdagi faralardan ogohlantiruvchi signal sifatida foydalanish mumkinmi?",
+      "options_uz": [
+        "Har qanday holatda mumkin",
+        "Boshqa haydovchilarni, shu jumladan orqani ko‘rish oynasi orqali ko‘r ko‘r qilmasligi mumkin bo‘lgandagina, mumkin",
+        "Mumkin emas",
+        "Aholi punktlaridan tashqaridagi yo‘llarda mumkin",
+        "To‘g‘ri"
+      ]
+    },
+    {
+      "number": 457,
+      "text_uz": "Shataklash taqiqlanadi:",
+      "options_uz": [
+        "Muzlagan yo‘lda qattiq bog‘lovda",
+        "Yonilg‘isiz mototsikllar bilan",
+        "Yonilg‘ili mototsikllarni",
+        "Biriktirilgan transport vositalari poyezdining umumiy uzunligi 20 m bo‘lganda"
+      ]
+    },
+    {
+      "number": 458,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysilari ogohlantiruvchi belgilarga kiradi?",
+      "options_uz": [
+        "Ikkinchisidan tashqari hammasi",
+        "Uchinchisidan tashqari hammasi",
+        "Hammasi"
+      ]
+    },
+    {
+      "number": 459,
+      "text_uz": "Ko‘rsatilgan vaziyatda o‘rib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar o‘rib o‘tilayotgan transport vositasi tezligi 40 km/soatdan kam bo‘lsa, ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 460,
+      "text_uz": "Qarama-qarshi yo‘nalishdagi transport oqimlari qo‘sh uzluksiz chiziqlar bilan ajratilgan yo‘l nechta harakatlanish bandiga ega?",
+      "options_uz": [
+        "Ikkita",
+        "Ikki yoki uchta",
+        "Uchta",
+        "To‘rt va undan ortiq"
+      ]
+    },
+    {
+      "number": 461,
+      "text_uz": "Agar ushbu belgi chorrahada o‘rnatilgan bo‘lsa, haydovchi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "Agar chorrahada kesishish joyida transport vositalari bo‘lmasa, to‘xtamasdan o‘tishi kerak",
+        "Chorrahadan o‘tishda ehtiyot bo‘lishi kerak",
+        "Kesishayotgan yo‘l bo‘ylab harakatlanayotgan, “Stop-chizig‘i” oldida to‘xtayotgan, shuningdek u bo‘lmasa kesishayotgan qatnov qismi chetida to‘xtayotgan transport vositalariga yo‘l berishi kerak"
+      ]
+    },
+    {
+      "number": 462,
+      "text_uz": "Qaysi yo‘nalishda harakatlanish taqiqlangan?",
+      "options_uz": [
+        "Birinchi o‘tishga o‘ngga",
+        "Ikkinchi o‘tishga o‘ngga",
+        "Birinchi va ikkinchi o‘tishlarga o‘ngga"
+      ]
+    },
+    {
+      "number": 463,
+      "text_uz": "Gorizontal yo‘l chizig‘idagi sariq uzluksiz chiziq nimani bildiradi?",
+      "options_uz": [
+        "Transport vositalarini to‘xtatish taqiqlangan joyni",
+        "Marshrut transport vositalari va taksilarning to‘xtashi mumkin bo‘lgan joyni",
+        "Transport vositalarini to‘xtab turishga qo‘yish taqiqlangan joyni"
+      ]
+    },
+    {
+      "number": 464,
+      "text_uz": "Harakatlanishga ruxsat etiladi:",
+      "options_uz": [
+        "To‘g‘riga",
+        "Birinchi o‘tishga o‘ngga",
+        "Ikkinchi o‘tishga o‘ngga",
+        "Birinchi va ikkinchi o‘tishlarga o‘ngga"
+      ]
+    },
+    {
+      "number": 465,
+      "text_uz": "Transport vositalari chorrahani qaysi tartibda kesib o‘tadi?",
+      "options_uz": [
+        "Qizil; ko‘k sariq bilan bir vaqtda; yashil",
+        "Sariq yashil bilan bir vaqtda; qizil; ko‘k",
+        "Qizil; yashil; ko‘k sariq bilan bir vaqtda"
+      ]
+    },
+    {
+      "number": 466,
+      "text_uz": "Haydovchi manyovr bajarishda har doim burilish chiroqlari bilan yorug‘lik signalini berishi shartmi?",
+      "options_uz": [
+        "Har doim shart",
+        "Agar bu boshqa harakat ishtirokchilarini chalg‘itishi mumkin bo‘lsa, shart emas",
+        "Zarur ehtiyot choralarini ko‘rib, berishi shart"
+      ]
+    },
+    {
+      "number": 467,
+      "text_uz": "Rasmlardan qaysi birida quvib o‘tish ko‘rsatilgan?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"A\" va \"B\""
+      ]
+    },
+    {
+      "number": 468,
+      "text_uz": "Haydovchi o‘z o‘rnini tark etishi yoki transport vositasini qoldirishi mumkin, agar:",
+      "options_uz": [
+        "Dvigatelni o‘chirib, to‘xtash tormoz tizimini yoqqan bo‘lsa",
+        "Dvigatelni o‘chirib, orqaga sirg‘alishga qarshi xavfsizlik buferini o‘rnatgan bo‘lsa",
+        "Transport vositasining o‘z-o‘zidan harakatlanib ketishi yoki haydovchi yo‘qligida undan foydalanilishi ehtimolini istisno qiladigan zarur choralarni ko‘rgan bo‘lsa"
+      ]
+    },
+    {
+      "number": 469,
+      "text_uz": "Son suyagining pastki uchdan bir qismi singanda transport shinasini qanday qo‘yish kerak?",
+      "options_uz": [
+        "Shinani singan joyga mahkam bog‘lab, sonning butun uzunligi bo‘ylab chanoq-son bo‘g‘imidan tizza bo‘g‘imigacha qo‘yish",
+        "Oyoqning ichki va tashqi tomoniga ikkita shina qo‘yish: birini oyoq uchidan qo‘ltiqqacha, ikkinchisini oyoq uchidan chovgacha",
+        "Oyoq kaftining ikki tomonidan to‘piqdan sonning yuqori uchdan bir qismigacha (singan joydan 15-20 sm yuqoriroq) ikkita taxta qo‘yish"
+      ]
+    },
+    {
+      "number": 470,
+      "text_uz": "To‘xtash tormozi tizimi M toifasidagi transport vositalarini necha foizlik qiyalikdan pastda qo‘zg‘almas holatda ushlab turolmaydi?",
+      "options_uz": [
+        "18 %",
+        "20 %",
+        "24 %",
+        "25 %"
+      ]
+    },
+    {
+      "number": 471,
+      "text_uz": "Qisman yuklash usulida shataklashda yo‘lovchilar qayerda bo‘lishi mumkin?",
+      "options_uz": [
+        "Ikkala avtomobil kabinasida",
+        "Shataklovchi avtomobil kabinasida",
+        "Shataklanayotgan avtomobil kabinasida",
+        "Shataklovchi avtomobil kuzovida"
+      ]
+    },
+    {
+      "number": 472,
+      "text_uz": "Qaysi javobda ruxsat etilgan harakat yo‘nalishi to‘g‘ri ko‘rsatilgan?",
+      "options_uz": [
+        "Faqat aylanib olish",
+        "To‘g‘riga va aylanib olish",
+        "Faqat to‘g‘riga"
+      ]
+    },
+    {
+      "number": 473,
+      "text_uz": "Bordyur ustiga sariq uzluksiz chiziq “To‘xtash taqiqlangan” belgisi bilan birga chizilgan joyda yo‘lovchilarni tushirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Marshrut transport vositalari bo‘lmagan taqdirda ruxsat etiladi",
+        "Faqat marshrut transport vositalariga ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 474,
+      "text_uz": "Temir yo‘l izlarini qayerda kesib o‘tishga ruxsat etiladi?",
+      "options_uz": [
+        "Har ikki yo‘nalishda ko‘rinish kamida 1000 m bo‘lgan joylarda",
+        "Haydovchi nuqtai nazaridan eng qulay joylarda",
+        "Shu maqsad uchun belgilangan joylarda",
+        "Temir yo‘l stansiyasigacha kamida 1000 metr masofada"
+      ]
+    },
+    {
+      "number": 475,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Yashil avtomobil sariq bilan bir vaqtda",
+        "Qizil avtomobil",
+        "Ko‘k avtomobil sariq bilan bir vaqtda"
+      ]
+    },
+    {
+      "number": 476,
+      "text_uz": "Qaysi holatda avtomobilning ag‘darilib ketishga qarshi barqarorligi oshadi?",
+      "options_uz": [
+        "Og‘irlik markazi o‘ng tomonga siljigan bo‘lsa",
+        "Og‘irlik markazi baland joylashgan bo‘lsa",
+        "Og‘irlik markazi past joylashgan bo‘lsa"
+      ]
+    },
+    {
+      "number": 477,
+      "text_uz": "Harakat intensiv bo‘lib, barcha bandlar band bo‘lganda aylanib olishga ruxsat etiladimi?",
+      "options_uz": [
+        "Har qanday holatda ruxsat etiladi",
+        "Faqat harakatlanish uchun kamida uchta polosa bo‘lgan yo‘llarda ruxsat etiladi",
+        "Taqiqlanadi",
+        "Faqat chorrahalarda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 478,
+      "text_uz": "Qayta tizilish va harakat yo‘nalishini boshqa o‘zgartirishdan oldin haydovchi nima qilishi shart?",
+      "options_uz": [
+        "Bu manyovr xavfsiz bo‘lishiga va boshqa harakat ishtirokchilariga xalaqit bermasligiga ishonch hosil qilish",
+        "Chapga burilish ogohlantiruvchi signalini berib, hech kimga xalaqit berilmasligiga ishonch hosil qilish",
+        "Aholi punktlaridan tashqarida tovush signali berish",
+        "Ko‘rsatilgan barcha harakatlarni bajarish"
+      ]
+    },
+    {
+      "number": 479,
+      "text_uz": "Tos suyaklari singanda qanday birinchi yordam ko‘rsatiladi?",
+      "options_uz": [
+        "Shikastlangan joyga siqib bog‘lov qo‘yish, jabrlanuvchini yarim o‘tirgan holatga keltirish",
+        "Jabrlanuvchini qattiq yuzaga chalqancha yotqizish, shikastlangan joylarga issiq grelka qo‘yish",
+        "Jabrlanuvchini qattiq, tekis, qattiq yuzaga yotqizish, bukilgan va yoyilgan tizza bo‘g‘imlari ostiga yostiqcha qo‘yish"
+      ]
+    },
+    {
+      "number": 480,
+      "text_uz": "Ko‘rsatilgan shartlardan qaysi biri mavjud bo‘lganda transport vositasidan foydalanish taqiqlanadi?",
+      "options_uz": [
+        "Oynatozalagichlar belgilangan rejimda ishlamayotganda",
+        "Ishlatilgan gazlarni chiqarish tizimi nosoz bo‘lganda",
+        "Konstruksiyada nazarda tutilgan orqaga sirg‘alishga qarshi xavfsizlik buferi yo‘q bo‘lganda",
+        "Ko‘rsatilgan barcha shartlarda"
+      ]
+    },
+    {
+      "number": 481,
+      "text_uz": "Ko‘rsatilgan belgilarning qaysi biri yo‘l harakati ishtirokchilariga ushbu yo‘l uchastkasida avtomatlashtirilgan foto va video qayd etish maxsus texnik vositalari o‘rnatilganini ma'lum qiladi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "number": 482,
+      "text_uz": "Qaysi yo‘nalishda harakatlanish taqiqlangan?",
+      "options_uz": [
+        "Chapga va o‘ngga",
+        "To‘g‘riga va teskari yo‘nalishda",
+        "Faqat to‘g‘riga",
+        "Barcha yo‘nalishlarda"
+      ]
+    },
+    {
+      "number": 483,
+      "text_uz": "Qaysi belgi gabarit uzunligi belgida ko‘rsatilganidan katta bo‘lgan transport vositalarining harakatlanishini taqiqlaydi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 484,
+      "text_uz": "Rasmda tasvirlangan vaziyatda haydovchi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "Yo‘lning o‘rtasida bekatda turgan bir yo‘nalishda ketayotgan tramvayga qarab yoki undan ketayotgan piyodalarga yo‘l berishi kerak",
+        "To‘xtashi va tramvay eshiklari yopilgandan keyingina harakatni davom ettirishi kerak",
+        "Zarurat tug‘ilganda darhol to‘xtashni ta'minlaydigan chegaragacha tezlikni pasaytirib, harakatni davom ettirishi kerak"
+      ]
+    },
+    {
+      "number": 485,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Oq avtomobil sariq bilan bir vaqtda",
+        "Qizil avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 486,
+      "text_uz": "Qorong‘u vaqtda yoritilgan yo‘l uchastkalarida harakatlanayotganda mexanik transport vositasida quyidagilar yoqilgan bo‘lishi kerak:",
+      "options_uz": [
+        "Yaqin yorug‘likdagi faralar",
+        "Uzoq yorug‘likdagi faralar yoki gabarit chiroqlari",
+        "Yaqin yorug‘likdagi faralar (tumanga qarshi faralar) yoki gabarit chiroqlari"
+      ]
+    },
+    {
+      "number": 487,
+      "text_uz": "Kesishayotgan yo‘lga nisbatan asosiy yo‘l hisoblangan chorraha hududida transport vositalarini quvib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 488,
+      "text_uz": "Qaysi javobda shataklanayotgan transport vositasida yoritish moslamalarini yoqishning to‘g‘ri varianti ko‘rsatilgan?",
+      "options_uz": [
+        "Qorong‘u vaqtda yoki tuman sharoitida yaqin yorug‘likdagi faralar",
+        "Avariya chiroq signalizatsiyasi, u bo‘lmasa yoki nosoz bo‘lsa transport vositasi orqa qismiga mahkamlangan favqulodda to‘xtash belgisi bilan belgilanishi kerak",
+        "Aholi punktlarida gabarit chiroqlari",
+        "Aholi punktlaridan tashqaridagi yo‘llarda har qanday yoritish"
+      ]
+    },
+    {
+      "number": 489,
+      "text_uz": "Ushbu vaziyatda 3.27 “To‘xtash taqiqlangan” belgisi amal qilish zonasi qayerda tugaydi?",
+      "options_uz": [
+        "Birinchi chorrahada",
+        "Aholi punkti oxirida",
+        "Sariq yo‘l chizig‘i oxirida."
+      ]
+    },
+    {
+      "number": 490,
+      "text_uz": "M1 toifadagi transport vositalari shinalari protektor rasmidagi qoldiq balandligi kamida qancha bo‘lishi kerak:",
+      "options_uz": [
+        "0,8 mm",
+        "1,0 mm",
+        "1,6 mm",
+        "2,0 mm",
+        "2,5 mm"
+      ]
+    },
+    {
+      "number": 491,
+      "text_uz": "Agar tuproq yo‘lda chorrahadan bevosita oldin qoplamali uchastka bo‘lsa, bu uni kesishayotgan yo‘l bilan ahamiyati jihatidan tenglashtiradimi?",
+      "options_uz": [
+        "Yo‘q",
+        "Ha"
+      ]
+    },
+    {
+      "number": 492,
+      "text_uz": "Bu yerda to‘xtab turishga qo‘yishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 493,
+      "text_uz": "Aholi punktlaridan tashqarida o‘rnatilganda qaysi belgilar albatta takrorlanishi kerak?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 494,
+      "text_uz": "Yo‘lning o‘rtasida joylashgan belgilangan bekatda turgan bir yo‘nalishda ketayotgan tramvay yonidan o‘tayotganda haydovchi qanday harakat qilishi kerak?",
+      "options_uz": [
+        "To‘xtashi va tramvay eshiklari yopilgandan keyingina harakatni davom ettirishi kerak",
+        "Turgan tramvayga borayotgan yoki undan qaytayotgan piyodalarga yo‘l berishi kerak"
+      ]
+    },
+    {
+      "number": 495,
+      "text_uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Ko‘k avtomobil",
+        "Sariq avtomobil",
+        "Yashil avtomobil",
+        "Qizil avtomobil"
+      ]
+    },
+    {
+      "number": 496,
+      "text_uz": "Qorong‘u vaqtda yoritilmagan yo‘l uchastkalarida harakatlanayotganda mexanik transport vositasida quyidagilar yoqilgan bo‘lishi kerak:",
+      "options_uz": [
+        "Yaqin yoki uzoq yorug‘likdagi faralar",
+        "Faqat yaqin yorug‘likdagi faralar",
+        "Faqat uzoq yorug‘likdagi faralar"
+      ]
+    },
+    {
+      "number": 497,
+      "text_uz": "Aylanib olish taqiqlanadi:",
+      "options_uz": [
+        "Piyodalar o‘tish joylarida",
+        "Tunnellarda",
+        "Ko‘priklar, yo‘lo‘tkazgichlar, estakadalarda va ularning ostida",
+        "Temir yo‘l kesishmalarida",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 498,
+      "text_uz": "Yashil avtomobil haydovchisi:",
+      "options_uz": [
+        "Bir yo‘nalishda to‘g‘riga harakatlanayotgan ko‘k avtomobilga yo‘l berishi shart",
+        "Quvib o‘tish uchun mo‘ljallangan polosada harakatlanayotgani uchun ko‘k avtomobilga nisbatan ustunlikka ega",
+        "Burilish signalini yoqqani uchun ustunlikka ega"
+      ]
+    },
+    {
+      "number": 499,
+      "text_uz": "Qattiq yoki egiluvchan bog‘lovda shataklashda yuk avtomobili kuzovida odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Shataklovchi va shataklanayotgan avtomobillar kuzovida ruxsat etiladi",
+        "Faqat shataklanayotgan avtomobil kuzovida ruxsat etiladi",
+        "Faqat shataklovchi avtomobil kuzovida ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 500,
+      "text_uz": "Qaysi shartlarda transport vositalaridan foydalanishga ruxsat etiladi?",
+      "options_uz": [
+        "Shinalarda kordni ochib qo‘yadigan mahalliy shikastlanishlar bo‘lsa",
+        "M1 toifadagi yengil avtomobilning old o‘qiga ikkinchi ta'mirlash toifasi bo‘yicha tiklangan shinalar o‘rnatilgan bo‘lsa",
+        "Yuk avtomobillari shinalari protektori rasmidagi qoldiq balandligi 1,6 mm bo‘lsa"
+      ]
+    },
+    {
+      "number": 501,
+      "text_uz": "Yo‘l-transport hodisasiga aloqador haydovchi birinchi navbatda nima qilishi kerak?",
+      "options_uz": [
+        "Hodisa joyida to‘xtashi, guvohlarning familiyasi va manzillarini yozib olishi, voqea haqida militsiyaga xabar berishi, jabrlanganlarga shifokorgacha tibbiy yordam ko‘rsatish choralarini ko‘rishi kerak",
+        "Zudlik bilan to‘xtashi va hodisa joyida qolishi, avariya yorug‘lik signalizatsiyasini yoqishi va favqulodda to‘xtash belgisini o‘rnatishi kerak",
+        "To‘xtashi va hodisa izlarini saqlab qolish, ularni to‘sib qo‘yish va hodisa joyini aylanib o‘tishni tashkil etish uchun barcha choralarni ko‘rishi, voqea haqida militsiyaga xabar berishi va jabrlanganlarga shifokorgacha tibbiy yordam ko‘rsatish choralarini ko‘rishi kerak"
+      ]
+    },
+    {
+      "number": 502,
+      "text_uz": "Belgi ostidagi qo‘shimcha belgi nimani anglatadi?",
+      "options_uz": [
+        "Belgidan birinchi burilish boshlanishigacha bo‘lgan masofani",
+        "Birinchi burilishdan ikkinchi burilish boshlanishigacha bo‘lgan masofani",
+        "Xavfli burilishlar bor yo‘l uchastkasining uzunligini"
+      ]
+    },
+    {
+      "number": 503,
+      "text_uz": "Qaysi belgi “To‘siqni chap tomondan aylanib o‘tish” deb nomlanadi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 504,
+      "text_uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+      "options_uz": [
+        "Velosiped haydovchisi",
+        "Avtomobil haydovchisi"
+      ]
+    },
+    {
+      "number": 505,
+      "text_uz": "Chorrahani birinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Yashil avtomobil",
+        "Ko‘k avtomobil",
+        "Qizil avtomobil",
+        "Sariq avtomobil"
+      ]
+    },
+    {
+      "number": 506,
+      "text_uz": "Ishchi tormoz to‘satdan ishlamay qolganda avtomobilni qanday to‘xtatish kerak?",
+      "options_uz": [
+        "Past uzatmaga o‘tib, to‘xtash tormozi bilan tormozlash kerak. Zarur bo‘lsa, biror to‘siqdan foydalanish mumkin",
+        "Ilashishni uzib, to‘xtash tormozi bilan keskin tormozlash kerak"
+      ]
+    },
+    {
+      "number": 507,
+      "text_uz": "Aylanib olish taqiqlanadi:",
+      "options_uz": [
+        "Chorrahalardan 15 m dan yaqin masofada",
+        "Kesishayotgan yo‘lda bir tomonlama harakat tashkil etilgan tartibga solinmagan chorrahalarda",
+        "Piyodalar o‘tish joylarida",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 508,
+      "text_uz": "Shataklanayotgan transport vositasida qanday tashqi yoritish yoqilgan bo‘lishi kerak?",
+      "options_uz": [
+        "Qorong‘u vaqtda faqat gabarit chiroqlari",
+        "Yaqin yorug‘likdagi faralar",
+        "Avariya chiroq signalizatsiyasi"
+      ]
+    },
+    {
+      "number": 509,
+      "text_uz": "Oyoq-qo‘lda qon to‘xtatuvchi jgutni qo‘yish joyi qanday to‘g‘ri tanlanadi?",
+      "options_uz": [
+        "Yaradan 10 - 15 sm pastroqda",
+        "Yaradan 10 - 15 sm yuqoriroqda",
+        "Bevosita yara ustiga"
+      ]
+    },
+    {
+      "number": 510,
+      "text_uz": "Mototsikl shinalari protektori rasmidagi qoldiq balandligi kamida qancha bo‘lishi kerak:",
+      "options_uz": [
+        "0,5 mm",
+        "0,8 mm",
+        "1,0 mm",
+        "1,6 mm",
+        "2,0 mm"
+      ]
+    },
+    {
+      "number": 511,
+      "text_uz": "Qaysi transport vositasi haydovchisi birinchi bo‘lib harakatlanish huquqiga ega?",
+      "options_uz": [
+        "Yo‘l mashinasi haydovchisi",
+        "Yengil avtomobil haydovchisi"
+      ]
+    },
+    {
+      "number": 512,
+      "text_uz": "Ushbu belgilarning qaysilari “Bir tomonlama harakat yo‘liga chiqish” deb nomlanadi?",
+      "options_uz": [
+        "Birinchi va beshinchi",
+        "Uchinchi va beshinchi",
+        "Ikkinchi va to‘rtinchi"
+      ]
+    },
+    {
+      "number": 513,
+      "text_uz": "Qaysi yo‘nalishlarda harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "\"A\" yo‘nalishida",
+        "\"B\" yo‘nalishida",
+        "\"V\" yo‘nalishida",
+        "\"A\", \"B\" va \"V\" yo‘nalishlarida",
+        "\"B\" va \"V\" yo‘nalishlarida"
+      ]
+    },
+    {
+      "number": 514,
+      "text_uz": "Qaysi hollarda temir yo‘l kesishmasiga chiqish taqiqlanadi?",
+      "options_uz": [
+        "Shlagbaum ochiq, lekin svetoforning taqiqlovchi signali yonib turganda",
+        "Qishloq xo‘jaligi mashinasi mexanik transport vositasiga yuklangan bo‘lsa",
+        "Agar mexanik transport vositasi harakat tezligi 8 km/soatdan oshsa"
+      ]
+    },
+    {
+      "number": 515,
+      "text_uz": "Avtomobillar chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Qizil, yashil, ko‘k",
+        "Ko‘k, qizil, yashil",
+        "Uchalasi bir vaqtda"
+      ]
+    },
+    {
+      "number": 516,
+      "text_uz": "Yo‘lovchilar va mahkamlanmagan yukning oldinga keskin siljishiga nima sabab bo‘lishi mumkin?",
+      "options_uz": [
+        "Faqat keskin tezlash",
+        "Faqat keskin tormozlash",
+        "Keskin tezlash va keskin tormozlash"
+      ]
+    },
+    {
+      "number": 517,
+      "text_uz": "Kunduzi transport vositasi gabaritidan oldinga yoki orqaga 1 m dan ortiq chiqib turgan yuk qanday belgilanadi?",
+      "options_uz": [
+        "Diagonal bo‘ylab qizil-oq chiziqli bayroqchalar yoki qalqonchalar bilan",
+        "Qizil bayroqchalar bilan",
+        "Oq bayroqchalar bilan"
+      ]
+    },
+    {
+      "number": 518,
+      "text_uz": "Ushbu gorizontal yo‘l chizig‘i quyidagi vazifani bajaradi:",
+      "options_uz": [
+        "Piyodalar uchun maxsus yo‘lakchani bildiradi",
+        "Velosipedchilar uchun yo‘lakchani bildiradi, strelkalar harakat yo‘nalishini ko‘rsatadi",
+        "Piyodalar o‘tish joyini bildiradi, strelkalar piyodalar harakati yo‘nalishini ko‘rsatadi"
+      ]
+    },
+    {
+      "number": 519,
+      "text_uz": "Sirg‘anchiq yo‘lda drossel zaslonkasini keskin ochish qanday xavfli oqibatlarga olib kelishi mumkin?",
+      "options_uz": [
+        "Karbyurator detallarining ishdan chiqishi",
+        "Dvigatel ishining to‘xtashi",
+        "Avtomobilning yon tomonga sirpanishi"
+      ]
+    },
+    {
+      "number": 520,
+      "text_uz": "Yuk avtomobili kuzovida nechta odamni tashishga ruxsat etiladi?",
+      "options_uz": [
+        "20 kishidan ko‘p bo‘lmagan",
+        "Tashilayotgan odamlar soni o‘tirish uchun jihozlangan joylar sonidan oshmasligi kerak",
+        "Haydovchining xohishiga ko‘ra",
+        "Ma'muriyat ko‘rsatmasiga ko‘ra"
+      ]
+    },
+    {
+      "number": 521,
+      "text_uz": "Sizga ko‘k rangli miltillovchi mayoqcha va maxsus tovush signali yoqilgan transport vositasi yaqinlashmoqda. Bunday transport vositasiga qarama-qarshi yo‘nalishda harakatlanayotgan bo‘lsangiz, qanday harakat qilishingiz kerak?",
+      "options_uz": [
+        "Yo‘l chetida yoki trotuar yonida to‘xtash",
+        "Maxsus signallar yoqilgan transport vositasiga xalaqit bermasdan harakatni davom ettirish"
+      ]
+    },
+    {
+      "number": 522,
+      "text_uz": "Quyidagi belgi ostidagi qo‘shimcha axborot belgisi nimani anglatadi?",
+      "options_uz": [
+        "Foto va video qayd etish taqiqlangan yo‘l uchastkasini bildiradi",
+        "YHXBB tomonidan foto va video kuzatuv o‘rnatilgan yo‘l uchastkasini bildiradi"
+      ]
+    },
+    {
+      "number": 523,
+      "text_uz": "Strelkalar bilan ko‘rsatilgan yo‘llardan qaysi biri bo‘ylab harakatlanishga ruxsat etiladi?",
+      "options_uz": [
+        "Faqat to‘g‘riga",
+        "Chapga va teskari yo‘nalishda",
+        "To‘g‘riga, chapga va teskari yo‘nalishda"
+      ]
+    },
+    {
+      "number": 524,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Mototsikl, avtomobil, tramvay",
+        "Tramvay, avtomobil, mototsikl",
+        "Tramvay, mototsikl, avtomobil"
+      ]
+    },
+    {
+      "number": 525,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Ko‘k avtomobil",
+        "Yashil avtomobil"
+      ]
+    },
+    {
+      "number": 526,
+      "text_uz": "Qorong‘u vaqtda yoritilmagan yo‘l uchastkalarida gabarit chiroqlari nosoz bo‘lganda to‘xtashda quyidagilar zarur:",
+      "options_uz": [
+        "Yaqin yorug‘likdagi faralarni yoqish",
+        "O‘ng tomonga yaqinroq turib, yaqin yorug‘likdagi faralarni yoqish",
+        "Transport vositasini yo‘ldan tashqariga olib chiqish, agar bu imkonsiz bo‘lsa, uni Qoidalar talablariga muvofiq belgilash"
+      ]
+    },
+    {
+      "number": 527,
+      "text_uz": "Bu joyda to‘xtashga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 528,
+      "text_uz": "Qaysi rasmda harakatlanishning ruxsat etilgan yo‘nalishlari ko‘rsatilgan?",
+      "options_uz": [
+        "Chap rasmda",
+        "O‘rta rasmda",
+        "O‘ng rasmda",
+        "O‘rta va o‘ng rasmlarda"
+      ]
+    },
+    {
+      "number": 529,
+      "text_uz": "Orqa tumanga qarshi chiroqlardan foydalanish mumkin:",
+      "options_uz": [
+        "Qorong‘u vaqtda kolonnada harakatlanganda",
+        "Tunnellarda harakatlanganda",
+        "Faqat ko‘rinish yetarli bo‘lmagan sharoitda",
+        "Qorong‘u vaqtda yuk tushirilayotganda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 530,
+      "text_uz": "Juftlashtirilgan shinalar orasida begona narsalar bo‘lgan transport vositalaridan foydalanishga ruxsat etiladimi?",
+      "options_uz": [
+        "Taqiqlanadi",
+        "Ushbu yo‘nalishda ikki va undan ortiq harakatlanish polosasi bo‘lsa, faqat yo‘lning o‘ng polosasi bo‘ylab ruxsat etiladi",
+        "Tezligi 40 km/soatdan oshmagan holda harakatlanganda ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 531,
+      "text_uz": "Sariq avtobus haydovchisiga chorrahaga kirishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi",
+        "Agar avtobus belgilangan marshrut bo‘ylab harakatlanayotgan bo‘lsa"
+      ]
+    },
+    {
+      "number": 532,
+      "text_uz": "Ruxsat etilgan harakat yo‘nalishlarini ko‘rsating:",
+      "options_uz": [
+        "Faqat \"A\"",
+        "Faqat \"B\"",
+        "Faqat \"V\"",
+        "\"A\" va \"B\"",
+        "\"B\" va \"V\""
+      ]
+    },
+    {
+      "number": 533,
+      "text_uz": "Qaysi belgi juft sanalarda to‘xtab turishni taqiqlaydi?",
+      "options_uz": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "number": 534,
+      "text_uz": "Ushbu yo‘l belgisi:",
+      "options_uz": [
+        "Faqat ko‘rsatilgan yoki undan katta tezlikda harakatlanishga ruxsat beradi",
+        "Belgida ko‘rsatilgan tezlikdan oshiq harakatlanishni taqiqlaydi",
+        "Ushbu yo‘l uchastkasida tavsiya etilgan harakat tezligini ko‘rsatadi"
+      ]
+    },
+    {
+      "number": 535,
+      "text_uz": "Chorrahani oxirgi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Yashil avtomobil",
+        "Ko‘k avtomobil",
+        "Qizil avtomobil"
+      ]
+    },
+    {
+      "number": 536,
+      "text_uz": "Ko‘r qolganda haydovchi:",
+      "options_uz": [
+        "Qatnov qismining chetiga imkon qadar o‘ngroq olib, to‘xtashi kerak",
+        "Avariya yorug‘lik signalizatsiyasini yoqib, harakatlanish bandini o‘zgartirmasdan tezlikni pasaytirib to‘xtashi kerak",
+        "Harakatlanish bandini o‘zgartirmasdan tezlikni pasaytirishi yoki oldinda transport vositalari paydo bo‘lsa, to‘xtashi kerak",
+        "Uzoq yorug‘likni yoqib, to‘xtashi kerak"
+      ]
+    },
+    {
+      "number": 537,
+      "text_uz": "To‘xtash yo‘li deb nimaga aytiladi?",
+      "options_uz": [
+        "Haydovchi xavfni sezgan paytdan tormozlash boshlanguncha avtomobil bosib o‘tgan masofa",
+        "Haydovchi xavfni aniqlagan paytdan avtomobil to‘liq to‘xtaguncha bosib o‘tgan yo‘l"
+      ]
+    },
+    {
+      "number": 538,
+      "text_uz": "Sun'iy yoritish mavjud tunnelda harakatlanayotganda transport vositasining qaysi yoritish moslamalari yoqilgan bo‘lishi kerak?",
+      "options_uz": [
+        "Uzoq yorug‘likdagi faralar",
+        "Yaqin yoki uzoq yorug‘likdagi faralar",
+        "Avariya yorug‘lik signalizatsiyasi",
+        "Yoritish moslamalari yoqilmaydi"
+      ]
+    },
+    {
+      "number": 539,
+      "text_uz": "Avtomobilda tibbiy dori qutisi qayerda saqlanishi kerak?",
+      "options_uz": [
+        "Yengil avtomobil yukxonasida",
+        "Ishlab chiqaruvchi korxona tomonidan belgilangan joylarda mahkamlangan holatda",
+        "Avtomobil kuzovida ko‘zga tashlanadigan joyda"
+      ]
+    },
+    {
+      "number": 540,
+      "text_uz": "Yuk tirkamasida odam tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Taqiqlanadi",
+        "Ruxsat etiladi",
+        "Faqat yukni kuzatib borayotgan shaxslarga ruxsat etiladi"
+      ]
+    },
+    {
+      "number": 541,
+      "text_uz": "“Yo‘l harakati ishtirokchisi” kim?",
+      "options_uz": [
+        "Harakat jarayonida bevosita ishtirok etayotgan piyoda, haydovchi, transport vositasi yo‘lovchisi",
+        "Yo‘lda bo‘lgan va unda ish bajarmayotgan har qanday shaxs",
+        "Biror transport vositasini boshqarayotgan shaxs"
+      ]
+    },
+    {
+      "number": 542,
+      "text_uz": "Qaysi javobda avtomobil uchun harakatlanishning barcha ruxsat etilgan yo‘nalishlari to‘g‘ri ko‘rsatilgan?",
+      "options_uz": [
+        "Faqat chapga",
+        "Faqat to‘g‘riga",
+        "Faqat o‘ngga",
+        "Chapga va o‘ngga",
+        "Barcha yo‘nalishlarda"
+      ]
+    },
+    {
+      "number": 543,
+      "text_uz": "Rasmda ko‘rsatilgan vaziyatda yo‘lovchini tushirish uchun to‘xtashga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 544,
+      "text_uz": "Qaysi haydovchilar to‘xtashi shart?",
+      "options_uz": [
+        "Yengil avtomobil haydovchisi",
+        "Avtobus haydovchisi",
+        "Ikkala haydovchi ham"
+      ]
+    },
+    {
+      "number": 545,
+      "text_uz": "Qaysi avtomobil chorrahani oxirgi bo‘lib kesib o‘tadi?",
+      "options_uz": [
+        "Ko‘k",
+        "Qizil",
+        "Yashil"
+      ]
+    },
+    {
+      "number": 546,
+      "text_uz": "Ko‘rsatilgan avtomobillardan qaysi biri ag‘darilib ketishga nisbatan eng barqaror?",
+      "options_uz": [
+        "Ichida tik turgan yo‘lovchilar bo‘lgan avtobus",
+        "Avtokran",
+        "Yuksiz yuk avtomobili"
+      ]
+    },
+    {
+      "number": 547,
+      "text_uz": "Ko‘k avtomobil haydovchisi chapga burilishni boshlaganidan keyin qizil avtomobil haydovchisi o‘ng tomondan o‘rib o‘tishi mumkinmi?",
+      "options_uz": [
+        "Ha",
+        "Yo‘q"
+      ]
+    },
+    {
+      "number": 548,
+      "text_uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+      "options_uz": [
+        "Yengil avtomobil haydovchisi",
+        "Yuk mashinasi haydovchisi"
+      ]
+    },
+    {
+      "number": 549,
+      "text_uz": "Rul boshqaruvi nosoz bo‘lgan mexanik transport vositasi qanday shataklanishi kerak:",
+      "options_uz": [
+        "Uni qisman yuklash usuli bilan",
+        "Qattiq bog‘lovda",
+        "Uni qisman yuklash usuli bilan yoki qattiq bog‘lovda",
+        "Qattiq bog‘lovda, agar shataklovchi transport vositasining haqiqiy massasi shataklanayotgan transport vositasi haqiqiy massasidan ikki baravar ko‘p bo‘lsa"
+      ]
+    },
+    {
+      "number": 550,
+      "text_uz": "Yuk avtomobili kabinasida 12 yoshga to‘lmagan bolalarni tashishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Faqat voyaga yetgan yo‘lovchi hamrohligida ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 551,
+      "text_uz": "Qaysi rasmda piyodalar qoidalarni buzmay harakatlanmoqda?",
+      "options_uz": [
+        "Chap rasmda",
+        "O‘ng rasmda",
+        "Ikkala rasmda ham"
+      ]
+    },
+    {
+      "number": 552,
+      "text_uz": "Ushbu belgi nimani bildiradi?",
+      "options_uz": [
+        "To‘siqni aylanib o‘tishning oldindan ko‘rsatkichi",
+        "Boshqa qatnov qismiga qayta tizilishning oldindan ko‘rsatkichi",
+        "Qarama-qarshi harakatlanish bandiga chiqishning oldindan ko‘rsatkichi"
+      ]
+    },
+    {
+      "number": 553,
+      "text_uz": "Qatnov qismidagi bunday strelkalar nimani bildiradi?",
+      "options_uz": [
+        "Haydovchini yo‘lning xavfli uchastkasiga yaqinlashishdan ogohlantiradi",
+        "Qatnov qismining torayishiga yaqinlashishdan ogohlantiradi",
+        "Yo‘lning xavfli burilishi yo‘nalishini ko‘rsatadi"
+      ]
+    },
+    {
+      "number": 554,
+      "text_uz": "Poyezdni to‘xtatish signali quyidagicha beriladi:",
+      "options_uz": [
+        "Qo‘lni aylana harakatlantirish (kunduzi yorqin mato bo‘lagi yoki yaxshi ko‘rinadigan biror narsa bilan, tunda mash'ala yoki fonar bilan)",
+        "Boshdan baland ko‘tarilgan qo‘lda tayoqcha yoki qizil bayroq bilan",
+        "Oldinga cho‘zilgan qo‘l bilan",
+        "Oldinga cho‘zilgan qo‘lni yuqoriga-pastga silkitish bilan"
+      ]
+    },
+    {
+      "number": 555,
+      "text_uz": "Transport vositalari chorrahani quyidagi tartibda kesib o‘tadi:",
+      "options_uz": [
+        "Ko‘k, yashil, qizil avtomobillar",
+        "Ko‘k, qizilni o‘tkazib, so‘ng burilishni yakunlaydi; yashil avtomobil",
+        "Qizil, ko‘k, yashil avtomobillar",
+        "Yashil, qizil, ko‘k avtomobillar"
+      ]
+    },
+    {
+      "number": 556,
+      "text_uz": "Harakatlanishda ustunlikka ega:",
+      "options_uz": [
+        "Ko‘k avtomobil, chunki qizil avtomobil chapga harakat yo‘nalishini o‘zgartirmoqda",
+        "Qizil avtomobil, chunki o‘zaro qayta tizilishda u o‘ng tomonda",
+        "Ko‘k avtomobil, chunki o‘zaro qayta tizilishda u chap tomonda"
+      ]
+    },
+    {
+      "number": 557,
+      "text_uz": "Chorrahani birinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Yashil avtomobil",
+        "Ko‘k avtomobil"
+      ]
+    },
+    {
+      "number": 558,
+      "text_uz": "Bekat maydonchalaridan yoki ular bo‘lmaganda marshrut transport vositalari yoxud taksi bekati ko‘rsatkichidan qancha masofadan yaqinroqda to‘xtash va to‘xtab turish taqiqlanadi, agar bu ularning harakatiga xalaqit bersa?",
+      "options_uz": [
+        "5 m",
+        "10 m",
+        "15 m",
+        "20 m",
+        "25 m"
+      ]
+    },
+    {
+      "number": 559,
+      "text_uz": "Charchoq haydovchining diqqatiga va reaksiyasiga qanday ta'sir qiladi?",
+      "options_uz": [
+        "Haydovchining diqqatiga va reaksiyasiga ta'sir qilmaydi",
+        "Haydovchining diqqati va reaksiyasi pasayadi",
+        "Haydovchining diqqati va reaksiyasi kuchayadi"
+      ]
+    },
+    {
+      "number": 560,
+      "text_uz": "Velosiped yo‘lakchasi yo‘l bilan kesishgan joylarda qaysi hollarda velosiped va moped haydovchilari transport vositalariga yo‘l berishi kerak?",
+      "options_uz": [
+        "Chorrahadan tashqaridagi tartibga solinmagan kesishuvlarning barchasida",
+        "Transport vositasi o‘ng tomondan yaqinlashganda",
+        "Ko‘rsatilgan joyda velosiped va moped haydovchisi ustunlikka ega"
+      ]
+    },
+    {
+      "number": 561,
+      "text_uz": "Tushirish-chiqarish maydonchalari jihozlanmagan tramvay bekatlarida piyodalar tramvayga chiqish uchun qatnov qismiga qachon chiqishlari mumkin?",
+      "options_uz": [
+        "Tramvay yaqinlashganda",
+        "Tramvay to‘liq to‘xtagandan keyin",
+        "Har qanday holatda",
+        "Tramvay yaqinlashganda, agar qatnov qismida transport vositalari bo‘lmasa"
+      ]
+    },
+    {
+      "number": 562,
+      "text_uz": "Ushbu belgi avtomobilga quyidagi yo‘nalishlarda harakatlanishga ruxsat beradi:",
+      "options_uz": [
+        "Barcha yo‘nalishlarda",
+        "\"B\" va \"V\"",
+        "\"A\" va \"V\""
+      ]
+    },
+    {
+      "number": 563,
+      "text_uz": "Ushbu chiziqlardan qaysi biri marshrut transport vositalarining to‘xtash joyini bildiradi?",
+      "options_uz": [
+        "\"A\"",
+        "\"B\"",
+        "\"V\"",
+        "\"A\" va \"B\"",
+        "\"A\" va \"V\""
+      ]
+    },
+    {
+      "number": 564,
+      "text_uz": "Qaysi transport vositasi haydovchisi yo‘l berishi kerak?",
+      "options_uz": [
+        "Avtobus haydovchisi",
+        "Mototsikl haydovchisi"
+      ]
+    },
+    {
+      "number": 565,
+      "text_uz": "Chorrahani ikkinchi bo‘lib kesib o‘tadi:",
+      "options_uz": [
+        "Qizil avtomobil",
+        "Yashil avtomobil",
+        "Ko‘k avtomobil"
+      ]
+    },
+    {
+      "number": 566,
+      "text_uz": "Tumanga qarshi faralardan foydalanish mumkin:",
+      "options_uz": [
+        "Ko‘rinish yetarli bo‘lmagan sharoitda",
+        "Mexanik transport vositasini shataklashda",
+        "Ko‘rsatilgan barcha hollarda"
+      ]
+    },
+    {
+      "number": 567,
+      "text_uz": "Yuk mashinasi haydovchisiga bu joyda to‘xtashga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 568,
+      "text_uz": "Ko‘rsatilgan vaziyatda yengil avtomobil haydovchisiga quvib o‘tishga ruxsat etiladimi?",
+      "options_uz": [
+        "Ruxsat etiladi",
+        "Agar mototsiklchi tezligi 40 km/soatdan kam bo‘lsa, ruxsat etiladi",
+        "Taqiqlanadi"
+      ]
+    },
+    {
+      "number": 569,
+      "text_uz": "Yo‘l quruq bo‘lganda “sirpantirib” tormozlash tormoz yo‘liga qanday ta'sir qiladi?",
+      "options_uz": [
+        "Tormoz yo‘li qisqaradi",
+        "Tormoz yo‘li o‘zgarmaydi",
+        "Tormoz yo‘li uzayadi"
+      ]
+    },
+    {
+      "number": 570,
+      "text_uz": "Ishchi tormoz to‘satdan ishlamay qolganda haydovchi nima qilishi kerak?",
+      "options_uz": [
+        "Harakatni to‘xtatish",
+        "Nosozlikni bartaraf etish choralarini ko‘rish, agar bu imkonsiz bo‘lsa, zarur ehtiyot choralarini ko‘rib to‘xtab turish yoki ta'mirlash joyiga borish",
+        "Rejalashtirilgan safarni davom ettirish"
+      ]
+    }
+  ]
+}

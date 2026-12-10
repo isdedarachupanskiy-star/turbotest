@@ -1,0 +1,601 @@
+[
+  {
+    "task_info": {
+      "global_id": "t_65_q_1",
+      "global_id2": "t_65_q_1",
+      "ticket_num": 65,
+      "order": 1,
+      "remapped_from": null
+    },
+    "media_url": "u65-1.webp",
+    "content": {
+      "uz_lat": {
+        "text": "Qayrilib olishga ruxsat etiladimi?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Ruxsat etiladi",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Taqiqlanadi",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Қайрилиб олишга рухсат этиладими?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Рухсат этилади",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Тақиқланади",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "Разрешён ли разворот?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Разрешается",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Запрещается",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "Yo'l harakati qoidalarining 9-bob, 62-bandi 5-xatboshiga asosan, qayrilib olish temir yo'l kesishmalarida taqiqlanadi.\nRasmda yo'lning o'ng tomonida 1.4.3 “Temir yo'l kesishmasiga yaqinlashuv” belgisi o'rnatilgan va bu belgi kesishmagacha 50 metr qolganligi haqida ogohlantiradi. Ushbu belgi qayrilib olishni taqiqlamaydi. Rasmda qayrilib olishni taqiqlovchi boshqa holatlar ham ko'rsatilmagan.\nDemak, to'g'ri javob: Ruxsat etiladi.",
+      "uz_cyr": "Йўл ҳаракати қоидаларининг 9-боб, 62-банди 5-хатбошига асосан, қайрилиб олиш темир йўл кесишмаларида тақиқланади.\nРасмда йўлнинг ўнг томонида 1.4.3 “Темир йўл кесишмасига яқинлашув” белгиси ўрнатилган ва бу белги кесишмагача 50 метр қолганлиги ҳақида огоҳлантиради. Ушбу белги қайрилиб олишни тақиқламайди. Расмда қайрилиб олишни тақиқловчи бошқа ҳолатлар ҳам кўрсатилмаган.\nДемак, тўғри жавоб: Рухсат этилади.",
+      "ru": "Согласно абзацу 5 пункта 62 главы 9 ПДД, разворот запрещается на железнодорожных переездах.\nНа рисунке справа от дороги установлен знак 1.4.3 «Приближение к железнодорожному переезду», предупреждающий, что до переезда остаётся 50 метров. Этот знак разворот не запрещает. Других ситуаций, запрещающих разворот, на рисунке не показано.\nСледовательно, правильный ответ — «Разрешается»."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_2",
+      "global_id2": "t_65_q_2",
+      "ticket_num": 65,
+      "order": 2,
+      "remapped_from": null
+    },
+    "media_url": "",
+    "content": {
+      "uz_lat": {
+        "text": "Milliy haydovchilik guvohnomasini olish uchun nazariy va amaliy imtihonlarni muvaffaqiyatli topshirganlik to'g'risidagi maxsus sertifikatning amal qilish muddati qancha?",
+        "options": [
+          {
+            "id": 1,
+            "text": "1 yil",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "2 yil",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "3 yil",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Миллий ҳайдовчилик гувоҳномасини олиш учун назарий ва амалий имтиҳонларни муваффақиятли топширганлик тўғрисидаги махсус сертификатнинг амал қилиш муддати қанча?",
+        "options": [
+          {
+            "id": 1,
+            "text": "1 йил",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "2 йил",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "3 йил",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "Каков срок действия специального сертификата об успешной сдаче теоретического и практического экзаменов для получения национального водительского удостоверения?",
+        "options": [
+          {
+            "id": 1,
+            "text": "1 год",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "2 года",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "3 года",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "Vazirlar Mahkamasining 2018-yil 31-maydagi 408-son qaroriga 2 prim 1-ilova 3-bob 19-band 3-xatboshiga asosan: Maxsus sertifikat berilgan kundan boshlab bir yil davomida vakolatli davlat organida milliy haydovchilik guvohnomasini rasmiylashtirish uchun asos hisoblanadi.",
+      "uz_cyr": "Вазирлар Маҳкамасининг 2018-йил 31-майдаги 408-сон қарорига 2 прим 1-илова 3-боб 19-банд 3-хатбошига асосан: Махсус сертификат берилган кундан бошлаб бир йил давомида ваколатли давлат органида миллий ҳайдовчилик гувоҳномасини расмийлаштириш учун асос ҳисобланади.",
+      "ru": "Согласно абзацу 3 пункта 19 главы 3 приложения 2 прим. 1 к постановлению Кабинета Министров от 31 мая 2018 года № 408: специальный сертификат в течение одного года со дня выдачи является основанием для оформления национального водительского удостоверения в уполномоченном государственном органе."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_3",
+      "global_id2": "t_65_q_3",
+      "ticket_num": 65,
+      "order": 3,
+      "remapped_from": null
+    },
+    "media_url": "u65-3.webp",
+    "content": {
+      "uz_lat": {
+        "text": "Quyidagi belgilardan qaysilari axborot-ko'rsatkich belgilari hisoblanadi?",
+        "options": [
+          {
+            "id": 1,
+            "text": "2 va 3",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "3 va 4",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "1 va 4",
+            "is_correct": true
+          },
+          {
+            "id": 4,
+            "text": "1 va 2",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Қуйидаги белгилардан қайсилари ахборот-кўрсаткич белгилари ҳисобланади?",
+        "options": [
+          {
+            "id": 1,
+            "text": "2 ва 3",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "3 ва 4",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "1 ва 4",
+            "is_correct": true
+          },
+          {
+            "id": 4,
+            "text": "1 ва 2",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "Какие из следующих знаков относятся к информационно-указательным?",
+        "options": [
+          {
+            "id": 1,
+            "text": "2 и 3",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "3 и 4",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "1 и 4",
+            "is_correct": true
+          },
+          {
+            "id": 4,
+            "text": "1 и 2",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "YHQ 1-ilovasining 5-bo'limiga (axborot-ko'rsatkich belgilari) asosan, Birinchi belgi — 5.33 «To'xtash chizig'i» belgisi. U svetofor yoki tartibga soluvchining taqiqlovchi ishorasida transport vositalari to'xtaydigan joyni bildiradi. To'rtinchi belgi — aholi punkti nomi yozilgan oq rangli 5.22 «Aholi punktining boshlanishi» belgisi. Bu ikkalasi axborot-ko'rsatkich belgilari.\n2-rasmdagi belgi 7.5.4 “Amal qilish vaqti” va 3-rasmdagi belgi 7.2.1 “Ta'sir oralig'i” esa YHQ 1-ilovasining 7-bo'limiga mansub qo'shimcha axborot belgilaridir: ular mustaqil qo'llanilmaydi, balki asosiy belgilar ostiga o'rnatilib, ularning ta'sirini aniqlashtiradi.",
+      "uz_cyr": "ЙҲҚ 1-иловасининг 5-бўлимига (ахборот-кўрсаткич белгилари) асосан, Биринчи белги — 5.33 «Тўхташ чизиғи» белгиси. У светофор ёки тартибга солувчининг тақиқловчи ишорасида транспорт воситалари тўхтайдиган жойни билдиради. Тўртинчи белги — аҳоли пункти номи ёзилган оқ рангли 5.22 «Аҳоли пунктининг бошланиши» белгиси. Бу иккаласи ахборот-кўрсаткич белгилари.\n2-расмдаги белги 7.5.4 “Амал қилиш вақти” ва 3-расмдаги белги 7.2.1 “Таъсир оралиғи” эса ЙҲҚ 1-иловасининг 7-бўлимига мансуб қўшимча ахборот белгиларидир: улар мустақил қўлланилмайди, балки асосий белгилар остига ўрнатилиб, уларнинг таъсирини аниқлаштиради.",
+      "ru": "Согласно разделу 5 приложения 1 к ПДД (информационно-указательные знаки), первый знак — 5.33 «Стоп-линия». Он обозначает место, где транспортные средства должны остановиться при запрещающем сигнале светофора или регулировщика. Четвёртый знак — 5.22 «Начало населённого пункта» белого цвета с названием населённого пункта. Оба эти знака являются информационно-указательными.\nЗнак на 2-м рисунке 7.5.4 «Время действия» и знак на 3-м рисунке 7.2.1 «Зона действия» относятся к дополнительным информационным знакам раздела 7 приложения 1 к ПДД: они самостоятельно не применяются, а устанавливаются под основными знаками и уточняют их действие."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_4",
+      "global_id2": "t_65_q_4",
+      "ticket_num": 65,
+      "order": 4,
+      "remapped_from": null
+    },
+    "media_url": "u65-4.webp",
+    "content": {
+      "uz_lat": {
+        "text": "Ko'k va qizil rangli yalt-yalt etuvchi mayoqchalar va maxsus tovushli ishora yoqilgan transport vositasini quvib o'tish qaysi rasmda to'g'ri ko'rsatilgan?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Birinchi rasmda",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "Har ikkisida noto'g'ri ko'rsatilgan",
+            "is_correct": true
+          },
+          {
+            "id": 3,
+            "text": "Ikkinchi rasmda",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Har ikkisida to'g'ri ko'rsatilgan",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Кўк ва қизил рангли ялт-ялт этувчи маёқчалар ва махсус товушли ишора ёқилган транспорт воситасини қувиб ўтиш қайси расмда тўғри кўрсатилган?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Биринчи расмда",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "Ҳар иккисида нотўғри кўрсатилган",
+            "is_correct": true
+          },
+          {
+            "id": 3,
+            "text": "Иккинчи расмда",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Ҳар иккисида тўғри кўрсатилган",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "На каком рисунке правильно показан обгон транспортного средства с включёнными проблесковыми маячками синего и красного цвета и специальным звуковым сигналом?",
+        "options": [
+          {
+            "id": 1,
+            "text": "На первом рисунке",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "На обоих рисунках показано неправильно",
+            "is_correct": true
+          },
+          {
+            "id": 3,
+            "text": "На втором рисунке",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "На обоих рисунках показано правильно",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "YHQ 6-bobi 26-bandiga asosan, haydovchilar ko'k yoki qizil yoxud ko'k va qizil rangli yalt-yalt etuvchi mayoqchalar va maxsus tovushli ishorasi yoqilgan holda harakatlanayotgan tezkor va maxsus xizmat transport vositalariga yo'l berishlari shart. Mazkur turdagi transport vositalarini quvib o'tish taqiqlanadi. Shuning uchun yo'l chizig'ining turidan (uzluksiz yoki uzuk-uzuk) qat'iy nazar, har ikkala rasmda ham quvib o'tish noto'g'ri ko'rsatilgan.",
+      "uz_cyr": "ЙҲҚ 6-боби 26-бандига асосан, ҳайдовчилар кўк ёки қизил ёхуд кўк ва қизил рангли ялт-ялт этувчи маёқчалар ва махсус товушли ишораси ёқилган ҳолда ҳаракатланаётган тезкор ва махсус хизмат транспорт воситаларига йўл беришлари шарт. Мазкур турдаги транспорт воситаларини қувиб ўтиш тақиқланади. Шунинг учун йўл чизиғининг туридан (узлуксиз ёки узук-узук) қатий назар, ҳар иккала расмда ҳам қувиб ўтиш нотўғри кўрсатилган.",
+      "ru": "Согласно пункту 26 главы 6 ПДД, водители обязаны уступать дорогу оперативным и специальным транспортным средствам, движущимся с включёнными проблесковыми маячками синего или красного либо синего и красного цветов и специальным звуковым сигналом. Обгон таких транспортных средств запрещается. Поэтому независимо от вида разметки (сплошная или прерывистая) на обоих рисунках обгон показан неправильно."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_5",
+      "global_id2": "t_65_q_5",
+      "ticket_num": 65,
+      "order": 5,
+      "remapped_from": null
+    },
+    "media_url": "u65-5.webp",
+    "content": {
+      "uz_lat": {
+        "text": "Qaysi rasmda qayrilib olishga ruxsat etiladi?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Birinchi rasmda",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Har ikkisida ruxsat etiladi",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "Har ikkisida taqiqlanadi",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Ikkinchi rasmda",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Қайси расмда қайрилиб олишга рухсат этилади?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Биринчи расмда",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Ҳар иккисида рухсат этилади",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "Ҳар иккисида тақиқланади",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Иккинчи расмда",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "На каком рисунке разворот разрешён?",
+        "options": [
+          {
+            "id": 1,
+            "text": "На первом рисунке",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "На обоих рисунках разрешён",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "На обоих рисунках запрещён",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "На втором рисунке",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "Birinchi rasmda 2.4 «Yo'l bering» belgisi ostida 5.7.1 «Bir tomonlama harakatli yo'lga chiqish» belgisi o'rnatilgan. Bu axborot-ko'rsatkich belgisi kesib o'tiladigan yo'lda harakat faqat strelka ko'rsatgan tomonga ekanini bildiradi. U avtomobil kelayotgan yo'lda qayrilib olishni taqiqlamaydi, shuning uchun bu rasmda qayrilib olishga ruxsat etiladi.\nIkkinchi rasmda 2.4 «Yo'l bering» belgisi tagida 4.1.2 «Harakatlanish o'ngga» belgisi o'rnatilgan. Bu buyuruvchi belgi faqat o'ngga harakatlanishga ruxsat beradi. Qayrilib olish esa bu yo'nalishga zid, shuning uchun bu rasmda taqiqlanadi.",
+      "uz_cyr": "Биринчи расмда 2.4 «Йўл беринг» белгиси остида 5.7.1 «Бир томонлама ҳаракатли йўлга чиқиш» белгиси ўрнатилган. Бу ахборот-кўрсаткич белгиси кесиб ўтиладиган йўлда ҳаракат фақат стрелка кўрсатган томонга эканини билдиради. У автомобиль келаётган йўлда қайрилиб олишни тақиқламайди, шунинг учун бу расмда қайрилиб олишга рухсат этилади.\nИккинчи расмда 2.4 «Йўл беринг» белгиси тагида 4.1.2 «Ҳаракатланиш ўнгга» белгиси ўрнатилган. Бу буюрувчи белги фақат ўнгга ҳаракатланишга рухсат беради. Қайрилиб олиш эса бу йўналишга зид, шунинг учун бу расмда тақиқланади.",
+      "ru": "На первом рисунке под знаком 2.4 «Уступите дорогу» установлен знак 5.7.1 «Выезд на дорогу с односторонним движением». Этот информационно-указательный знак означает, что на пересекаемой дороге движение разрешено только в направлении стрелки. Он не запрещает разворот на дороге, по которой едет автомобиль, поэтому на этом рисунке разворот разрешён.\nНа втором рисунке под знаком 2.4 «Уступите дорогу» установлен знак 4.1.2 «Движение направо». Этот предписывающий знак разрешает движение только направо. Разворот противоречит этому направлению, поэтому на этом рисунке он запрещён."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_6",
+      "global_id2": "t_65_q_6",
+      "ticket_num": 65,
+      "order": 6,
+      "remapped_from": null
+    },
+    "media_url": "",
+    "content": {
+      "uz_lat": {
+        "text": "Milliy haydovchilik guvohnomasi qancha muddatga (necha yilga) beriladi?",
+        "options": [
+          {
+            "id": 1,
+            "text": "15 yilga",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "5 yilga",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "20 yilga",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "10 yilga",
+            "is_correct": true
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Миллий ҳайдовчилик гувоҳномаси қанча муддатга (неча йилга) берилади?",
+        "options": [
+          {
+            "id": 1,
+            "text": "15 йилга",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "5 йилга",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "20 йилга",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "10 йилга",
+            "is_correct": true
+          }
+        ]
+      },
+      "ru": {
+        "text": "На какой срок (на сколько лет) выдаётся национальное водительское удостоверение?",
+        "options": [
+          {
+            "id": 1,
+            "text": "На 15 лет",
+            "is_correct": false
+          },
+          {
+            "id": 2,
+            "text": "На 5 лет",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "На 20 лет",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "На 10 лет",
+            "is_correct": true
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan “Avtomototransport vositalari va shahar elektr transporti vositalari haydovchiligiga nomzodlardan imtihonlarni qabul qilish uchun hujjatlarni va milliy haydovchilik guvohnomasini rasmiylashtirish bo'yicha davlat xizmatlari ko'rsatishning Ma'muriy reglamenti” 1-bob 3-band 2-xatboshiga asosan, milliy haydovchilik guvohnomasi o'n yil muddatga beriladi.",
+      "uz_cyr": "Вазирлар Маҳкамасининг 2021-йил 4-майдаги 271-сон қарори билан тасдиқланган “Автомототранспорт воситалари ва шаҳар электр транспорти воситалари ҳайдовчилигига номзодлардан имтиҳонларни қабул қилиш учун ҳужжатларни ва миллий ҳайдовчилик гувоҳномасини расмийлаштириш бўйича давлат хизматлари кўрсатишнинг Маъмурий регламенти” 1-боб 3-банд 2-хатбошига асосан, миллий ҳайдовчилик гувоҳномаси ўн йил муддатга берилади.",
+      "ru": "Согласно абзацу 2 пункта 3 главы 1 Административного регламента оказания государственных услуг по приёму экзаменов у кандидатов в водители автомототранспортных средств и городского электрического транспорта, оформлению документов и национального водительского удостоверения, утверждённого постановлением Кабинета Министров от 4 мая 2021 года № 271, национальное водительское удостоверение выдаётся сроком на десять лет."
+    }
+  },
+  {
+    "task_info": {
+      "global_id": "t_65_q_7",
+      "global_id2": "t_65_q_7",
+      "ticket_num": 65,
+      "order": 7,
+      "remapped_from": null
+    },
+    "media_url": "",
+    "content": {
+      "uz_lat": {
+        "text": "Milliy haydovchilik guvohnomasini almashtirish uchun murojaat qilish qaysi tartibda amalga oshiriladi?",
+        "options": [
+          {
+            "id": 1,
+            "text": "my.gov.uz portali yoki Davlat xizmatlari markazlari (DXM) orqali",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Faqat YPX bo'linmalariga shaxsan borib, qayta nazariy imtihon topshirish orqali",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "Muddati o'tgach, yangisi olinmaguncha boshqarish huquqi saqlanib qolgan holda ixtiyoriy muddatda",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Faqat sug'urta kompaniyasi orqali onlayn tarzda",
+            "is_correct": false
+          }
+        ]
+      },
+      "uz_cyr": {
+        "text": "Миллий ҳайдовчилик гувоҳномасини алмаштириш учун мурожаат қилиш қайси тартибда амалга оширилади?",
+        "options": [
+          {
+            "id": 1,
+            "text": "my.gov.uz портали ёки Давлат хизматлари марказлари (ДХМ) орқали",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Фақат ЙПХ бўлинмаларига шахсан бориб, қайта назарий имтиҳон топшириш орқали",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "Муддати ўтгач, янгиси олинмагунча бошқариш ҳуқуқи сақланиб қолган ҳолда ихтиёрий муддатда",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Фақат суғурта компанияси орқали онлайн тарзда",
+            "is_correct": false
+          }
+        ]
+      },
+      "ru": {
+        "text": "В каком порядке осуществляется обращение для замены национального водительского удостоверения?",
+        "options": [
+          {
+            "id": 1,
+            "text": "Через портал my.gov.uz или Центры государственных услуг (ЦГУ)",
+            "is_correct": true
+          },
+          {
+            "id": 2,
+            "text": "Только лично в подразделениях дорожно-патрульной службы с повторной сдачей теоретического экзамена",
+            "is_correct": false
+          },
+          {
+            "id": 3,
+            "text": "После истечения срока — в любое время, при этом право управления сохраняется до получения нового",
+            "is_correct": false
+          },
+          {
+            "id": 4,
+            "text": "Только онлайн через страховую компанию",
+            "is_correct": false
+          }
+        ]
+      }
+    },
+    "izoh": {
+      "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan “Avtomototransport vositalari va shahar elektr transporti vositalari haydovchiligiga nomzodlardan imtihonlarni qabul qilish uchun hujjatlarni va milliy haydovchilik guvohnomasini rasmiylashtirish bo'yicha davlat xizmatlari ko'rsatishning Ma'muriy reglamenti” 1-bob 2-band 2-xatboshiga asosan, milliy haydovchilik guvohnomalarini berish, almashtirish va yo'qolgani o'rniga yangisini berish YIDXP (Yagona interaktiv davlat xizmatlari portali, my.gov.uz) orqali DYHXX organlari yoki Davlat xizmatlari markazlari tomonidan ko'rsatiladi.",
+      "uz_cyr": "Вазирлар Маҳкамасининг 2021-йил 4-майдаги 271-сон қарори билан тасдиқланган “Автомототранспорт воситалари ва шаҳар электр транспорти воситалари ҳайдовчилигига номзодлардан имтиҳонларни қабул қилиш учун ҳужжатларни ва миллий ҳайдовчилик гувоҳномасини расмийлаштириш бўйича давлат хизматлари кўрсатишнинг Маъмурий регламенти” 1-боб 2-банд 2-хатбошига асосан, миллий ҳайдовчилик гувоҳномаларини бериш, алмаштириш ва йўқолгани ўрнига янгисини бериш ЯИДХП (Ягона интерактив давлат хизматлари портали, my.gov.uz) орқали ДЙҲХХ органлари ёки Давлат хизматлари марказлари томонидан кўрсатилади.",
+      "ru": "Согласно абзацу 2 пункта 2 главы 1 Административного регламента оказания государственных услуг по приёму экзаменов у кандидатов в водители автомототранспортных средств и городского электрического транспорта, оформлению документов и национального водительского удостоверения, утверждённого постановлением Кабинета Министров от 4 мая 2021 года № 271, выдача, замена национальных водительских удостоверений и выдача нового взамен утерянного осуществляются через ЕПИГУ (Единый портал интерактивных государственных услуг, my.gov.uz) органами Государственной службы безопасности дорожного движения или Центрами государственных услуг."
+    }
+  }
+]

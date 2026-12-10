@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurboTest — Подготовка к экзамену ПДД</title>
+  <meta name="application-name" content="TurboTest">
+  <meta name="description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
+  <meta property="og:site_name" content="TurboTest">
+  <meta property="og:title" content="TurboTest — Подготовка к экзамену ПДД">
+  <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="header-inner">
+        <button class="brand" id="goHome" aria-label="На главную">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 14h8M7 14l1.2-3.2A2 2 0 0 1 10.1 9.5h3.8a2 2 0 0 1 1.9 1.3L17 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="14.5" r="1" fill="currentColor"/><circle cx="15" cy="14.5" r="1" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">TurboTest</span>
+            <span class="brand-sub" id="i18nBrandSub">Подготовка к экзамену</span>
+          </span>
+        </button>
+        <div class="header-actions">
+          <div class="lang-switch" id="langSwitch" title="Язык / Til" role="group" aria-label="Язык интерфейса">
+            <button class="chip chip-active" data-lang="ru" type="button" aria-pressed="true">RU</button>
+            <button class="chip" data-lang="uz" id="langUzBtn" type="button" aria-pressed="false">UZ</button>
+            <button class="chip" data-lang="uz_cyrl" id="langUzCyrlBtn" type="button" aria-pressed="false">ЎЗ</button>
+          </div>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="Тема">
+            <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M14.5 3a7.5 7.5 0 1 0 6.5 10.8A7 7 0 0 1 14.5 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow" id="i18nEyebrow">Официальные вопросы экзамена</p>
+            <h1 id="i18nHeroTitle">Тренируйтесь на реальных билетах</h1>
+            <p class="hero-lead" id="i18nHeroLead">Все вопросы с вариантами ответов и правильными ответами. Ошибки сохраняются — можно повторить именно их.</p>
+            <div class="hero-stats" id="heroStats">
+              <div class="stat"><span class="stat-value" id="statTotal">—</span><span class="stat-label" id="i18nStatQuestions">вопросов</span></div>
+              <div class="stat"><span class="stat-value" id="statSolved">0</span><span class="stat-label" id="i18nStatSolved">решено билетов</span></div>
+              <div class="stat"><span class="stat-value" id="statErrors">0</span><span class="stat-label" id="i18nStatErrors">в «Моих ошибках»</span></div>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnExam">
+              <span class="btn-icon" aria-hidden="true">⏱</span>
+              <span id="i18nBtnExam">Режим экзамена</span>
+            </button>
+            <button class="btn btn-secondary" id="btnRandomTicket">
+              <span class="btn-icon" aria-hidden="true">🎲</span>
+              <span id="i18nBtnRandom">Случайный билет</span>
+            </button>
+            <button class="btn btn-secondary" id="btnMyErrors">
+              <span class="btn-icon" aria-hidden="true">↺</span>
+              <span id="i18nBtnErrors">Мои ошибки</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="Поиск по тексту или номеру вопроса..." aria-label="Поиск по тексту или номеру вопроса" autocomplete="off">
+            <button class="search-clear" id="searchClear" aria-label="Очистить" type="button">×</button>
+          </div>
+          <div class="toolbar-meta" id="ticketsMeta"></div>
+        </div>
+
+        <div id="searchResults" class="search-results" aria-live="polite" style="display:none;"></div>
+
+        <div class="section-head" id="ticketsHead">
+          <h2 id="i18nTicketsTitle">Билеты</h2>
+          <p class="section-sub" id="i18nTicketsSub">10 вопросов в каждом. Последний билет может содержать меньше.</p>
+        </div>
+        <div class="tickets-grid" id="ticketsGrid"></div>
+
+      </section>
+
+      <!-- QUIZ (ticket / exam / errors / random) -->
+      <section class="view" id="view-quiz" style="display:none;">
+        <div class="quiz-top">
+          <button class="btn btn-ghost" id="quizBack">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="i18nBack">Назад</span>
+          </button>
+          <div class="quiz-title-wrap">
+            <p class="eyebrow" id="quizModeLabel">Билет</p>
+            <h2 id="quizTitle">Билет 1</h2>
+          </div>
+          <div class="quiz-top-right">
+            <div class="timer" id="timerBox" style="display:none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="7" stroke="currentColor" stroke-width="2"/><path d="M12 10v3l2 1M10 2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span id="timerText">25:00</span>
+            </div>
+            <div class="quiz-score" id="quizScore">0 / 0</div>
+          </div>
+        </div>
+
+        <div class="progress-bar" role="progressbar" aria-label="Прогресс прохождения" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressText">Вопрос 1 из 10</span>
+          <span id="progressErrors" class="muted"></span>
+        </div>
+
+        <div class="question-card" id="questionCard">
+          <div class="question-head">
+            <span class="q-badge" id="qBadge">Вопрос 1</span>
+            <span class="q-number muted" id="qNumber"></span>
+          </div>
+          <div class="question-media" id="qMedia" style="display:none;">
+            <img id="qImage" src="" alt="Иллюстрация к вопросу" loading="lazy">
+          </div>
+          <p class="question-text" id="qText"></p>
+          <div class="options" id="optionsList"></div>
+          <div class="answer-feedback" id="answerFeedback" style="display:none;">
+            <div class="feedback-banner" id="feedbackBanner"></div>
+            <div class="explanation" id="explanationBox" style="display:none;">
+              <div class="explanation-label" id="i18nExplanation">Пояснение</div>
+              <div class="explanation-text" id="explanationText"></div>
+              <div class="explanation-note" id="explanationNote" style="display:none;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" id="prevQ" type="button"><span id="i18nPrev">Назад</span></button>
+          <div class="quiz-nav-center" id="qDots"></div>
+          <button class="btn btn-primary" id="nextQ" type="button"><span id="i18nNext">Дальше</span></button>
+        </div>
+      </section>
+
+      <!-- RESULT -->
+      <section class="view" id="view-result" style="display:none;">
+        <div class="result-card">
+          <p class="eyebrow" id="resultModeLabel">Результат</p>
+          <h2 id="resultTitle">Билет завершён</h2>
+          <div class="result-summary">
+            <div class="result-ring" id="resultRing">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+              </svg>
+              <div class="result-ring-inner">
+                <span class="result-score" id="resultScore">0/10</span>
+                <span class="result-score-label" id="i18nCorrectLabel">верно</span>
+              </div>
+            </div>
+            <div class="result-details">
+              <p class="result-verdict" id="resultVerdict"></p>
+              <p class="result-note" id="resultNote"></p>
+              <div class="result-stats">
+                <div class="rstat"><span class="rstat-v" id="resCorrect">0</span><span class="rstat-l" id="i18nResCorrect">Правильно</span></div>
+                <div class="rstat"><span class="rstat-v" id="resWrong">0</span><span class="rstat-l" id="i18nResWrong">Ошибок</span></div>
+                <div class="rstat" id="resTimeWrap" style="display:none;"><span class="rstat-v" id="resTime">—</span><span class="rstat-l" id="i18nResTime">Время</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btnRetry"><span id="i18nRetry">Пройти заново</span></button>
+            <button class="btn btn-secondary" id="btnRetryErrors"><span id="i18nRetryErrors">Только ошибки</span></button>
+            <button class="btn btn-ghost" id="btnResultHome"><span id="i18nToTickets">К билетам</span></button>
+          </div>
+        </div>
+
+        <div class="mistakes-block" id="mistakesBlock" style="display:none;">
+          <div class="section-head">
+            <h2 id="i18nMistakesTitle">Ошибки</h2>
+            <p class="section-sub" id="i18nMistakesSub">Разберите вопросы, в которых был выбран неверный ответ.</p>
+          </div>
+          <div class="mistakes-list" id="mistakesList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p class="creator-credit">Powered by <a href="https://t.me/evk404" target="_blank" rel="noopener noreferrer">@evk404</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="avtotestu_uz_source/app-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

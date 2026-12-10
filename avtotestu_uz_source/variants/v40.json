@@ -1,0 +1,1617 @@
+[
+    {
+        "task_info": {
+            "global_id": "t_40_q_1",
+            "global_id2": "t_40_q_1",
+            "ticket_num": 40,
+            "order": 1,
+            "remapped_from": "t_44_q_16"
+        },
+        "media_url": "u452uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Ushbu yo'l belgisi nimani bildiradi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Xavfli yuk tashiyotgan transport vositalari harakatini taqiqlaydi",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Portlovchi va tez alangalanadigan yuk tashiyotgan transport vositalari harakatini taqiqlaydi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Og'ir yuk tashiyotgan transport vositalari harakatini taqiqlaydi",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Ушбу йўл белгиси нимани билдиради?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Хавфли юк ташиётган транспорт воситалари ҳаракатини тақиқлайди",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Портловчи ва тез алангаланадиган юк ташиётган транспорт воситалари ҳаракатини тақиқлайди",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Оғир юк ташиётган транспорт воситалари ҳаракатини тақиқлайди",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Что означает этот дорожный знак?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Запрещает движение транспортных средств, перевозящих взрывоопасные и легковоспламеняющиеся грузы",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Запрещает движение транспортных средств, перевозящих опасные грузы",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Запрещает движение транспортных средств, перевозящих тяжелые грузы",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-ilovasining 3-bo'limi 3.32 «Xavfli yuk tashiyotgan transport vositasining harakati taqiqlangan» belgisiga muvofiq, xavfli yuk tashiyotgan transport vositalarining harakatlanishi taqiqlanadi.",
+            "uz_cyr": "ЙҲҚ 1-иловасининг 3-бўлими 3.32 «Хавфли юк ташиётган транспорт воситасининг ҳаракати тақиқланган» белгисига мувофиқ, хавфли юк ташиётган транспорт воситаларининг ҳаракатланиши тақиқланади.",
+            "ru": "Согласно знаку 3.32 «Движение транспортных средств с опасными грузами запрещено» раздела 3 приложения 1 ПДД запрещается движение транспортных средств, перевозящих опасные грузы."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_2",
+            "global_id2": "t_40_q_2",
+            "ticket_num": 40,
+            "order": 2,
+            "remapped_from": "t_49_q_14"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Avtomagistralda to'xtashga ruxsat berilgan:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "5.15 yoki 6.11 yo'l belgilari bilan belgilangan maxsus to'xtab turish maydonchalarida",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Qatnov qismidan chetda barcha joyda",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Faqat qatnov qismining chetini bildiruvchi chiziqdan chetda",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Автомагистралда тўхташга рухсат берилган:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "5.15 ёки 6.11 йўл белгилари билан белгиланган махсус тўхтаб туриш майдончаларида",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Қатнов қисмидан четда барча жойда",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Фақат қатнов қисмининг четини билдирувчи чизиқдан четда",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Остановка на автомагистрали разрешена:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Только на специальных площадках для стоянки, обозначенных соответствующими знаками (5.15 или 6.11)",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Только правее линии разметки, обозначающей край проезжей части",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "В любых местах за пределами проезжей части",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "Yo‘l harakati qoidalarining 121 bandiga asosan, avtomagistrallarda quyidagilar taqiqlanadi: 5.15 yoki 6.11 yo‘l belgilari bilan belgilangan maxsus to‘xtab turish maydonchalaridan boshqa joylarda to‘xtash.",
+            "uz_cyr": "Йўл ҳаракати қоидаларининг 121 бандига асосан, автомагистралларда қуйидагилар тақиқланади: 5.15 ёки 6.11 йўл белгилари билан белгиланган махсус тўхтаб туриш майдончаларидан бошқа жойларда тўхташ.",
+            "ru": "Согласно пункту 121 ПДД на автомагистралях запрещается остановка вне специальных площадок для стоянки, обозначенных дорожными знаками 5.15 или 6.11."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_3",
+            "global_id2": "t_40_q_3",
+            "ticket_num": 40,
+            "order": 3,
+            "remapped_from": "t_62_q_4"
+        },
+        "media_url": "u453uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Qaysi belgi «Mehmonxona»ni bildiradi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "3",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "1",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "4",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "5",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 5,
+                        "text": "2",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қайси белги «Меҳмонхона»ни билдиради?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "3",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "1",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "4",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "5",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 5,
+                        "text": "2",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Какой знак обозначает «Гостиницу»?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "3",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "1",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "4",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "5",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 5,
+                        "text": "2",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-ilovasining 6-bo'limi 6.9 \"Mehmonxona yoki motel\" belgisiga muvofiq, yo'l harakat qatnashchilariga mehmonxona yoki motel haqida ma'lumot berish uchun qo'llaniladi.",
+            "uz_cyr": "ЙҲҚ 1-иловасининг 6-бўлими 6.9 \"Меҳмонхона ёки мотел\" белгисига мувофиқ, йўл ҳаракат қатнашчиларига меҳмонхона ёки мотел ҳақида маълумот бериш учун қўлланилади.",
+            "ru": "Согласно знаку 6.9 «Гостиница или мотель» раздела 6 приложения 1 ПДД он служит для информирования участников дорожного движения о гостинице или мотеле."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_4",
+            "global_id2": "t_40_q_4",
+            "ticket_num": 40,
+            "order": 4,
+            "remapped_from": "t_53_q_2"
+        },
+        "media_url": "u454uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Qaysi yo'nalishda harakatlanish taqiqlanadi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "To'g'riga va orqa burilish yo'nalishida",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Chapga va o'ngga",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Hamma yo'nalishlarda",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Faqat to'g'riga",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қайси йўналишда ҳаракатланиш тақиқланади?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Тўғрига ва орқа бурилиш йўналишида",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Чапга ва ўнгга",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ҳамма йўналишларда",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Фақат тўғрига",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "В каком направлении запрещено движение?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Прямо и в обратном направлении",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Налево и направо",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Во всех направлениях",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Только прямо",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-ilovasi 7-bo‘limidagi 7.3.3 “Ta'sir yo‘nalishlari” qo‘shimcha axborot belgisi, chorraha oldida o‘rnatilgan 3.2. “Harakatlanish taqiqlangan” belgisining ta'sir yo‘nalishlarini ko‘rsatadi.",
+            "uz_cyr": "ЙҲҚ 1-иловаси 7-бўлимидаги 7.3.3 “Таъсир йўналишлари” қўшимча ахборот белгиси, чорраҳа олдида ўрнатилган 3.2. “Ҳаракатланиш тақиқланган” белгисининг таъсир йўналишларини кўрсатади.",
+            "ru": "Согласно знаку 7.3.3 «Направление действия» (дополнительная информационная табличка) раздела 7 приложения 1 ПДД табличка, установленная перед перекрёстком вместе со знаком 3.2 «Движение запрещено», показывает направления действия этого знака."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_5",
+            "global_id2": "t_40_q_5",
+            "ticket_num": 40,
+            "order": 5,
+            "remapped_from": "t_10_q_2"
+        },
+        "media_url": "u455uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Belgi ostidagi qo'shimcha axborot belgisi nimani bildiradi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Birinchi burilishdan ikkinchi burilishning boshlanishigacha bo'lgan masofani",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Belgidan birinchi burilishning boshlanishigacha bo'lgan masofani",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Yo'lning xavfli burilishlari bo'lgan qatnov qismi uzunligini",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Белги остидаги қўшимча ахборот белгиси нимани билдиради?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Биринчи бурилишдан иккинчи бурилишнинг бошланишигача бўлган масофани",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Белгидан биринчи бурилишнинг бошланишигача бўлган масофани",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Йўлнинг хавфли бурилишлари бўлган қатнов қисми узунлигини",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Что означает табличка под знаком?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Расстояние от первого поворота до начала второго поворота",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Протяженность участка дороги с опасными поворотами",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Расстояние от знака до начала первого поворота",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1 – ilovasi 7 – bo‘limining beshinchi xatboshisiga asosan: 7.2.1 “Ta‘sir oralig‘i\". Ogohlantiruvchi belgilar bilan belgilangan xavfli joyning uzunligini yoki taqiqlovchi va axborot – ko‘rsatkich belgilarining ta‘sir oralig‘ini ko‘rsatadi.",
+            "uz_cyr": "ЙҲҚ 1 – иловаси 7 – бўлимининг бешинчи хатбошисига асосан: 7.2.1 “Таъсир оралиғи\". Огоҳлантирувчи белгилар билан белгиланган хавфли жойнинг узунлигини ёки тақиқловчи ва ахборот – кўрсаткич белгиларининг таъсир оралиғини кўрсатади.",
+            "ru": "Согласно абзацу пятому раздела 7 приложения 1 ПДД: 7.2.1 «Зона действия». Указывает протяжённость опасного участка, обозначенного предупреждающими знаками, или зону действия запрещающих и информационно-указательных знаков."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_6",
+            "global_id2": "t_40_q_6",
+            "ticket_num": 40,
+            "order": 6,
+            "remapped_from": "t_62_q_5"
+        },
+        "media_url": "u456uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Ushbu vaziyatda qayrilib olishga ruxsat etiladimi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Ruxsat etiladi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Ruxsat etilmaydi",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Ушбу вазиятда қайрилиб олишга рухсат этиладими?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Рухсат этилади",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Рухсат этилмайди",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Разрешено ли в данной ситуации разворачиваться?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Разрешается",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Запрещается",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 15-bobi 102-bandiga muvofiq, svetoforning ruxsat etuvchi ishorasida chorrahaga kirgan haydovchi undan chiqishda svetofor ishoralaridan qat'i nazar, mo'ljallangan yo'nalishda harakatlanishni davom ettirishi kerak. Biroq chorrahada haydovchining harakatlanish yo'lida joylashgan svetoforlar oldida to'xtash chiziqlari (yoki 5.33 yo'l belgisi) bo'lsa, u har bir svetofor ishoralariga amal qilishi shart.",
+            "uz_cyr": "ЙҲҚ 15-боби 102-бандига мувофиқ, светофорнинг рухсат этувчи ишорасида чорраҳага кирган ҳайдовчи ундан чиқишда светофор ишораларидан қатъи назар, мўлжалланган йўналишда ҳаракатланишни давом эттириши керак. Бироқ чорраҳада ҳайдовчининг ҳаракатланиш йўлида жойлашган светофорлар олдида тўхташ чизиқлари (ёки 5.33 йўл белгиси) бўлса, у ҳар бир светофор ишораларига амал қилиши шарт.",
+            "ru": "В соответствии с пунктом 102 главы 15 ПДД водитель, въехавший на перекрёсток на разрешающий сигнал светофора, обязан продолжать движение в намеченном направлении независимо от сигналов светофора при выезде с него. Однако если перед светофорами, расположенными на пути движения водителя на перекрёстке, имеются стоп-линии (или знак 5.33), он обязан руководствоваться сигналами каждого светофора."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_7",
+            "global_id2": "t_40_q_7",
+            "ticket_num": 40,
+            "order": 7,
+            "remapped_from": "t_4_q_16"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Kunduzgi vaqtda yaqinni yorituvchi fara chirog'ini yoqish ogohlantirish ishorasi bo'ladimi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Bo'ladi",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Bo'lmaydi",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Кундузги вақтда яқинни ёритувчи фара чироғини ёқиш огоҳлантириш ишораси бўладими?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Бўлади",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Бўлмайди",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Является ли включение ближнего света фар в дневное время предупредительным сигналом?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Является",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Не является",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 8-bobi 44-bandiga muvofiq, kunduz kuni yaqinni yorituvchi fara chirog'ining yoqilishi ogohlantiruvchi ishoralar hisoblanadi.",
+            "uz_cyr": "ЙҲҚ 8-боби 44-бандига мувофиқ, кундуз куни яқинни ёритувчи фара чироғининг ёқилиши огоҳлантирувчи ишоралар ҳисобланади.",
+            "ru": "В соответствии с пунктом 44 главы 8 ПДД включение ближнего света фар в дневное время считается предупредительным сигналом."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_8",
+            "global_id2": "t_40_q_8",
+            "ticket_num": 40,
+            "order": 8,
+            "remapped_from": "t_21_q_11"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Kunning qorong'i vaqtida va yetarlicha ko'rinmaydigan sharoitlarda yo'lda qoldirilgan yo'l mashinalari, qurilish materiallari, qurilmalar va hokazolar belgilanishi kerak:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Barcha sanab o'tilgan hollar bajarilishi kerak",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Qizil yoki sariq yoritkich chiroqlari bilan",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Yo'naltiruvchi va tevaragini o'rovchi moslamalar bilan",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Tegishli yo'l belgilari bilan",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Куннинг қоронғи вақтида ва етарлича кўринмайдиган шароитларда йўлда қолдирилган йўл машиналари, қурилиш материаллари, қурилмалар ва ҳоказолар белгиланиши керак:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Барча санаб ўтилган ҳоллар бажарилиши керак",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Қизил ёки сариқ ёриткич чироқлари билан",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Йўналтирувчи ва теварагини ўровчи мосламалар билан",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Тегишли йўл белгилари билан",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "В темное время суток и в условиях недостаточной видимости оставленные на дороге дорожные машины, строительные материалы, конструкции и т.п. должны быть обозначены:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Красными или желтыми сигнальными огнями",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Направляющими и ограждающими устройствами",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Всеми перечисленными обозначениями",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 4,
+                        "text": "Соответствующими дорожными знаками",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 29-bobi 182-bandiga asosan: Yo‘llarda ta’mirlash ishlarini bajarishga javobgar mansabdor va boshqa shaxslar ishlar olib borilayotgan joyda yo‘l harakati xavfsizligini ta’minlashga majbur. Bunday joylar, shuningdek yo‘ldan tashqariga olib chiqish imkoniyati bo‘lmagan ish bajarmayotgan yo‘l mashinalari, qurilish materiallari, qurilma va shunga o‘xshashlar tegishli yo‘l belgilari, yo‘naltiruvchi va to‘suvchi moslamalar bilan, sutkaning qorong‘i vaqtida va yetarlicha ko‘rinmaydigan sharoitda esa, qo‘shimcha qizil yoki sariq chiroqli ishoralar bilan belgilanishi kerak. Ta’mirlash ishlari tugagandan so‘ng transport vositalari va piyodalarning xavfsiz harakatlanishi ta’minlangan bo‘lishi kerak.",
+            "uz_cyr": "ЙҲҚ 29-боби 182-бандига асосан: Йўлларда таъмирлаш ишларини бажаришга жавобгар мансабдор ва бошқа шахслар ишлар олиб борилаётган жойда йўл ҳаракати хавфсизлигини таъминлашга мажбур. Бундай жойлар, шунингдек йўлдан ташқарига олиб чиқиш имконияти бўлмаган иш бажармаётган йўл машиналари, қурилиш материаллари, қурилма ва шунга ўхшашлар тегишли йўл белгилари, йўналтирувчи ва тўсувчи мосламалар билан, сутканинг қоронғи вақтида ва етарлича кўринмайдиган шароитда эса, қўшимча қизил ёки сариқ чироқли ишоралар билан белгиланиши керак. Таъмирлаш ишлари тугагандан сўнг транспорт воситалари ва пиёдаларнинг хавфсиз ҳаракатланиши таъминланган бўлиши керак.",
+            "ru": "Согласно пункту 182 главы 29 ПДД: Должностные и иные лица, ответственные за проведение дорожно-ремонтных работ, обязаны обеспечивать безопасность дорожного движения в месте проведения работ. Такие места, а также дорожные машины, не ведущие работы, строительные материалы, оборудование и тому подобное, которые нельзя убрать с дороги, должны быть обозначены соответствующими дорожными знаками, направляющими и ограждающими устройствами, а в темное время суток и в условиях недостаточной видимости - дополнительными световыми сигналами красного или желтого цвета. После завершения ремонтных работ должно быть обеспечено безопасное движение транспортных средств и пешеходов."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_9",
+            "global_id2": "t_40_q_9",
+            "ticket_num": 40,
+            "order": 9,
+            "remapped_from": "t_26_q_18"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Kim o'quv tashkilotlarida avtomototransport vositalarini boshqarishni o'rgatish huquqiga ega?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Boshqarishni o'rgatish huquqini beruvchi hujjatlari bo'lgan haydashni o'rgatuvchi instruktor",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "3 yillik ishlagan davri bo'lgan haydovchi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "5 yil haydovchilik ishlagan davriga ega bo'lgan 1 - va 2 - toifa haydovchilar",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Tajribali haydovchi",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Ким ўқув ташкилотларида автомототранспорт воситаларини бошқаришни ўргатиш ҳуқуқига эга?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Бошқаришни ўргатиш ҳуқуқини берувчи ҳужжатлари бўлган ҳайдашни ўргатувчи инструктор",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "3 йиллик ишлаган даври бўлган ҳайдовчи",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "5 йил ҳайдовчилик ишлаган даврига эга бўлган 1 - ва 2 - тоифа ҳайдовчилар",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Тажрибали ҳайдовчи",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Кто имеет право обучать вождению в учебных организациях?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Инструктор по вождению, имеющий документы на право обучения вождению",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Водитель со стажем 3 года",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Водитель 1-го и 2-го класса, имеющий водительский стаж 5 лет",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Опытный водитель",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 25-bobi 148-bandiga asosan: Avtomototransport vositasini yoki shahar elektr transportini boshqarish bo‘yicha amaliy mashg‘ulotlar instruktori boshqarishni o‘rgatish huquqini beruvchi hujjatga, shuningdek tegishli toifadagi transport vositasini boshqarish huquqini beruvchi guvohnomaga ega bo‘lishi kerak.",
+            "uz_cyr": "ЙҲҚ 25-боби 148-бандига асосан: Автомототранспорт воситасини ёки шаҳар электр транспортини бошқариш бўйича амалий машғулотлар инструктори бошқаришни ўргатиш ҳуқуқини берувчи ҳужжатга, шунингдек тегишли тоифадаги транспорт воситасини бошқариш ҳуқуқини берувчи гувоҳномага эга бўлиши керак.",
+            "ru": "Согласно пункту 148 главы 25 ПДД: Инструктор по практическому обучению вождению автомототранспортных средств или городского электрического транспорта должен иметь документ, дающий право на обучение вождению, а также водительское удостоверение на право управления транспортным средством соответствующей категории."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_10",
+            "global_id2": "t_40_q_10",
+            "ticket_num": 40,
+            "order": 10,
+            "remapped_from": "t_9_q_4"
+        },
+        "media_url": "u457uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Suratdagi tasvirlangan holatda haydovchi nima qilishi lozim?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Tezlikni zarur bo'lganda darhol to'xtash imkonini beradigan darajagacha pasaytirib harakatni davom ettirish",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Bekatda (yo'l o'rtasida) turgan bir xil yo'nalishdagi tramvayga borayotgan yoki undan kelayotgan piyodalarga yo'l berish",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "To'xtash va tramvay eshiklari yopilgandan keyin harakatlanishni boshlash",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Суратдаги тасвирланган ҳолатда ҳайдовчи нима қилиши лозим?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Тезликни зарур бўлганда дарҳол тўхташ имконини берадиган даражагача пасайтириб ҳаракатни давом эттириш",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Бекатда (йўл ўртасида) турган бир хил йўналишдаги трамвайга бораётган ёки ундан келаётган пиёдаларга йўл бериш",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Тўхташ ва трамвай эшиклари ёпилгандан кейин ҳаракатланишни бошлаш",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Как должен поступить водитель в ситуации, изображенной на рисунке?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Снизить скорость до предела, обеспечивающего при необходимости немедленную остановку, и продолжить движение",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Уступить дорогу пешеходам, идущим к стоящему на остановке (посередине дороги) трамваю попутного направления или от него",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Остановиться и возобновить движение после того, как будут закрыты двери трамвая",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 17-bobi 114-bandiga asosan, agar yo'lovchilarni tushirish yoki chiqarish qatnov qismida yoki unda joylashgan maydonchada amalga oshirilayotgan bo'lsa, haydovchi bekatda to'xtagan yo'nalishli transport vositasi eshiklari tomon borayotgan yoki undan kelayotgan piyoda(lar)ga yo'l berishi kerak.",
+            "uz_cyr": "ЙҲҚ 17-боби 114-бандига асосан, агар йўловчиларни тушириш ёки чиқариш қатнов қисмида ёки унда жойлашган майдончада амалга оширилаётган бўлса, ҳайдовчи бекатда тўхтаган йўналишли транспорт воситаси эшиклари томон бораётган ёки ундан келаётган пиёда(лар)га йўл бериши керак.",
+            "ru": "Согласно пункту 114 главы 17 ПДД, если посадка или высадка пассажиров производится на проезжей части либо на расположенной на ней площадке, водитель обязан уступить дорогу пешеходам, идущим к дверям остановившегося маршрутного транспортного средства или от них."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_11",
+            "global_id2": "t_40_q_11",
+            "ticket_num": 40,
+            "order": 11,
+            "remapped_from": "t_38_q_17"
+        },
+        "media_url": "u458uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Qaysi qo'shimcha axborot belgilari birga qo'llanilganda belgilarning ta'sir oralig'ini ko'rsatadi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Faqat «А»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Faqat «Б»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "«Б» va «В»",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қайси қўшимча ахборот белгилари бирга қўлланилганда белгиларнинг таъсир оралиғини кўрсатади?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Фақат «А»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Фақат «Б»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "«Б» ва «В»",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Какие знаки дополнительной информации указывают протяженность зоны действия знаков, с которыми они применяются?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Только «А»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Только «Б»",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "«Б» и «В»",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-ilovasining 7-bo‘limidagi 7.2.1 belgiga asosan, «Ta’sir oralig‘i». Ogohlantiruvchi belgilar bilan belgilangan xavfli joyning uzunligini yoki taqiqlovchi va axborot-ko‘rsatkich belgilarining ta’sir oralig‘ini ko‘rsatadi.\r\nYHQ 1-ilovasining 7-bo‘limidagi 7.2.2 belgiga asosan, «Ta’sir oralig‘i».",
+            "uz_cyr": "ЙҲҚ 1-иловасининг 7-бўлимидаги 7.2.1 белгига асосан, «Таъсир оралиғи». Огоҳлантирувчи белгилар билан белгиланган хавфли жойнинг узунлигини ёки тақиқловчи ва ахборот-кўрсаткич белгиларининг таъсир оралиғини кўрсатади.\r\nЙҲҚ 1-иловасининг 7-бўлимидаги 7.2.2 белгига асосан, «Таъсир оралиғи».",
+            "ru": "Согласно знаку 7.2.1 «Зона действия» раздела 7 приложения 1 ПДД. Указывает протяжённость опасного участка, обозначенного предупреждающими знаками, или зону действия запрещающих и информационно-указательных знаков. \r\nСогласно знаку 7.2.2 «Зона действия» раздела 7 приложения 1 ПДД."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_12",
+            "global_id2": "t_40_q_12",
+            "ticket_num": 40,
+            "order": 12,
+            "remapped_from": "t_12_q_15"
+        },
+        "media_url": "u459uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Birinchi bo'lib chorrahani kesib o'tadi:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Yashil avtomobil",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Qizil avtomobil",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ko'k avtomobil",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Биринчи бўлиб чорраҳани кесиб ўтади:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Яшил автомобил",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Қизил автомобил",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Кўк автомобил",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Первым проедет перекрёсток:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Синий автомобиль",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Зеленый автомобиль",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Красный автомобиль",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 16-bobi 105-bandiga asosan, teng ahamiyatga ega bo'lgan yo'llar kesishgan chorrahada relssiz transport vositasining haydovchisi o'ngdan yaqinlashayotgan transport vositalariga yo'l berishi shart.",
+            "uz_cyr": "ЙҲҚ 16-боби 105-бандига асосан, тенг аҳамиятга эга бўлган йўллар кесишган чорраҳада релссиз транспорт воситасининг ҳайдовчиси ўнгдан яқинлашаётган транспорт воситаларига йўл бериши шарт.",
+            "ru": "Согласно пункту 105 главы 16 ПДД, на перекрёстке равнозначных дорог водитель безрельсового транспортного средства обязан уступить дорогу транспортным средствам, приближающимся справа."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_13",
+            "global_id2": "t_40_q_13",
+            "ticket_num": 40,
+            "order": 13,
+            "remapped_from": "t_7_q_7"
+        },
+        "media_url": "u460uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Ko'rsatilgan holatda quvib o'tishga ruxsat etiladimi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Taqiqlanadi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Ruxsat etiladi",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Agar quvib o'tilayotgan transport vositasining tezligi 40 km/soatdan kam bo'lsa, ruxsat beriladi",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Кўрсатилган ҳолатда қувиб ўтишга рухсат этиладими?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Тақиқланади",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Рухсат этилади",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Агар қувиб ўтилаётган транспорт воситасининг тезлиги 40 км/соатдан кам бўлса, рухсат берилади",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Разрешается ли обгон в показанной ситуации?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Запрещается",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Разрешается",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Разрешается, если скорость обгоняемого транспортного средства менее 40 км/ч",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 12-bobi 86-bandi 5-xatboshiga asosan, quvib o'tish quyidagi hollarda taqiqlanadi - temir yo'l kesishmalarida va ulargacha 100 metrdan kam qolganda.",
+            "uz_cyr": "ЙҲҚ 12-боби 86-банди 5-хатбошига асосан, қувиб ўтиш қуйидаги ҳолларда тақиқланади - темир йўл кесишмаларида ва уларгача 100 метрдан кам қолганда.",
+            "ru": "В соответствии с абзацем 5 пункта 86 главы 12 ПДД обгон запрещается в следующих случаях - на железнодорожных переездах и менее чем за 100 метров до них."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_14",
+            "global_id2": "t_40_q_14",
+            "ticket_num": 40,
+            "order": 14,
+            "remapped_from": "t_62_q_6"
+        },
+        "media_url": "u461uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Ushbu avtomobilga ko'rsatilgan yo'nalishlardan qaysi biriga harakatlanishga ruxsat etiladi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Faqat qayrilib olishga",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Ikkala yo'nalishga ham harakatlanishga ruxsat etiladi",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ikkala yo'nalishga ham harakatlanish taqiqlanadi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Faqat chapga",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Ушбу автомобилга кўрсатилган йўналишлардан қайси бирига ҳаракатланишга рухсат этилади?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Фақат қайрилиб олишга",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Иккала йўналишга ҳам ҳаракатланишга рухсат этилади",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Иккала йўналишга ҳам ҳаракатланиш тақиқланади",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Фақат чапга",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "В каком направлении разрешено двигаться этому автомобилю?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Только для разворота",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Движение в обоих направлениях разрешено",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Движение в обоих направлениях запрещено",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Только налево",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQga 1-ILOVA 3.18.2 bandi va 3.Taqiqlovchi belgilarning 47-xatboshiga asosan: 3.18.2. «Chapga burilish taqiqlanadi». 3.18.1 va 3.18.2 belgilari qatnov qismlarining qaysi kesishmasi oldiga o‘rnatilsa, shu kesishmaga tatbiq etiladi.",
+            "uz_cyr": "ЙҲҚга 1-ИЛОВА 3.18.2 банди ва 3.Тақиқловчи белгиларнинг 47-хатбошига асосан: 3.18.2. «Чапга бурилиш тақиқланади». 3.18.1 ва 3.18.2 белгилари қатнов қисмларининг қайси кесишмаси олдига ўрнатилса, шу кесишмага татбиқ этилади.",
+            "ru": "Согласно знаку 3.18.2 и абзацу 47 раздела 3 «Запрещающие знаки» приложения 1 ПДД: 3.18.2. «Поворот налево запрещен». Знаки 3.18.1 и 3.18.2 действуют на то пересечение проезжих частей, перед которым они установлены."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_15",
+            "global_id2": "t_40_q_15",
+            "ticket_num": 40,
+            "order": 15,
+            "remapped_from": "t_13_q_18"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Avtomobilning qaysi g'ildiraklari «sirpanib» tormozlanishga ko'proq moyil bo'ladi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Oldingi g'ildiraklar",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Orqa g'ildiraklar",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Автомобилнинг қайси ғилдираклари «сирпаниб» тормозланишга кўпроқ мойил бўлади?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Олдинги ғилдираклар",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Орқа ғилдираклар",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Какие колеса автомобиля более склонны к затормаживанию на «юз»?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Передние колеса",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Задние колеса",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "Inersiya kuchi ta‘siri ostida tormozlash vaqtida o‘qlarga tushadigan og‘irlik qayta taqsimlanishi ro‘y beradi. Old o‘qqa nisbatan og‘irlik ko‘payadi, orqa o‘qqa nisbatan kamayadi. Tormozlash sur‘ati qanchalik baland bo‘lsa, o‘qlarga tushadigan og‘irlik qayta taqsimlanishi sezilarliroq bo‘ladi. Orqa o‘qdan og‘irlik kamayishi bilan g‘ildirakni yo‘lga bosuvchi kuch kamayadi, shu sababli g‘ildirakning sirg‘anishi ( aylanmasdan siljishi ) va avtomobilning surilib ketishi ehtimoli yuzaga keladi. Old o‘qda og‘irlik ko‘payishi g‘ildirakni yo‘lga bosish kuchini ko‘paytiradi, shu sababli, sirg‘alish ehtimoli kamayadi.",
+            "uz_cyr": "Инерция кучи таъсири остида тормозлаш вақтида ўқларга тушадиган оғирлик қайта тақсимланиши рўй беради. Олд ўққа нисбатан оғирлик кўпаяди, орқа ўққа нисбатан камаяди. Тормозлаш суръати қанчалик баланд бўлса, ўқларга тушадиган оғирлик қайта тақсимланиши сезиларлироқ бўлади. Орқа ўқдан оғирлик камайиши билан ғилдиракни йўлга босувчи куч камаяди, шу сабабли ғилдиракнинг сирғаниши ( айланмасдан силжиши ) ва автомобилнинг сурилиб кетиши эҳтимоли юзага келади. Олд ўқда оғирлик кўпайиши ғилдиракни йўлга босиш кучини кўпайтиради, шу сабабли, сирғалиш эҳтимоли камаяди.",
+            "ru": "Под действием силы инерции при торможении происходит перераспределение нагрузки на оси: нагрузка на переднюю ось увеличивается, на заднюю — уменьшается. Чем интенсивнее торможение, тем заметнее это перераспределение. Поскольку нагрузка на заднюю ось уменьшается, сила прижатия колеса к дороге снижается, поэтому возрастает вероятность скольжения колеса (смещения без вращения) и заноса автомобиля. Увеличение нагрузки на переднюю ось повышает силу прижатия колеса к дороге, вследствие чего вероятность скольжения снижается."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_16",
+            "global_id2": "t_40_q_16",
+            "ticket_num": 40,
+            "order": 16,
+            "remapped_from": "t_20_q_6"
+        },
+        "media_url": "u462uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Qaysi transport vositasining haydovchisi to'xtab turish qoidasini buzdi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Ko'k avtomobilning haydovchisi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Qizil avtomobilning haydovchisi",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Har ikki haydovchi buzdi",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 4,
+                        "text": "Har ikki haydovchi ham buzmadi",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қайси транспорт воситасининг ҳайдовчиси тўхтаб туриш қоидасини бузди?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Кўк автомобилнинг ҳайдовчиси",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Қизил автомобилнинг ҳайдовчиси",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ҳар икки ҳайдовчи бузди",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 4,
+                        "text": "Ҳар икки ҳайдовчи ҳам бузмади",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Водитель какого транспортного средства нарушил правила стоянки?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Водитель красного автомобиля",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Водитель синего автомобиля",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Оба водителя нарушили",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 4,
+                        "text": "Оба водителя не нарушили",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "Yo‘l harakati qoidalarining 91 bandiga asosan, quyidagilarda to‘xtash taqiqlanadi: qatnov qismi kesishmalarida va kesishayotgan qatnov qismi chetiga 30 metrdan kam masofada (uch tomonlama kesishadigan chorrahalarda yondan tutashgan yo‘lning sidirg‘a chiziq yoki ajratuvchi mintaqa bilan ajratilgan qarama-qarshi tomoni bundan mustasno).\r\nYHQ 1-ilovasining 3-bo‘limidagi 3.28 belgiga asosan, «To‘xtab turish taqiqlangan». Transport vositalarining to‘xtab turishi taqiqlanadi (xizmat vazifasini bajarayotgan xodimga biriktirilgan ko‘k yoki qizil yoxud ko‘k va qizil rangli yaltiroq mayoqchasi bilan jihozlangan hamda maxsus rangli bo‘yoq sxemalar va yozuvlar bilan belgilangan transport vositalari bundan mustasno).",
+            "uz_cyr": "Йўл ҳаракати қоидаларининг 91 бандига асосан, қуйидагиларда тўхташ тақиқланади: қатнов қисми кесишмаларида ва кесишаётган қатнов қисми четига 30 метрдан кам масофада (уч томонлама кесишадиган чорраҳаларда ёндан туташган йўлнинг сидирға чизиқ ёки ажратувчи минтақа билан ажратилган қарама-қарши томони бундан мустасно).\r\nЙҲҚ 1-иловасининг 3-бўлимидаги 3.28 белгига асосан, «Тўхтаб туриш тақиқланган». Транспорт воситаларининг тўхтаб туриши тақиқланади (хизмат вазифасини бажараётган ходимга бириктирилган кўк ёки қизил ёхуд кўк ва қизил рангли ялтироқ маёқчаси билан жиҳозланган ҳамда махсус рангли бўёқ схемалар ва ёзувлар билан белгиланган транспорт воситалари бундан мустасно).",
+            "ru": "Согласно пункту 91 ПДД запрещается останавливаться: на пересечениях проезжих частей и на расстоянии менее 30 метров от края пересекаемой проезжей части (за исключением противоположной стороны примыкающей дороги, отделённой сплошной линией или разделительной полосой, на трёхсторонних перекрёстках). \r\nСогласно знаку 3.28 раздела 3 приложения 1 ПДД «Стоянка запрещена». Стоянка транспортных средств запрещается (за исключением транспортных средств, оборудованных синим, красным или сине-красным проблесковым маячком и закреплённых за работником при исполнении служебных обязанностей, а также имеющих специальную цветографическую схему и надписи)."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_17",
+            "global_id2": "t_40_q_17",
+            "ticket_num": 40,
+            "order": 17,
+            "remapped_from": "t_30_q_7"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Mexanik transport vositasi shatakka olinganda egiluvchan ulagich qanday belgilanishi kerak?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Transport vositasi orqasiga mustahkamlangan falokat to'xtash belgisi bilan belgilanishi kerak",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Qizil va oq rangli chiziqlar tushirilgan, yorug'lik qaytaradigan yuzali, bayroqchalar yoki taxtachalar bilan",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Transport vositasi oldi tomoni oq rangli, orqasi qizil rangli fonarlar bilan belgilanishi kerak",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Механик транспорт воситаси шатакка олинганда эгилувчан улагич қандай белгиланиши керак?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Транспорт воситаси орқасига мустаҳкамланган фалокат тўхташ белгиси билан белгиланиши керак",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Қизил ва оқ рангли чизиқлар туширилган, ёруғлик қайтарадиган юзали, байроқчалар ёки тахтачалар билан",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 3,
+                        "text": "Транспорт воситаси олди томони оқ рангли, орқаси қизил рангли фонарлар билан белгиланиши керак",
+                        "is_correct": false
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Каким образом должно быть обозначено гибкое связывающее устройство во время буксировки механического транспортного средства?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Сигнальными флажками или щитками с красными и белыми полосами со световозвращающей поверхностью",
+                        "is_correct": true
+                    },
+                    {
+                        "id": 2,
+                        "text": "Фонарями белого цвета спереди и красного цвета сзади",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Знаком аварийной остановки, закреплённым сзади на транспортном средстве",
+                        "is_correct": false
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 24-bobi 144-bandiga asosan: Egiluvchan ulagich bilan shatakka olishda shatakka olgan va shatakka olingan transport vositalari o‘rtasidagi masofa 4-6 metr oralig‘ida bo‘lishi, qattiq ulagich bilan shatakka olishda esa 4 metrdan ko‘p bo‘lmasligi kerak. YHQning 177-bandida ko‘rsatilganidek, oq va qizil rangdagi chiziqli bayroqcha yoki taxtacha bilan belgilanadi.",
+            "uz_cyr": "ЙҲҚ 24-боби 144-бандига асосан: Эгилувчан улагич билан шатакка олишда шатакка олган ва шатакка олинган транспорт воситалари ўртасидаги масофа 4-6 метр оралиғида бўлиши, қаттиқ улагич билан шатакка олишда эса 4 метрдан кўп бўлмаслиги керак. ЙҲҚнинг 177-бандида кўрсатилганидек, оқ ва қизил рангдаги чизиқли байроқча ёки тахтача билан белгиланади.",
+            "ru": "Согласно пункту 144 главы 24 ПДД: Расстояние между буксирующим и буксируемым транспортными средствами при буксировке гибкой сцепкой должно быть в пределах 4-6 метров, а при буксировке с жесткой сцепкой - не более 4 метров. Гибкая сцепка обозначается флажками или щитками с белыми и красными полосами, как указано в пункте 177 ПДД."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_18",
+            "global_id2": "t_40_q_18",
+            "ticket_num": 40,
+            "order": 18,
+            "remapped_from": "t_31_q_18"
+        },
+        "media_url": "",
+        "content": {
+            "uz_lat": {
+                "text": "Quvib o'tilayotgan transport vositasining haydovchisiga nima taqiqlanadi?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "40 km/soatdan ortiq tezlik bilan harakat qilish",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "O'z transport vositasining harakat tezligini kamaytirish bilan quvib o'tishga to'sqinlik qilish",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Harakat tezligini oshirish yoki boshqa xatti-harakatlar yo'li bilan quvib o'tishga to'sqinlik qilish",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қувиб ўтилаётган транспорт воситасининг ҳайдовчисига нима тақиқланади?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "40 км/соатдан ортиқ тезлик билан ҳаракат қилиш",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Ўз транспорт воситасининг ҳаракат тезлигини камайтириш билан қувиб ўтишга тўсқинлик қилиш",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ҳаракат тезлигини ошириш ёки бошқа хатти-ҳаракатлар йўли билан қувиб ўтишга тўсқинлик қилиш",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Что запрещается водителю обгоняемого транспортного средства?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Двигаться со скоростью более 40 км/час",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Препятствовать обгону снижением скорости движения своего транспортного средства",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Препятствовать обгону путем повышения скорости движения или иными действиями",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 12-bobining 84-bandiga asosan, quvib o‘tilayotgan transport vositasining haydovchisiga harakat tezligini oshirish yoki boshqa xatti-harakatlar bilan quvib o‘tishga to‘sqinlik qilish taqiqlanadi.",
+            "uz_cyr": "ЙҲҚ 12-бобининг 84-бандига асосан, қувиб ўтилаётган транспорт воситасининг ҳайдовчисига ҳаракат тезлигини ошириш ёки бошқа хатти-ҳаракатлар билан қувиб ўтишга тўсқинлик қилиш тақиқланади.",
+            "ru": "Согласно пункту 84 главы 12 ПДД водителю обгоняемого транспортного средства запрещается увеличивать скорость движения или препятствовать обгону иными действиями."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_19",
+            "global_id2": "t_40_q_19",
+            "ticket_num": 40,
+            "order": 19,
+            "remapped_from": "t_55_q_15"
+        },
+        "media_url": "u463uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Asosiy yo'l:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Faqat yuqori chapdagi rasmda",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Barcha rasmlarda",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Faqat yuqori o'ngdagi rasmda",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Yuqoridagi ikkala rasmda",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Асосий йўл:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Фақат юқори чапдаги расмда",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Барча расмларда",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Фақат юқори ўнгдаги расмда",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "Юқоридаги иккала расмда",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "Главная дорога показана:",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Только на правом верхнем рисунке",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "На всех рисунках",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Только на левом верхнем рисунке",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 4,
+                        "text": "На обоих верхних рисунках",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-bobi 6-bandi 12-tushunchasiga asosan: asosiy yo‘l — tuproqli yoki shag‘alli yo‘lga nisbatan qattiq qoplamali (asfalt, sement-betonli va shunga o‘xshashlar yotqizilgan), kesishayotgan yoki tutashgan yo‘lga nisbatan 2.1, 2.3.1 — 2.3.3 yoki 5.1 yo‘l belgilari bilan belgilangan yoxud yondosh hududdan chiqadigan yo‘lga nisbatan har qanday yo‘l. Ikkinchi darajali yo‘lning bevosita chorrahaga tutash qismining qoplamali bo‘lishi uni asosiy yo‘l bilan teng huquqli qilmaydi.",
+            "uz_cyr": "ЙҲҚ 1-боби 6-банди 12-тушунчасига асосан: асосий йўл — тупроқли ёки шағалли йўлга нисбатан қаттиқ қопламали (асфалт, семент-бетонли ва шунга ўхшашлар ётқизилган), кесишаётган ёки туташган йўлга нисбатан 2.1, 2.3.1 — 2.3.3 ёки 5.1 йўл белгилари билан белгиланган ёхуд ёндош ҳудуддан чиқадиган йўлга нисбатан ҳар қандай йўл. Иккинчи даражали йўлнинг бевосита чорраҳага туташ қисмининг қопламали бўлиши уни асосий йўл билан тенг ҳуқуқли қилмайди.",
+            "ru": "Согласно понятию 12 пункта 6 главы 1 ПДД: главной считается дорога с твёрдым покрытием (асфальтовым, цементобетонным и т. п.) по отношению к грунтовой или гравийной; дорога, обозначенная по отношению к пересекаемой или примыкающей знаками 2.1, 2.3.1–2.3.3 или 5.1; а также любая дорога по отношению к выезду с прилегающей территории. Наличие твёрдого покрытия на участке второстепенной дороги, непосредственно примыкающем к перекрёстку, не делает её равнозначной главной дороге."
+        }
+    },
+    {
+        "task_info": {
+            "global_id": "t_40_q_20",
+            "global_id2": "t_40_q_20",
+            "ticket_num": 40,
+            "order": 20,
+            "remapped_from": "t_32_q_11"
+        },
+        "media_url": "u464uz.webp",
+        "content": {
+            "uz_lat": {
+                "text": "Qaysi rasmda harakatlanishning to'g'ri yo'nalishi ko'rsatilgan?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Ikkalasida",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Birinchida",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Ikkinchida",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "uz_cyr": {
+                "text": "Қайси расмда ҳаракатланишнинг тўғри йўналиши кўрсатилган?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "Иккаласида",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "Биринчида",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "Иккинчида",
+                        "is_correct": true
+                    }
+                ]
+            },
+            "ru": {
+                "text": "На каком рисунке показано правильное направление движения?",
+                "options": [
+                    {
+                        "id": 1,
+                        "text": "На обоих",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 2,
+                        "text": "На первом",
+                        "is_correct": false
+                    },
+                    {
+                        "id": 3,
+                        "text": "На втором",
+                        "is_correct": true
+                    }
+                ]
+            }
+        },
+        "izoh": {
+            "uz_lat": "YHQ 1-ilovasining 4-bo'limidagi 4.2.2 \"To'siqni chapdan chetlab o'tish\" belgisi qo'yilgan joyda to'siqni faqat ko'rsatkich ko'rsatgan tomondan aylanib o'tish ruxsat etiladi. YHQ 2-ilovasining 1-yotiq chiziqlar bo'limida yo'l belgilarining, shu jumladan, vaqtincha yo'l belgilarining va yotiq yo'l chiziqlarining ma'nolari bir-biriga zid kelgan hollarda yoki yo'l chiziqlarini yetarlicha farqlab bo'lmasa, haydovchilar yo'l belgilariga amal qilishlari kerakligi ko'rsatilgan.",
+            "uz_cyr": "ЙҲҚ 1-иловасининг 4-бўлимидаги 4.2.2 \"Тўсиқни чапдан четлаб ўтиш\" белгиси қўйилган жойда тўсиқни фақат кўрсаткич кўрсатган томондан айланиб ўтиш рухсат этилади. ЙҲҚ 2-иловасининг 1-ётиқ чизиқлар бўлимида йўл белгиларининг, шу жумладан, вақтинча йўл белгиларининг ва ётиқ йўл чизиқларининг маънолари бир-бирига зид келган ҳолларда ёки йўл чизиқларини етарлича фарқлаб бўлмаса, ҳайдовчилар йўл белгиларига амал қилишлари кераклиги кўрсатилган.",
+            "ru": "Согласно знаку 4.2.2 «Объезд препятствия слева» раздела 4 приложения 1 ПДД объезд препятствия разрешается только с той стороны, которую указывает знак. Согласно разделу 1 «Горизонтальная разметка» приложения 2 ПДД, в случаях, когда значения дорожных знаков (в том числе временных) и горизонтальной разметки противоречат друг другу или разметка недостаточно различима, водители должны следовать дорожным знакам."
+        }
+    }
+]

@@ -1,0 +1,19 @@
+{
+  "source": "https://pddtest.uz/sitemap-voprosy.xml",
+  "source_site": "https://pddtest.uz",
+  "note": "Open public source. Questions are based on Uzbekistan traffic rules (PDD). The site states 1280 official-format questions; this scrape collected what was publicly available.",
+  "scraped_at": "2026-12-09 01:11:22",
+  "total_urls": 1280,
+  "total_questions": 1280,
+  "unique_numbers": 1280,
+  "min_number": 1,
+  "max_number": 1280,
+  "missing_numbers": [],
+  "duplicate_numbers": [],
+  "questions_without_correct_answer": [],
+  "questions_without_text": [],
+  "questions_with_less_than_2_options": [],
+  "questions_with_local_image": 749,
+  "questions_with_missing_local_image": [],
+  "errors": []
+}
