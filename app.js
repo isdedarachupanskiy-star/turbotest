@@ -294,10 +294,10 @@
       payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
       proIncludes:'В PRO входят все 65 билетов, экзамен и работа над ошибками.', howToPay:'Как оплатить',
       paymentStepOne:'Переведите сумму выбранного тарифа на карту.', paymentStepTwo:'Нажмите «Отправить чек» и прикрепите скриншот.', paymentStepThree:'После проверки доступ откроется, обычно за несколько минут.',
-      sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Только изображение, до 5 МБ.',
+      sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Изображение до 10 МБ будет сжато перед отправкой.',
       contactLabel:'Контакт для связи', contactPlaceholder:'Telegram, телефон или имя', submitReceipt:'Отправить на проверку', sendingReceipt:'Отправляем…', cancelReceipt:'Назад к оплате',
       receiptSent:'Чек отправлен. Мы проверим и откроем доступ. Статус: на проверке.', receiptError:'Не удалось отправить, попробуйте ещё раз.',
-      receiptNeedImage:'Добавьте изображение чека.', receiptInvalidImage:'Можно отправить только изображение.', receiptTooLarge:'Размер изображения должен быть не больше 5 МБ.', contactRequired:'Укажите контакт для связи.',
+      receiptNeedImage:'Добавьте изображение чека.', receiptInvalidImage:'Можно отправить только изображение.', receiptTooLarge:'Размер изображения должен быть не больше 10 МБ.', contactRequired:'Укажите контакт для связи.', viaBot:'Отправить через бота', receiptRateLimit:'Слишком много попыток. Попробуйте позже или отправьте чек через бота.', receiptSessionExpired:'Сессия устарела. Закройте и снова откройте TurboTest в Telegram.', receiptDeliveryFailed:'Не удалось доставить чек. Отправьте его через бота.', receiptInvalidFile:'Не удалось обработать изображение. Выберите другое или отправьте его через бота.',
       copied:'Номер карты скопирован', copyError:'Не удалось скопировать номер карты', locked:'Подписка', lockedTicket:(n)=>`Билет ${n} доступен по подписке`, close:'Закрыть'
     },
     uz: {
@@ -310,10 +310,10 @@
       payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
       proIncludes:'PRO’da barcha 65 ta bilet, imtihon va xatolar ustida ishlash bor.', howToPay:'To‘lov tartibi',
       paymentStepOne:'Tanlangan tarif summasini kartaga o‘tkazing.', paymentStepTwo:'«Chekni yuborish»ni bosing va skrinshotni biriktiring.', paymentStepThree:'Tekshiruvdan so‘ng kirish ochiladi, odatda bir necha daqiqada.',
-      sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'Faqat rasm, 5 MB gacha.',
+      sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'10 MB gacha rasm yuborishdan oldin siqiladi.',
       contactLabel:'Bog‘lanish uchun kontakt', contactPlaceholder:'Telegram, telefon yoki ism', submitReceipt:'Tekshiruvga yuborish', sendingReceipt:'Yuborilmoqda…', cancelReceipt:'To‘lovga qaytish',
       receiptSent:'Chek yuborildi. Tekshiramiz va kirishni ochamiz. Holati: tekshirilmoqda.', receiptError:'Yuborib bo‘lmadi, qayta urinib ko‘ring.',
-      receiptNeedImage:'Chek rasmini qo‘shing.', receiptInvalidImage:'Faqat rasm yuborish mumkin.', receiptTooLarge:'Rasm hajmi 5 MB dan oshmasligi kerak.', contactRequired:'Bog‘lanish uchun kontakt kiriting.',
+      receiptNeedImage:'Chek rasmini qo‘shing.', receiptInvalidImage:'Faqat rasm yuborish mumkin.', receiptTooLarge:'Rasm hajmi 10 MB dan oshmasligi kerak.', contactRequired:'Bog‘lanish uchun kontakt kiriting.', viaBot:'Bot orqali yuborish', receiptRateLimit:'Urinishlar ko‘p. Keyinroq urinib ko‘ring yoki chekni botga yuboring.', receiptSessionExpired:'Sessiya eskirdi. Telegram’da TurboTest’ni qayta oching.', receiptDeliveryFailed:'Chekni yetkazib bo‘lmadi. Uni bot orqali yuboring.', receiptInvalidFile:'Rasmni qayta ishlab bo‘lmadi. Boshqa rasm tanlang yoki botga yuboring.',
       copied:'Karta raqami nusxalandi', copyError:'Karta raqamini nusxalab bo‘lmadi', locked:'Obuna', lockedTicket:(n)=>`${n}-bilet obuna bilan ochiladi`, close:'Yopish'
     },
     uz_cyrl: {
@@ -326,10 +326,10 @@
       payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
       proIncludes:'PRO’да барча 65 та билет, имтиҳон ва хатолар устида ишлаш бор.', howToPay:'Тўлов тартиби',
       paymentStepOne:'Танланган тариф суммасини картага ўтказинг.', paymentStepTwo:'«Чекни юбориш»ни босинг ва скриншотни бириктиринг.', paymentStepThree:'Текширувдан сўнг кириш очилади, одатда бир неча дақиқада.',
-      sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'Фақат расм, 5 MB гача.',
+      sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'10 MB гача расм юборишдан олдин сиқилади.',
       contactLabel:'Боғланиш учун контакт', contactPlaceholder:'Telegram, телефон ёки исм', submitReceipt:'Текширувга юбориш', sendingReceipt:'Юборилмоқда…', cancelReceipt:'Тўловга қайтиш',
       receiptSent:'Чек юборилди. Текширамиз ва киришни очамиз. Ҳолати: текширилмоқда.', receiptError:'Юбориб бўлмади, қайта уриниб кўринг.',
-      receiptNeedImage:'Чек расмини қўшинг.', receiptInvalidImage:'Фақат расм юбориш мумкин.', receiptTooLarge:'Расм ҳажми 5 MB дан ошмаслиги керак.', contactRequired:'Боғланиш учун контакт киритинг.',
+      receiptNeedImage:'Чек расмини қўшинг.', receiptInvalidImage:'Фақат расм юбориш мумкин.', receiptTooLarge:'Расм ҳажми 10 MB дан ошмаслиги керак.', contactRequired:'Боғланиш учун контакт киритинг.', viaBot:'Бот орқали юбориш', receiptRateLimit:'Уринишлар кўп. Кейинроқ уриниб кўринг ёки чекни ботга юборинг.', receiptSessionExpired:'Сессия эскирди. Telegram’да TurboTest’ни қайта очинг.', receiptDeliveryFailed:'Чекни етказиб бўлмади. Уни бот орқали юборинг.', receiptInvalidFile:'Расмни қайта ишлаб бўлмади. Бошқа расм танланг ёки ботга юборинг.',
       copied:'Карта рақами нусхаланди', copyError:'Карта рақамини нусхалаб бўлмади', locked:'Обуна', lockedTicket:(n)=>`${n}-билет обуна билан очилади`, close:'Ёпиш'
     }
   };
@@ -599,6 +599,7 @@
     $('receiptContactLabel').textContent = at('contactLabel');
     $('receiptContact').placeholder = at('contactPlaceholder');
     $('btnSubmitReceipt').textContent = receiptSending ? at('sendingReceipt') : at('submitReceipt');
+    $('btnReceiptViaBot').textContent = at('viaBot');
     $('btnCancelReceipt').textContent = at('cancelReceipt');
     $('btnRetryAccess').textContent = at('retry');
     renderAccessStatus();
@@ -826,7 +827,7 @@
   function checkReceiptImage(file) {
     if (!file) return at('receiptNeedImage');
     if (!String(file.type || '').startsWith('image/')) return at('receiptInvalidImage');
-    if (file.size > 5 * 1024 * 1024) return at('receiptTooLarge');
+    if (file.size > 10 * 1024 * 1024) return at('receiptTooLarge');
     return '';
   }
 
@@ -885,7 +886,7 @@
   async function compressReceiptImage(file) {
     const image = await imageDimensions(file);
     try {
-      const scale = Math.min(1, 1280 / image.width);
+      const scale = Math.min(1, 1280 / Math.max(image.width, image.height));
       const canvas = document.createElement('canvas');
       canvas.width = Math.max(1, Math.round(image.width * scale));
       canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -934,7 +935,12 @@
     $('receiptFeedback').classList.remove('is-error');
     renderSubscriptionUI();
     try {
-      const compressed = await compressReceiptImage(file);
+      let compressed;
+      try { compressed = await compressReceiptImage(file); }
+      catch {
+        if (file.size <= 5 * 1024 * 1024 && ['image/jpeg', 'image/png'].includes(file.type)) compressed = { blob: file, name: file.name || 'receipt.jpg' };
+        else throw new Error('image_processing_failed');
+      }
       const form = new FormData();
       form.append('photo', compressed.blob, compressed.name);
       form.append('tariff_id', plan.code);
@@ -943,8 +949,14 @@
       form.append('user_id', userId);
       form.append('initData', initData);
       const response = await fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/receipt`, { method: 'POST', body: form });
-      if (!response.ok) throw new Error(`receipt API ${response.status}`);
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
+      if (response.status === 409 && data.error === 'receipt_pending') {
+        accessState = { status: 'pending', active: false, pending: true, until: null, daysLeft: 0, notice: '' };
+        receiptFormOpen = false;
+        renderAccessStatus();
+        return;
+      }
+      if (!response.ok) throw new Error(data.error || `receipt_api_${response.status}`);
       if (data.status !== 'pending' && data.pending !== true) throw new Error('invalid receipt response');
       accessState = { status: 'pending', active: false, pending: true, until: null, daysLeft: 0, notice: '' };
       receiptFormOpen = false;
@@ -956,8 +968,9 @@
       renderAccessStatus();
       renderSubscriptionUI();
       $('subscriptionNotice').textContent = at('receiptSent');
-    } catch {
-      $('receiptFeedback').textContent = at('receiptError');
+    } catch (error) {
+      const key = ({receipt_rate_limit:'receiptRateLimit', invalid_init_data:'receiptSessionExpired', receipt_delivery_failed:'receiptDeliveryFailed', image_processing_failed:'receiptInvalidFile', image_required:'receiptInvalidImage', image_too_large:'receiptTooLarge', contact_required:'contactRequired'})[error?.message] || 'receiptError';
+      $('receiptFeedback').textContent = at(key);
       $('receiptFeedback').classList.add('is-error');
     } finally {
       receiptSending = false;
@@ -1141,6 +1154,15 @@
     $('btnCheckAccess').addEventListener('click', checkAccessFromDialog);
     $('btnRetryAccess').addEventListener('click', checkAccessFromDialog);
     $('btnSubmitReceipt').addEventListener('click', submitReceipt);
+    $('btnReceiptViaBot').addEventListener('click', () => {
+      const username = String(CONFIG.BOT_USERNAME || '').replace(/^@/, '');
+      const plan = selectedTariff();
+      if (!/^[A-Za-z0-9_]{5,32}$/.test(username) || !plan || !/^tariff_(7|14|30|90)$/.test(plan.code)) return;
+      const url = `https://t.me/${username}?start=${encodeURIComponent(plan.code)}`;
+      const telegram = getTelegramWebApp();
+      if (typeof telegram?.openTelegramLink === 'function') { try { telegram.openTelegramLink(url); return; } catch {} }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
     $('btnCancelReceipt').addEventListener('click', () => {
       receiptFormOpen = false;
       renderSubscriptionUI();
