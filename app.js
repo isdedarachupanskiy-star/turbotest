@@ -5,6 +5,7 @@
   const STORAGE_KEY = 'pdd_uz_progress_v2';
   const THEME_KEY = 'pdd_uz_theme';
   const LANG_KEY = 'pdd_uz_lang';
+  const CONFIG = window.TURBOTEST_CONFIG || {};
   const QUESTIONS_PER_TICKET = 20;
   const EXAM_QUESTIONS = 20;
   const EXAM_MINUTES = 25;
@@ -19,6 +20,8 @@
       statQuestions:'вопросов',
       statSolved:'решено билетов',
       statErrors:'в «Моих ошибках»',
+      statAnswered:'пройдено вопросов',
+      statAccuracy:'точность ответов',
       btnExam:'Режим экзамена',
       btnRandom:'Случайный билет',
       btnErrors:'Мои ошибки',
@@ -33,11 +36,12 @@
       finish:'Завершить',
       explanation:'Пояснение',
       retry:'Пройти заново',
-      retryErrors:'Только ошибки',
+      retryErrors:'Работа над ошибками',
+      shareResult:'Поделиться результатом',
       toTickets:'К билетам',
       mistakesTitle:'Ошибки',
       mistakesSub:'Разберите вопросы, в которых был выбран неверный ответ.',
-      correctLabel:'верно',
+      accuracyLabel:'точность',
       resCorrect:'Правильно',
       resWrong:'Ошибок',
       resTime:'Время',
@@ -68,6 +72,10 @@
       autoNote:'Пояснение сформировано автоматически; сверяйте его с действующими официальными правилами.',
       examPassed:'Экзамен сдан',
       examFailed:'Экзамен не сдан',
+      passed:'Сдал',
+      failed:'Не сдал',
+      shareMessage:(pct,passed)=>`Я ${passed ? 'сдал' : 'не сдал'} тест на ${pct}% в TurboTest.`,
+      shareErrorsMessage:(pct)=>`Я набрал ${pct}% в режиме работы над ошибками TurboTest.`,
       examPassedNote:(w)=>`Ошибок: ${w}. Допустимо не больше ${EXAM_MAX_ERRORS}.`,
       examFailedNote:(w)=>`Ошибок: ${w}. Для сдачи нужно не больше ${EXAM_MAX_ERRORS} ошибок.`,
       timeUpNote:(c,t)=>`Время закончилось. Правильных: ${c} из ${t}.`,
@@ -94,10 +102,12 @@
       brandSub:'PDD imtihoniga tayyorgarlik',
       eyebrow:'Rasmiy imtihon savollari',
       heroTitle:'Haqiqiy savollar bilan mashq qiling',
-      heroLead:"Barcha savollar javob variantlari va to'g'ri javoblar bilan. Xatolar saqlanadi ? faqat ularni qayta ishlash mumkin.",
+      heroLead:"Barcha savollar javob variantlari va to'g'ri javoblar bilan. Xatolar saqlanadi — faqat ularni qayta ishlash mumkin.",
       statQuestions:'savol',
       statSolved:'yechilgan bilet',
       statErrors:"«Xatolarim»da",
+      statAnswered:'yechilgan savol',
+      statAccuracy:'javoblar aniqligi',
       btnExam:'Imtihon rejimi',
       btnRandom:'Tasodifiy bilet',
       btnErrors:'Xatolarim',
@@ -112,11 +122,12 @@
       finish:'Yakunlash',
       explanation:'Izoh',
       retry:'Qayta yechish',
-      retryErrors:'Faqat xatolar',
+      retryErrors:'Xatolar ustida ishlash',
+      shareResult:'Natijani ulashish',
       toTickets:'Biletlarga',
       mistakesTitle:'Xatolar',
       mistakesSub:"Noto'g'ri javob berilgan savollarni ko'rib chiqing.",
-      correctLabel:"to'g'ri",
+      accuracyLabel:'aniqlik',
       resCorrect:"To'g'ri",
       resWrong:'Xato',
       resTime:'Vaqt',
@@ -147,6 +158,10 @@
       autoNote:"Izoh avtomatik tuzilgan; uni amaldagi rasmiy qoidalar bilan solishtiring.",
       examPassed:'Imtihon topshirildi',
       examFailed:'Imtihon topshirilmadi',
+      passed:'Topshirdim',
+      failed:'Topshira olmadim',
+      shareMessage:(pct,passed)=>`Men TurboTest testini ${pct}% natija bilan ${passed ? 'topshirdim' : 'topshira olmadim'}.`,
+      shareErrorsMessage:(pct)=>`Men TurboTest xatolar ustida ishlash rejimida ${pct}% oldim.`,
       examPassedNote:(w)=>`Xatolar: ${w}. ${EXAM_MAX_ERRORS} tagacha xatoga ruxsat beriladi.`,
       examFailedNote:(w)=>`Xatolar: ${w}. O'tish uchun xatolar ${EXAM_MAX_ERRORS} tadan oshmasligi kerak.`,
       timeUpNote:(c,t)=>`Vaqt tugadi. To'g'ri javoblar: ${c} / ${t}.`,
@@ -177,6 +192,8 @@
       statQuestions:'савол',
       statSolved:'ечилган билет',
       statErrors:'«Хатоларим»да',
+      statAnswered:'ечилган савол',
+      statAccuracy:'жавоблар аниқлиги',
       btnExam:'Имтиҳон режими',
       btnRandom:'Тасодифий билет',
       btnErrors:'Хатоларим',
@@ -191,11 +208,12 @@
       finish:'Якунлаш',
       explanation:'Изоҳ',
       retry:'Қайта ечиш',
-      retryErrors:'Фақат хатолар',
+      retryErrors:'Хатолар устида ишлаш',
+      shareResult:'Натижани улашиш',
       toTickets:'Билетларга',
       mistakesTitle:'Хатолар',
       mistakesSub:"Нотўғри жавоб берилган саволларни кўриб чиқинг.",
-      correctLabel:'тўғри',
+      accuracyLabel:'аниқлик',
       resCorrect:'Тўғри',
       resWrong:'Хато',
       resTime:'Вақт',
@@ -226,6 +244,10 @@
       autoNote:'Изоҳ автоматик тузилган; уни амалдаги расмий қоидалар билан солиштиринг.',
       examPassed:'Имтиҳон топширилди',
       examFailed:'Имтиҳон топширилмади',
+      passed:'Топширдим',
+      failed:'Топшира олмадим',
+      shareMessage:(pct,passed)=>`Мен TurboTest тестини ${pct}% натижа билан ${passed ? 'топширдим' : 'топшира олмадим'}.`,
+      shareErrorsMessage:(pct)=>`Мен TurboTest хатолар устида ишлаш режимида ${pct}% олдим.`,
       examPassedNote:(w)=>`Хатолар: ${w}. ${EXAM_MAX_ERRORS} тагача хатога рухсат берилади.`,
       examFailedNote:(w)=>`Хатолар: ${w}. Ўтиш учун хатолар ${EXAM_MAX_ERRORS} тадан ошмаслиги керак.`,
       timeUpNote:(c,t)=>`Вақт тугади. Тўғри жавоблар: ${c} / ${t}.`,
@@ -251,6 +273,44 @@
   };
   function t(key, ...args){ const d=I18N[activeLang]||I18N.ru; const v=d[key]; return typeof v==='function'?v(...args):(v ?? (I18N.ru[key] ?? key)); }
 
+  const ACCESS_I18N = {
+    ru: {
+      freeStatus:'Бесплатно доступны билеты 1–5', accessChecking:'Проверяем подписку…', accessUntil:(date,days)=>`Доступ до ${date} · осталось ${days} дн.`,
+      accessExpired:'Подписка не активна', subscribe:'Полный доступ', subTitle:'Полный доступ TurboTest', subDescription:'Все билеты, экзамен, работа над ошибками',
+      notTelegram:'Для подписки откройте TurboTest в Telegram', apiError:'Не удалось проверить доступ, попробуйте позже', checking:'Проверяем доступ…',
+      activeNotice:(date)=>`Доступ открыт до ${date}`, pendingNotice:'Доступ пока не открыт. Мы проверяем ваш чек.', choosePlan:'Выберите тариф для оформления подписки.',
+      days7:'7 дней', days14:'14 дней', month1:'1 месяц', month3:'3 месяца', popular:'Популярный', value:'Выгодно', discount:(n)=>`Скидка ${n}%`,
+      payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
+      instruction:'Оплатите на карту, затем нажмите «Отправить чек» и пришлите скриншот боту.', sendReceipt:'Отправить чек', checkAccess:'Проверить доступ',
+      copied:'Номер карты скопирован', copyError:'Не удалось скопировать номер карты', locked:'Подписка', lockedTicket:(n)=>`Билет ${n} доступен по подписке`, close:'Закрыть'
+    },
+    uz: {
+      freeStatus:'1–5-biletlar bepul', accessChecking:'Obuna tekshirilmoqda…', accessUntil:(date,days)=>`${date} gacha ochiq · ${days} kun qoldi`,
+      accessExpired:'Obuna faol emas', subscribe:'To‘liq kirish', subTitle:'TurboTest to‘liq kirish', subDescription:'Barcha biletlar, imtihon va xatolar ustida ishlash',
+      notTelegram:'Obuna uchun TurboTest’ni Telegram ichida oching', apiError:'Kirishni tekshirib bo‘lmadi, keyinroq urinib ko‘ring', checking:'Kirish tekshirilmoqda…',
+      activeNotice:(date)=>`Kirish ${date} gacha ochiq`, pendingNotice:'Kirish hali ochilmadi. Chekingiz tekshirilmoqda.', choosePlan:'Obuna uchun tarifni tanlang.',
+      days7:'7 kun', days14:'14 kun', month1:'1 oy', month3:'3 oy', popular:'Ommabop', value:'Foydali', discount:(n)=>`${n}% chegirma`,
+      payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
+      instruction:'Kartaga to‘lov qiling, keyin «Chekni yuborish»ni bosing va botga skrinshot yuboring.', sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish',
+      copied:'Karta raqami nusxalandi', copyError:'Karta raqamini nusxalab bo‘lmadi', locked:'Obuna', lockedTicket:(n)=>`${n}-bilet obuna bilan ochiladi`, close:'Yopish'
+    },
+    uz_cyrl: {
+      freeStatus:'1–5-билетлар бепул', accessChecking:'Обуна текширилмоқда…', accessUntil:(date,days)=>`${date} гача очиқ · ${days} кун қолди`,
+      accessExpired:'Обуна фаол эмас', subscribe:'Тўлиқ кириш', subTitle:'TurboTest тўлиқ кириш', subDescription:'Барча билетлар, имтиҳон ва хатолар устида ишлаш',
+      notTelegram:'Обуна учун TurboTest’ни Telegram ичида очинг', apiError:'Киришни текшириб бўлмади, кейинроқ уриниб кўринг', checking:'Кириш текширилмоқда…',
+      activeNotice:(date)=>`Кириш ${date} гача очиқ`, pendingNotice:'Кириш ҳали очилмади. Чек текширилмоқда.', choosePlan:'Обуна учун тарифни танланг.',
+      days7:'7 кун', days14:'14 кун', month1:'1 ой', month3:'3 ой', popular:'Оммабоп', value:'Фойдали', discount:(n)=>`${n}% чегирма`,
+      payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
+      instruction:'Картага тўлов қилинг, кейин «Чекни юбориш»ни босинг ва ботга скриншот юборинг.', sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш',
+      copied:'Карта рақами нусхаланди', copyError:'Карта рақамини нусхалаб бўлмади', locked:'Обуна', lockedTicket:(n)=>`${n}-билет обуна билан очилади`, close:'Ёпиш'
+    }
+  };
+  function at(key, ...args) {
+    const dict = ACCESS_I18N[activeLang] || ACCESS_I18N.ru;
+    const value = dict[key] ?? ACCESS_I18N.ru[key] ?? key;
+    return typeof value === 'function' ? value(...args) : value;
+  }
+
   function readStorage(key, fallback = null) {
     try { return window.localStorage.getItem(key) ?? fallback; }
     catch { return fallback; }
@@ -271,6 +331,10 @@
   // ---------- State ----------
   let progress = loadProgress();
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
+  let accessState = { status: 'loading', active: false, until: null, daysLeft: 0, notice: '' };
+  let selectedTariffCode = '';
+  let pendingLockedTicket = null;
+  let telegramBackBound = false;
   let timerInterval = null;
   let examEndsAt = null;
 
@@ -296,6 +360,7 @@
   // ---------- Init ----------
   function init() {
     applyTheme(readStorage(THEME_KEY, 'dark'));
+    initTelegramWebApp();
     bindGlobal();
 
     DATA = window.AVTOSMART_DATA || window.PDD_DATA;
@@ -314,6 +379,70 @@
     if (!['ru','uz','uz_cyrl'].includes(activeLang)) activeLang = 'ru';
     syncLangButtons();
     applyI18n();
+    void refreshAccess();
+  }
+
+  function getTelegramWebApp() {
+    try { return window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null; }
+    catch { return null; }
+  }
+
+  function initTelegramWebApp() {
+    const telegram = getTelegramWebApp();
+    if (!telegram) return;
+    try { if (typeof telegram.ready === 'function') telegram.ready(); } catch {}
+    try { if (typeof telegram.expand === 'function') telegram.expand(); } catch {}
+    try {
+      if (typeof telegram.disableVerticalSwipes === 'function') telegram.disableVerticalSwipes();
+    } catch {}
+    applyTelegramColors();
+    try {
+      const backButton = telegram.BackButton;
+      if (!telegramBackBound && backButton && typeof backButton.onClick === 'function') {
+        backButton.onClick(handleTelegramBack);
+        telegramBackBound = true;
+      }
+    } catch {}
+    updateTelegramBackButton('home');
+  }
+
+  function applyTelegramColors() {
+    const telegram = getTelegramWebApp();
+    if (!telegram) return;
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const headerColor = dark ? '#08090d' : '#f6f8f7';
+    const backgroundColor = dark ? '#08090d' : '#f6f8f7';
+    try { if (typeof telegram.setHeaderColor === 'function') telegram.setHeaderColor(headerColor); } catch {}
+    try { if (typeof telegram.setBackgroundColor === 'function') telegram.setBackgroundColor(backgroundColor); } catch {}
+  }
+
+  function updateTelegramBackButton(viewName) {
+    const telegram = getTelegramWebApp();
+    const backButton = telegram && telegram.BackButton;
+    if (!backButton) return;
+    try {
+      if (viewName === 'quiz' || viewName === 'result') {
+        if (typeof backButton.show === 'function') backButton.show();
+      } else if (typeof backButton.hide === 'function') backButton.hide();
+    } catch {}
+  }
+
+  function handleTelegramBack() {
+    if (viewQuiz.style.display !== 'none') {
+      $('quizBack').click();
+    } else if (viewResult.style.display !== 'none') {
+      goHome();
+    }
+  }
+
+  function triggerAnswerHaptic(correct) {
+    const telegram = getTelegramWebApp();
+    const haptic = telegram && telegram.HapticFeedback;
+    if (!haptic) return;
+    try {
+      if (correct && typeof haptic.impactOccurred === 'function') haptic.impactOccurred('light');
+      else if (!correct && typeof haptic.notificationOccurred === 'function') haptic.notificationOccurred('warning');
+    } catch {}
   }
 
   function showDataError(msg) {
@@ -376,6 +505,8 @@
     set('i18nStatQuestions', t('statQuestions'));
     set('i18nStatSolved', t('statSolved'));
     set('i18nStatErrors', t('statErrors'));
+    set('i18nStatAnswered', t('statAnswered'));
+    set('i18nStatAccuracy', t('statAccuracy'));
     set('i18nBtnExam', t('btnExam'));
     set('i18nBtnRandom', t('btnRandom'));
     set('i18nBtnErrors', t('btnErrors'));
@@ -392,10 +523,207 @@
     set('i18nToTickets', t('toTickets'));
     set('i18nMistakesTitle', t('mistakesTitle'));
     set('i18nMistakesSub', t('mistakesSub'));
-    set('i18nCorrectLabel', t('correctLabel'));
+    set('i18nAccuracyLabel', t('accuracyLabel'));
     set('i18nResCorrect', t('resCorrect'));
     set('i18nResWrong', t('resWrong'));
     set('i18nResTime', t('resTime'));
+    set('i18nSubscribe', at('subscribe'));
+    renderAccessStatus();
+    renderSubscriptionUI();
+  }
+
+  function hasAccess() {
+    return accessState.status === 'active' && accessState.active === true
+      && Number.isFinite(Date.parse(accessState.until)) && Date.parse(accessState.until) > Date.now();
+  }
+
+  function isTicketUnlocked(ticketNumber) {
+    const number = Number(ticketNumber);
+    return Number.isInteger(number) && number >= 1
+      && (number <= (Number(CONFIG.FREE_TICKETS) || 5) || hasAccess());
+  }
+
+  function getTicketQuestions(ticketNumber) {
+    if (!isTicketUnlocked(ticketNumber)) return null;
+    return TICKETS[Number(ticketNumber) - 1] || null;
+  }
+
+  function telegramUserId() {
+    try {
+      const value = Number(getTelegramWebApp()?.initDataUnsafe?.user?.id);
+      return Number.isSafeInteger(value) && value > 0 ? String(value) : '';
+    } catch { return ''; }
+  }
+
+  function formatAccessDate(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat(activeLang === 'ru' ? 'ru-RU' : 'uz-UZ', {
+      timeZone: 'Asia/Tashkent', day: '2-digit', month: '2-digit', year: 'numeric'
+    }).format(date);
+  }
+
+  function renderAccessStatus() {
+    const label = $('premiumStatusText');
+    if (!label) return;
+    if (hasAccess()) label.textContent = at('accessUntil', formatAccessDate(accessState.until), accessState.daysLeft || 0);
+    else if (accessState.status === 'checking') label.textContent = at('accessChecking');
+    else label.textContent = at('freeStatus');
+  }
+
+  async function refreshAccess({ manual = false } = {}) {
+    const telegram = getTelegramWebApp();
+    const initData = typeof telegram?.initData === 'string' ? telegram.initData : '';
+    if (!telegram) {
+      accessState = { status: 'not-telegram', active: false, until: null, daysLeft: 0, notice: '' };
+      renderAccessStatus(); renderSubscriptionUI();
+      return false;
+    }
+    if (!initData || !CONFIG.API_URL || String(CONFIG.API_URL).includes('YOUR-WORKER')) {
+      accessState = { status: 'error', active: false, until: null, daysLeft: 0, notice: '' };
+      renderAccessStatus(); renderSubscriptionUI();
+      return false;
+    }
+
+    accessState = { ...accessState, status: 'checking', notice: '' };
+    renderAccessStatus(); renderSubscriptionUI();
+    let timeoutId = null;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    try {
+      if (controller) timeoutId = window.setTimeout(() => controller.abort(), 8000);
+      const response = await fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/access`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
+        ...(controller ? { signal: controller.signal } : {})
+      });
+      if (!response.ok) throw new Error(`access API ${response.status}`);
+      const data = await response.json();
+      if (typeof data.active !== 'boolean') throw new Error('invalid access response');
+      accessState = {
+        status: data.active ? 'active' : 'inactive', active: data.active,
+        until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),
+        notice: manual && !data.active ? 'pending' : ''
+      };
+      if (viewHome.style.display !== 'none') renderHome();
+      renderAccessStatus(); renderSubscriptionUI();
+      return hasAccess();
+    } catch {
+      accessState = { status: 'error', active: false, until: null, daysLeft: 0, notice: '' };
+      renderAccessStatus(); renderSubscriptionUI();
+      return false;
+    } finally {
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    }
+  }
+
+  function openSubscription(ticketNumber) {
+    if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
+    $('subscriptionModal').hidden = false;
+    document.body.classList.add('subscription-open');
+    renderSubscriptionUI();
+    $('btnCloseSubscription').focus();
+  }
+
+  function closeSubscription() {
+    $('subscriptionModal').hidden = true;
+    document.body.classList.remove('subscription-open');
+  }
+
+  function selectedTariff() {
+    return (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : []).find(plan => plan.code === selectedTariffCode) || null;
+  }
+
+  function formatSum(value) {
+    const currency = activeLang === 'uz_cyrl' ? 'сўм' : (activeLang === 'uz' ? 'so‘m' : 'сум');
+    return `${Number(value).toLocaleString('ru-RU')} ${currency}`;
+  }
+
+  function formatCardNumber(value) {
+    return String(value || '').replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  function renderSubscriptionUI() {
+    const modal = $('subscriptionModal');
+    if (!modal) return;
+    $('subscriptionTitle').textContent = at('subTitle');
+    $('subscriptionDescription').textContent = at('subDescription');
+    $('paymentTitle').textContent = at('payment');
+    $('btnCopyCard').textContent = at('copyCard');
+    $('cardholderLabel').textContent = at('cardholder');
+    $('paymentCardNumber').textContent = formatCardNumber(CONFIG.CARD_NUMBER);
+    $('paymentCardholder').textContent = CONFIG.CARDHOLDER || '';
+    $('paymentInstruction').textContent = at('instruction');
+    $('btnSendReceipt').textContent = at('sendReceipt');
+    $('btnCheckAccess').textContent = at('checkAccess');
+    const userId = telegramUserId();
+    $('paymentUserId').textContent = userId ? at('userId', userId) : at('userIdMissing');
+
+    const telegram = getTelegramWebApp();
+    let notice = at('choosePlan');
+    if (!telegram) notice = at('notTelegram');
+    else if (accessState.status === 'checking') notice = at('checking');
+    else if (accessState.status === 'error') notice = at('apiError');
+    else if (hasAccess()) notice = at('activeNotice', formatAccessDate(accessState.until));
+    else if (accessState.notice === 'pending') notice = at('pendingNotice');
+    $('subscriptionNotice').textContent = notice;
+    $('subscriptionNotice').classList.toggle('is-error', accessState.status === 'error');
+
+    const plans = Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [];
+    $('subscriptionPlans').innerHTML = plans.map(plan => {
+      const title = at(plan.duration);
+      const badge = plan.badge ? `<span class="plan-badge ${plan.badge === 'popular' ? 'is-popular' : 'is-value'}">${at(plan.badge)}</span>` : '';
+      const oldPrice = plan.oldPrice ? `<s>${escapeHtml(formatSum(plan.oldPrice))}</s>` : '';
+      const discount = plan.discount ? `<span class="plan-discount">${at('discount', plan.discount)}</span>` : '';
+      const selected = plan.code === selectedTariffCode;
+      return `<button class="plan-card${selected ? ' is-selected' : ''}" type="button" data-plan-code="${escapeHtml(plan.code)}" aria-pressed="${selected}">
+        ${badge}<span class="plan-duration">${escapeHtml(title)}</span><strong class="plan-price">${escapeHtml(formatSum(plan.price))}</strong>
+        <span class="plan-old-price">${oldPrice}</span>${discount}</button>`;
+    }).join('');
+    $('subscriptionPlans').querySelectorAll('[data-plan-code]').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedTariffCode = button.getAttribute('data-plan-code') || '';
+        renderSubscriptionUI();
+      });
+    });
+
+    const plan = selectedTariff();
+    $('paymentPanel').hidden = !plan || !telegram;
+    if (plan) $('paymentAmount').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
+  }
+
+  async function copyPaymentCard() {
+    const number = String(CONFIG.CARD_NUMBER || '').replace(/\D/g, '');
+    if (!number) return;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(number);
+      else {
+        const input = document.createElement('textarea'); input.value = number; input.style.position = 'fixed'; input.style.opacity = '0';
+        document.body.appendChild(input); input.select();
+        const copied = document.execCommand('copy'); input.remove();
+        if (!copied) throw new Error('copy failed');
+      }
+      $('subscriptionNotice').textContent = at('copied');
+    } catch { $('subscriptionNotice').textContent = at('copyError'); }
+  }
+
+  function sendReceiptToBot() {
+    const plan = selectedTariff();
+    if (!plan) { $('subscriptionNotice').textContent = at('choosePlan'); return; }
+    const username = String(CONFIG.BOT_USERNAME || '').replace(/^@/, '');
+    if (!username || username.includes('YOUR_')) { $('subscriptionNotice').textContent = at('apiError'); return; }
+    const url = `https://t.me/${encodeURIComponent(username)}?start=${encodeURIComponent(plan.code)}`;
+    const telegram = getTelegramWebApp();
+    try {
+      if (telegram && typeof telegram.openTelegramLink === 'function') telegram.openTelegramLink(url);
+      else window.open(url, '_blank', 'noopener,noreferrer');
+    } catch { window.open(url, '_blank', 'noopener,noreferrer'); }
+  }
+
+  async function checkAccessFromDialog() {
+    const active = await refreshAccess({ manual: true });
+    if (active) {
+      pendingLockedTicket = null;
+      closeSubscription();
+      renderHome();
+    }
   }
 
   // ---------- Tickets ----------
@@ -477,18 +805,26 @@
 
   // ---------- Render Home ----------
   function renderHome() {
+    renderAccessStatus();
     $('statTotal').textContent = String(QUESTIONS.length);
     const solved = Object.values(progress.tickets).filter(t => t && t.answeredCount >= t.total && t.total > 0).length;
     $('statSolved').textContent = String(solved);
     $('statErrors').textContent = String(progress.wrongNumbers.length);
+    const answerRecords = Object.values(progress.answers || {});
+    const answered = answerRecords.length;
+    const correct = answerRecords.filter(answer => answer && answer.correct).length;
+    $('statAnswered').textContent = String(answered);
+    $('statAccuracy').textContent = `${answered ? Math.round(correct / answered * 100) : 0}%`;
 
     ticketsMeta.textContent = t('ticketsMeta', TICKETS.length, QUESTIONS.length);
 
     ticketsGrid.innerHTML = '';
     TICKETS.forEach((ticket, i) => {
       const st = ticketStatus(i);
+      const unlocked = isTicketUnlocked(i + 1);
       const btn = document.createElement('button');
       btn.className = `ticket-card status-${st.status === 'none' ? 'new' : st.status}`;
+      btn.classList.toggle('is-locked', !unlocked);
       if (st.status === 'perfect') btn.classList.add('status-perfect');
       else if (st.status === 'errors') btn.classList.add('status-errors');
       else if (st.status === 'started') btn.classList.add('status-started');
@@ -496,7 +832,8 @@
       const first = ticket[0]?.ticket_order || ticket[0]?.number || (i * QUESTIONS_PER_TICKET + 1);
       const last = ticket[ticket.length - 1]?.ticket_order || ticket[ticket.length - 1]?.number || (first + ticket.length - 1);
       let statusHtml = '';
-      if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
+      if (!unlocked) statusHtml = `<span class="ticket-lock" aria-hidden="true">🔒</span>${at('locked')}`;
+      else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
       else if (st.status === 'errors') statusHtml = `<span class="dot"></span>${st.wrong} ${t('errorsWord').toLowerCase()}`;
       else if (st.status === 'started') statusHtml = `<span class="dot"></span>${t('started')} (${st.answered}/${st.total})`;
       else statusHtml = `<span class="dot"></span>${ticket.length} ${t('questionsN')}`;
@@ -506,7 +843,11 @@
         <span class="ticket-range">${t('questionsRange', first, last)}</span>
         <span class="ticket-status">${statusHtml}</span>
       `;
-      btn.addEventListener('click', () => startTicket(i));
+      btn.setAttribute('aria-label', unlocked ? t('ticketN', i + 1) : at('lockedTicket', i + 1));
+      btn.addEventListener('click', () => {
+        if (!isTicketUnlocked(i + 1)) { pendingLockedTicket = i + 1; openSubscription(i + 1); return; }
+        startTicket(i);
+      });
       ticketsGrid.appendChild(btn);
     });
   }
@@ -523,6 +864,18 @@
     $('btnExam').addEventListener('click', startExam);
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
     $('btnMyErrors').addEventListener('click', startErrorsMode);
+    $('btnOpenSubscription').addEventListener('click', () => openSubscription());
+    $('btnHeaderPro').addEventListener('click', () => openSubscription());
+    $('btnCloseSubscription').addEventListener('click', closeSubscription);
+    $('btnCopyCard').addEventListener('click', copyPaymentCard);
+    $('btnSendReceipt').addEventListener('click', sendReceiptToBot);
+    $('btnCheckAccess').addEventListener('click', checkAccessFromDialog);
+    $('subscriptionModal').addEventListener('click', event => {
+      if (event.target === $('subscriptionModal')) closeSubscription();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('subscriptionModal').hidden) closeSubscription();
+    });
     $('themeToggle').addEventListener('click', toggleTheme);
 
     document.querySelectorAll('[data-lang]').forEach(btn => {
@@ -567,6 +920,7 @@
 
     $('btnRetry').addEventListener('click', retrySession);
     $('btnRetryErrors').addEventListener('click', retryOnlyErrors);
+    $('btnShareResult').addEventListener('click', shareResult);
     $('btnResultHome').addEventListener('click', goHome);
   }
 
@@ -654,6 +1008,7 @@
     viewHome.style.display = name === 'home' ? '' : 'none';
     viewQuiz.style.display = name === 'quiz' ? '' : 'none';
     viewResult.style.display = name === 'result' ? '' : 'none';
+    updateTelegramBackButton(name);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -666,7 +1021,8 @@
 
   // ---------- Session ----------
   function startTicket(ticketIndex, jumpToNumber) {
-    const ticket = TICKETS[ticketIndex];
+    if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
+    const ticket = getTicketQuestions(ticketIndex + 1);
     if (!ticket || ticket.length === 0) return;
     const questions = ticket.map(q => q);
     currentSession = {
@@ -695,6 +1051,7 @@
   }
 
   function startRandomTicket() {
+    if (!hasAccess()) { openSubscription(); return; }
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -717,6 +1074,7 @@
   }
 
   function startExam() {
+    if (!hasAccess()) { openSubscription(); return; }
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -751,6 +1109,7 @@
   }
 
   function startErrorsMode(onlyList) {
+    if (!hasAccess()) { openSubscription(); return; }
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
       alert(t('noErrors'));
@@ -986,17 +1345,21 @@
     return q.explanation || '';
   }
   function resolveImage(q) {
-    // Prefer local image path (works offline)
+    // Keep bundled image references relative to the GitHub Pages repository path.
     if (q.image) {
-      // if it's already a relative path like images/28.webp
-      if (!/^https?:/i.test(q.image)) return q.image;
+      if (/^(?:https?:|data:|blob:)/i.test(q.image)) {
+        if (!/^https?:/i.test(q.image)) return q.image;
+      } else {
+        const path = String(q.image).replace(/^\/+/, '');
+        return path.startsWith('./') || path.startsWith('../') ? path : `./${path}`;
+      }
       // if it's a URL, try to use local copy name
       const name = localImageName(q);
-      return name ? `images/${name}` : q.image;
+      return name ? `./images/${name}` : q.image;
     }
     if (q.image_url) {
       const name = localImageName(q);
-      if (name) return `images/${name}`;
+      if (name) return `./images/${name}`;
       return q.image_url;
     }
     return '';
@@ -1022,6 +1385,7 @@
 
     const correct = isCorrect(q, optionIndex);
     markAnswer(q.number, optionIndex, correct);
+    triggerAnswerHaptic(correct);
 
     // if in exam mode and too many errors, we still let them continue but show status
     // (real exam rules vary; we enforce "no more than 2 mistakes" as fail condition at end)
@@ -1040,6 +1404,9 @@
     // scroll question card into view a bit
     const card = $('questionCard');
     if (card) {
+      card.classList.remove('question-enter');
+      void card.offsetWidth;
+      card.classList.add('question-enter');
       const top = card.getBoundingClientRect().top + window.scrollY - 90;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
@@ -1092,7 +1459,7 @@
     resultModeLabel.textContent = mode === 'exam' ? t('examResult') : (mode === 'errors' ? t('repeatResult') : t('result'));
     resultTitle.textContent = timeUp ? t('timeUp') : (mode === 'exam' ? t('examDone') : t('ticketDone'));
 
-    $('resultScore').textContent = `${correct}/${total}`;
+    $('resultScore').textContent = `${Math.round(total ? correct / total * 100 : 0)}%`;
     $('resCorrect').textContent = String(correct);
     $('resWrong').textContent = String(wrong);
 
@@ -1101,19 +1468,22 @@
     const circumference = 2 * Math.PI * 52;
     ring.style.strokeDasharray = String(circumference);
     ring.style.strokeDashoffset = String(circumference * (1 - pct));
-    ring.classList.remove('bad', 'warn');
+    ring.classList.remove('bad', 'warn', 'passed');
+    const resultCard = $('resultCard');
+    resultCard.classList.remove('is-passed');
 
     let verdict = '';
     let note = '';
+    const passed = mode === 'exam'
+      ? wrong <= EXAM_MAX_ERRORS && !timeUp
+      : pct >= 0.9 && !timeUp;
     if (mode === 'exam') {
-      const passed = wrong <= EXAM_MAX_ERRORS && !timeUp;
-      const passedButTime = wrong <= EXAM_MAX_ERRORS && timeUp;
       if (passed) {
-        verdict = t('examPassed');
+        verdict = t('passed');
         note = t('examPassedNote', wrong);
-        ring.style.stroke = '';
+        ring.classList.add('passed');
       } else {
-        verdict = t('examFailed');
+        verdict = t('failed');
         if (timeUp && wrong <= EXAM_MAX_ERRORS) note = t('timeUpNote', correct, total);
         else note = t('examFailedNote', wrong);
         ring.classList.add('bad');
@@ -1122,7 +1492,7 @@
       $('resTimeWrap').style.display = '';
       const spentMs = Math.max(0, (Date.now() - s.startedAt));
       $('resTime').textContent = formatDuration(spentMs);
-    } else {
+    } else if (mode === 'errors') {
       $('resTimeWrap').style.display = 'none';
       if (wrong === 0) {
         verdict = t('excellent');
@@ -1136,6 +1506,17 @@
         note = t('badNote');
         ring.classList.add('bad');
       }
+    } else {
+      $('resTimeWrap').style.display = 'none';
+      verdict = passed ? t('passed') : t('failed');
+      if (wrong === 0) note = t('excellentNote');
+      else if (pct >= 0.8) note = t('goodNote');
+      else note = t('badNote');
+      ring.classList.add(passed ? 'passed' : (pct >= 0.8 ? 'warn' : 'bad'));
+    }
+    if (mode !== 'errors' && passed) {
+      void resultCard.offsetWidth;
+      resultCard.classList.add('is-passed');
     }
     $('resultVerdict').textContent = verdict;
     $('resultNote').textContent = note;
@@ -1237,6 +1618,36 @@
     document.documentElement.setAttribute('data-theme', theme);
     $('themeToggle').setAttribute('aria-pressed', String(theme === 'dark'));
     writeStorage(THEME_KEY, theme);
+    applyTelegramColors();
+  }
+
+  function shareResult() {
+    const session = currentSession;
+    if (!session) return;
+    const total = session.questions.length;
+    const correct = countCorrect(session);
+    const pct = total ? Math.round(correct / total * 100) : 0;
+    const wrong = total - correct;
+    const passed = session.mode === 'exam'
+      ? wrong <= EXAM_MAX_ERRORS && !session._lastTimeUp
+      : pct >= 90 && !session._lastTimeUp;
+    const message = session.mode === 'errors'
+      ? t('shareErrorsMessage', pct)
+      : t('shareMessage', pct, passed);
+    const pageUrl = window.location.origin && window.location.pathname
+      ? `${window.location.origin}${window.location.pathname}`
+      : window.location.href;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(message)}`;
+    const telegram = getTelegramWebApp();
+    if (telegram && typeof telegram.openTelegramLink === 'function') {
+      try { telegram.openTelegramLink(shareUrl); return; } catch {}
+    }
+    try {
+      const popup = window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) window.location.href = shareUrl;
+    } catch {
+      window.location.href = shareUrl;
+    }
   }
 
   // ---------- Helpers ----------

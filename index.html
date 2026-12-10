@@ -2,28 +2,31 @@
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TurboTest — Подготовка к экзамену ПДД</title>
   <meta name="application-name" content="TurboTest">
   <meta name="description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
   <meta property="og:site_name" content="TurboTest">
   <meta property="og:title" content="TurboTest — Подготовка к экзамену ПДД">
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="header">
       <div class="header-inner">
-        <button class="brand" id="goHome" aria-label="На главную">
+        <div class="brand">
           <span class="brand-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 14h8M7 14l1.2-3.2A2 2 0 0 1 10.1 9.5h3.8a2 2 0 0 1 1.9 1.3L17 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="14.5" r="1" fill="currentColor"/><circle cx="15" cy="14.5" r="1" fill="currentColor"/></svg>
           </span>
           <span class="brand-text">
-            <span class="brand-title">TurboTest</span>
+            <button class="brand-title" id="goHome" type="button" aria-label="На главную">TurboTest</button>
+            <a class="brand-powered" href="https://t.me/evk404" target="_blank" rel="noopener noreferrer">Powered by @evk404</a>
             <span class="brand-sub" id="i18nBrandSub">Подготовка к экзамену</span>
           </span>
-        </button>
+        </div>
+        <button class="pro-button" id="btnHeaderPro" type="button" aria-label="PRO" title="PRO">PRO</button>
         <div class="header-actions">
           <div class="lang-switch" id="langSwitch" title="Язык / Til" role="group" aria-label="Язык интерфейса">
             <button class="chip chip-active" data-lang="ru" type="button" aria-pressed="true">RU</button>
@@ -50,6 +53,8 @@
               <div class="stat"><span class="stat-value" id="statTotal">—</span><span class="stat-label" id="i18nStatQuestions">вопросов</span></div>
               <div class="stat"><span class="stat-value" id="statSolved">0</span><span class="stat-label" id="i18nStatSolved">решено билетов</span></div>
               <div class="stat"><span class="stat-value" id="statErrors">0</span><span class="stat-label" id="i18nStatErrors">в «Моих ошибках»</span></div>
+              <div class="stat"><span class="stat-value" id="statAnswered">0</span><span class="stat-label" id="i18nStatAnswered">пройдено вопросов</span></div>
+              <div class="stat"><span class="stat-value" id="statAccuracy">0%</span><span class="stat-label" id="i18nStatAccuracy">точность ответов</span></div>
             </div>
           </div>
           <div class="hero-actions">
@@ -75,6 +80,11 @@
             <button class="search-clear" id="searchClear" aria-label="Очистить" type="button">×</button>
           </div>
           <div class="toolbar-meta" id="ticketsMeta"></div>
+        </div>
+
+        <div class="premium-status" id="premiumStatus" aria-live="polite">
+          <span id="premiumStatusText">Бесплатно доступны билеты 1–5</span>
+          <button class="premium-status-link" id="btnOpenSubscription" type="button"><span id="i18nSubscribe">Полный доступ</span></button>
         </div>
 
         <div id="searchResults" class="search-results" aria-live="polite" style="display:none;"></div>
@@ -144,7 +154,7 @@
 
       <!-- RESULT -->
       <section class="view" id="view-result" style="display:none;">
-        <div class="result-card">
+        <div class="result-card" id="resultCard">
           <p class="eyebrow" id="resultModeLabel">Результат</p>
           <h2 id="resultTitle">Билет завершён</h2>
           <div class="result-summary">
@@ -154,8 +164,8 @@
                 <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
               </svg>
               <div class="result-ring-inner">
-                <span class="result-score" id="resultScore">0/10</span>
-                <span class="result-score-label" id="i18nCorrectLabel">верно</span>
+                <span class="result-score" id="resultScore">0%</span>
+                <span class="result-score-label" id="i18nAccuracyLabel">точность</span>
               </div>
             </div>
             <div class="result-details">
@@ -171,7 +181,8 @@
 
           <div class="result-actions">
             <button class="btn btn-primary" id="btnRetry"><span id="i18nRetry">Пройти заново</span></button>
-            <button class="btn btn-secondary" id="btnRetryErrors"><span id="i18nRetryErrors">Только ошибки</span></button>
+            <button class="btn btn-secondary" id="btnRetryErrors"><span id="i18nRetryErrors">Работа над ошибками</span></button>
+            <button class="btn btn-secondary" id="btnShareResult"><span id="i18nShareResult">Поделиться результатом</span></button>
             <button class="btn btn-ghost" id="btnResultHome"><span id="i18nToTickets">К билетам</span></button>
           </div>
         </div>
@@ -186,15 +197,37 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <p class="creator-credit">Powered by <a href="https://t.me/evk404" target="_blank" rel="noopener noreferrer">@evk404</a></p>
-      </div>
-    </footer>
+    <div class="subscription-backdrop" id="subscriptionModal" hidden>
+      <section class="subscription-dialog" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">
+        <button class="subscription-close" id="btnCloseSubscription" type="button" aria-label="Закрыть">×</button>
+        <p class="eyebrow" id="subscriptionEyebrow">TurboTest</p>
+        <h2 id="subscriptionTitle">Полный доступ TurboTest</h2>
+        <p class="subscription-description" id="subscriptionDescription">Все билеты, экзамен, работа над ошибками</p>
+        <p class="subscription-notice" id="subscriptionNotice" aria-live="polite"></p>
+        <div class="subscription-plans" id="subscriptionPlans"></div>
+        <section class="payment-panel" id="paymentPanel" hidden>
+          <h3 id="paymentTitle">Оплата</h3>
+          <p class="payment-amount" id="paymentAmount"></p>
+          <div class="card-number-row">
+            <strong class="card-number" id="paymentCardNumber"></strong>
+            <button class="btn btn-secondary" id="btnCopyCard" type="button">Скопировать номер карты</button>
+          </div>
+          <p class="cardholder-line"><span id="cardholderLabel">Владелец карты</span>: <strong id="paymentCardholder">AMIRXON K</strong></p>
+          <p class="payment-user" id="paymentUserId"></p>
+          <p class="payment-instruction" id="paymentInstruction">Оплатите на карту, затем нажмите «Отправить чек» и пришлите скриншот боту.</p>
+          <div class="payment-actions">
+            <button class="btn btn-primary" id="btnSendReceipt" type="button">Отправить чек</button>
+            <button class="btn btn-secondary" id="btnCheckAccess" type="button">Проверить доступ</button>
+          </div>
+        </section>
+      </section>
+    </div>
+
   </div>
 
-  <script src="questions.js"></script>
-  <script src="avtotestu_uz_source/app-data.js"></script>
-  <script src="app.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./avtotestu_uz_source/app-data.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
