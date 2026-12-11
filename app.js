@@ -361,8 +361,7 @@
   let progress = loadProgress();
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
-  let selectedTariffCode = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS.find(plan => Number(plan.days) === 30) : null)?.code
-    || CONFIG.TARIFFS?.[0]?.code || '';
+  let selectedTariffCode = '';
   let receiptFormOpen = false;
   let receiptSending = false;
   let receiptPreviewUrl = '';
@@ -699,13 +698,16 @@
     }
   }
 
-  function openSubscription(ticketNumber) {
+  function trackAnalytics(event) {
     const initData = getTelegramWebApp()?.initData;
-    if (typeof initData === 'string' && initData && CONFIG.API_URL) {
-      void fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/analytics`, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:'pro',initData}), keepalive:true
-      }).catch(() => {});
-    }
+    if (typeof initData !== 'string' || !initData || !CONFIG.API_URL) return;
+    void fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/analytics`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event,initData}), keepalive:true
+    }).catch(() => {});
+  }
+
+  function openSubscription(ticketNumber) {
+    trackAnalytics('pro');
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
     $('subscriptionModal').hidden = false;
@@ -785,8 +787,9 @@
     $('subscriptionPlans').querySelectorAll('[data-plan-code]').forEach(button => {
       button.addEventListener('click', () => {
         selectedTariffCode = button.getAttribute('data-plan-code') || '';
-          receiptFormOpen = false;
+        receiptFormOpen = false;
         renderSubscriptionUI();
+        if (!$('paymentPanel').hidden) trackAnalytics('requisites_shown');
       });
     });
 
@@ -1699,6 +1702,10 @@
     const q = s.questions[s.index];
     s.answers[s.index] = optionIndex;
     s.revealed[s.index] = true;
+    if (s.mode === 'ticket' && Number.isInteger(s.ticketIndex) && s.ticketIndex >= 0
+      && s.ticketIndex < FREE_TICKET_COUNT && Object.keys(s.answers).length === s.questions.length) {
+      trackAnalytics('free_ticket_completed');
+    }
 
     const correct = isCorrect(q, optionIndex);
     markAnswer(q.number, optionIndex, correct);
