@@ -542,9 +542,9 @@
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     const design = {
-      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен · Pro',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
-      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash · Pro',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
-      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш · Pro',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
+      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
+      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
+      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     set('i18nEyebrow', design.eyebrow);
@@ -568,7 +568,7 @@
     set('i18nStatAccuracy', t('statAccuracy'));
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
-    set('i18nBtnExam', design.start);
+    set('i18nBtnExam', design.start + ' · Pro');
     set('i18nBtnRandom', t('btnRandom'));
     set('i18nBtnErrors', t('btnErrors'));
     const si = $('searchInput');
@@ -1143,7 +1143,6 @@
   function bindGlobal() {
     $('goHome').addEventListener('click', goHome);
     $('btnExam').addEventListener('click', startExam);
-    $('heroStart').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
       if (currentSession && document.body.classList.contains('is-quiz')) return;
       document.querySelectorAll('[data-nav]').forEach(item => {
