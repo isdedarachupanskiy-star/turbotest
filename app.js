@@ -6,6 +6,7 @@
   const THEME_KEY = 'pdd_uz_theme';
   const LANG_KEY = 'pdd_uz_lang';
   const CONFIG = window.TURBOTEST_CONFIG || {};
+  const FREE_TICKET_COUNT = Number(CONFIG.FREE_TICKETS) || 5;
   const QUESTIONS_PER_TICKET = 20;
   const EXAM_QUESTIONS = 20;
   const EXAM_MINUTES = 25;
@@ -360,8 +361,7 @@
   let progress = loadProgress();
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
-  let selectedTariffCode = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS.find(plan => Number(plan.days) === 30) : null)?.code
-    || CONFIG.TARIFFS?.[0]?.code || '';
+  let selectedTariffCode = '';
   let receiptFormOpen = false;
   let receiptSending = false;
   let receiptPreviewUrl = '';
@@ -541,9 +541,9 @@
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     const design = {
-      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:'Первые 5 билетов бесплатно',modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
-      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:'Birinchi 5 ta bilet bepul',modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
-      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:'Биринчи 5 та билет бепул',modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
+      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
+      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
+      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     set('i18nEyebrow', design.eyebrow);
@@ -556,7 +556,7 @@
       heroTitle.appendChild(accent);
     }
     set('i18nHeroLead', design.lead);
-    set('heroStartLabel', design.start); set('heroFree', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
+    set('heroStartLabel', design.start); set('freeTicketsTitle', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
     document.querySelectorAll('[data-nav]').forEach(el => { const label = design.nav[['home','tickets','progress','settings'].indexOf(el.dataset.nav)]; const child = el.querySelector('span'); if (child) child.textContent = label; else el.textContent = label; });
@@ -567,7 +567,7 @@
     set('i18nStatAccuracy', t('statAccuracy'));
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
-    set('i18nBtnExam', t('btnExam'));
+    set('i18nBtnExam', design.start + ' · Pro');
     set('i18nBtnRandom', t('btnRandom'));
     set('i18nBtnErrors', t('btnErrors'));
     const si = $('searchInput');
@@ -614,7 +614,7 @@
   function isTicketUnlocked(ticketNumber) {
     const number = Number(ticketNumber);
     return Number.isInteger(number) && number >= 1
-      && (number <= (Number(CONFIG.FREE_TICKETS) || 5) || hasAccess());
+      && (number <= FREE_TICKET_COUNT || hasAccess());
   }
 
   function getTicketQuestions(ticketNumber) {
@@ -698,13 +698,16 @@
     }
   }
 
-  function openSubscription(ticketNumber) {
+  function trackAnalytics(event) {
     const initData = getTelegramWebApp()?.initData;
-    if (typeof initData === 'string' && initData && CONFIG.API_URL) {
-      void fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/analytics`, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:'pro',initData}), keepalive:true
-      }).catch(() => {});
-    }
+    if (typeof initData !== 'string' || !initData || !CONFIG.API_URL) return;
+    void fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/analytics`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event,initData}), keepalive:true
+    }).catch(() => {});
+  }
+
+  function openSubscription(ticketNumber) {
+    trackAnalytics('pro');
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
     $('subscriptionModal').hidden = false;
@@ -784,8 +787,9 @@
     $('subscriptionPlans').querySelectorAll('[data-plan-code]').forEach(button => {
       button.addEventListener('click', () => {
         selectedTariffCode = button.getAttribute('data-plan-code') || '';
-          receiptFormOpen = false;
+        receiptFormOpen = false;
         renderSubscriptionUI();
+        if (!$('paymentPanel').hidden) trackAnalytics('requisites_shown');
       });
     });
 
@@ -1094,6 +1098,8 @@
 
     ticketsMeta.textContent = t('ticketsMeta', TICKETS.length, QUESTIONS.length);
 
+    const freeTicketsGrid = $('freeTicketsGrid');
+    freeTicketsGrid.replaceChildren();
     ticketsGrid.innerHTML = '';
     TICKETS.forEach((ticket, i) => {
       const st = ticketStatus(i);
@@ -1112,7 +1118,7 @@
       else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
       else if (st.status === 'errors') statusHtml = `<span class="dot"></span>${st.wrong} ${t('errorsWord').toLowerCase()}`;
       else if (st.status === 'started') statusHtml = `<span class="dot"></span>${t('started')} (${st.answered}/${st.total})`;
-      else statusHtml = i < 5 ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
+      else statusHtml = i < FREE_TICKET_COUNT ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
 
       btn.innerHTML = `
         <span class="ticket-num">${t('ticket')} ${i + 1}</span>
@@ -1125,7 +1131,8 @@
         if (!isTicketUnlocked(i + 1)) { pendingLockedTicket = i + 1; openSubscription(i + 1); return; }
         startTicket(i);
       });
-      ticketsGrid.appendChild(btn);
+      const grid = i < FREE_TICKET_COUNT ? freeTicketsGrid : ticketsGrid;
+      grid.appendChild(btn);
     });
   }
 
@@ -1139,7 +1146,6 @@
   function bindGlobal() {
     $('goHome').addEventListener('click', goHome);
     $('btnExam').addEventListener('click', startExam);
-    $('heroStart').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
       if (currentSession && document.body.classList.contains('is-quiz')) return;
       document.querySelectorAll('[data-nav]').forEach(item => {
@@ -1696,6 +1702,10 @@
     const q = s.questions[s.index];
     s.answers[s.index] = optionIndex;
     s.revealed[s.index] = true;
+    if (s.mode === 'ticket' && Number.isInteger(s.ticketIndex) && s.ticketIndex >= 0
+      && s.ticketIndex < FREE_TICKET_COUNT && Object.keys(s.answers).length === s.questions.length) {
+      trackAnalytics('free_ticket_completed');
+    }
 
     const correct = isCorrect(q, optionIndex);
     markAnswer(q.number, optionIndex, correct);
