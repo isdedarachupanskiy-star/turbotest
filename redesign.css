@@ -112,3 +112,6 @@ html[data-theme="dark"] .mode-card,html[data-theme="dark"] .stat,html[data-theme
   .language-toggle { min-width:54px; padding-inline:7px; }
 }
 body.is-quiz .desktop-nav { display:none; }
+
+#freeTickets { scroll-margin-top: 5rem; }
+.hero-start { text-decoration: none; }

@@ -29,7 +29,7 @@
             <span class="brand-sub" id="i18nBrandSub">Подготовка к экзамену</span>
           </span>
         </div>
-        <nav class="desktop-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg><use href="#icon-home"/></svg><span>Главная</span></a><a href="#ticketsHead" data-nav="tickets"><svg><use href="#icon-ticket"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg><use href="#icon-progress"/></svg><span>Прогресс</span></a></nav>
+        <nav class="desktop-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg><use href="#icon-home"/></svg><span>Главная</span></a><a href="#freeTickets" data-nav="tickets"><svg><use href="#icon-ticket"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg><use href="#icon-progress"/></svg><span>Прогресс</span></a></nav>
         <button class="pro-button" id="btnHeaderPro" type="button" aria-label="PRO" title="PRO">PRO</button>
         <div class="header-actions">
           <details class="language-menu" id="langSwitch">
@@ -51,20 +51,23 @@
     <main class="main">
       <!-- HOME -->
       <section class="view" id="view-home">
+        <section id="freeTickets" aria-labelledby="freeTicketsTitle">
+          <div class="section-head"><h2 id="freeTicketsTitle">5 бесплатных билетов</h2></div>
+          <div class="tickets-grid" id="freeTicketsGrid"></div>
+        </section>
         <div class="hero">
           <div class="hero-copy">
             <p class="eyebrow" id="i18nEyebrow">Официальные вопросы экзамена</p>
             <h1 id="i18nHeroTitle">Тренируйтесь на реальных билетах</h1>
             <p class="hero-lead" id="i18nHeroLead">Все вопросы с вариантами ответов и правильными ответами. Ошибки сохраняются — можно повторить именно их.</p>
             <div class="hero-numbers"><div class="hero-metric"><svg><use href="#icon-layers"/></svg><span><b id="heroQuestionCount">1287</b><small id="heroQuestionsLabel">вопросов</small></span></div><div class="hero-metric"><svg><use href="#icon-ticket"/></svg><span><b id="heroTicketCount">65</b><small id="heroTicketsLabel">билетов</small></span></div><div class="hero-metric"><svg><use href="#icon-target"/></svg><span><b id="heroAccuracy">0%</b><small id="heroAccuracyLabel">точность</small></span></div></div>
-            <button class="btn btn-primary hero-start" id="heroStart" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><span id="heroStartLabel">Начать экзамен</span></button>
-            <p class="hero-free" id="heroFree">Первые 5 билетов бесплатно</p>
+            <a class="btn btn-primary hero-start" id="heroStart" href="#freeTickets"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><span id="heroStartLabel">Начать экзамен</span></a>
           </div>
           <div class="hero-art" role="img" aria-label="Chevrolet Malibu EVK404"></div>
         </div>
         <section class="home-modes" aria-labelledby="modesTitle"><h2 id="modesTitle">Режимы подготовки</h2>
           <div class="hero-actions">
-            <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Режим экзамена</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
+            <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Начать экзамен · Pro</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
           </div></section>
@@ -205,7 +208,7 @@
         </div>
       </section>
     </main>
-    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#ticketsHead" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
+    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#freeTickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
 
     <div class="subscription-backdrop" id="subscriptionModal" hidden>
       <section class="subscription-dialog" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">
