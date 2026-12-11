@@ -699,6 +699,12 @@
   }
 
   function openSubscription(ticketNumber) {
+    const initData = getTelegramWebApp()?.initData;
+    if (typeof initData === 'string' && initData && CONFIG.API_URL) {
+      void fetch(`${String(CONFIG.API_URL).replace(/\/$/, '')}/api/analytics`, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event:'pro',initData}), keepalive:true
+      }).catch(() => {});
+    }
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
     $('subscriptionModal').hidden = false;
