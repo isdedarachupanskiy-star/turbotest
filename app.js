@@ -6,6 +6,7 @@
   const THEME_KEY = 'pdd_uz_theme';
   const LANG_KEY = 'pdd_uz_lang';
   const CONFIG = window.TURBOTEST_CONFIG || {};
+  const FREE_TICKET_COUNT = Number(CONFIG.FREE_TICKETS) || 5;
   const QUESTIONS_PER_TICKET = 20;
   const EXAM_QUESTIONS = 20;
   const EXAM_MINUTES = 25;
@@ -541,9 +542,9 @@
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     const design = {
-      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:'Первые 5 билетов бесплатно',modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
-      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:'Birinchi 5 ta bilet bepul',modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
-      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:'Биринчи 5 та билет бепул',modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
+      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен · Pro',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
+      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash · Pro',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
+      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш · Pro',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     set('i18nEyebrow', design.eyebrow);
@@ -556,7 +557,7 @@
       heroTitle.appendChild(accent);
     }
     set('i18nHeroLead', design.lead);
-    set('heroStartLabel', design.start); set('heroFree', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
+    set('heroStartLabel', design.start); set('freeTicketsTitle', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
     document.querySelectorAll('[data-nav]').forEach(el => { const label = design.nav[['home','tickets','progress','settings'].indexOf(el.dataset.nav)]; const child = el.querySelector('span'); if (child) child.textContent = label; else el.textContent = label; });
@@ -567,7 +568,7 @@
     set('i18nStatAccuracy', t('statAccuracy'));
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
-    set('i18nBtnExam', t('btnExam'));
+    set('i18nBtnExam', design.start);
     set('i18nBtnRandom', t('btnRandom'));
     set('i18nBtnErrors', t('btnErrors'));
     const si = $('searchInput');
@@ -614,7 +615,7 @@
   function isTicketUnlocked(ticketNumber) {
     const number = Number(ticketNumber);
     return Number.isInteger(number) && number >= 1
-      && (number <= (Number(CONFIG.FREE_TICKETS) || 5) || hasAccess());
+      && (number <= FREE_TICKET_COUNT || hasAccess());
   }
 
   function getTicketQuestions(ticketNumber) {
@@ -1094,6 +1095,8 @@
 
     ticketsMeta.textContent = t('ticketsMeta', TICKETS.length, QUESTIONS.length);
 
+    const freeTicketsGrid = $('freeTicketsGrid');
+    freeTicketsGrid.replaceChildren();
     ticketsGrid.innerHTML = '';
     TICKETS.forEach((ticket, i) => {
       const st = ticketStatus(i);
@@ -1112,7 +1115,7 @@
       else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
       else if (st.status === 'errors') statusHtml = `<span class="dot"></span>${st.wrong} ${t('errorsWord').toLowerCase()}`;
       else if (st.status === 'started') statusHtml = `<span class="dot"></span>${t('started')} (${st.answered}/${st.total})`;
-      else statusHtml = i < 5 ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
+      else statusHtml = i < FREE_TICKET_COUNT ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
 
       btn.innerHTML = `
         <span class="ticket-num">${t('ticket')} ${i + 1}</span>
@@ -1125,7 +1128,8 @@
         if (!isTicketUnlocked(i + 1)) { pendingLockedTicket = i + 1; openSubscription(i + 1); return; }
         startTicket(i);
       });
-      ticketsGrid.appendChild(btn);
+      const grid = i < FREE_TICKET_COUNT ? freeTicketsGrid : ticketsGrid;
+      grid.appendChild(btn);
     });
   }
 
