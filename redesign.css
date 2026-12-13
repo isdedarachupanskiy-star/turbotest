@@ -138,14 +138,14 @@ body.is-quiz .desktop-nav { display:none; }
   background: #05080e;
 }
 @media (max-width: 700px) {
-  .mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); isolation: isolate; }
+  .mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); isolation: isolate; }
   .mobile-nav::before {
     content: '';
     position: absolute;
     z-index: -1;
     top: 5px;
     left: 8px;
-    width: calc((100% - 16px) / 4);
+    width: calc((100% - 16px) / 5);
     height: 48px;
     border-radius: 12px;
     background: color-mix(in srgb, var(--accent-blue) 16%, transparent);
@@ -163,3 +163,5 @@ body.is-quiz .desktop-nav { display:none; }
 /* Autodrom entry uses the existing preparation card style. */
 .autodrom-card { text-decoration: none; color: var(--text); }
 @media(min-width:701px) { .hero-actions { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); } }
+
+@media(max-width:700px) { .mobile-nav a { min-width:0; } .mobile-nav span { font-size:clamp(.54rem, 2.5vw, .62rem); white-space:nowrap; } }
