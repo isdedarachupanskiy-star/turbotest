@@ -350,7 +350,16 @@
   }
 
   // ---------- Data ----------
+  // Counts from the published bank, available before the question records load.
+  const TICKET_SIZES = [...Array(64).fill(20), 7];
+  const QUESTION_COUNT = TICKET_SIZES.reduce((total, size) => total + size, 0);
+  const QUESTION_STATUS = {
+    ru: ['Загружаем вопросы…', 'Вопросы не загрузились. Попробуйте ещё раз.'],
+    uz: ['Savollar yuklanmoqda…', 'Savollar yuklanmadi. Qayta urinib ko‘ring.'],
+    uz_cyrl: ['Саволлар юкланмоқда…', 'Саволлар юкланмади. Қайта уриниб кўринг.']
+  };
   let DATA = null;
+  let questionDataRequest;
   let QUESTIONS = [];
   let TICKETS = []; // array of arrays of question objects
   let byNumber = new Map();
@@ -412,26 +421,20 @@
   // ---------- Init ----------
   function init() {
     applyTheme(readStorage(THEME_KEY, 'dark'));
-    initTelegramWebApp();
     bindGlobal();
-
-    DATA = window.AVTOSMART_DATA || window.PDD_DATA;
-    if (!DATA || !Array.isArray(DATA.questions) || DATA.questions.length === 0) {
-      showDataError('Файл questions.js не найден или пуст. Сначала запустите сбор данных (scrape.py), чтобы создать базу вопросов.');
-      QUESTIONS = [];
-    } else {
-      QUESTIONS = DATA.questions.slice().sort((a, b) => (a.number || 0) - (b.number || 0));
-      QUESTIONS.forEach(q => byNumber.set(q.number, q));
-      buildTickets();
-      updateLangUI();
-      renderHome();
-    }
-
-    // default lang
-    if (!['ru','uz','uz_cyrl'].includes(activeLang)) activeLang = 'ru';
     syncLangButtons();
     applyI18n();
-    void refreshAccess();
+    renderHome();
+    const sdk = $('telegramSdk');
+    const connect = () => {
+      initTelegramWebApp();
+      void refreshAccess();
+    };
+    if (getTelegramWebApp() || sdk.dataset.done) connect();
+    else {
+      sdk.addEventListener('load', connect, { once: true });
+      sdk.addEventListener('error', connect, { once: true });
+    }
     if (new URLSearchParams(window.location.search).get('open') === 'pro') {
       window.requestAnimationFrame(() => openSubscription());
     }
@@ -503,12 +506,6 @@
       if (correct && typeof haptic.impactOccurred === 'function') haptic.impactOccurred('light');
       else if (!correct && typeof haptic.notificationOccurred === 'function') haptic.notificationOccurred('warning');
     } catch {}
-  }
-
-  function showDataError(msg) {
-    ticketsGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><h3>Нет данных</h3><p>${escapeHtml(msg)}</p></div>`;
-    $('statTotal').textContent = '0';
-    ticketsMeta.textContent = '';
   }
 
   function hasUzbek() {
@@ -1044,11 +1041,9 @@
   }
 
   function ticketStatus(ticketIndex) {
-    const t = TICKETS[ticketIndex];
-    if (!t) return { status: 'none', correct: 0, wrong: 0, answered: 0, total: 0 };
+    const total = DATA ? TICKETS[ticketIndex]?.length ?? 0 : TICKET_SIZES[ticketIndex] ?? 0;
     const rec = progress.tickets[String(ticketIndex)];
-    if (!rec) return { status: 'none', correct: 0, wrong: 0, answered: 0, total: t.length };
-    const total = t.length;
+    if (!rec || !total) return { status: 'none', correct: 0, wrong: 0, answered: 0, total };
     const correct = Math.max(0, Math.min(total, Number(rec.correctCount) || 0));
     const answered = Math.max(0, Math.min(total, Number(rec.answeredCount) || 0));
     const wrong = Math.max(0, answered - correct);
@@ -1109,7 +1104,9 @@
   // ---------- Render Home ----------
   function renderHome() {
     renderAccessStatus();
-    $('statTotal').textContent = String(QUESTIONS.length);
+    const questionCount = DATA ? QUESTIONS.length : QUESTION_COUNT;
+    const ticketSizes = DATA ? TICKETS.map(ticket => ticket.length) : TICKET_SIZES;
+    $('statTotal').textContent = String(questionCount);
     const solved = Object.values(progress.tickets).filter(t => t && t.answeredCount >= t.total && t.total > 0).length;
     $('statSolved').textContent = String(solved);
     $('statErrors').textContent = String(progress.wrongNumbers.length);
@@ -1120,19 +1117,19 @@
     const accuracy = answered ? Math.round(correct / answered * 100) : 0;
     $('statAccuracy').textContent = `${accuracy}%`;
     $('heroAccuracy').textContent = `${accuracy}%`;
-    $('heroQuestionCount').textContent = String(QUESTIONS.length);
-    $('heroTicketCount').textContent = String(TICKETS.length);
+    $('heroQuestionCount').textContent = String(questionCount);
+    $('heroTicketCount').textContent = String(ticketSizes.length);
     const accuracyFill = $('homeAccuracyFill');
     const accuracyTrack = $('homeAccuracyProgress');
     if (accuracyFill) accuracyFill.style.width = `${accuracy}%`;
     if (accuracyTrack) accuracyTrack.setAttribute('aria-valuenow', String(accuracy));
 
-    ticketsMeta.textContent = t('ticketsMeta', TICKETS.length, QUESTIONS.length);
+    ticketsMeta.textContent = t('ticketsMeta', ticketSizes.length, questionCount);
 
     const freeTicketsGrid = $('freeTicketsGrid');
     freeTicketsGrid.replaceChildren();
     ticketsGrid.innerHTML = '';
-    TICKETS.forEach((ticket, i) => {
+    ticketSizes.forEach((size, i) => {
       const st = ticketStatus(i);
       const unlocked = isTicketUnlocked(i + 1);
       const btn = document.createElement('button');
@@ -1142,8 +1139,6 @@
       else if (st.status === 'errors') btn.classList.add('status-errors');
       else if (st.status === 'started') btn.classList.add('status-started');
 
-      const first = ticket[0]?.ticket_order || ticket[0]?.number || (i * QUESTIONS_PER_TICKET + 1);
-      const last = ticket[ticket.length - 1]?.ticket_order || ticket[ticket.length - 1]?.number || (first + ticket.length - 1);
       let statusHtml = '';
       if (!unlocked) statusHtml = 'PRO';
       else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
@@ -1154,7 +1149,7 @@
       btn.innerHTML = `
         <span class="ticket-num">${t('ticket')} ${i + 1}</span>
         <svg class="ticket-access-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="${unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3'}"/></svg>
-        <span class="ticket-range">${ticket.length} ${t('questionsN')}</span>
+        <span class="ticket-range">${size} ${t('questionsN')}</span>
         <span class="ticket-status">${statusHtml}</span>
       `;
       btn.setAttribute('aria-label', unlocked ? t('ticketN', i + 1) : at('lockedTicket', i + 1));
@@ -1297,6 +1292,12 @@
     ticketsHead.style.display = 'none';
     ticketsGrid.style.display = 'none';
     searchResults.style.display = 'flex';
+
+    if (!DATA) {
+      searchResults.textContent = QUESTION_STATUS[activeLang][0];
+      void ensureQuestions();
+      return;
+    }
 
     // number search
     const numMatch = q.match(/^\d+$/);
@@ -1555,6 +1556,7 @@
   // ---------- Session ----------
   function startTicket(ticketIndex, jumpToNumber) {
     if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
+    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber));
     const ticket = getTicketQuestions(ticketIndex + 1);
     if (!ticket || ticket.length === 0) return;
     const questions = ticket.map(q => q);
@@ -1585,6 +1587,7 @@
 
   function startRandomTicket() {
     if (!hasAccess()) { openSubscription(); return; }
+    if (!DATA) return runWithQuestions(() => startRandomTicket());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -1608,6 +1611,7 @@
 
   function startExam() {
     if (!hasAccess()) { openSubscription(); return; }
+    if (!DATA) return runWithQuestions(() => startExam());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -1643,6 +1647,7 @@
 
   function startErrorsMode(onlyList) {
     if (!hasAccess()) { openSubscription(); return; }
+    if (!DATA) return runWithQuestions(() => startErrorsMode(onlyList));
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
       alert(t('noErrors'));
@@ -2202,26 +2207,64 @@
   function escapeAttr(str) {
     return escapeHtml(str).replace(/`/g, '&#96;');
   }
-  // ---------- Boot ----------
-  // If questions.js didn't load window.PDD_DATA, try fetching questions.json (works on http/https)
-  async function boot() {
-    if (!window.PDD_DATA) {
-      try {
-        const res = await fetch('questions.json', { cache: 'no-store' });
-        if (res.ok) {
-          window.PDD_DATA = await res.json();
-        }
-      } catch (e) {
-        // ignore - will show error
+  function loadQuestionScript(path) {
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = path;
+      script.onload = resolve;
+      script.onerror = () => { script.remove(); resolve(); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function ensureQuestions() {
+    if (DATA) return Promise.resolve(true);
+    if (questionDataRequest) return questionDataRequest;
+
+    const status = $('questionsStatus');
+    status.hidden = false;
+    status.textContent = QUESTION_STATUS[activeLang][0];
+    questionDataRequest = (async () => {
+      await loadQuestionScript('./avtotestu_uz_source/app-data.js');
+      let data = window.AVTOSMART_DATA || window.PDD_DATA;
+      if (!data?.questions?.length) {
+        await loadQuestionScript('./questions.js');
+        data = window.PDD_DATA;
       }
-    }
-    init();
+      if (!data?.questions?.length) {
+        const response = await fetch('./questions.json');
+        if (response.ok) data = await response.json();
+      }
+      if (!Array.isArray(data?.questions) || !data.questions.length) throw new Error('No questions');
+      QUESTIONS = data.questions.slice().sort((a, b) => (a.number || 0) - (b.number || 0));
+      QUESTIONS.forEach(question => byNumber.set(question.number, question));
+      DATA = data;
+      buildTickets();
+      updateLangUI();
+      applyI18n();
+      if (viewHome.style.display !== 'none') {
+        renderHome();
+        if (searchInput.value.trim()) handleSearch();
+      }
+      status.hidden = true;
+      return true;
+    })().catch(() => {
+      status.textContent = QUESTION_STATUS[activeLang][1];
+      if (searchInput.value.trim()) searchResults.textContent = status.textContent;
+      return false;
+    }).finally(() => { questionDataRequest = null; });
+    return questionDataRequest;
+  }
+
+  function runWithQuestions(action) {
+    void ensureQuestions().then(ready => {
+      if (ready && !currentSession && viewHome.style.display !== 'none') action();
+    });
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', init, { once: true });
   } else {
-    boot();
+    init();
   }
-
 })();
