@@ -11,7 +11,7 @@
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./redesign.css">
+  <link rel="stylesheet" href="./redesign.css?v=video-catalog-1">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -111,6 +111,13 @@
       <!-- QUIZ (ticket / exam / errors / random) -->
       <section class="view lesson-view" id="view-lessons" aria-labelledby="lessonsTitle" hidden>
         <h1 id="lessonsTitle">Видеоуроки</h1>
+        <div class="tickets-grid" id="lessonTickets"></div>
+        <div id="lessonDetail" hidden>
+          <button type="button" class="btn" id="lessonBack">← К билетам</button>
+          <h2 id="lessonTicketTitle"></h2>
+          <div class="lesson-questions" id="lessonQuestions"></div>
+        </div>
+        <p id="lessonAvailability"></p>
         <p id="lessonStatus" role="status"></p>
         <article class="lesson-card" id="lessonCard" hidden>
           <div class="lesson-copy">
@@ -282,6 +289,6 @@
   <script src="./questions.js"></script>
   <script src="./avtotestu_uz_source/app-data.js"></script>
   <script src="./config.js"></script>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=video-catalog-1"></script>
 </body>
 </html>

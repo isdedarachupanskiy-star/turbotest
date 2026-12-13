@@ -375,6 +375,15 @@
   const viewHome = $('view-home');
   const viewLessons = $('view-lessons');
   const lessonPlayer = $('lessonPlayer');
+  const lessonLabels = {
+    ru: ['К билетам', 'Вопрос', 'Бесплатно'],
+    uz: ['Biletlarga qaytish', 'Savol', 'Bepul'],
+    uz_cyrl: ['Билетларга қайтиш', 'Савол', 'Бепул']
+  };
+  let lessonCatalog;
+  let lessonTicket;
+  let lessonQuestion;
+  let lessonCatalogRequest;
   const navPages = ['home', 'lessons', 'tickets', 'progress'];
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewQuiz = $('view-quiz');
@@ -568,7 +577,10 @@
     });
     $('lessonsTitle').textContent = design.nav[1];
     const [lessonTitle, lessonLanguage, loading, unavailable] = design.lesson;
-    $('lessonTitle').textContent = lessonTitle;
+    const [back, question] = lessonLabels[activeLang];
+    $('lessonBack').textContent = '← ' + back;
+    $('lessonTitle').textContent = lessonQuestion ? t('ticketN', lessonTicket) + ' · ' + question + ' ' + lessonQuestion : lessonTitle;
+    renderLessonCatalog();
     $('lessonLanguage').textContent = lessonLanguage;
     $('lessonStatus').textContent = lessonPlayer.error ? unavailable : loading;
     set('i18nStatQuestions', t('statQuestions'));
@@ -1163,6 +1175,12 @@
       event.preventDefault();
       selectNavPage(link.dataset.nav);
     }));
+    $('lessonBack').addEventListener('click', () => {
+      resetLessonPlayer();
+      lessonTicket = null;
+      renderLessonCatalog();
+      $('lessonTickets').querySelector('button')?.focus();
+    });
     lessonPlayer.addEventListener('loadedmetadata', () => {
       $('lessonStatus').hidden = true;
       $('lessonCard').hidden = false;
@@ -1364,7 +1382,8 @@
       }
     }
     if (isLessons) {
-      if (!lessonPlayer.hasAttribute('src')) lessonPlayer.src = './video-lessons/ticket-03-question-01-uz.mp4';
+      renderLessonCatalog();
+      loadLessonCatalog();
       if (wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
     } else if (page === 'home') {
       if (!wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
@@ -1372,6 +1391,97 @@
       const target = page === 'tickets' ? $('freeTickets') : $('heroStats');
       target.scrollIntoView({ behavior: wasLessons ? 'instant' : scrollBehavior });
     }
+  }
+
+  function loadLessonCatalog() {
+    if (lessonCatalog || lessonCatalogRequest) return;
+    $('lessonStatus').hidden = false;
+    lessonCatalogRequest = fetch('./video-lessons/catalog.json')
+      .then(response => {
+        if (!response.ok) throw new Error('catalog unavailable');
+        return response.json();
+      })
+      .then(catalog => {
+        lessonCatalog = catalog;
+        $('lessonStatus').hidden = true;
+        renderLessonCatalog();
+      })
+      .catch(() => {
+        $('lessonStatus').hidden = false;
+        $('lessonStatus').textContent = ({
+          ru: 'Каталог видеоуроков временно недоступен.',
+          uz: 'Video darslar katalogi vaqtincha mavjud emas.',
+          uz_cyrl: 'Видео дарслар каталоги вақтинча мавжуд эмас.'
+        })[activeLang];
+      })
+      .finally(() => { lessonCatalogRequest = null; });
+  }
+
+  function resetLessonPlayer() {
+    lessonPlayer.pause();
+    lessonPlayer.removeAttribute('src');
+    lessonPlayer.load();
+    lessonQuestion = null;
+    $('lessonStatus').hidden = true;
+    $('lessonCard').hidden = true;
+  }
+
+  function renderLessonCatalog() {
+    if (!lessonCatalog) return;
+    const grid = $('lessonTickets');
+    const detail = $('lessonDetail');
+    const list = $('lessonQuestions');
+    const [, question, free] = lessonLabels[activeLang];
+    grid.hidden = Boolean(lessonTicket);
+    detail.hidden = !lessonTicket;
+    $('lessonAvailability').hidden = Boolean(lessonTicket);
+    if (lessonTicket) {
+      $('lessonTicketTitle').textContent = t('ticketN', lessonTicket);
+      list.replaceChildren(...lessonCatalog[lessonTicket].map(number => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn';
+        button.textContent = question + ' ' + number;
+        button.setAttribute('aria-pressed', String(number === lessonQuestion));
+        button.onclick = () => {
+          if (!isTicketUnlocked(lessonTicket)) return openSubscription(lessonTicket);
+          resetLessonPlayer();
+          lessonQuestion = number;
+          $('lessonTitle').textContent = t('ticketN', lessonTicket) + ' · ' + button.textContent;
+          $('lessonStatus').hidden = false;
+          lessonPlayer.src = './video-lessons/ticket-' + String(lessonTicket).padStart(2,'0') + '-question-' + String(number).padStart(2,'0') + '-uz.mp4';
+          list.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
+          button.setAttribute('aria-pressed','true');
+        };
+        return button;
+      }));
+      return;
+    }
+    const freeCount = 5;
+    $('lessonAvailability').textContent = ({
+      ru: 'Доступны видео билетов 1–5. Видео PRO будут добавлены позже.',
+      uz: '1–5-bilet videolari mavjud. PRO videolar keyinroq qo‘shiladi.',
+      uz_cyrl: '1–5-билет видеолари мавжуд. PRO видеолар кейинроқ қўшилади.'
+    })[activeLang];
+    grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
+      const unlocked = number <= freeCount;
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ticket-card status-new' + (unlocked ? '' : ' is-locked');
+      card.innerHTML = '<span class="ticket-num"></span><svg class="ticket-access-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path/></svg><span class="ticket-range"></span><span class="ticket-status"></span>';
+      card.querySelector('.ticket-num').textContent = t('ticketN', number);
+      card.querySelector('path').setAttribute('d', unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3');
+      card.querySelector('.ticket-range').textContent = lessonCatalog[number].length + ' ' + t('questionsN');
+      card.querySelector('.ticket-status').textContent = number <= freeCount ? free : 'PRO';
+      card.disabled = !unlocked;
+      card.onclick = () => {
+        lessonTicket = number;
+        renderLessonCatalog();
+        $('lessonBack').focus();
+        window.scrollTo({top: 0, behavior: 'instant'});
+      };
+      return card;
+    }));
   }
 
   function showView(name, scrollBehavior = 'smooth') {
