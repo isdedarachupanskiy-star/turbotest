@@ -373,6 +373,10 @@
   // ---------- Elements ----------
   const $ = (id) => document.getElementById(id);
   const viewHome = $('view-home');
+  const viewLessons = $('view-lessons');
+  const lessonPlayer = $('lessonPlayer');
+  const navPages = ['home', 'lessons', 'tickets', 'progress'];
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewQuiz = $('view-quiz');
   const viewResult = $('view-result');
   const ticketsGrid = $('ticketsGrid');
@@ -541,9 +545,9 @@
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     const design = {
-      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Билеты','Прогресс','Настройки']},
-      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Biletlar','Natijalar','Sozlamalar']},
-      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Билетлар','Натижалар','Созламалар']}
+      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
+      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
+      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     set('i18nEyebrow', design.eyebrow);
@@ -559,7 +563,14 @@
     set('heroStartLabel', design.start); set('freeTicketsTitle', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
-    document.querySelectorAll('[data-nav]').forEach(el => { const label = design.nav[['home','tickets','progress','settings'].indexOf(el.dataset.nav)]; const child = el.querySelector('span'); if (child) child.textContent = label; else el.textContent = label; });
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      link.querySelector('span').textContent = design.nav[navPages.indexOf(link.dataset.nav)];
+    });
+    $('lessonsTitle').textContent = design.nav[1];
+    const [lessonTitle, lessonLanguage, loading, unavailable] = design.lesson;
+    $('lessonTitle').textContent = lessonTitle;
+    $('lessonLanguage').textContent = lessonLanguage;
+    $('lessonStatus').textContent = lessonPlayer.error ? unavailable : loading;
     set('i18nStatQuestions', t('statQuestions'));
     set('i18nStatSolved', t('statSolved'));
     set('i18nStatErrors', t('statErrors'));
@@ -1147,15 +1158,21 @@
     $('goHome').addEventListener('click', goHome);
     $('btnExam').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       if (currentSession && document.body.classList.contains('is-quiz')) return;
-      document.querySelectorAll('[data-nav]').forEach(item => {
-        const active = item.dataset.nav === link.dataset.nav;
-        item.classList.toggle('nav-active', active);
-        if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
-      });
-      const target = link.getAttribute('href');
-      if ($('view-home').style.display === 'none') { event.preventDefault(); goHome(); document.querySelector(target)?.scrollIntoView({behavior:'smooth'}); }
+      event.preventDefault();
+      selectNavPage(link.dataset.nav);
     }));
+    lessonPlayer.addEventListener('loadedmetadata', () => {
+      $('lessonStatus').hidden = true;
+      $('lessonCard').hidden = false;
+    });
+    lessonPlayer.addEventListener('error', () => {
+      $('lessonCard').hidden = true;
+      $('lessonStatus').hidden = false;
+      applyI18n();
+    });
+    window.addEventListener('pagehide', () => lessonPlayer.pause());
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
     $('btnMyErrors').addEventListener('click', startErrorsMode);
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
@@ -1320,13 +1337,52 @@
   }
 
   // ---------- Navigation / Views ----------
-  function showView(name) {
+  let navAnimation;
+
+  function selectNavPage(page) {
+    const wasLessons = !viewLessons.hidden;
+    const isLessons = page === 'lessons';
+    const scrollBehavior = motionPreference.matches ? 'instant' : 'smooth';
+    const mobileNav = document.querySelector('.mobile-nav');
+    mobileNav.style.setProperty('--nav-index', navPages.indexOf(page));
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      const active = link.dataset.nav === page;
+      link.classList.toggle('nav-active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (wasLessons !== isLessons) {
+      showView(isLessons ? 'lessons' : 'home', 'instant');
+      const incoming = isLessons ? viewLessons : viewHome;
+      navAnimation?.cancel();
+      if (!motionPreference.matches) {
+        navAnimation = incoming.animate(
+          [{ opacity: 0, transform: 'translateY(11px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 200, easing: 'ease-out' }
+        );
+      }
+    }
+    if (isLessons) {
+      if (!lessonPlayer.hasAttribute('src')) lessonPlayer.src = './video-lessons/ticket-03-question-01-uz.mp4';
+      if (wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
+    } else if (page === 'home') {
+      if (!wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
+    } else {
+      const target = page === 'tickets' ? $('freeTickets') : $('heroStats');
+      target.scrollIntoView({ behavior: wasLessons ? 'instant' : scrollBehavior });
+    }
+  }
+
+  function showView(name, scrollBehavior = 'smooth') {
+    viewLessons.hidden = name !== 'lessons';
+    if (viewLessons.hidden) lessonPlayer.pause();
     viewHome.style.display = name === 'home' ? '' : 'none';
     viewQuiz.style.display = name === 'quiz' ? '' : 'none';
     viewResult.style.display = name === 'result' ? '' : 'none';
     document.body.classList.toggle('is-quiz', name === 'quiz' || name === 'result');
     updateTelegramBackButton(name);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior });
   }
 
   function goHome() {
