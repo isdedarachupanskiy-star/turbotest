@@ -29,7 +29,7 @@
             <span class="brand-sub" id="i18nBrandSub">Подготовка к экзамену</span>
           </span>
         </div>
-        <nav class="desktop-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg><use href="#icon-home"/></svg><span>Главная</span></a><a href="#freeTickets" data-nav="tickets"><svg><use href="#icon-ticket"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg><use href="#icon-progress"/></svg><span>Прогресс</span></a></nav>
+        <nav class="desktop-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg><use href="#icon-home"/></svg><span>Главная</span></a><a href="#view-lessons" data-nav="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Видеоуроки</span></a><a href="#freeTickets" data-nav="tickets"><svg><use href="#icon-ticket"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg><use href="#icon-progress"/></svg><span>Прогресс</span></a></nav>
         <button class="pro-button" id="btnHeaderPro" type="button" aria-label="PRO" title="PRO">PRO</button>
         <div class="header-actions">
           <details class="language-menu" id="langSwitch">
@@ -109,6 +109,18 @@
       </section>
 
       <!-- QUIZ (ticket / exam / errors / random) -->
+      <section class="view lesson-view" id="view-lessons" aria-labelledby="lessonsTitle" hidden>
+        <h1 id="lessonsTitle">Видеоуроки</h1>
+        <p id="lessonStatus" role="status"></p>
+        <article class="lesson-card" id="lessonCard" hidden>
+          <div class="lesson-copy">
+            <h2 id="lessonTitle">Билет 3 · Вопрос 1</h2>
+            <p id="lessonLanguage">Видео на узбекском языке</p>
+          </div>
+          <video id="lessonPlayer" controls playsinline preload="metadata" aria-labelledby="lessonTitle"></video>
+        </article>
+      </section>
+
       <section class="view" id="view-quiz" style="display:none;">
         <div class="quiz-top">
           <button class="btn btn-ghost" id="quizBack">
@@ -208,7 +220,7 @@
         </div>
       </section>
     </main>
-    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#freeTickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
+    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#view-lessons" data-nav="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Видеоуроки</span></a><a href="#freeTickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
 
     <div class="subscription-backdrop" id="subscriptionModal" hidden>
       <section class="subscription-dialog" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">

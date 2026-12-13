@@ -115,3 +115,42 @@ body.is-quiz .desktop-nav { display:none; }
 
 #freeTickets { scroll-margin-top: 5rem; }
 .hero-start { text-decoration: none; }
+
+.lesson-view { animation: none; }
+.lesson-view h1 { margin: 0 0 16px; }
+.lesson-card {
+  max-width: 550px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-glass);
+}
+.lesson-copy h2 { margin: 0 0 4px; font-size: 1.12rem; }
+.lesson-copy p, #lessonStatus { color: var(--text-muted); }
+.lesson-copy p { margin: 0 0 14px; }
+.lesson-card video {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #05080e;
+}
+@media (max-width: 700px) {
+  .mobile-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); isolation: isolate; }
+  .mobile-nav::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 5px;
+    left: 8px;
+    width: calc((100% - 16px) / 4);
+    height: 48px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent-blue) 16%, transparent);
+    transform: translateX(calc(100% * var(--nav-index, 0)));
+    transition: transform 200ms ease-out;
+    pointer-events: none;
+  }
+}
