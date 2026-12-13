@@ -384,6 +384,13 @@
   let lessonTicket;
   let lessonQuestion;
   let lessonCatalogRequest;
+  const lessonVideoMessages = {
+    ru: ['Загружаем урок…', 'Видеоурок сейчас недоступен.'],
+    uz: ['Dars yuklanmoqda…', 'Video dars hozir mavjud emas.'],
+    uz_cyrl: ['Дарс юкланмоқда…', 'Видео дарс ҳозир мавжуд эмас.']
+  };
+  let privateLessonRequest;
+  let privateLessonUrl;
   const navPages = ['home', 'lessons', 'tickets', 'progress'];
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewQuiz = $('view-quiz');
@@ -710,6 +717,7 @@
         notice: ''
       };
       if (viewHome.style.display !== 'none') renderHome();
+      if (!viewLessons.hidden) renderLessonCatalog();
       renderAccessStatus(); renderSubscriptionUI();
       return hasAccess();
     } catch {
@@ -1418,12 +1426,52 @@
   }
 
   function resetLessonPlayer() {
+    privateLessonRequest?.abort();
+    privateLessonRequest = null;
+    if (privateLessonUrl) URL.revokeObjectURL(privateLessonUrl);
+    privateLessonUrl = null;
     lessonPlayer.pause();
     lessonPlayer.removeAttribute('src');
     lessonPlayer.load();
     lessonQuestion = null;
     $('lessonStatus').hidden = true;
     $('lessonCard').hidden = true;
+  }
+
+  async function showLessonVideo(ticket, question) {
+    const status = $('lessonStatus');
+    status.textContent = lessonVideoMessages[activeLang][0];
+    status.hidden = false;
+    const filename = 'ticket-' + String(ticket).padStart(2, '0') + '-question-' + String(question).padStart(2, '0') + '-uz.mp4';
+    if (ticket <= (Number(CONFIG.FREE_TICKETS) || 5)) {
+      lessonPlayer.src = './video-lessons/' + filename;
+      return;
+    }
+
+    const initData = getTelegramWebApp()?.initData;
+    if (!initData || !CONFIG.API_URL) {
+      status.textContent = lessonVideoMessages[activeLang][1];
+      return;
+    }
+    const controller = new AbortController();
+    privateLessonRequest = controller;
+    try {
+      const response = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/video-lesson', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ticket, question, initData }),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('video unavailable');
+      const video = await response.blob();
+      if (controller.signal.aborted) return;
+      privateLessonUrl = URL.createObjectURL(video);
+      lessonPlayer.src = privateLessonUrl;
+    } catch {
+      if (!controller.signal.aborted) status.textContent = lessonVideoMessages[activeLang][1];
+    } finally {
+      if (privateLessonRequest === controller) privateLessonRequest = null;
+    }
   }
 
   function renderLessonCatalog() {
@@ -1448,8 +1496,7 @@
           resetLessonPlayer();
           lessonQuestion = number;
           $('lessonTitle').textContent = t('ticketN', lessonTicket) + ' · ' + button.textContent;
-          $('lessonStatus').hidden = false;
-          lessonPlayer.src = './video-lessons/ticket-' + String(lessonTicket).padStart(2,'0') + '-question-' + String(number).padStart(2,'0') + '-uz.mp4';
+          void showLessonVideo(lessonTicket, number);
           list.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
           button.setAttribute('aria-pressed','true');
         };
@@ -1457,14 +1504,14 @@
       }));
       return;
     }
-    const freeCount = 5;
+    const freeCount = Number(CONFIG.FREE_TICKETS) || 5;
     $('lessonAvailability').textContent = ({
-      ru: 'Доступны видео билетов 1–5. Видео PRO будут добавлены позже.',
-      uz: '1–5-bilet videolari mavjud. PRO videolar keyinroq qo‘shiladi.',
-      uz_cyrl: '1–5-билет видеолари мавжуд. PRO видеолар кейинроқ қўшилади.'
+      ru: 'Одна подписка PRO открывает тесты и видеоуроки.',
+      uz: 'Bitta PRO obuna testlar va video darslarni ochadi.',
+      uz_cyrl: 'Битта PRO обуна тестлар ва видео дарсларни очади.'
     })[activeLang];
     grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
-      const unlocked = number <= freeCount;
+      const unlocked = isTicketUnlocked(number);
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'ticket-card status-new' + (unlocked ? '' : ' is-locked');
@@ -1473,8 +1520,8 @@
       card.querySelector('path').setAttribute('d', unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3');
       card.querySelector('.ticket-range').textContent = lessonCatalog[number].length + ' ' + t('questionsN');
       card.querySelector('.ticket-status').textContent = number <= freeCount ? free : 'PRO';
-      card.disabled = !unlocked;
       card.onclick = () => {
+        if (!isTicketUnlocked(number)) return openSubscription(number);
         lessonTicket = number;
         renderLessonCatalog();
         $('lessonBack').focus();
@@ -1486,7 +1533,10 @@
 
   function showView(name, scrollBehavior = 'smooth') {
     viewLessons.hidden = name !== 'lessons';
-    if (viewLessons.hidden) lessonPlayer.pause();
+    if (viewLessons.hidden && lessonTicket) {
+      resetLessonPlayer();
+      lessonTicket = null;
+    }
     viewHome.style.display = name === 'home' ? '' : 'none';
     viewQuiz.style.display = name === 'quiz' ? '' : 'none';
     viewResult.style.display = name === 'result' ? '' : 'none';
