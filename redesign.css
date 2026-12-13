@@ -159,3 +159,7 @@ body.is-quiz .desktop-nav { display:none; }
 .lesson-questions { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 8px; margin-bottom: 16px; }
 .lesson-questions button[aria-pressed=true] { border-color: var(--accent-blue); color: var(--accent-blue); }
 #lessonDetail h2 { margin: 14px 0; }
+
+/* Autodrom entry uses the existing preparation card style. */
+.autodrom-card { text-decoration: none; color: var(--text); }
+@media(min-width:701px) { .hero-actions { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); } }

@@ -557,6 +557,14 @@
     if (openGraphTitle) openGraphTitle.content = document.title;
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const autodromText = {
+      ru: ['Автодром', 'Тренажёр практического экзамена', 'ru'],
+      uz: ['Avtodrom', 'Amaliy imtihon trenajyori', 'uz_lat'],
+      uz_cyrl: ['Автодром', 'Амалий имтиҳон тренажёри', 'uz_cyr']
+    }[activeLang];
+    set('autodromTitle', autodromText[0]);
+    set('autodromDescription', autodromText[1]);
+    $('autodromLink').href = 'https://turbotest-avtodrom.turbotest-bot-worker.workers.dev/?src=app&lang=' + autodromText[2];
     const design = {
       ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
       uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
