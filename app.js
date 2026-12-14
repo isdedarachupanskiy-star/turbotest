@@ -372,6 +372,7 @@
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
   let selectedTariffCode = '';
+  let promoPreviewSelected = false;
   let receiptFormOpen = false;
   let receiptSending = false;
   let receiptPreviewUrl = '';
@@ -760,6 +761,7 @@
     trackAnalytics('pro');
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
+    promoPreviewSelected = false;
     $('subscriptionModal').hidden = false;
     document.body.classList.add('subscription-open');
     renderSubscriptionUI();
@@ -783,6 +785,65 @@
 
   function formatCardNumber(value) {
     return String(value || '').replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
+  }
+
+  const proOfferCopy = {
+    ru: {
+      badge: 'Новогодняя акция', title: months => `${months} месяца PRO`,
+      terms: months => `Доступ на ${months} месяца с активации`,
+      deadline: date => `До ${date} включительно · время Ташкента`,
+      features: ['65 билетов · 1 287 вопросов', 'Все видеоразборы', 'Экзамен · 20 вопросов / 25 минут', 'Повтор ошибок'],
+      freeTitle: 'Бесплатно', freeText: 'Первые 100 вопросов и 100 видеоразборов',
+      other: 'Короткие тарифы', cta: months => `Выбрать ${months} месяца PRO`,
+      preview: 'Тестовый экран. Акция пока недоступна для оплаты.'
+    },
+    uz: {
+      badge: 'Yangi yil aksiyasi', title: months => `${months} oy PRO`,
+      terms: months => `Faollashtirilgandan boshlab ${months} oy foydalanish`,
+      deadline: date => `${date} kuni ham amal qiladi · Toshkent vaqti`,
+      features: ['65 ta bilet · 1 287 ta savol', 'Barcha videoizohlar', 'Imtihon · 20 ta savol / 25 daqiqa', 'Xatolarni takrorlash'],
+      freeTitle: 'Bepul', freeText: 'Birinchi 100 ta savol va 100 ta videoizoh',
+      other: 'Qisqa muddatli tariflar', cta: months => `${months} oylik PRO’ni tanlash`,
+      preview: 'Sinov ekrani. Aksiya bo‘yicha to‘lov hali ochilmagan.'
+    },
+    uz_cyrl: {
+      badge: 'Янги йил акцияси', title: months => `${months} ой PRO`,
+      terms: months => `Фаоллаштирилгандан бошлаб ${months} ой фойдаланиш`,
+      deadline: date => `${date} куни ҳам амал қилади · Тошкент вақти`,
+      features: ['65 та билет · 1 287 та савол', 'Барча видеоизоҳлар', 'Имтиҳон · 20 та савол / 25 дақиқа', 'Хатоларни такрорлаш'],
+      freeTitle: 'Бепул', freeText: 'Биринчи 100 та савол ва 100 та видеоизоҳ',
+      other: 'Қисқа муддатли тарифлар', cta: months => `${months} ойлик PRO’ни танлаш`,
+      preview: 'Синов экрани. Акция бўйича тўлов ҳали очилмаган.'
+    }
+  };
+
+  function renderProOffer(visible) {
+    const offer = CONFIG.PRO_PROMO_PREVIEW;
+    const expiresAt = Date.parse(offer?.endsAt);
+    const show = visible && Date.now() < expiresAt;
+    $('proOffer').hidden = !show;
+    $('proOfferOther').hidden = !show;
+    if (!show) return false;
+    const copy = proOfferCopy[activeLang];
+    const lastDay = new Intl.DateTimeFormat('ru-RU', {
+      day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Tashkent'
+    }).format(expiresAt - 1);
+    $('proOfferBadge').textContent = copy.badge;
+    $('proOfferTitle').textContent = copy.title(offer.months);
+    $('proOfferPrice').textContent = formatSum(offer.price);
+    $('proOfferTerms').textContent = copy.terms(offer.months);
+    $('proOfferDeadline').textContent = copy.deadline(lastDay);
+    $('proOfferFreeTitle').textContent = copy.freeTitle;
+    $('proOfferFreeText').textContent = copy.freeText;
+    $('proOfferOther').textContent = copy.other;
+    $('btnProOffer').textContent = copy.cta(offer.months);
+    $('proOfferFeedback').textContent = promoPreviewSelected ? copy.preview : '';
+    $('proOfferFeatures').replaceChildren(...copy.features.map(feature => {
+      const item = document.createElement('li');
+      item.textContent = feature;
+      return item;
+    }));
+    return true;
   }
 
   function renderSubscriptionUI() {
@@ -821,9 +882,13 @@
     $('subscriptionNotice').textContent = notice;
     $('subscriptionNotice').classList.toggle('is-error', accessState.status === 'error');
     $('subscriptionStatusActions').hidden = !inTelegram || !(active || pending || accessState.status === 'error');
-    $('proIncludes').hidden = active || pending;
+    const showPromo = renderProOffer(!(active || pending || receiptFormOpen));
+    $('proIncludes').hidden = active || pending || showPromo;
+    $('subscriptionDescription').hidden = showPromo;
+    $('subscriptionPlans').classList.toggle('is-compact', showPromo);
 
-    const plans = Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [];
+    const plans = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [])
+      .filter(plan => !showPromo || plan.days < 90 || plan.code === selectedTariffCode);
     $('subscriptionPlans').innerHTML = plans.map(plan => {
       const title = at(plan.duration);
       const badge = plan.badge ? `<span class="plan-badge ${plan.badge === 'popular' ? 'is-popular' : 'is-value'}">${at(plan.badge)}</span>` : '';
@@ -838,6 +903,7 @@
       button.addEventListener('click', () => {
         selectedTariffCode = button.getAttribute('data-plan-code') || '';
         receiptFormOpen = false;
+        promoPreviewSelected = false;
         renderSubscriptionUI();
         if (!$('paymentPanel').hidden) trackAnalytics('requisites_shown');
       });
@@ -1220,6 +1286,13 @@
     $('btnMyErrors').addEventListener('click', startErrorsMode);
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
     $('btnHeaderPro').addEventListener('click', () => openSubscription());
+    $('btnProOffer').addEventListener('click', () => {
+      if (Date.now() < Date.parse(CONFIG.PRO_PROMO_PREVIEW?.endsAt)) {
+        selectedTariffCode = '';
+        promoPreviewSelected = true;
+      }
+      renderSubscriptionUI();
+    });
     $('btnCloseSubscription').addEventListener('click', closeSubscription);
     $('btnCopyCard').addEventListener('click', copyPaymentCard);
     $('btnSendReceipt').addEventListener('click', openReceiptForm);
