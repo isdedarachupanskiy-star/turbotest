@@ -384,6 +384,7 @@
   const $ = (id) => document.getElementById(id);
   const viewHome = $('view-home');
   const viewLessons = $('view-lessons');
+  const viewAutodrom = $('view-autodrom');
   const lessonPlayer = $('lessonPlayer');
   const lessonLabels = {
     ru: ['К билетам', 'Вопрос', 'Бесплатно'],
@@ -401,7 +402,7 @@
   };
   let privateLessonRequest;
   let privateLessonUrl;
-  const navPages = ['home', 'lessons', 'tickets', 'progress'];
+  const navPages = ['home', 'lessons', 'autodrom', 'tickets', 'progress'];
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewQuiz = $('view-quiz');
   const viewResult = $('view-result');
@@ -429,7 +430,7 @@
     const connection = navigator.connection;
     if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
       window.setTimeout(() => {
-        if (document.visibilityState === 'visible' && !$('view-home').hidden) {
+        if (document.visibilityState === 'visible' && viewHome.style.display !== 'none') {
           void ensureQuestions(true);
         }
       }, 1200);
@@ -475,7 +476,7 @@
         telegramBackBound = true;
       }
     } catch {}
-    updateTelegramBackButton('home');
+    updateTelegramBackButton(viewAutodrom.hidden ? 'home' : 'autodrom');
   }
 
   function applyTelegramColors() {
@@ -493,14 +494,16 @@
     const backButton = telegram && telegram.BackButton;
     if (!backButton) return;
     try {
-      if (viewName === 'quiz' || viewName === 'result') {
+      if (viewName === 'quiz' || viewName === 'result' || viewName === 'autodrom') {
         if (typeof backButton.show === 'function') backButton.show();
       } else if (typeof backButton.hide === 'function') backButton.hide();
     } catch {}
   }
 
   function handleTelegramBack() {
-    if (viewQuiz.style.display !== 'none') {
+    if (!viewAutodrom.hidden) {
+      selectNavPage('home');
+    } else if (viewQuiz.style.display !== 'none') {
       $('quizBack').click();
     } else if (viewResult.style.display !== 'none') {
       goHome();
@@ -567,15 +570,13 @@
     if (openGraphDescription) openGraphDescription.content = description;
     const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
     const autodromText = {
-      ru: ['Автодром', 'Тренажёр практического экзамена', 'ru'],
-      uz: ['Avtodrom', 'Amaliy imtihon trenajyori', 'uz_lat'],
-      uz_cyrl: ['Автодром', 'Амалий имтиҳон тренажёри', 'uz_cyr']
+      ru: ['Автодром', 'Тренажёр практического экзамена', 'Скоро, мы работаем над этим'],
+      uz: ['Avtodrom', 'Amaliy imtihon trenajyori', 'Tez orada, buning ustida ishlayapmiz'],
+      uz_cyrl: ['Автодром', 'Амалий имтиҳон тренажёри', 'Тез орада, бунинг устида ишлаяпмиз']
     }[activeLang];
     set('autodromTitle', autodromText[0]);
     set('autodromDescription', autodromText[1]);
-    $('autodromLink').href = 'https://turbotest-avtodrom.turbotest-bot-worker.workers.dev/?src=app&lang=' + autodromText[2];
-    $('autodromNav').href = $('autodromLink').href;
-    $('autodromNav').querySelector('span').textContent = autodromText[0];
+    set('autodromSoon', autodromText[2]);
     const design = {
       ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
       uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
@@ -595,8 +596,10 @@
     set('heroStartLabel', design.start); set('freeTicketsTitle', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
-    document.querySelectorAll('[data-nav]').forEach(link => {
-      link.querySelector('span').textContent = design.nav[navPages.indexOf(link.dataset.nav)];
+    const navLabels = [...design.nav];
+    navLabels.splice(2, 0, autodromText[0]);
+    document.querySelectorAll('nav [data-nav]').forEach(link => {
+      link.querySelector('span').textContent = navLabels[navPages.indexOf(link.dataset.nav)];
     });
     $('lessonsTitle').textContent = design.nav[1];
     const [lessonTitle, lessonLanguage, loading, unavailable] = design.lesson;
@@ -1193,8 +1196,8 @@
     $('btnExam').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      if (currentSession && document.body.classList.contains('is-quiz')) return;
       event.preventDefault();
+      if (currentSession && document.body.classList.contains('is-quiz')) return;
       selectNavPage(link.dataset.nav);
     }));
     $('lessonBack').addEventListener('click', () => {
@@ -1386,21 +1389,23 @@
   let navAnimation;
 
   function selectNavPage(page) {
-    const wasLessons = !viewLessons.hidden;
-    const isLessons = page === 'lessons';
+    const views = { home: viewHome, lessons: viewLessons, autodrom: viewAutodrom };
+    const previous = !viewLessons.hidden ? 'lessons' : !viewAutodrom.hidden ? 'autodrom' : 'home';
+    const next = Object.hasOwn(views, page) ? page : 'home';
+    const changedView = previous !== next;
     const scrollBehavior = motionPreference.matches ? 'instant' : 'smooth';
     const mobileNav = document.querySelector('.mobile-nav');
-    mobileNav.style.setProperty('--nav-index', ['home', 'lessons', 'autodrom', 'tickets', 'progress'].indexOf(page));
-    document.querySelectorAll('[data-nav]').forEach(link => {
+    mobileNav.style.setProperty('--nav-index', navPages.indexOf(page));
+    document.querySelectorAll('nav [data-nav]').forEach(link => {
       const active = link.dataset.nav === page;
       link.classList.toggle('nav-active', active);
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
 
-    if (wasLessons !== isLessons) {
-      showView(isLessons ? 'lessons' : 'home', 'instant');
-      const incoming = isLessons ? viewLessons : viewHome;
+    if (changedView) {
+      showView(next, 'instant');
+      const incoming = views[next];
       navAnimation?.cancel();
       if (!motionPreference.matches) {
         navAnimation = incoming.animate(
@@ -1409,15 +1414,15 @@
         );
       }
     }
-    if (isLessons) {
+    if (next === 'lessons') {
       renderLessonCatalog();
       loadLessonCatalog();
-      if (wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
-    } else if (page === 'home') {
-      if (!wasLessons) window.scrollTo({ top: 0, behavior: scrollBehavior });
-    } else {
+    }
+    if (page === 'tickets' || page === 'progress') {
       const target = page === 'tickets' ? $('freeTickets') : $('heroStats');
-      target.scrollIntoView({ behavior: wasLessons ? 'instant' : scrollBehavior });
+      target.scrollIntoView({ behavior: changedView ? 'instant' : scrollBehavior });
+    } else if (!changedView) {
+      window.scrollTo({ top: 0, behavior: scrollBehavior });
     }
   }
 
@@ -1553,6 +1558,8 @@
 
   function showView(name, scrollBehavior = 'smooth') {
     viewLessons.hidden = name !== 'lessons';
+    viewAutodrom.hidden = name !== 'autodrom';
+    document.body.classList.toggle('is-autodrom', name === 'autodrom');
     if (viewLessons.hidden && lessonTicket) {
       resetLessonPlayer();
       lessonTicket = null;
