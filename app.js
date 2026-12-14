@@ -360,6 +360,7 @@
   };
   let DATA = null;
   let questionDataRequest;
+  let questionDataRequestedByUser = false;
   let QUESTIONS = [];
   let TICKETS = []; // array of arrays of question objects
   let byNumber = new Map();
@@ -425,6 +426,14 @@
     syncLangButtons();
     applyI18n();
     renderHome();
+    const connection = navigator.connection;
+    if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
+      window.setTimeout(() => {
+        if (document.visibilityState === 'visible' && !$('view-home').hidden) {
+          void ensureQuestions(true);
+        }
+      }, 1200);
+    }
     const sdk = $('telegramSdk');
     const connect = () => {
       initTelegramWebApp();
@@ -2227,13 +2236,15 @@
     });
   }
 
-  function ensureQuestions() {
+  function ensureQuestions(background = false) {
     if (DATA) return Promise.resolve(true);
-    if (questionDataRequest) return questionDataRequest;
-
     const status = $('questionsStatus');
-    status.hidden = false;
-    status.textContent = QUESTION_STATUS[activeLang][0];
+    if (!background) {
+      questionDataRequestedByUser = true;
+      status.hidden = false;
+      status.textContent = QUESTION_STATUS[activeLang][0];
+    }
+    if (questionDataRequest) return questionDataRequest;
     questionDataRequest = (async () => {
       await loadQuestionScript('./avtotestu_uz_source/app-data.js');
       let data = window.AVTOSMART_DATA || window.PDD_DATA;
@@ -2259,10 +2270,15 @@
       status.hidden = true;
       return true;
     })().catch(() => {
-      status.textContent = QUESTION_STATUS[activeLang][1];
-      if (searchInput.value.trim()) searchResults.textContent = status.textContent;
+      if (questionDataRequestedByUser) {
+        status.textContent = QUESTION_STATUS[activeLang][1];
+        if (searchInput.value.trim()) searchResults.textContent = status.textContent;
+      }
       return false;
-    }).finally(() => { questionDataRequest = null; });
+    }).finally(() => {
+      questionDataRequest = null;
+      questionDataRequestedByUser = false;
+    });
     return questionDataRequest;
   }
 
