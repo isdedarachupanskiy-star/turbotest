@@ -165,3 +165,14 @@ body.is-quiz .desktop-nav { display:none; }
 @media(min-width:701px) { .hero-actions { grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); } }
 
 @media(max-width:700px) { .mobile-nav a { min-width:0; } .mobile-nav span { font-size:clamp(.54rem, 2.5vw, .62rem); white-space:nowrap; } }
+
+.is-autodrom .main { display: grid; }
+.autodrom-view:not([hidden]) { display: grid; place-items: center; text-align: center; }
+.autodrom-view h1 {
+  max-width: 25ch;
+  margin: 0;
+  color: var(--accent-blue);
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}

@@ -11,7 +11,7 @@
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./redesign.css?v=autodrom-nav-1">
+  <link rel="stylesheet" href="./redesign.css?v=autodrom-soon-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -71,7 +71,7 @@
             <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Начать экзамен · Pro</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
-            <a class="btn mode-card autodrom-card" id="autodromLink" href="https://turbotest-avtodrom.turbotest-bot-worker.workers.dev/?src=app&amp;lang=ru"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
+            <a class="btn mode-card autodrom-card" id="autodromLink" href="#view-autodrom" data-nav="autodrom"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
           </div></section>
         <section class="home-progress"><h2 id="progressTitle">Ваш прогресс</h2>
             <div class="hero-stats" id="heroStats">
@@ -111,6 +111,10 @@
       </section>
 
       <!-- QUIZ (ticket / exam / errors / random) -->
+      <section class="view autodrom-view" id="view-autodrom" aria-labelledby="autodromSoon" hidden>
+        <h1 id="autodromSoon">Скоро, мы работаем над этим</h1>
+      </section>
+
       <section class="view lesson-view" id="view-lessons" aria-labelledby="lessonsTitle" hidden>
         <h1 id="lessonsTitle">Видеоуроки</h1>
         <div class="tickets-grid" id="lessonTickets"></div>
@@ -229,7 +233,7 @@
         </div>
       </section>
     </main>
-    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#view-lessons" data-nav="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Видеоуроки</span></a><a id="autodromNav" href="https://turbotest-avtodrom.turbotest-bot-worker.workers.dev/?src=app&amp;lang=ru"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span>Автодром</span></a><a href="#freeTickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
+    <nav class="mobile-nav" aria-label="Навигация"><a class="nav-active" aria-current="page" href="#view-home" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9H5v-9m5 9v-6h4v6"/></svg><span>Главная</span></a><a href="#view-lessons" data-nav="lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Видеоуроки</span></a><a href="#view-autodrom" data-nav="autodrom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span>Автодром</span></a><a href="#freeTickets" data-nav="tickets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6V5Zm8 2v10"/></svg><span>Билеты</span></a><a href="#heroStats" data-nav="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9m4 0V4h4v16m4 0v-6h3v6M2 20h21"/></svg><span>Прогресс</span></a></nav>
 
     <div class="subscription-backdrop" id="subscriptionModal" hidden>
       <section class="subscription-dialog" role="dialog" aria-modal="true" aria-labelledby="subscriptionTitle">
@@ -289,6 +293,6 @@
   </div>
 
   <script src="./config.js"></script>
-  <script src="./app.js?v=fast-start-2"></script>
+  <script src="./app.js?v=autodrom-soon-1"></script>
 </body>
 </html>
