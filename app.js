@@ -372,7 +372,9 @@
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
   let selectedTariffCode = '';
-  let promoPreviewSelected = false;
+  let promoQuote = null;
+  let promoQuoteLoading = false;
+  let promoFeedback = '';
   let receiptFormOpen = false;
   let receiptSending = false;
   let receiptPreviewUrl = '';
@@ -428,6 +430,15 @@
     syncLangButtons();
     applyI18n();
     renderHome();
+    let promoDeadlineTimer;
+    const updatePromo = () => {
+      window.clearTimeout(promoDeadlineTimer);
+      const remaining = Date.parse(CONFIG.PRO_PROMO.endsAt) - Date.now();
+      if (remaining <= 0) applyI18n();
+      else promoDeadlineTimer = window.setTimeout(updatePromo, Math.min(remaining, 2147483647));
+    };
+    updatePromo();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updatePromo(); });
     const connection = navigator.connection;
     if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
       window.setTimeout(() => {
@@ -585,7 +596,11 @@
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     const homeOffer = PRO_CONTENT[activeLang];
-    set('heroOfferPrice', promoHeadline(homeOffer));
+    const promoAvailable = Date.now() < Date.parse(CONFIG.PRO_PROMO.endsAt);
+    $('i18nHeroTitle').classList.toggle('has-promo', promoAvailable);
+    $('heroOffer').hidden = !promoAvailable;
+    $('heroOfferEmoji').hidden = !promoAvailable;
+    set('heroOfferPrice', promoAvailable ? promoHeadline(homeOffer) : t('brandSub'));
     set('heroOfferLabel', homeOffer.label);
     set('heroOfferTickets', homeOffer.tickets);
     set('heroOfferVideos', homeOffer.videos);
@@ -760,7 +775,7 @@
     trackAnalytics('pro');
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
-    promoPreviewSelected = false;
+    promoFeedback = '';
     $('subscriptionModal').hidden = false;
     document.body.classList.add('subscription-open');
     renderSubscriptionUI();
@@ -774,6 +789,9 @@
   }
 
   function selectedTariff() {
+    if (selectedTariffCode === CONFIG.PRO_PROMO.code && promoQuote?.expiresAt > Date.now()) {
+      return { ...CONFIG.PRO_PROMO, promo: true };
+    }
     return (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : []).find(plan => plan.code === selectedTariffCode) || null;
   }
 
@@ -825,31 +843,31 @@
       terms: months => `Доступ на ${months} месяца с активации`,
       deadline: date => `До ${date} включительно · время Ташкента`,
       other: 'Короткие тарифы', cta: months => `Выбрать ${months} месяца PRO`,
-      preview: 'Тестовый экран. Акция пока недоступна для оплаты.'
+      unavailable: 'Не удалось подтвердить условия акции. Попробуйте снова.'
     },
     uz: {
       badge: 'Yangi yil aksiyasi',
       terms: months => `Faollashtirilgandan boshlab ${months} oy foydalanish`,
       deadline: date => `${date} kuni ham amal qiladi · Toshkent vaqti`,
       other: 'Qisqa muddatli tariflar', cta: months => `${months} oylik PRO’ni tanlash`,
-      preview: 'Sinov ekrani. Aksiya bo‘yicha to‘lov hali ochilmagan.'
+      unavailable: 'Aksiya shartlarini tasdiqlab bo‘lmadi. Qayta urinib ko‘ring.'
     },
     uz_cyrl: {
       badge: 'Янги йил акцияси',
       terms: months => `Фаоллаштирилгандан бошлаб ${months} ой фойдаланиш`,
       deadline: date => `${date} куни ҳам амал қилади · Тошкент вақти`,
       other: 'Қисқа муддатли тарифлар', cta: months => `${months} ойлик PRO’ни танлаш`,
-      preview: 'Синов экрани. Акция бўйича тўлов ҳали очилмаган.'
+      unavailable: 'Акция шартларини тасдиқлаб бўлмади. Қайта уриниб кўринг.'
     }
   };
 
   function promoHeadline(content) {
-    const { months, price } = CONFIG.PRO_PROMO_PREVIEW;
+    const { months, price } = CONFIG.PRO_PROMO;
     return content.price(months, formatSum(price).replaceAll(' ', ' '));
   }
 
   function renderProOffer(visible) {
-    const offer = CONFIG.PRO_PROMO_PREVIEW;
+    const offer = CONFIG.PRO_PROMO;
     const expiresAt = Date.parse(offer?.endsAt);
     const show = visible && Date.now() < expiresAt;
     $('proOffer').hidden = !show;
@@ -869,7 +887,9 @@
     $('proOfferFreeText').textContent = content.free;
     $('proOfferOther').textContent = copy.other;
     $('btnProOffer').textContent = copy.cta(offer.months);
-    $('proOfferFeedback').textContent = promoPreviewSelected ? copy.preview : '';
+    $('btnProOffer').disabled = promoQuoteLoading;
+    $('btnProOffer').setAttribute('aria-busy', String(promoQuoteLoading));
+    $('proOfferFeedback').textContent = promoFeedback === 'notTelegram' ? at('notTelegram') : copy[promoFeedback] || '';
     const features = [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
@@ -881,6 +901,46 @@
       return item;
     }));
     return true;
+  }
+
+  async function selectProOffer() {
+    if (promoQuoteLoading || hasAccess() || accessState.status === 'pending') return;
+    if (!isTelegramMiniApp()) {
+      promoFeedback = 'notTelegram';
+      renderSubscriptionUI();
+      return;
+    }
+    selectedTariffCode = '';
+    promoQuote = null;
+    promoFeedback = '';
+    promoQuoteLoading = true;
+    renderSubscriptionUI();
+    try {
+      const offer = CONFIG.PRO_PROMO;
+      const base = String(CONFIG.API_URL).replace(/\/$/, '');
+      const response = await fetch(`${base}/api/promo-quote`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: getTelegramWebApp().initData }),
+        signal: AbortSignal.timeout(8000)
+      });
+      const data = await response.json();
+      if (!response.ok || data.code !== offer.code || data.price !== offer.price
+          || data.months !== offer.months || data.endsAt !== offer.endsAt
+          || !(data.expiresAt > Date.now()) || !data.quote) throw new Error('promo_terms_unavailable');
+      if ($('subscriptionModal').hidden || selectedTariffCode) return;
+      promoQuote = data;
+      selectedTariffCode = offer.code;
+      trackAnalytics('requisites_shown');
+    } catch {
+      promoFeedback = 'unavailable';
+    } finally {
+      promoQuoteLoading = false;
+      renderSubscriptionUI();
+      if (selectedTariff()?.promo && !$('paymentPanel').hidden) {
+        $('paymentPanel').scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
+      }
+    }
   }
 
   function renderSubscriptionUI() {
@@ -940,7 +1000,7 @@
       button.addEventListener('click', () => {
         selectedTariffCode = button.getAttribute('data-plan-code') || '';
         receiptFormOpen = false;
-        promoPreviewSelected = false;
+        promoFeedback = '';
         renderSubscriptionUI();
         if (!$('paymentPanel').hidden) trackAnalytics('requisites_shown');
       });
@@ -950,6 +1010,7 @@
     $('subscriptionPlans').hidden = active || pending || receiptFormOpen;
     $('paymentPanel').hidden = !plan || !inTelegram || active || pending || receiptFormOpen;
     $('receiptPanel').hidden = !receiptFormOpen || !inTelegram || active || pending;
+    $('btnReceiptViaBot').hidden = selectedTariffCode === CONFIG.PRO_PROMO.code;
     if (plan) $('paymentAmount').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
     if (plan) $('receiptPlanSummary').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
     const username = String(telegram?.initDataUnsafe?.user?.username || '').trim();
@@ -1107,6 +1168,7 @@
       const form = new FormData();
       form.append('photo', compressed.blob, compressed.name);
       form.append('tariff_id', plan.code);
+      if (plan.promo) form.append('promo_quote', promoQuote.quote);
       form.append('username', username || contact);
       form.append('contact', username ? '' : contact);
       form.append('user_id', userId);
@@ -1132,7 +1194,7 @@
       renderSubscriptionUI();
       $('subscriptionNotice').textContent = at('receiptSent');
     } catch (error) {
-      const key = ({receipt_rate_limit:'receiptRateLimit', invalid_init_data:'receiptSessionExpired', receipt_delivery_failed:'receiptDeliveryFailed', image_processing_failed:'receiptInvalidFile', image_required:'receiptInvalidImage', image_too_large:'receiptTooLarge', contact_required:'contactRequired'})[error?.message] || 'receiptError';
+      const key = ({receipt_rate_limit:'receiptRateLimit', invalid_init_data:'receiptSessionExpired', receipt_delivery_failed:'receiptDeliveryFailed', image_processing_failed:'receiptInvalidFile', image_required:'receiptInvalidImage', image_too_large:'receiptTooLarge', promo_quote_invalid:'receiptSessionExpired', contact_required:'contactRequired'})[error?.message] || 'receiptError';
       $('receiptFeedback').textContent = at(key);
       $('receiptFeedback').classList.add('is-error');
     } finally {
@@ -1323,13 +1385,7 @@
     $('btnMyErrors').addEventListener('click', startErrorsMode);
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
     $('btnHeaderPro').addEventListener('click', () => openSubscription());
-    $('btnProOffer').addEventListener('click', () => {
-      if (Date.now() < Date.parse(CONFIG.PRO_PROMO_PREVIEW?.endsAt)) {
-        selectedTariffCode = '';
-        promoPreviewSelected = true;
-      }
-      renderSubscriptionUI();
-    });
+    $('btnProOffer').addEventListener('click', selectProOffer);
     $('btnCloseSubscription').addEventListener('click', closeSubscription);
     $('btnCopyCard').addEventListener('click', copyPaymentCard);
     $('btnSendReceipt').addEventListener('click', openReceiptForm);

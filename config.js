@@ -6,7 +6,9 @@ globalThis.TURBOTEST_CONFIG = Object.freeze({
   FREE_TICKETS: 5,
   CARD_NUMBER: '9860600415051546',
   CARDHOLDER: 'AMIRXON K',
-  PRO_PROMO_PREVIEW: Object.freeze({
+  PRO_PROMO: Object.freeze({
+    code: 'pro_newyear_2026',
+    duration: 'month3',
     price: 29990,
     months: 3,
     endsAt: '2027-01-01T00:00:00+05:00'
