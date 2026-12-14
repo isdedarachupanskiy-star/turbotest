@@ -6,6 +6,11 @@ globalThis.TURBOTEST_CONFIG = Object.freeze({
   FREE_TICKETS: 5,
   CARD_NUMBER: '9860600415051546',
   CARDHOLDER: 'AMIRXON K',
+  PRO_PROMO_PREVIEW: Object.freeze({
+    price: 29990,
+    months: 3,
+    endsAt: '2027-01-01T00:00:00+05:00'
+  }),
   TARIFFS: [
     { code: 'tariff_7', days: 7, label: '7 дней', price: 10000, oldPrice: null, discount: 0, duration: 'days7', badge: '' },
     { code: 'tariff_14', days: 14, label: '14 дней', price: 17000, oldPrice: null, discount: 0, duration: 'days14', badge: '' },
