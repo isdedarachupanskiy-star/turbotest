@@ -239,3 +239,5 @@ body.is-quiz .desktop-nav { display:none; }
   .hero-offer { order: 4; width: 100%; font-size: .83rem; }
 }
 .pro-emoji { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+.hero h1:not(.has-promo) .hero-offer-brand { display: none; }
+#btnReceiptViaBot[hidden] { display: none; }
