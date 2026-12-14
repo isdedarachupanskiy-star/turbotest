@@ -579,21 +579,20 @@
     set('autodromDescription', autodromText[1]);
     set('autodromSoon', autodromText[2]);
     const design = {
-      ru: {eyebrow:'Твой путь к водительским правам',title:'Готовься сегодня.\nСдавай уверенно.',lead:'1287 вопросов и 65 экзаменационных билетов в одном месте.',start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
-      uz: {eyebrow:'Haydovchilik guvohnomasiga yo‘lingiz',title:'Bugun tayyorlaning.\nIshonch bilan topshiring.',lead:'1287 ta savol va 65 ta imtihon bileti bir joyda.',start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
-      uz_cyrl: {eyebrow:'Ҳайдовчилик гувоҳномасига йўлингиз',title:'Бугун тайёрланинг.\nИшонч билан топширинг.',lead:'1287 та савол ва 65 та имтиҳон билети бир жойда.',start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
+      ru: {start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
+      uz: {start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
+      uz_cyrl: {start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
-    set('i18nEyebrow', design.eyebrow);
-    const heroTitle = $('i18nHeroTitle');
-    if (heroTitle) {
-      const [first, second] = design.title.split('\n');
-      heroTitle.replaceChildren(document.createTextNode(first), document.createElement('br'));
-      const accent = document.createElement('span');
-      accent.textContent = second || '';
-      heroTitle.appendChild(accent);
-    }
-    set('i18nHeroLead', design.lead);
+    const homeOffer = PRO_CONTENT[activeLang];
+    set('heroOfferPrice', promoHeadline(homeOffer));
+    set('heroOfferLabel', homeOffer.label);
+    set('heroOfferTickets', homeOffer.tickets);
+    set('heroOfferVideos', homeOffer.videos);
+    set('heroOfferExam', homeOffer.exam);
+    set('heroOfferErrors', homeOffer.errors);
+    set('heroOfferProgress', homeOffer.progress);
+    set('heroOfferFree', homeOffer.free);
     set('heroStartLabel', design.start); set('freeTicketsTitle', design.free); set('modesTitle', design.modes); set('progressTitle', design.progress);
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
@@ -787,35 +786,67 @@
     return String(value || '').replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
   }
 
+  const PRO_CONTENT = {
+    ru: {
+      price: (months, price) => `${months} месяца за ${price}`,
+      label: 'В подписку входят:',
+      tickets: '65 билетов и 1 287 вопросов для подготовки к экзамену по ПДД.',
+      videos: '1 287 видеоуроков: каждый вопрос разобран в отдельном видео. Узнайте, какой ответ правильный и почему.',
+      exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
+      errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
+      progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
+      free: 'Без подписки: первые 100 вопросов и 100 видеоразборов бесплатно.'
+    },
+    uz: {
+      price: (months, price) => `${months} oy ${price} evaziga`,
+      label: 'Obunaga quyidagilar kiradi:',
+      tickets: 'YHQ imtihoniga tayyorlanish uchun 65 ta bilet va 1 287 ta savol.',
+      videos: '1 287 ta videodars: har bir savol alohida videoda tushuntirilgan. Qaysi javob to‘g‘ri ekanini va nega to‘g‘riligini bilib oling.',
+      exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
+      errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
+      progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
+      free: 'Obunasiz: birinchi 100 ta savol va 100 ta videoizoh bepul.'
+    },
+    uz_cyrl: {
+      price: (months, price) => `${months} ой ${price} эвазига`,
+      label: 'Обунага қуйидагилар киради:',
+      tickets: 'ЙҲҚ имтиҳонига тайёрланиш учун 65 та билет ва 1 287 та савол.',
+      videos: '1 287 та видеодарс: ҳар бир савол алоҳида видеода тушунтирилган. Қайси жавоб тўғри эканини ва нега тўғрилигини билиб олинг.',
+      exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
+      errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
+      progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
+      free: 'Обунасиз: биринчи 100 та савол ва 100 та видеоизоҳ бепул.'
+    }
+  };
+
   const proOfferCopy = {
     ru: {
-      badge: 'Новогодняя акция', title: months => `${months} месяца PRO`,
+      badge: 'Новогодняя акция',
       terms: months => `Доступ на ${months} месяца с активации`,
       deadline: date => `До ${date} включительно · время Ташкента`,
-      features: ['65 билетов · 1 287 вопросов', 'Все видеоразборы', 'Экзамен · 20 вопросов / 25 минут', 'Повтор ошибок'],
-      freeTitle: 'Бесплатно', freeText: 'Первые 100 вопросов и 100 видеоразборов',
       other: 'Короткие тарифы', cta: months => `Выбрать ${months} месяца PRO`,
       preview: 'Тестовый экран. Акция пока недоступна для оплаты.'
     },
     uz: {
-      badge: 'Yangi yil aksiyasi', title: months => `${months} oy PRO`,
+      badge: 'Yangi yil aksiyasi',
       terms: months => `Faollashtirilgandan boshlab ${months} oy foydalanish`,
       deadline: date => `${date} kuni ham amal qiladi · Toshkent vaqti`,
-      features: ['65 ta bilet · 1 287 ta savol', 'Barcha videoizohlar', 'Imtihon · 20 ta savol / 25 daqiqa', 'Xatolarni takrorlash'],
-      freeTitle: 'Bepul', freeText: 'Birinchi 100 ta savol va 100 ta videoizoh',
       other: 'Qisqa muddatli tariflar', cta: months => `${months} oylik PRO’ni tanlash`,
       preview: 'Sinov ekrani. Aksiya bo‘yicha to‘lov hali ochilmagan.'
     },
     uz_cyrl: {
-      badge: 'Янги йил акцияси', title: months => `${months} ой PRO`,
+      badge: 'Янги йил акцияси',
       terms: months => `Фаоллаштирилгандан бошлаб ${months} ой фойдаланиш`,
       deadline: date => `${date} куни ҳам амал қилади · Тошкент вақти`,
-      features: ['65 та билет · 1 287 та савол', 'Барча видеоизоҳлар', 'Имтиҳон · 20 та савол / 25 дақиқа', 'Хатоларни такрорлаш'],
-      freeTitle: 'Бепул', freeText: 'Биринчи 100 та савол ва 100 та видеоизоҳ',
       other: 'Қисқа муддатли тарифлар', cta: months => `${months} ойлик PRO’ни танлаш`,
       preview: 'Синов экрани. Акция бўйича тўлов ҳали очилмаган.'
     }
   };
+
+  function promoHeadline(content) {
+    const { months, price } = CONFIG.PRO_PROMO_PREVIEW;
+    return content.price(months, formatSum(price).replaceAll(' ', ' '));
+  }
 
   function renderProOffer(visible) {
     const offer = CONFIG.PRO_PROMO_PREVIEW;
@@ -825,22 +856,28 @@
     $('proOfferOther').hidden = !show;
     if (!show) return false;
     const copy = proOfferCopy[activeLang];
+    const content = PRO_CONTENT[activeLang];
     const lastDay = new Intl.DateTimeFormat('ru-RU', {
       day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Tashkent'
     }).format(expiresAt - 1);
     $('proOfferBadge').textContent = copy.badge;
-    $('proOfferTitle').textContent = copy.title(offer.months);
-    $('proOfferPrice').textContent = formatSum(offer.price);
+    $('proOfferPrice').textContent = promoHeadline(content);
+    $('proOfferLabel').textContent = content.label;
+    $('proOfferProgress').textContent = content.progress;
     $('proOfferTerms').textContent = copy.terms(offer.months);
     $('proOfferDeadline').textContent = copy.deadline(lastDay);
-    $('proOfferFreeTitle').textContent = copy.freeTitle;
-    $('proOfferFreeText').textContent = copy.freeText;
+    $('proOfferFreeText').textContent = content.free;
     $('proOfferOther').textContent = copy.other;
     $('btnProOffer').textContent = copy.cta(offer.months);
     $('proOfferFeedback').textContent = promoPreviewSelected ? copy.preview : '';
-    $('proOfferFeatures').replaceChildren(...copy.features.map(feature => {
+    const features = [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
+    $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
-      item.textContent = feature;
+      const marker = document.createElement('span');
+      marker.className = 'pro-emoji';
+      marker.setAttribute('aria-hidden', 'true');
+      marker.textContent = icon;
+      item.append(marker, document.createTextNode(' ' + feature));
       return item;
     }));
     return true;
@@ -848,7 +885,7 @@
 
   function renderSubscriptionUI() {
     const modal = $('subscriptionModal');
-    if (!modal) return;
+    if (!modal || modal.hidden) return;
     $('subscriptionTitle').textContent = at('subTitle');
     $('subscriptionDescription').textContent = at('subDescription');
     $('paymentTitle').textContent = at('payment');

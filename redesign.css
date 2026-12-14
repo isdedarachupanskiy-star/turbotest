@@ -191,19 +191,21 @@ body.is-quiz .desktop-nav { display:none; }
   color: var(--accent-blue); font-size: .75rem; font-weight: 800;
 }
 .pro-offer-card h3 { font-size: clamp(1.25rem, 5vw, 1.65rem); }
-.pro-offer-price { font-size: clamp(1.85rem, 8vw, 2.85rem); font-weight: 800; line-height: 1.1; }
+.pro-offer-price { display: block; margin-top: 4px; font-size: clamp(1.25rem, 5.2vw, 2.3rem); font-weight: 800; line-height: 1.15; }
 .pro-offer-terms, .pro-offer-deadline { font-size: .82rem; color: var(--text-muted); }
+.pro-offer-label { padding-top: 8px; border-top: 1px solid var(--border); font-size: .85rem; font-weight: 800; }
+.pro-offer-progress { font-size: .82rem; color: var(--text-muted); }
 .pro-offer-features {
   display: grid; gap: 6px; padding: 10px 0; list-style: none;
-  border-top: 1px solid var(--border); font-size: .86rem;
+  font-size: .86rem;
 }
 .pro-offer-features li { display: flex; gap: 8px; }
-.pro-offer-features li::before { content: "\2713"; color: var(--accent-blue); font-weight: 800; }
+.pro-offer-features li > span { flex: 0 0 1.35em; }
 .pro-offer-card button { width: 100%; min-height: 48px; }
 .pro-offer-feedback:empty { display: none; }
 .pro-offer-feedback { color: var(--text-muted); font-size: .8rem; }
 .pro-offer-free {
-  display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 3px;
+  display: grid; grid-template-columns: 1.35em minmax(0, 1fr); gap: 7px;
   padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
   color: var(--text-muted); font-size: .82rem;
 }
@@ -217,3 +219,23 @@ body.is-quiz .desktop-nav { display:none; }
 .subscription-plans.is-compact .plan-price { font-size: .95rem; }
 .subscription-plans.is-compact .plan-badge { display: none; }
 .subscription-plans.is-compact .plan-old-price:empty { display: none; }
+
+.hero-offer { color: #d9e7f9; font-size: .88rem; line-height: 1.45; }
+.hero-offer-label { margin: 0 0 6px; color: #f8fafc; font-weight: 800; }
+.hero-offer-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.hero-offer-list li, .hero-offer-free { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); gap: 7px; }
+.hero-offer-progress { margin: 10px 0 0; }
+.hero-offer-free {
+  margin: 10px 0 0; padding: 9px 10px; border: 1px solid #275682;
+  border-radius: 10px; color: #cff2ff; background: #0b2846;
+}
+.hero h1 { font-size: clamp(1.7rem, 3vw, 2.85rem); }
+.hero h1 .hero-offer-title { display: block; }
+@media(min-width: 701px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+}
+@media(max-width: 700px) {
+  .hero h1 { margin-bottom: 0; font-size: clamp(1.25rem, 6vw, 2.45rem); }
+  .hero-offer { order: 4; width: 100%; font-size: .83rem; }
+}
+.pro-emoji { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
