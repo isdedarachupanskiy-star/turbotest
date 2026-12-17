@@ -475,6 +475,7 @@
   const MINI_DRAFT_KEY = 'turbotest.mini.ticket-draft';
   let miniProTrigger = null;
   let miniReferral = null;
+  let openMiniInvite = new URLSearchParams(window.location.search).get('invite') === '1';
   const miniAnimations = new WeakMap();
   const miniCopy = {
     ru: {
@@ -665,6 +666,10 @@
       && Number.isInteger(miniReferral.rewardDays) && miniReferral.rewardDays > 0;
     $('miniReferral').hidden = !valid;
     if (!valid) return;
+    if (openMiniInvite) {
+      openMiniInvite = false;
+      requestAnimationFrame(() => $('miniReferral').scrollIntoView({ block: 'center', behavior: 'instant' }));
+    }
     const copy = miniCopy[activeLang];
     const { count, target, rewardDays } = miniReferral;
     $('miniReferralTitle').textContent = copy.inviteTitle;
