@@ -481,7 +481,17 @@
       start: 'Решать билет', resume: 'Продолжить билет', answered: 'отвечено', all: 'Все билеты',
       questions: 'Список вопросов', review: 'Разобрать ошибки',
       plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
-      benefits: ['Все билеты и видеоразборы', 'Экзамен на время', 'Повтор вопросов с ошибками'],
+      questionBank: (count, tickets) => `${count} вопросов ПДД в ${tickets} билетах`,
+      videos: 'Видеоуроки и разборы вопросов',
+      explanations: 'Пояснение к каждому вопросу',
+      rulesLink: 'ПДД Узбекистана на Lex.uz',
+      benefits: [
+        'Работа над ошибками и повтор вопросов',
+        `Пробный экзамен · ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут`,
+        'Случайные билеты для тренировки',
+        'Сохранение прогресса и статистика точности',
+        'Русский и узбекский (латиница и кириллица)'
+      ],
       nav: ['Главная', 'Уроки', 'Автодром', 'Билеты', 'Прогресс'],
       soon: 'Тренажёр пока недоступен', morePractice: 'К билетам'
     },
@@ -490,7 +500,17 @@
       start: 'Biletni yechish', resume: 'Biletni davom ettirish', answered: 'javob berildi', all: 'Barcha biletlar',
       questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
       plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
-      benefits: ['Barcha biletlar va video sharhlar', 'Vaqtli imtihon', 'Xato qilingan savollarni takrorlash'],
+      questionBank: (count, tickets) => `${tickets} ta biletda ${count} ta YHQ savoli`,
+      videos: 'Savollar sharhlangan videodarslar',
+      explanations: 'Har bir savolga izoh',
+      rulesLink: 'O‘zbekiston YHQ — Lex.uz',
+      benefits: [
+        'Xatolar ustida ishlash va qiyin savollarni takrorlash',
+        `Sinov imtihoni · ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol`,
+        'Mashq uchun tasodifiy biletlar',
+        'Natijalar va to‘g‘ri javoblar ulushi saqlanadi',
+        'Rus va o‘zbek tillari · lotin va kirill yozuvi'
+      ],
       nav: ['Bosh sahifa', 'Darslar', 'Avtodrom', 'Biletlar', 'Natijalar'],
       soon: 'Trenajyor hozircha mavjud emas', morePractice: 'Biletlarga'
     },
@@ -499,7 +519,17 @@
       start: 'Билетни ечиш', resume: 'Билетни давом эттириш', answered: 'жавоб берилди', all: 'Барча билетлар',
       questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
       plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
-      benefits: ['Барча билетлар ва видео шарҳлар', 'Вақтли имтиҳон', 'Хато қилинган саволларни такрорлаш'],
+      questionBank: (count, tickets) => `${tickets} та билетда ${count} та ЙҲҚ саволи`,
+      videos: 'Саволлар шарҳланган видеодарслар',
+      explanations: 'Ҳар бир саволга изоҳ',
+      rulesLink: 'Ўзбекистон ЙҲҚ — Lex.uz',
+      benefits: [
+        'Хатолар устида ишлаш ва қийин саволларни такрорлаш',
+        `Синов имтиҳони · ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол`,
+        'Машқ учун тасодифий билетлар',
+        'Натижалар ва тўғри жавоблар улуши сақланади',
+        'Рус ва ўзбек тиллари · лотин ва кирилл ёзуви'
+      ],
       nav: ['Бош саҳифа', 'Дарслар', 'Автодром', 'Билетлар', 'Натижалар'],
       soon: 'Тренажёр ҳозирча мавжуд эмас', morePractice: 'Билетларга'
     }
@@ -545,6 +575,26 @@
     $('miniPracticeAction').textContent = draft ? copy.resume : copy.start;
   }
 
+  function renderMiniProBenefits(list) {
+    const copy = miniCopy[activeLang];
+    const count = (DATA ? QUESTIONS.length : QUESTION_COUNT).toLocaleString('ru-RU');
+    const tickets = DATA ? TICKETS.length : TICKET_SIZES.length;
+    const benefits = [copy.questionBank(count, tickets), copy.videos, copy.explanations, ...copy.benefits];
+    list.replaceChildren(...benefits.map(text => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      if (text === copy.explanations) {
+        const link = document.createElement('a');
+        link.href = activeLang === 'ru' ? 'https://lex.uz/ru/docs/5953887' : 'https://lex.uz/uz/docs/-5953883';
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = copy.rulesLink;
+        item.append(link);
+      }
+      return item;
+    }));
+  }
+
   function renderMiniCopy() {
     if (!miniActive()) return;
     const copy = miniCopy[activeLang];
@@ -558,11 +608,6 @@
     document.querySelectorAll('.mobile-nav [data-nav]').forEach(link => {
       link.querySelector('span').textContent = copy.nav[navPages.indexOf(link.dataset.nav)];
     });
-    $('miniProBenefits').replaceChildren(...copy.benefits.map(text => {
-      const item = document.createElement('li');
-      item.textContent = text;
-      return item;
-    }));
     renderMiniHome();
   }
 
@@ -1065,9 +1110,11 @@
     $('btnProOffer').disabled = promoQuoteLoading;
     $('btnProOffer').setAttribute('aria-busy', String(promoQuoteLoading));
     $('proOfferFeedback').textContent = promoFeedback === 'notTelegram' ? at('notTelegram') : copy[promoFeedback] || '';
-    const features = miniActive()
-      ? miniCopy[activeLang].benefits.map(text => ['✓', text])
-      : [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
+    if (miniActive()) {
+      renderMiniProBenefits($('proOfferFeatures'));
+      return true;
+    }
+    const features = [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
@@ -1163,6 +1210,7 @@
     if (miniActive()) {
       $('miniProBenefits').hidden = showPromo || active || pending || receiptFormOpen;
       $('miniPlanHeading').hidden = showPromo || active || pending || receiptFormOpen;
+      if (!$('miniProBenefits').hidden) renderMiniProBenefits($('miniProBenefits'));
     }
 
     const plans = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [])
