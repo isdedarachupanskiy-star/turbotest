@@ -390,6 +390,22 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .pro-offer-badge { justify-self: start; color: var(--mini-accent); border-color: var(--mini-card-line); background: transparent; }
 [data-mini-app] .pro-offer-label { padding-top: 8px; border-color: var(--mini-card-line); }
 [data-mini-app] .pro-offer-card .btn { background: var(--mini-accent); color: var(--mini-accent-ink); min-height: 45px; }
+[data-mini-app] #btnProOffer {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  min-height: 55px; padding: 7px 8px 7px 12px;
+  background: linear-gradient(105deg, #a2e4ff, var(--mini-accent)); color: var(--mini-accent-ink);
+  border: 1px solid #b9ecff; border-radius: 12px; text-align: start;
+}
+[data-mini-app] #btnProOffer:hover:not(:disabled) { background: #b0e8ff; }
+[data-mini-app] #btnProOffer:focus-visible { outline-color: var(--mini-accent); }
+[data-mini-app] .pro-cta-action { min-width: 0; font-size: .88rem; line-height: 1.3; }
+[data-mini-app] .pro-cta-price {
+  display: flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 8px;
+  border-radius: 7px; background: var(--mini-card); color: var(--mini-card-ink);
+  font-size: .83rem; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+[data-mini-app] .pro-cta-price span { color: var(--mini-accent); font-size: 1.15rem; line-height: 1; }
+[data-mini-app] #btnProOffer[aria-busy="true"] .pro-cta-price span { opacity: .45; }
 [data-mini-app] .pro-offer-free { background: var(--primary-soft); border: 0; padding: 7px 9px; font-size: .77rem; }
 [data-mini-app] .mini-plan-heading:not([hidden]) { display: block !important; font-size: .99rem; margin: 10px 0 6px; }
 [data-mini-app] .subscription-plans:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; }
@@ -442,10 +458,10 @@ html[data-mini-app][data-theme="light"] {
     from { stroke-dashoffset: 100; }
     to { stroke-dashoffset: 0; }
   }
-  [data-mini-app] :is(.mini-practice-action, .quiz-nav .btn, .option-btn, .plan-card) {
+  [data-mini-app] :is(.mini-practice-action, .quiz-nav .btn, .option-btn, .plan-card, #btnProOffer) {
     transition: scale 120ms ease-out, background-color 150ms ease, border-color 150ms ease;
   }
-  [data-mini-app] :is(.mini-practice-action, .quiz-nav .btn, .option-btn, .plan-card):active:not(:disabled) {
+  [data-mini-app] :is(.mini-practice-action, .quiz-nav .btn, .option-btn, .plan-card, #btnProOffer):active:not(:disabled) {
     scale: .98;
   }
   [data-mini-app] .mobile-nav a { transition: color 150ms ease; }
