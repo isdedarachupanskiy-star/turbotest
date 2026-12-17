@@ -180,6 +180,43 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .section-head h2 { margin-bottom: 4px; }
 [data-mini-app] .section-sub { color: var(--text-muted); line-height: 1.4; }
 [data-mini-app] .tickets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+[data-mini-app] #freeTicketsGrid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 0;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+[data-mini-app] #freeTicketsGrid > .ticket-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) 16px;
+  grid-template-areas: 'title status access' 'range status access';
+  gap: 0 10px;
+  align-content: center;
+  align-items: center;
+  min-height: 54px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 0;
+}
+[data-mini-app] #freeTicketsGrid > .ticket-card + .ticket-card { border-top: 1px solid var(--border); }
+[data-mini-app] #freeTicketsGrid > .ticket-card:focus-visible { outline-offset: -3px; }
+[data-mini-app] #freeTicketsGrid > .ticket-card:hover { background: var(--bg-soft) !important; }
+[data-mini-app] #freeTicketsGrid .ticket-num { grid-area: title; padding: 0; }
+[data-mini-app] #freeTicketsGrid .ticket-range { grid-area: range; }
+[data-mini-app] #freeTicketsGrid .ticket-status {
+  grid-area: status;
+  justify-self: end;
+  max-width: 128px;
+  margin: 0;
+  text-align: center;
+}
+[data-mini-app] #freeTicketsGrid .ticket-access-icon {
+  grid-area: access;
+  position: static;
+}
 [data-mini-app] .ticket-card {
   min-height: 70px; gap: 2px; padding: 10px; border: 1px solid var(--border); border-radius: 11px;
   background: var(--bg-elev) !important; box-shadow: none; color: var(--text);
