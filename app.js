@@ -1135,9 +1135,25 @@
     $('proOfferDeadline').textContent = copy.deadline(lastDay);
     $('proOfferFreeText').textContent = content.free;
     $('proOfferOther').textContent = copy.other;
-    $('btnProOffer').textContent = copy.cta(offer.months);
-    $('btnProOffer').disabled = promoQuoteLoading;
-    $('btnProOffer').setAttribute('aria-busy', String(promoQuoteLoading));
+    const button = $('btnProOffer');
+    const label = copy.cta(offer.months);
+    if (miniActive()) {
+      const action = document.createElement('span');
+      action.className = 'pro-cta-action';
+      action.textContent = label;
+      const price = document.createElement('strong');
+      price.className = 'pro-cta-price';
+      price.textContent = formatSum(offer.price);
+      const arrow = document.createElement('span');
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '›';
+      price.append(arrow);
+      button.replaceChildren(action, price);
+    } else {
+      button.textContent = label;
+    }
+    button.disabled = promoQuoteLoading;
+    button.setAttribute('aria-busy', String(promoQuoteLoading));
     $('proOfferFeedback').textContent = promoFeedback === 'notTelegram' ? at('notTelegram') : copy[promoFeedback] || '';
     if (miniActive()) {
       renderMiniProBenefits($('proOfferFeatures'));
