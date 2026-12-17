@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v6">
+  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v7">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -72,6 +72,18 @@
             <button class="btn mini-practice-action" id="miniPractice" type="button"><span id="miniPracticeAction"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
           </section>
           <a class="mini-all-tickets" href="#freeTickets" data-nav="tickets"><span id="miniAllTickets"></span><span aria-hidden="true">›</span></a>
+          <section class="mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
+            <h2 id="miniReferralTitle"></h2>
+            <p id="miniReferralRule"></p>
+            <div class="mini-referral-progress">
+              <progress id="miniReferralProgress"></progress>
+              <span id="miniReferralCount" aria-live="polite"></span>
+            </div>
+            <div class="mini-referral-actions">
+              <button class="btn btn-primary" id="miniInvite" type="button"></button>
+              <button class="btn btn-secondary" id="miniReferralRefresh" type="button"></button>
+            </div>
+          </section>
         </section>
         <h1 class="mini-only mini-tickets-title" id="miniTicketsTitle"></h1>
         <div class="hero">
@@ -350,6 +362,6 @@
   </div>
 
   <script src="./config.js?v=pro-release-1"></script>
-  <script src="./app.js?v=mini-app-v6"></script>
+  <script src="./app.js?v=mini-app-v7"></script>
 </body>
 </html>

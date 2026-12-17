@@ -474,6 +474,7 @@
 
   const MINI_DRAFT_KEY = 'turbotest.mini.ticket-draft';
   let miniProTrigger = null;
+  let miniReferral = null;
   const miniAnimations = new WeakMap();
   const miniCopy = {
     ru: {
@@ -482,6 +483,12 @@
       questions: 'Список вопросов', review: 'Разобрать ошибки',
       plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
       benefitsTitle: 'Что входит в PRO',
+      invite: 'Пригласить друга',
+      inviteTitle: 'PRO за приглашения',
+      inviteRule: (target, days) => `${target} новых друзей по твоей ссылке — ${days} дней PRO бесплатно.`,
+      inviteCount: (count, target, rewards) => `${count} из ${target} друзей к следующему бонусу${rewards ? ` · недель получено: ${rewards}` : ''}`,
+      inviteRefresh: 'Обновить',
+      inviteMessage: 'Готовься к экзамену по ПДД в TurboTest.',
       questionBank: count => `${count} вопросов ПДД`,
       ticketCount: tickets => `${tickets} билетов`,
       videos: 'Видеоуроки и разборы',
@@ -503,6 +510,12 @@
       questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
       plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
       benefitsTitle: 'PRO obunasiga nimalar kiradi',
+      invite: 'Do‘stni taklif qilish',
+      inviteTitle: 'Takliflar uchun PRO',
+      inviteRule: (target, days) => `Havolangiz orqali kelgan ${target} ta yangi do‘st uchun ${days} kunlik bepul PRO.`,
+      inviteCount: (count, target, rewards) => `Keyingi bonus uchun ${count}/${target} do‘st${rewards ? ` · Olingan haftalar: ${rewards}` : ''}`,
+      inviteRefresh: 'Yangilash',
+      inviteMessage: 'TurboTest’da YHQ imtihoniga tayyorlaning.',
       questionBank: count => `${count} ta YHQ savoli`,
       ticketCount: tickets => `${tickets} ta bilet`,
       videos: 'Videodarslar va sharhlar',
@@ -524,6 +537,12 @@
       questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
       plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
       benefitsTitle: 'PRO обунасига нималар киради',
+      invite: 'Дўстни таклиф қилиш',
+      inviteTitle: 'Таклифлар учун PRO',
+      inviteRule: (target, days) => `Ҳаволангиз орқали келган ${target} та янги дўст учун ${days} кунлик бепул PRO.`,
+      inviteCount: (count, target, rewards) => `Кейинги бонус учун ${count}/${target} дўст${rewards ? ` · Олинган ҳафталар: ${rewards}` : ''}`,
+      inviteRefresh: 'Янгилаш',
+      inviteMessage: 'TurboTest’да ЙҲҚ имтиҳонига тайёрланинг.',
       questionBank: count => `${count} та ЙҲҚ саволи`,
       ticketCount: tickets => `${tickets} та билет`,
       videos: 'Видеодарслар ва шарҳлар',
@@ -636,6 +655,43 @@
       link.querySelector('span').textContent = copy.nav[navPages.indexOf(link.dataset.nav)];
     });
     renderMiniHome();
+    renderMiniReferral();
+  }
+
+  function renderMiniReferral() {
+    if (!miniActive()) return;
+    const valid = miniReferral && Number.isInteger(miniReferral.count) && miniReferral.count >= 0
+      && Number.isInteger(miniReferral.target) && miniReferral.target > 0
+      && Number.isInteger(miniReferral.rewardDays) && miniReferral.rewardDays > 0;
+    $('miniReferral').hidden = !valid;
+    if (!valid) return;
+    const copy = miniCopy[activeLang];
+    const { count, target, rewardDays } = miniReferral;
+    $('miniReferralTitle').textContent = copy.inviteTitle;
+    $('miniReferralRule').textContent = copy.inviteRule(target, rewardDays);
+    $('miniReferralCount').textContent = copy.inviteCount(count % target, target, Math.floor(count / target));
+    $('miniReferralProgress').max = target;
+    $('miniReferralProgress').value = count % target;
+    $('miniReferralProgress').setAttribute('aria-label', $('miniReferralCount').textContent);
+    $('miniInvite').textContent = copy.invite;
+    $('miniReferralRefresh').textContent = copy.inviteRefresh;
+    $('miniReferralRefresh').disabled = accessState.status === 'checking';
+  }
+
+  function shareMiniReferral() {
+    const userId = telegramUserId();
+    const bot = String(CONFIG.BOT_USERNAME || '').replace(/^@/, '');
+    if (!miniReferral || !userId || !/^[A-Za-z0-9_]{5,32}$/.test(bot)) return;
+    const invite = new URL(`https://t.me/${bot}`);
+    invite.searchParams.set('start', `ref_${userId}`);
+    const share = new URL('https://t.me/share/url');
+    share.searchParams.set('url', invite.href);
+    share.searchParams.set('text', miniCopy[activeLang].inviteMessage);
+    const telegram = getTelegramWebApp();
+    if (typeof telegram?.openTelegramLink === 'function') {
+      try { telegram.openTelegramLink(share.href); return; } catch {}
+    }
+    window.open(share.href, '_blank', 'noopener,noreferrer');
   }
 
   function setMiniDialogOpen(open) {
@@ -671,6 +727,11 @@
       startTicket(draft?.ticketIndex ?? 0, undefined, draft);
     });
     $('miniReview').addEventListener('click', () => startErrorsMode());
+    $('miniInvite').addEventListener('click', shareMiniReferral);
+    $('miniReferralRefresh').addEventListener('click', () => { void refreshAccess(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && accessState.status !== 'checking') void refreshAccess();
+    });
     $('proOfferTitle').firstChild.textContent = '';
     $('proOfferFeatures').classList.add('mini-pro-feature-grid');
     $('proOfferLabel').before($('btnProOffer'), $('proOfferFeedback'));
@@ -939,6 +1000,7 @@
   }
 
   function renderAccessStatus() {
+    renderMiniReferral();
     const label = $('premiumStatusText');
     if (!label) return;
     if (hasAccess()) label.textContent = at('accessUntil', formatAccessDate(accessState.until), accessState.daysLeft || 0);
@@ -983,6 +1045,7 @@
       const isActive = data.status === 'pro' || data.active === true;
       const isPending = data.status === 'pending';
       if (typeof data.active !== 'boolean' && !['free', 'pending', 'pro'].includes(data.status)) throw new Error('invalid access response');
+      if (miniActive() && data.referral) miniReferral = data.referral;
       accessState = {
         status: isActive ? 'active' : (isPending ? 'pending' : 'free'), active: isActive, pending: isPending,
         until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),

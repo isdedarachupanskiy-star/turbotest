@@ -134,6 +134,18 @@ html[data-mini-app][data-theme="light"] {
   color: var(--primary); text-decoration: none; font-size: .9rem; font-weight: 800;
 }
 [data-mini-app] .mini-all-tickets > :last-child { font-size: 1.55rem; line-height: 1; }
+[data-mini-app] .mini-referral:not([hidden]) {
+  display: grid; gap: 8px; margin-top: 14px; padding: 13px;
+  border: 1px solid var(--border); border-radius: 13px; background: var(--bg-elev);
+}
+[data-mini-app] .mini-referral h2 { margin: 0; font-size: 1rem; }
+[data-mini-app] .mini-referral p, [data-mini-app] .mini-referral-progress span {
+  color: var(--text-muted); font-size: .78rem; line-height: 1.45;
+}
+[data-mini-app] .mini-referral-progress { display: grid; gap: 3px; }
+[data-mini-app] .mini-referral progress { width: 100%; height: 6px; accent-color: var(--primary); }
+[data-mini-app] .mini-referral-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+[data-mini-app] .mini-referral-actions .btn { flex: 1 1 auto; padding-inline: 8px; font-size: .8rem; }
 [data-mini-app] .home-modes { margin: 20px 0 0; }
 [data-mini-app] .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 [data-mini-app] .mode-card {
