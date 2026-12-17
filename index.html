@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
+  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -52,6 +53,21 @@
       <!-- HOME -->
       <section class="view" id="view-home">
         <p id="questionsStatus" role="status" hidden></p>
+        <section class="mini-only mini-home" aria-labelledby="miniHomeTitle">
+          <p class="mini-kicker" id="miniHomeKicker"></p>
+          <h1 id="miniHomeTitle"></h1>
+          <section class="mini-practice" aria-labelledby="miniPracticeTitle">
+            <div>
+              <p id="miniPracticeLabel"></p>
+              <h2 id="miniPracticeTitle"></h2>
+              <p id="miniPracticeDetail"></p>
+            </div>
+            <svg class="mini-practice-art" viewBox="0 0 110 104" aria-hidden="true"><path pathLength="100" d="M8 104V78c0-18 14-32 32-32h20c17 0 30-13 30-30V0M24 104V78c0-9 7-16 16-16h20c26 0 46-20 46-46V0M16 104V78c0-13 11-24 24-24h20c21 0 38-17 38-38V0"/><circle cx="40" cy="54" r="4"/></svg>
+            <button class="btn mini-practice-action" id="miniPractice" type="button"><span id="miniPracticeAction"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+          </section>
+          <a class="mini-all-tickets" href="#freeTickets" data-nav="tickets"><span id="miniAllTickets"></span><span aria-hidden="true">›</span></a>
+        </section>
+        <h1 class="mini-only mini-tickets-title" id="miniTicketsTitle"></h1>
         <div class="hero">
           <div class="hero-copy">
             <h1 id="i18nHeroTitle">TurboTest<span class="hero-offer-brand"> PRO:</span> <span class="hero-offer-title"><span id="heroOfferPrice">Подготовка к экзамену ПДД</span> <span class="pro-emoji" id="heroOfferEmoji" aria-hidden="true" hidden>🚗</span></span></h1>
@@ -93,6 +109,7 @@
             <div class="accuracy-stat">
               <div class="accuracy-track" id="homeAccuracyProgress" role="progressbar" aria-label="Точность ответов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="accuracy-fill" id="homeAccuracyFill"></div></div>
             </div>
+            <button class="mini-only btn btn-secondary mini-review" id="miniReview" type="button"><span id="miniReviewLabel"></span><span aria-hidden="true">›</span></button>
         </section>
 
         <div class="toolbar">
@@ -121,7 +138,10 @@
 
       <!-- QUIZ (ticket / exam / errors / random) -->
       <section class="view autodrom-view" id="view-autodrom" aria-labelledby="autodromSoon" hidden>
+        <div class="mini-only mini-autodrom-photo" aria-hidden="true"></div>
+        <p class="mini-only mini-kicker" id="miniAutodromLabel"></p>
         <h1 id="autodromSoon">Скоро, мы работаем над этим</h1>
+        <a class="mini-only btn btn-primary" href="#freeTickets" data-nav="tickets" id="miniAutodromTickets"></a>
       </section>
 
       <section class="view lesson-view" id="view-lessons" aria-labelledby="lessonsTitle" hidden>
@@ -249,6 +269,7 @@
         <button class="subscription-close" id="btnCloseSubscription" type="button" aria-label="Закрыть">×</button>
         <p class="eyebrow" id="subscriptionEyebrow">TurboTest</p>
         <h2 id="subscriptionTitle">Полный доступ TurboTest</h2>
+        <ul class="mini-only mini-pro-benefits" id="miniProBenefits"></ul>
         <p class="subscription-description" id="subscriptionDescription">Все билеты, экзамен, работа над ошибками</p>
         <p class="subscription-notice" id="subscriptionNotice" aria-live="polite"></p>
         <div class="subscription-status-actions" id="subscriptionStatusActions" hidden>
@@ -272,6 +293,7 @@
           </div>
         </div>
         <h3 class="pro-offer-other" id="proOfferOther" hidden></h3>
+        <h3 class="mini-only mini-plan-heading" id="miniPlanHeading" hidden></h3>
         <div class="subscription-plans" id="subscriptionPlans"></div>
         <section class="payment-panel" id="paymentPanel" hidden>
           <h3 id="paymentTitle">Оплата</h3>
@@ -319,6 +341,6 @@
   </div>
 
   <script src="./config.js?v=pro-release-1"></script>
-  <script src="./app.js?v=pro-release-1"></script>
+  <script src="./app.js?v=mini-app-v1"></script>
 </body>
 </html>

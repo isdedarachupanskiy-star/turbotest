@@ -472,6 +472,153 @@
     return Boolean(telegram && typeof telegram.initData === 'string' && telegram.initData.length > 0);
   }
 
+  const MINI_DRAFT_KEY = 'turbotest.mini.ticket-draft';
+  let miniProTrigger = null;
+  const miniAnimations = new WeakMap();
+  const miniCopy = {
+    ru: {
+      kicker: 'Теория вождения', home: 'Подготовка к экзамену', practice: 'Бесплатная тренировка',
+      start: 'Решать билет', resume: 'Продолжить билет', answered: 'отвечено', all: 'Все билеты',
+      questions: 'Список вопросов', review: 'Разобрать ошибки',
+      plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
+      benefits: ['Все билеты и видеоразборы', 'Экзамен на время', 'Повтор вопросов с ошибками'],
+      nav: ['Главная', 'Уроки', 'Автодром', 'Билеты', 'Прогресс'],
+      soon: 'Тренажёр пока недоступен', morePractice: 'К билетам'
+    },
+    uz: {
+      kicker: 'Haydovchilik nazariyasi', home: 'Imtihonga tayyorgarlik', practice: 'Bepul mashq',
+      start: 'Biletni yechish', resume: 'Biletni davom ettirish', answered: 'javob berildi', all: 'Barcha biletlar',
+      questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
+      plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
+      benefits: ['Barcha biletlar va video sharhlar', 'Vaqtli imtihon', 'Xato qilingan savollarni takrorlash'],
+      nav: ['Bosh sahifa', 'Darslar', 'Avtodrom', 'Biletlar', 'Natijalar'],
+      soon: 'Trenajyor hozircha mavjud emas', morePractice: 'Biletlarga'
+    },
+    uz_cyrl: {
+      kicker: 'Ҳайдовчилик назарияси', home: 'Имтиҳонга тайёргарлик', practice: 'Бепул машқ',
+      start: 'Билетни ечиш', resume: 'Билетни давом эттириш', answered: 'жавоб берилди', all: 'Барча билетлар',
+      questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
+      plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
+      benefits: ['Барча билетлар ва видео шарҳлар', 'Вақтли имтиҳон', 'Хато қилинган саволларни такрорлаш'],
+      nav: ['Бош саҳифа', 'Дарслар', 'Автодром', 'Билетлар', 'Натижалар'],
+      soon: 'Тренажёр ҳозирча мавжуд эмас', morePractice: 'Билетларга'
+    }
+  };
+
+  function miniActive() { return document.documentElement.hasAttribute('data-mini-app'); }
+
+  function animateMiniContent(element, { x = 0, y = 8, duration = 200 } = {}) {
+    if (!miniActive() || motionPreference.matches || !element?.animate) return;
+    miniAnimations.get(element)?.cancel();
+    miniAnimations.set(element, element.animate([
+      { opacity: 0.35, transform: `translate(${x}px, ${y}px)` },
+      { opacity: 1, transform: 'none' }
+    ], { duration, easing: 'cubic-bezier(.2,.75,.25,1)' }));
+  }
+
+  function miniDraft() {
+    try {
+      const draft = JSON.parse(readStorage(MINI_DRAFT_KEY));
+      return Number.isInteger(draft?.ticketIndex) && TICKET_SIZES[draft.ticketIndex]
+        && isTicketUnlocked(draft.ticketIndex + 1) && draft.answers
+        && typeof draft.answers === 'object' && !Array.isArray(draft.answers) ? draft : null;
+    } catch { return null; }
+  }
+
+  function saveMiniDraft(session) {
+    if (!miniActive() || session.mode !== 'ticket') return;
+    const { ticketIndex, index, answers, startedAt } = session;
+    writeStorage(MINI_DRAFT_KEY, JSON.stringify({ ticketIndex, index, answers, elapsedMs: Date.now() - startedAt }));
+  }
+
+  function renderMiniHome() {
+    if (!miniActive()) return;
+    const copy = miniCopy[activeLang];
+    const draft = miniDraft();
+    const ticketIndex = draft?.ticketIndex ?? 0;
+    const size = (DATA ? TICKETS[ticketIndex]?.length : TICKET_SIZES[ticketIndex]) ?? 0;
+    $('miniPracticeTitle').textContent = t('ticketN', ticketIndex + 1);
+    $('miniPracticeLabel').textContent = ticketIndex < FREE_TICKET_COUNT ? copy.practice : 'PRO';
+    $('miniPracticeDetail').textContent = draft
+      ? `${Object.keys(draft.answers).length} / ${size} ${copy.answered}`
+      : `${size} ${t('questionsN')}`;
+    $('miniPracticeAction').textContent = draft ? copy.resume : copy.start;
+  }
+
+  function renderMiniCopy() {
+    if (!miniActive()) return;
+    const copy = miniCopy[activeLang];
+    const strings = {
+      miniHomeKicker: copy.kicker, miniHomeTitle: copy.home, miniAllTickets: copy.all,
+      miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
+      miniQuestionSummary: copy.questions, miniPlanHeading: copy.plans,
+      miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
+    };
+    for (const [id, value] of Object.entries(strings)) $(id).textContent = value;
+    document.querySelectorAll('.mobile-nav [data-nav]').forEach(link => {
+      link.querySelector('span').textContent = copy.nav[navPages.indexOf(link.dataset.nav)];
+    });
+    $('miniProBenefits').replaceChildren(...copy.benefits.map(text => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      return item;
+    }));
+    renderMiniHome();
+  }
+
+  function setMiniDialogOpen(open) {
+    if (!miniActive()) return;
+    $('subscriptionModal').inert = !open;
+    for (const element of document.querySelectorAll('#app > :is(header, main, nav)')) {
+      element.inert = open;
+    }
+    updateTelegramBackButton(document.documentElement.dataset.miniView);
+  }
+
+  function mountMiniApp(telegram) {
+    if (miniActive()) return;
+    const root = document.documentElement;
+    root.dataset.miniApp = '';
+    root.dataset.miniPage = 'home';
+    root.dataset.miniView = 'home';
+    const nav = document.querySelector('.mobile-nav');
+    nav.children[0].after(nav.querySelector('[data-nav="tickets"]'));
+    $('freeTickets').before(viewHome.querySelector('.toolbar'));
+    const dots = $('qDots');
+    const jump = document.createElement('details');
+    jump.className = 'mini-jump';
+    const summary = document.createElement('summary');
+    summary.id = 'miniQuestionSummary';
+    dots.before(jump);
+    jump.append(summary, dots);
+    dots.addEventListener('click', event => {
+      if (event.target.closest('button')) jump.open = false;
+    });
+    $('miniPractice').addEventListener('click', () => {
+      const draft = miniDraft();
+      startTicket(draft?.ticketIndex ?? 0, undefined, draft);
+    });
+    $('miniReview').addEventListener('click', () => startErrorsMode());
+    $('proOfferTitle').firstChild.textContent = '';
+    $('paymentTitle').after($('paymentAmount'));
+    $('paymentTitle').tabIndex = -1;
+    const syncInsets = () => {
+      for (const edge of ['top', 'right', 'bottom', 'left']) {
+        const safe = Number(telegram.safeAreaInset?.[edge]) || 0;
+        const content = Number(telegram.contentSafeAreaInset?.[edge]) || 0;
+        root.style.setProperty(`--mini-${edge}`, `${Math.max(0, safe + content)}px`);
+      }
+    };
+    syncInsets();
+    for (const event of ['safeAreaChanged', 'contentSafeAreaChanged']) {
+      try { telegram.onEvent?.(event, syncInsets); } catch {}
+    }
+    renderMiniCopy();
+    animateMiniContent(document.querySelector('.mini-home'));
+    setMiniDialogOpen(!$('subscriptionModal').hidden);
+    renderSubscriptionUI();
+  }
+
   function initTelegramWebApp() {
     const telegram = getTelegramWebApp();
     if (!telegram) return;
@@ -480,6 +627,7 @@
     try {
       if (typeof telegram.disableVerticalSwipes === 'function') telegram.disableVerticalSwipes();
     } catch {}
+    if (isTelegramMiniApp()) mountMiniApp(telegram);
     applyTelegramColors();
     try {
       const backButton = telegram.BackButton;
@@ -495,8 +643,10 @@
     const telegram = getTelegramWebApp();
     if (!telegram) return;
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
-    const headerColor = dark ? '#08090d' : '#f6f8f7';
-    const backgroundColor = dark ? '#08090d' : '#f6f8f7';
+    const color = miniActive() ? getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
+      : (dark ? '#08090d' : '#f6f8f7');
+    const headerColor = color;
+    const backgroundColor = color;
     try { if (typeof telegram.setHeaderColor === 'function') telegram.setHeaderColor(headerColor); } catch {}
     try { if (typeof telegram.setBackgroundColor === 'function') telegram.setBackgroundColor(backgroundColor); } catch {}
   }
@@ -506,19 +656,31 @@
     const backButton = telegram && telegram.BackButton;
     if (!backButton) return;
     try {
-      if (viewName === 'quiz' || viewName === 'result' || viewName === 'autodrom') {
+      if (viewName === 'quiz' || viewName === 'result' || viewName === 'autodrom'
+          || (miniActive() && (document.documentElement.dataset.miniPage !== 'home' || !$('subscriptionModal').hidden))) {
         if (typeof backButton.show === 'function') backButton.show();
       } else if (typeof backButton.hide === 'function') backButton.hide();
     } catch {}
   }
 
   function handleTelegramBack() {
+    if (miniActive() && !$('subscriptionModal').hidden) {
+      if (receiptFormOpen) $('btnCancelReceipt').click();
+      else closeSubscription();
+      return;
+    }
+    if (miniActive() && !viewLessons.hidden && lessonTicket) {
+      $('lessonBack').click();
+      return;
+    }
     if (!viewAutodrom.hidden) {
       selectNavPage('home');
     } else if (viewQuiz.style.display !== 'none') {
       $('quizBack').click();
     } else if (viewResult.style.display !== 'none') {
-      goHome();
+      goHome(miniActive() ? 'tickets' : 'home');
+    } else if (miniActive()) {
+      selectNavPage('home');
     }
   }
 
@@ -639,6 +801,7 @@
     set('i18nTicketsTitle', t('ticketsTitle'));
     set('i18nTicketsSub', t('ticketsSub'));
     set('i18nBack', t('back'));
+    if (miniActive()) $('quizBack').setAttribute('aria-label', t('back'));
     set('i18nPrev', t('prev'));
     set('i18nNext', currentSession && currentSession.index === currentSession.questions.length-1 ? t('finish') : t('next'));
     set('i18nExplanation', t('explanation'));
@@ -667,6 +830,7 @@
     $('btnCancelReceipt').textContent = at('cancelReceipt');
     $('btnRetryAccess').textContent = at('retry');
     renderAccessStatus();
+    renderMiniCopy();
     renderSubscriptionUI();
   }
 
@@ -773,12 +937,17 @@
 
   function openSubscription(ticketNumber) {
     trackAnalytics('pro');
+    if (miniActive() && $('subscriptionModal').hidden) {
+      miniProTrigger = document.activeElement === document.body ? null : document.activeElement;
+    }
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
     promoFeedback = '';
     $('subscriptionModal').hidden = false;
     document.body.classList.add('subscription-open');
+    setMiniDialogOpen(true);
     renderSubscriptionUI();
+    if (miniActive()) $('subscriptionModal').querySelector('.subscription-dialog').scrollTop = 0;
     $('btnCloseSubscription').focus();
   }
 
@@ -786,6 +955,12 @@
     $('subscriptionModal').hidden = true;
     document.body.classList.remove('subscription-open');
     receiptFormOpen = false;
+    setMiniDialogOpen(false);
+    if (miniActive()) {
+      const trigger = miniProTrigger?.isConnected ? miniProTrigger : $('btnHeaderPro');
+      trigger.focus({ preventScroll: true });
+      miniProTrigger = null;
+    }
   }
 
   function selectedTariff() {
@@ -890,7 +1065,9 @@
     $('btnProOffer').disabled = promoQuoteLoading;
     $('btnProOffer').setAttribute('aria-busy', String(promoQuoteLoading));
     $('proOfferFeedback').textContent = promoFeedback === 'notTelegram' ? at('notTelegram') : copy[promoFeedback] || '';
-    const features = [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
+    const features = miniActive()
+      ? miniCopy[activeLang].benefits.map(text => ['✓', text])
+      : [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
@@ -946,7 +1123,7 @@
   function renderSubscriptionUI() {
     const modal = $('subscriptionModal');
     if (!modal || modal.hidden) return;
-    $('subscriptionTitle').textContent = at('subTitle');
+    $('subscriptionTitle').textContent = miniActive() ? 'TurboTest PRO' : at('subTitle');
     $('subscriptionDescription').textContent = at('subDescription');
     $('paymentTitle').textContent = at('payment');
     $('btnCopyCard').textContent = at('copyCard');
@@ -970,7 +1147,7 @@
     const inTelegram = isTelegramMiniApp();
     const active = hasAccess();
     const pending = accessState.status === 'pending';
-    let notice = at('choosePlan');
+    let notice = miniActive() ? '' : at('choosePlan');
     if (!inTelegram) notice = at('notTelegram');
     else if (active) notice = at('activeNotice', formatAccessDate(accessState.until));
     else if (pending) notice = at('pendingCheck');
@@ -983,6 +1160,10 @@
     $('proIncludes').hidden = active || pending || showPromo;
     $('subscriptionDescription').hidden = showPromo;
     $('subscriptionPlans').classList.toggle('is-compact', showPromo);
+    if (miniActive()) {
+      $('miniProBenefits').hidden = showPromo || active || pending || receiptFormOpen;
+      $('miniPlanHeading').hidden = showPromo || active || pending || receiptFormOpen;
+    }
 
     const plans = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [])
       .filter(plan => !showPromo || plan.days < 90 || plan.code === selectedTariffCode);
@@ -1002,7 +1183,13 @@
         receiptFormOpen = false;
         promoFeedback = '';
         renderSubscriptionUI();
-        if (!$('paymentPanel').hidden) trackAnalytics('requisites_shown');
+        if (!$('paymentPanel').hidden) {
+          trackAnalytics('requisites_shown');
+          if (miniActive()) {
+            $('paymentPanel').scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
+            $('paymentTitle').focus({ preventScroll: true });
+          }
+        }
       });
     });
 
@@ -1011,7 +1198,17 @@
     $('paymentPanel').hidden = !plan || !inTelegram || active || pending || receiptFormOpen;
     $('receiptPanel').hidden = !receiptFormOpen || !inTelegram || active || pending;
     $('btnReceiptViaBot').hidden = selectedTariffCode === CONFIG.PRO_PROMO.code;
-    if (plan) $('paymentAmount').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
+    if (plan) {
+      const amount = $('paymentAmount');
+      const details = `${at(plan.duration)} · ${formatSum(plan.price)}`;
+      if (miniActive()) {
+        const label = document.createElement('span');
+        label.textContent = miniCopy[activeLang].total;
+        const total = document.createElement('strong');
+        total.textContent = details;
+        amount.replaceChildren(label, total);
+      } else amount.textContent = details;
+    }
     if (plan) $('receiptPlanSummary').textContent = `${at(plan.duration)} · ${formatSum(plan.price)}`;
     const username = String(telegram?.initDataUnsafe?.user?.username || '').trim();
     const contactWrap = $('receiptContactWrap');
@@ -1291,6 +1488,7 @@
   // ---------- Render Home ----------
   function renderHome() {
     renderAccessStatus();
+    renderMiniHome();
     const questionCount = DATA ? QUESTIONS.length : QUESTION_COUNT;
     const ticketSizes = DATA ? TICKETS.map(ticket => ticket.length) : TICKET_SIZES;
     $('statTotal').textContent = String(questionCount);
@@ -1357,7 +1555,7 @@
   }
   // ---------- Search ----------
   function bindGlobal() {
-    $('goHome').addEventListener('click', goHome);
+    $('goHome').addEventListener('click', () => goHome());
     $('btnExam').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -1369,18 +1567,23 @@
       resetLessonPlayer();
       lessonTicket = null;
       renderLessonCatalog();
+      animateMiniContent($('lessonTickets'));
       $('lessonTickets').querySelector('button')?.focus();
     });
     lessonPlayer.addEventListener('loadedmetadata', () => {
       $('lessonStatus').hidden = true;
       $('lessonCard').hidden = false;
+      animateMiniContent($('lessonCard'));
     });
     lessonPlayer.addEventListener('error', () => {
       $('lessonCard').hidden = true;
       $('lessonStatus').hidden = false;
       applyI18n();
     });
-    window.addEventListener('pagehide', () => lessonPlayer.pause());
+    window.addEventListener('pagehide', () => {
+      lessonPlayer.pause();
+      if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
+    });
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
     $('btnMyErrors').addEventListener('click', startErrorsMode);
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
@@ -1429,7 +1632,8 @@
         applyI18n();
         if (!viewHome.style.display || viewHome.style.display !== 'none') { renderHome(); }
         if (currentSession) { 
-          if (currentSession.finished) { showResult(currentSession._lastTimeUp || false); }
+          if (currentSession.finished && miniActive()) { finishSession(currentSession._lastTimeUp || false, { preview: true }); }
+          else if (currentSession.finished) { showResult(currentSession._lastTimeUp || false); }
           else { renderSessionChrome(); renderQuestion(); }
         }
         if (searchInput.value.trim()) handleSearch();
@@ -1448,7 +1652,7 @@
         if (!confirm(t('exitExam'))) return;
       }
       stopTimer();
-      goHome();
+      goHome(miniActive() ? document.documentElement.dataset.miniPage : 'home');
     });
     $('prevQ').addEventListener('click', () => goToQuestion(currentSession.index - 1));
     $('nextQ').addEventListener('click', () => {
@@ -1463,7 +1667,7 @@
     $('btnRetry').addEventListener('click', retrySession);
     $('btnRetryErrors').addEventListener('click', retryOnlyErrors);
     $('btnShareResult').addEventListener('click', shareResult);
-    $('btnResultHome').addEventListener('click', goHome);
+    $('btnResultHome').addEventListener('click', () => goHome(miniActive() ? 'tickets' : 'home'));
   }
 
   function handleSearch() {
@@ -1568,6 +1772,21 @@
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+
+    if (miniActive()) {
+      const root = document.documentElement;
+      if (root.dataset.miniPage === page && root.dataset.miniView === next) {
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
+        return;
+      }
+      root.dataset.miniPage = page;
+      showView(next, 'instant');
+      if (next === 'lessons') {
+        renderLessonCatalog();
+        loadLessonCatalog();
+      }
+      return;
+    }
 
     if (changedView) {
       showView(next, 'instant');
@@ -1715,6 +1934,7 @@
         if (!isTicketUnlocked(number)) return openSubscription(number);
         lessonTicket = number;
         renderLessonCatalog();
+        animateMiniContent($('lessonDetail'));
         $('lessonBack').focus();
         window.scrollTo({top: 0, behavior: 'instant'});
       };
@@ -1723,6 +1943,10 @@
   }
 
   function showView(name, scrollBehavior = 'smooth') {
+    if (miniActive()) {
+      document.documentElement.dataset.miniView = name;
+      if (name === 'quiz') document.querySelector('.mini-jump').open = false;
+    }
     viewLessons.hidden = name !== 'lessons';
     viewAutodrom.hidden = name !== 'autodrom';
     document.body.classList.toggle('is-autodrom', name === 'autodrom');
@@ -1735,20 +1959,34 @@
     viewResult.style.display = name === 'result' ? '' : 'none';
     document.body.classList.toggle('is-quiz', name === 'quiz' || name === 'result');
     updateTelegramBackButton(name);
-    window.scrollTo({ top: 0, behavior: scrollBehavior });
+    window.scrollTo({ top: 0, behavior: miniActive() && motionPreference.matches ? 'instant' : scrollBehavior });
+    if (miniActive()) {
+      const homeScreens = {
+        home: '.mini-home', tickets: '.mini-tickets-title, #freeTickets',
+        progress: '.home-progress'
+      };
+      const screens = {
+        home: homeScreens[document.documentElement.dataset.miniPage],
+        lessons: '#view-lessons', autodrom: '#view-autodrom',
+        quiz: '#questionCard', result: '#resultCard'
+      };
+      document.querySelectorAll(screens[name] || '#view-home').forEach(element => animateMiniContent(element));
+    }
   }
 
-  function goHome() {
+  function goHome(page = 'home') {
     stopTimer();
+    if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     currentSession = null;
     renderHome();
-    showView('home');
+    if (miniActive()) selectNavPage(page);
+    else showView('home');
   }
 
   // ---------- Session ----------
-  function startTicket(ticketIndex, jumpToNumber) {
+  function startTicket(ticketIndex, jumpToNumber, draft = null) {
     if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
-    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber));
+    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft));
     const ticket = getTicketQuestions(ticketIndex + 1);
     if (!ticket || ticket.length === 0) return;
     const questions = ticket.map(q => q);
@@ -1765,14 +2003,24 @@
       finished: false,
       examEndsAt: null,
     };
-    // restore previous answers for this ticket? No - fresh attempt, but keep wrongNumbers history.
-    // Actually better to start fresh; progress.tickets is updated on finish.
-    // Jump to specific question if requested
+    if (miniActive() && draft?.ticketIndex === ticketIndex) {
+      if (Number.isInteger(draft.index) && questions[draft.index]) currentSession.index = draft.index;
+      if (Number.isFinite(draft.elapsedMs) && draft.elapsedMs >= 0) {
+        currentSession.startedAt -= draft.elapsedMs;
+      }
+      for (const [index, answer] of Object.entries(draft.answers)) {
+        if (!/^\d+$/.test(index) || !questions[index] || !Number.isInteger(answer)
+            || answer < 0 || answer >= getQuestionOptions(questions[index]).length) continue;
+        currentSession.answers[index] = answer;
+        currentSession.revealed[index] = true;
+      }
+    }
     if (jumpToNumber) {
       const idx = questions.findIndex(q => q.number === jumpToNumber);
       if (idx >= 0) currentSession.index = idx;
     }
     showView('quiz');
+    saveMiniDraft(currentSession);
     renderSessionChrome();
     renderQuestion();
   }
@@ -1976,7 +2224,7 @@
     const q = s.questions[s.index];
     if (!q) return;
 
-    $('qBadge').textContent = `Вопрос ${s.index + 1}`;
+    $('qBadge').textContent = miniActive() ? `${t('question')} ${s.index + 1}` : `Вопрос ${s.index + 1}`;
     $('qNumber').textContent = Number.isInteger(q.ticket_number) && Number.isInteger(q.ticket_order)
       ? `${t('ticketN', q.ticket_number)} · ${t('question')} ${q.ticket_order}`
       : (q.number ? `№ ${q.number}` : '');
@@ -2039,6 +2287,7 @@
         banner.textContent = `Неправильно. Правильный ответ: ${String.fromCharCode(65 + correctIdx)}.`;
         // also show correct text in banner for clarity
         if (correctText) banner.textContent = `Неправильно. Правильный ответ: ${String.fromCharCode(65 + correctIdx)} — ${correctText}`;
+        if (miniActive()) banner.textContent = `${t('correctAnswer')} · ${String.fromCharCode(65 + correctIdx)}${correctText ? ' — ' + correctText : ''}`;
       }
       const expl = getQuestionExplanation(q);
       if (expl) {
@@ -2122,11 +2371,14 @@
 
     const correct = isCorrect(q, optionIndex);
     markAnswer(q.number, optionIndex, correct);
+    saveMiniDraft(s);
     triggerAnswerHaptic(correct);
 
     // if in exam mode and too many errors, we still let them continue but show status
     // (real exam rules vary; we enforce "no more than 2 mistakes" as fail condition at end)
     renderQuestion();
+
+    animateMiniContent($('answerFeedback'), { y: 5, duration: 170 });
 
     // Auto-advance after a short delay? No - better let user read explanation. 
     // But provide clear next button.
@@ -2136,8 +2388,15 @@
     const s = currentSession;
     if (!s) return;
     if (index < 0 || index >= s.questions.length) return;
+    const direction = Math.sign(index - s.index);
     s.index = index;
+    saveMiniDraft(s);
     renderQuestion();
+    if (miniActive()) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (direction) animateMiniContent($('questionCard'), { x: 12 * direction, y: 0 });
+      return;
+    }
     // scroll question card into view a bit
     const card = $('questionCard');
     if (card) {
@@ -2150,7 +2409,7 @@
   }
 
   // ---------- Finish ----------
-  function finishSession(timeUp) {
+  function finishSession(timeUp, { preview = false } = {}) {
     const s = currentSession;
     if (!s) return;
     s.finished = true;
@@ -2170,7 +2429,7 @@
         wrong++;
         mistakes.push({ q, selected: null, index: i });
         // mark as wrong in global errors? only if user actually saw/answered - better mark as wrong so they repeat
-        markAnswer(q.number, -1, false);
+        if (!preview) markAnswer(q.number, -1, false);
       } else if (isCorrect(q, sel)) {
         correct++;
       } else {
@@ -2180,10 +2439,11 @@
     });
 
     // update ticket progress if it was a ticket
-    if (s.mode === 'ticket' && s.ticketIndex !== null) {
+    if (!preview && s.mode === 'ticket' && s.ticketIndex !== null) {
       // For ticket progress, use the answers from this session for the ticket's questions
       // markAnswer already saved per question; recompute
       recomputeTicketProgress(s.ticketIndex);
+      if (miniActive() && miniDraft()?.ticketIndex === s.ticketIndex) writeStorage(MINI_DRAFT_KEY, 'null');
     }
 
     renderResult({ total, correct, wrong, mistakes, timeUp: !!timeUp });
@@ -2282,15 +2542,18 @@
         });
 
         const imgSrc = resolveImage(q);
-        const imgHtml = imgSrc ? `<img class="mistake-img" src="${escapeAttr(imgSrc)}" alt="Иллюстрация к вопросу ${q.number}" loading="lazy" onerror="this.style.display='none'">` : '';
+        const questionLabel = `${miniActive() ? t('question') : 'Вопрос'} № ${q.number || ''}`;
+        const imgAlt = miniActive() ? questionLabel : `Иллюстрация к вопросу ${q.number}`;
+        const imgHtml = imgSrc ? `<img class="mistake-img" src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" onerror="this.style.display='none'">` : '';
         const expl = getQuestionExplanation(q);
         const autoNote = q.explanation_type === 'auto' ? `<div class="explanation-note">${escapeHtml(t('autoNote'))}</div>` : '';
-        const explHtml = expl ? `<div class="mistake-expl"><strong>Пояснение:</strong> ${escapeHtml(expl)}${autoNote}</div>` : '';
+        const explanation = miniActive() ? escapeHtml(t('explanation')) : 'Пояснение:';
+        const explHtml = expl ? `<div class="mistake-expl"><strong>${explanation}</strong> ${escapeHtml(expl)}${autoNote}</div>` : '';
 
         item.innerHTML = `
           <div class="mistake-head">
-            <span class="mistake-qnum">Вопрос № ${q.number || ''}</span>
-            <span class="mistake-badge">Ошибка</span>
+            <span class="mistake-qnum">${escapeHtml(questionLabel)}</span>
+            ${miniActive() ? '' : '<span class="mistake-badge">Ошибка</span>'}
           </div>
           ${imgHtml}
           <div class="mistake-text">${escapeHtml(getQuestionText(q))}</div>
