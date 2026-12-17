@@ -481,17 +481,19 @@
       start: 'Решать билет', resume: 'Продолжить билет', answered: 'отвечено', all: 'Все билеты',
       questions: 'Список вопросов', review: 'Разобрать ошибки',
       plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
-      questionBank: (count, tickets) => `${count} вопросов ПДД в ${tickets} билетах`,
-      videos: 'Видеоуроки и разборы вопросов',
-      explanations: 'Пояснение к каждому вопросу',
+      benefitsTitle: 'Что входит в PRO',
+      questionBank: count => `${count} вопросов ПДД`,
+      ticketCount: tickets => `${tickets} билетов`,
+      videos: 'Видеоуроки и разборы',
+      explanations: 'Пояснения к каждому вопросу',
       rulesLink: 'ПДД Узбекистана на Lex.uz',
-      benefits: [
-        'Работа над ошибками и повтор вопросов',
-        `Пробный экзамен · ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут`,
-        'Случайные билеты для тренировки',
-        'Сохранение прогресса и статистика точности',
-        'Русский и узбекский (латиница и кириллица)'
-      ],
+      benefits: {
+        check: ['Работа над ошибками'],
+        clock: ['Пробный экзамен', `${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут`],
+        shuffle: ['Случайные билеты'],
+        progress: ['Прогресс и точность'],
+        language: ['Русский и узбекский', 'Латиница и кириллица']
+      },
       nav: ['Главная', 'Уроки', 'Автодром', 'Билеты', 'Прогресс'],
       soon: 'Тренажёр пока недоступен', morePractice: 'К билетам'
     },
@@ -500,17 +502,19 @@
       start: 'Biletni yechish', resume: 'Biletni davom ettirish', answered: 'javob berildi', all: 'Barcha biletlar',
       questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
       plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
-      questionBank: (count, tickets) => `${tickets} ta biletda ${count} ta YHQ savoli`,
-      videos: 'Savollar sharhlangan videodarslar',
+      benefitsTitle: 'PRO obunasiga nimalar kiradi',
+      questionBank: count => `${count} ta YHQ savoli`,
+      ticketCount: tickets => `${tickets} ta bilet`,
+      videos: 'Videodarslar va sharhlar',
       explanations: 'Har bir savolga izoh',
       rulesLink: 'O‘zbekiston YHQ — Lex.uz',
-      benefits: [
-        'Xatolar ustida ishlash va qiyin savollarni takrorlash',
-        `Sinov imtihoni · ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol`,
-        'Mashq uchun tasodifiy biletlar',
-        'Natijalar va to‘g‘ri javoblar ulushi saqlanadi',
-        'Rus va o‘zbek tillari · lotin va kirill yozuvi'
-      ],
+      benefits: {
+        check: ['Xatolar ustida ishlash'],
+        clock: ['Sinov imtihoni', `${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol`],
+        shuffle: ['Tasodifiy biletlar'],
+        progress: ['Natijalar va aniqlik'],
+        language: ['Rus va o‘zbek tillari', 'Lotin va kirill yozuvi']
+      },
       nav: ['Bosh sahifa', 'Darslar', 'Avtodrom', 'Biletlar', 'Natijalar'],
       soon: 'Trenajyor hozircha mavjud emas', morePractice: 'Biletlarga'
     },
@@ -519,17 +523,19 @@
       start: 'Билетни ечиш', resume: 'Билетни давом эттириш', answered: 'жавоб берилди', all: 'Барча билетлар',
       questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
       plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
-      questionBank: (count, tickets) => `${tickets} та билетда ${count} та ЙҲҚ саволи`,
-      videos: 'Саволлар шарҳланган видеодарслар',
+      benefitsTitle: 'PRO обунасига нималар киради',
+      questionBank: count => `${count} та ЙҲҚ саволи`,
+      ticketCount: tickets => `${tickets} та билет`,
+      videos: 'Видеодарслар ва шарҳлар',
       explanations: 'Ҳар бир саволга изоҳ',
       rulesLink: 'Ўзбекистон ЙҲҚ — Lex.uz',
-      benefits: [
-        'Хатолар устида ишлаш ва қийин саволларни такрорлаш',
-        `Синов имтиҳони · ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол`,
-        'Машқ учун тасодифий билетлар',
-        'Натижалар ва тўғри жавоблар улуши сақланади',
-        'Рус ва ўзбек тиллари · лотин ва кирилл ёзуви'
-      ],
+      benefits: {
+        check: ['Хатолар устида ишлаш'],
+        clock: ['Синов имтиҳони', `${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол`],
+        shuffle: ['Тасодифий билетлар'],
+        progress: ['Натижалар ва аниқлик'],
+        language: ['Рус ва ўзбек тиллари', 'Лотин ва кирилл ёзуви']
+      },
       nav: ['Бош саҳифа', 'Дарслар', 'Автодром', 'Билетлар', 'Натижалар'],
       soon: 'Тренажёр ҳозирча мавжуд эмас', morePractice: 'Билетларга'
     }
@@ -579,18 +585,38 @@
     const copy = miniCopy[activeLang];
     const count = (DATA ? QUESTIONS.length : QUESTION_COUNT).toLocaleString('ru-RU');
     const tickets = DATA ? TICKETS.length : TICKET_SIZES.length;
-    const benefits = [copy.questionBank(count, tickets), copy.videos, copy.explanations, ...copy.benefits];
-    list.replaceChildren(...benefits.map(text => {
+    const benefits = [
+      ['ticket', [copy.questionBank(count), copy.ticketCount(tickets)]],
+      ['play', [copy.videos]],
+      ['book', [copy.explanations]],
+      ...Object.entries(copy.benefits)
+    ];
+    list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
-      item.textContent = text;
-      if (text === copy.explanations) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      const use = document.createElementNS(svg.namespaceURI, 'use');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      use.setAttribute('href', `#icon-${symbol}`);
+      svg.append(use);
+      const text = document.createElement('div');
+      const label = document.createElement('strong');
+      label.textContent = title;
+      text.append(label);
+      if (detail) {
+        const secondary = document.createElement('span');
+        secondary.textContent = detail;
+        text.append(secondary);
+      }
+      if (symbol === 'book') {
         const link = document.createElement('a');
         link.href = activeLang === 'ru' ? 'https://lex.uz/ru/docs/5953887' : 'https://lex.uz/uz/docs/-5953883';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = copy.rulesLink;
-        item.append(link);
+        text.append(link);
       }
+      item.append(svg, text);
       return item;
     }));
   }
@@ -602,6 +628,7 @@
       miniHomeKicker: copy.kicker, miniHomeTitle: copy.home, miniAllTickets: copy.all,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
       miniQuestionSummary: copy.questions, miniPlanHeading: copy.plans,
+      miniProBenefitsTitle: copy.benefitsTitle,
       miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
     };
     for (const [id, value] of Object.entries(strings)) $(id).textContent = value;
@@ -645,6 +672,8 @@
     });
     $('miniReview').addEventListener('click', () => startErrorsMode());
     $('proOfferTitle').firstChild.textContent = '';
+    $('proOfferFeatures').classList.add('mini-pro-feature-grid');
+    $('proOfferLabel').before($('btnProOffer'), $('proOfferFeedback'));
     $('paymentTitle').after($('paymentAmount'));
     $('paymentTitle').tabIndex = -1;
     const syncInsets = () => {
@@ -1100,7 +1129,7 @@
     }).format(expiresAt - 1);
     $('proOfferBadge').textContent = copy.badge;
     $('proOfferPrice').textContent = promoHeadline(content);
-    $('proOfferLabel').textContent = content.label;
+    $('proOfferLabel').textContent = miniActive() ? miniCopy[activeLang].benefitsTitle : content.label;
     $('proOfferProgress').textContent = content.progress;
     $('proOfferTerms').textContent = copy.terms(offer.months);
     $('proOfferDeadline').textContent = copy.deadline(lastDay);
@@ -1210,7 +1239,7 @@
     if (miniActive()) {
       $('miniProBenefits').hidden = showPromo || active || pending || receiptFormOpen;
       $('miniPlanHeading').hidden = showPromo || active || pending || receiptFormOpen;
-      if (!$('miniProBenefits').hidden) renderMiniProBenefits($('miniProBenefits'));
+      if (!$('miniProBenefits').hidden) renderMiniProBenefits($('miniProFeatureList'));
     }
 
     const plans = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [])

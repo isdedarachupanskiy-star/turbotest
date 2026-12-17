@@ -344,18 +344,40 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .subscription-notice { min-height: 0; margin: 0 0 10px; font-size: .81rem; }
 [data-mini-app] .subscription-notice:empty,
 [data-mini-app] .subscription-dialog :is(.subscription-description, .pro-includes) { display: none; }
-[data-mini-app] .mini-pro-benefits:not([hidden]) {
-  display: grid !important; gap: 5px; padding: 0; margin: 0 0 12px; list-style: none; font-size: .85rem;
+[data-mini-app] .mini-pro-benefits:not([hidden]) { display: block !important; margin-bottom: 14px; }
+[data-mini-app] .mini-pro-benefits h3 { font-size: .95rem; margin: 0 0 6px; }
+[data-mini-app] .mini-pro-feature-grid {
+  --feature-line: var(--border);
+  --feature-accent: var(--primary);
+  --feature-tile: var(--primary-soft);
+  --feature-muted: var(--text-muted);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px;
+  margin: 0; padding: 0; list-style: none;
 }
-[data-mini-app] :is(.mini-pro-benefits, .pro-offer-features) li { position: relative; display: block; padding-inline-start: 17px; }
-[data-mini-app] :is(.mini-pro-benefits, .pro-offer-features) li::before {
-  content: '✓'; position: absolute; inset-inline-start: 0; color: var(--primary); font-weight: 800;
+[data-mini-app] .pro-offer-card .mini-pro-feature-grid {
+  --feature-line: var(--mini-card-line);
+  --feature-accent: var(--mini-accent);
+  --feature-tile: color-mix(in srgb, var(--mini-accent) 12%, transparent);
+  --feature-muted: var(--mini-card-muted);
 }
-[data-mini-app] :is(.mini-pro-benefits, .pro-offer-features) li a {
-  display: block; width: fit-content; min-height: 24px; padding-block: 3px; font-size: .76rem;
-  color: var(--primary); text-underline-offset: 2px;
+[data-mini-app] .mini-pro-feature-grid li {
+  display: grid; grid-template-columns: 27px minmax(0, 1fr); align-items: start; gap: 7px;
+  min-width: 0; padding: 8px 0; border-bottom: 1px solid var(--feature-line);
 }
-[data-mini-app] .pro-offer-features li::before, [data-mini-app] .pro-offer-features li a { color: var(--mini-accent); }
+[data-mini-app] .mini-pro-feature-grid svg {
+  width: 27px; height: 27px; padding: 5px; border-radius: 8px;
+  background: var(--feature-tile); color: var(--feature-accent);
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+[data-mini-app] .mini-pro-feature-grid strong {
+  display: block; font-size: .79rem; line-height: 1.3; overflow-wrap: anywhere;
+}
+[data-mini-app] .mini-pro-feature-grid :is(span, a) {
+  display: block; margin-top: 2px; color: var(--feature-muted); font-size: .7rem; line-height: 1.3;
+}
+[data-mini-app] .mini-pro-feature-grid a {
+  width: fit-content; min-height: 24px; padding-block: 2px; color: var(--feature-accent); text-underline-offset: 2px;
+}
 [data-mini-app] .pro-offer { margin-bottom: 10px; gap: 6px; }
 [data-mini-app] .pro-offer-card {
   gap: 7px; padding: 13px; border: 1px solid var(--mini-card-line); border-radius: 14px;
@@ -366,8 +388,7 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .pro-offer-card .pro-offer-price { color: var(--mini-accent); font-size: clamp(1.25rem, 5vw, 1.75rem); }
 [data-mini-app] .pro-offer-card :is(.pro-offer-terms, .pro-offer-deadline, .pro-offer-progress, .pro-offer-feedback) { color: var(--mini-card-muted); }
 [data-mini-app] .pro-offer-badge { justify-self: start; color: var(--mini-accent); border-color: var(--mini-card-line); background: transparent; }
-[data-mini-app] .pro-offer-label { padding-top: 6px; border-color: var(--mini-card-line); }
-[data-mini-app] .pro-offer-features { gap: 3px; font-size: .8rem; line-height: 1.38; }
+[data-mini-app] .pro-offer-label { padding-top: 8px; border-color: var(--mini-card-line); }
 [data-mini-app] .pro-offer-card .btn { background: var(--mini-accent); color: var(--mini-accent-ink); min-height: 45px; }
 [data-mini-app] .pro-offer-free { background: var(--primary-soft); border: 0; padding: 7px 9px; font-size: .77rem; }
 [data-mini-app] .mini-plan-heading:not([hidden]) { display: block !important; font-size: .99rem; margin: 10px 0 6px; }
@@ -407,6 +428,9 @@ html[data-mini-app][data-theme="light"] {
   [data-mini-app] .brand-icon { width: 29px; height: 29px; }
   [data-mini-app] .brand-title { font-size: .82rem; }
   [data-mini-app] .quiz-title-wrap h2 { font-size: .88rem; }
+  [data-mini-app] .mini-pro-feature-grid { column-gap: 8px; }
+  [data-mini-app] .mini-pro-feature-grid li { grid-template-columns: 22px minmax(0, 1fr); gap: 5px; }
+  [data-mini-app] .mini-pro-feature-grid svg { width: 22px; height: 22px; padding: 4px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
