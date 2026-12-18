@@ -539,4 +539,8 @@ html[data-mini-app][data-theme="light"] {
 .speed-guide dl div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px; padding-block: 8px; border-bottom: 1px solid var(--border); }
 .speed-guide dt { color: var(--primary); font-weight: 800; }
 .speed-guide dd { margin: 0; }
-.speed-guide .speed-source { color: var(--primary); }
+.speed-guide .speed-source { display: inline-block; margin-top: 12px; color: var(--primary); }
+.guide-topic { margin-block: 7px; padding-inline: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg-soft); }
+.guide-topic summary { padding-block: 12px; cursor: pointer; font-weight: 750; }
+.guide-topic[open] summary { color: var(--primary); }
+.guide-topic > p { margin: 0 0 14px; }
