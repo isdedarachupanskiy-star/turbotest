@@ -3,7 +3,9 @@ globalThis.TURBOTEST_CONFIG = Object.freeze({
   API_URL: 'https://turbotest-bot.turbotest-bot-worker.workers.dev',
   BOT_USERNAME: 'turbotest_uz_bot',
   SITE_URL: 'https://isdedarachupanskiy-star.github.io/turbotest/',
-  FREE_TICKETS: 5,
+  FREE_TICKETS: 3,
+  FREE_VIDEO_TICKET: 1,
+  FREE_VIDEO_COUNT: 3,
   CARD_NUMBER: '9860600415051546',
   CARDHOLDER: 'AMIRXON K',
   PRO_PROMO: Object.freeze({
@@ -11,7 +13,7 @@ globalThis.TURBOTEST_CONFIG = Object.freeze({
     duration: 'month3',
     price: 29990,
     months: 3,
-    endsAt: '2027-01-01T00:00:00+05:00'
+    endsAt: null
   }),
   TARIFFS: [
     { code: 'tariff_7', days: 7, label: '7 дней', price: 10000, oldPrice: null, discount: 0, duration: 'days7', badge: '' },
