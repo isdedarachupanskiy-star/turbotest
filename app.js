@@ -669,7 +669,8 @@
     };
     for (const [id, value] of Object.entries(strings)) $(id).textContent = value;
     document.querySelectorAll('.mobile-nav [data-nav]').forEach(link => {
-      link.querySelector('span').textContent = copy.nav[navPages.indexOf(link.dataset.nav)];
+      const page = link.dataset.nav;
+      link.querySelector('span').textContent = copy.nav[navPages.indexOf(page)] + (page === 'lessons' ? ' · PRO' : '');
     });
     renderMiniHome();
     renderMiniReferral();
@@ -931,11 +932,13 @@
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
     const navLabels = [...design.nav];
+    navLabels[1] += ' · PRO';
     navLabels.splice(2, 0, autodromText[0]);
     document.querySelectorAll('nav [data-nav]').forEach(link => {
       link.querySelector('span').textContent = navLabels[navPages.indexOf(link.dataset.nav)];
     });
-    $('lessonsTitle').textContent = design.nav[1];
+    $('lessonsTitle').textContent = design.nav[1] + ' · PRO';
+    set('modeLessonsTitle', design.nav[1] + ' · PRO');
     const [lessonTitle, lessonLanguage, loading, unavailable] = design.lesson;
     const [back, question] = lessonLabels[activeLang];
     $('lessonBack').textContent = '← ' + back;
@@ -950,9 +953,9 @@
     set('i18nStatAccuracy', t('statAccuracy'));
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
-    set('i18nBtnExam', design.start + ' · Pro');
-    set('i18nBtnRandom', t('btnRandom'));
-    set('i18nBtnErrors', t('btnErrors'));
+    set('i18nBtnExam', design.start + ' · PRO');
+    set('i18nBtnRandom', t('btnRandom') + ' · PRO');
+    set('i18nBtnErrors', t('btnErrors') + ' · PRO');
     const si = $('searchInput');
     if (si) { si.placeholder = t('searchPlaceholder'); si.setAttribute('aria-label', t('searchLabel')); }
     set('i18nTicketsTitle', t('ticketsTitle'));
@@ -1166,7 +1169,7 @@
       exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
       errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
       progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
-      free: 'Все 65 билетов и 3 видеоурока бесплатно.'
+      free: 'Все 65 билетов бесплатно.'
     },
     uz: {
       price: (months, price) => `${months} oy ${price} evaziga`,
@@ -1176,7 +1179,7 @@
       exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
       errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
       progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
-      free: 'Barcha 65 ta bilet va 3 ta videodars bepul.'
+      free: 'Barcha 65 ta bilet bepul.'
     },
     uz_cyrl: {
       price: (months, price) => `${months} ой ${price} эвазига`,
@@ -1186,7 +1189,7 @@
       exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
       errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
       progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
-      free: 'Барча 65 та билет ва 3 та видеодарс бепул.'
+      free: 'Барча 65 та билет бепул.'
     }
   };
 
@@ -1969,6 +1972,7 @@
   let navAnimation;
 
   function selectNavPage(page) {
+    if (page === 'lessons' && !hasAccess()) return openSubscription();
     const views = { home: viewHome, lessons: viewLessons, autodrom: viewAutodrom };
     const previous = !viewLessons.hidden ? 'lessons' : !viewAutodrom.hidden ? 'autodrom' : 'home';
     const next = Object.hasOwn(views, page) ? page : 'home';
@@ -2058,20 +2062,11 @@
     $('lessonCard').hidden = true;
   }
 
-  function isFreeLesson(ticket, question) {
-    return ticket === CONFIG.FREE_VIDEO_TICKET && question <= CONFIG.FREE_VIDEO_COUNT;
-  }
-
   async function showLessonVideo(ticket, question) {
+    if (!hasAccess()) return openSubscription();
     const status = $('lessonStatus');
     status.textContent = lessonVideoMessages[activeLang][0];
     status.hidden = false;
-    const filename = 'ticket-' + String(ticket).padStart(2, '0') + '-question-' + String(question).padStart(2, '0') + '-uz.mp4';
-    if (isFreeLesson(ticket, question)) {
-      lessonPlayer.src = './video-lessons/' + filename;
-      return;
-    }
-
     const initData = getTelegramWebApp()?.initData;
     if (!initData || !CONFIG.API_URL) {
       status.textContent = lessonVideoMessages[activeLang][1];
@@ -2103,7 +2098,7 @@
     const grid = $('lessonTickets');
     const detail = $('lessonDetail');
     const list = $('lessonQuestions');
-    const [, question, free] = lessonLabels[activeLang];
+    const [, question] = lessonLabels[activeLang];
     grid.hidden = Boolean(lessonTicket);
     detail.hidden = !lessonTicket;
     $('lessonAvailability').hidden = Boolean(lessonTicket);
@@ -2113,11 +2108,11 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'btn';
-        const unlocked = isFreeLesson(lessonTicket, number) || hasAccess();
+        const unlocked = hasAccess();
         button.textContent = question + ' ' + number + (unlocked ? '' : ' · PRO');
         button.setAttribute('aria-pressed', String(number === lessonQuestion));
         button.onclick = () => {
-          if (!isFreeLesson(lessonTicket, number) && !hasAccess()) return openSubscription(lessonTicket);
+          if (!hasAccess()) return openSubscription(lessonTicket);
           resetLessonPlayer();
           lessonQuestion = number;
           $('lessonTitle').textContent = t('ticketN', lessonTicket) + ' · ' + button.textContent;
@@ -2135,8 +2130,7 @@
       uz_cyrl: 'PRO барча мавжуд видеодарсларни очади.'
     })[activeLang];
     grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
-      const hasFreeLessons = lessonCatalog[number].some(question => isFreeLesson(number, question));
-      const unlocked = hasFreeLessons || hasAccess();
+      const unlocked = hasAccess();
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'ticket-card status-new' + (unlocked ? '' : ' is-locked');
@@ -2144,9 +2138,9 @@
       card.querySelector('.ticket-num').textContent = t('ticketN', number);
       card.querySelector('path').setAttribute('d', unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3');
       card.querySelector('.ticket-range').textContent = lessonCatalog[number].length + ' ' + t('questionsN');
-      card.querySelector('.ticket-status').textContent = hasFreeLessons ? `${CONFIG.FREE_VIDEO_COUNT} · ${free}` : 'PRO';
+      card.querySelector('.ticket-status').textContent = 'PRO';
       card.onclick = () => {
-        if (!hasFreeLessons && !hasAccess()) return openSubscription(number);
+        if (!hasAccess()) return openSubscription(number);
         lessonTicket = number;
         renderLessonCatalog();
         animateMiniContent($('lessonDetail'));
@@ -2242,6 +2236,7 @@
   }
 
   function startRandomTicket() {
+    if (!hasAccess()) return openSubscription();
     if (!DATA) return runWithQuestions(() => startRandomTicket());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
@@ -2265,6 +2260,7 @@
   }
 
   function startExam() {
+    if (!hasAccess()) return openSubscription();
     if (!DATA) return runWithQuestions(() => startExam());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
