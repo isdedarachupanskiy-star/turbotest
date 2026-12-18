@@ -429,6 +429,21 @@
     applyTheme(readStorage(THEME_KEY, 'dark'));
     bindGlobal();
     syncLangButtons();
+    const gate = $('channelGate');
+    gate.addEventListener('cancel', event => event.preventDefault());
+    $('channelGateJoin').addEventListener('click', event => {
+      const telegram = getTelegramWebApp();
+      if (typeof telegram?.openTelegramLink === 'function') {
+        event.preventDefault();
+        telegram.openTelegramLink(event.currentTarget.href);
+      }
+    });
+    $('channelGateCheck').addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try { await refreshAccess({ manual: true }); }
+      finally { button.disabled = false; }
+    });
     applyI18n();
     renderHome();
     const connection = navigator.connection;
@@ -1033,8 +1048,23 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
         ...(controller ? { signal: controller.signal } : {})
       });
-      if (!response.ok) throw new Error(`access API ${response.status}`);
       const data = await response.json();
+      const gate = $('channelGate');
+      if (response.status === 403 && data.error === 'channel_subscription_required') {
+        const [title, join, check] = {
+          ru: ['Подпишитесь на канал TurboTest', 'Подписаться', 'Проверить подписку'],
+          uz: ['TurboTest kanaliga obuna bo‘ling', 'Obuna bo‘lish', 'Obunani tekshirish'],
+          uz_cyrl: ['TurboTest каналига обуна бўлинг', 'Обуна бўлиш', 'Обунани текшириш']
+        }[activeLang];
+        $('channelGateTitle').textContent = title;
+        $('channelGateJoin').textContent = join;
+        $('channelGateCheck').textContent = check;
+        accessState = { status: 'free', active: false, until: null, daysLeft: 0 };
+        if (!gate.open) gate.showModal();
+        return false;
+      }
+      if (!response.ok) throw new Error(`access API ${response.status}`);
+      if (gate.open) gate.close();
       const isActive = data.status === 'pro' || data.active === true;
       const isPending = data.status === 'pending';
       if (typeof data.active !== 'boolean' && !['free', 'pending', 'pro'].includes(data.status)) throw new Error('invalid access response');
