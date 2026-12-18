@@ -286,14 +286,14 @@
 
   const ACCESS_I18N = {
     ru: {
-      freeStatus:'Бесплатно доступны билеты 1–5', accessChecking:'Проверяем подписку…', accessUntil:(date,days)=>`Доступ до ${date} · осталось ${days} дн.`,
+      freeStatus:'Все 65 билетов бесплатны', accessChecking:'Проверяем подписку…', accessUntil:(date,days)=>`Доступ до ${date} · осталось ${days} дн.`,
       accessExpired:'Подписка не активна', subscribe:'Полный доступ', subTitle:'Полный доступ TurboTest', subDescription:'Все билеты, экзамен, работа над ошибками',
       notTelegram:'Для подписки откройте TurboTest в Telegram', apiError:'Не удалось проверить доступ, попробуйте позже', checking:'Проверяем доступ…',
       activeNotice:(date)=>`PRO активен до ${date}`, pendingNotice:'Доступ пока не открыт. Мы проверяем ваш чек.', choosePlan:'Выберите тариф для оформления подписки.',
       pendingCheck:'Чек на проверке', statusCheckFailed:'Не удалось проверить статус подписки', retry:'Повторить',
       days7:'7 дней', days14:'14 дней', month1:'1 месяц', month3:'3 месяца', popular:'Популярный', value:'Выгодно', discount:(n)=>`Скидка ${n}%`,
       payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
-      proIncludes:'В PRO входят все 65 билетов, экзамен и работа над ошибками.', howToPay:'Как оплатить',
+      proIncludes:'В PRO доступны пояснения и видеоуроки.', howToPay:'Как оплатить',
       paymentStepOne:'Переведите сумму выбранного тарифа на карту.', paymentStepTwo:'Нажмите «Отправить чек» и прикрепите скриншот.', paymentStepThree:'После проверки доступ откроется, обычно за несколько минут.',
       sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Изображение до 10 МБ будет сжато перед отправкой.',
       contactLabel:'Контакт для связи', contactPlaceholder:'Telegram, телефон или имя', submitReceipt:'Отправить на проверку', sendingReceipt:'Отправляем…', cancelReceipt:'Назад к оплате',
@@ -302,14 +302,14 @@
       copied:'Номер карты скопирован', copyError:'Не удалось скопировать номер карты', locked:'Подписка', lockedTicket:(n)=>`Билет ${n} доступен по подписке`, close:'Закрыть'
     },
     uz: {
-      freeStatus:'1–5-biletlar bepul', accessChecking:'Obuna tekshirilmoqda…', accessUntil:(date,days)=>`${date} gacha ochiq · ${days} kun qoldi`,
+      freeStatus:'Barcha 65 ta bilet bepul', accessChecking:'Obuna tekshirilmoqda…', accessUntil:(date,days)=>`${date} gacha ochiq · ${days} kun qoldi`,
       accessExpired:'Obuna faol emas', subscribe:'To‘liq kirish', subTitle:'TurboTest to‘liq kirish', subDescription:'Barcha biletlar, imtihon va xatolar ustida ishlash',
       notTelegram:'Obuna uchun TurboTest’ni Telegram ichida oching', apiError:'Kirishni tekshirib bo‘lmadi, keyinroq urinib ko‘ring', checking:'Kirish tekshirilmoqda…',
       activeNotice:(date)=>`PRO ${date} gacha faol`, pendingNotice:'Kirish hali ochilmadi. Chekingiz tekshirilmoqda.', choosePlan:'Obuna uchun tarifni tanlang.',
       pendingCheck:'Chek tekshirilmoqda', statusCheckFailed:'Obuna holatini tekshirib bo‘lmadi', retry:'Qayta urinish',
       days7:'7 kun', days14:'14 kun', month1:'1 oy', month3:'3 oy', popular:'Ommabop', value:'Foydali', discount:(n)=>`${n}% chegirma`,
       payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
-      proIncludes:'PRO’da barcha 65 ta bilet, imtihon va xatolar ustida ishlash bor.', howToPay:'To‘lov tartibi',
+      proIncludes:'PRO’da izohlar va videodarslar mavjud.', howToPay:'To‘lov tartibi',
       paymentStepOne:'Tanlangan tarif summasini kartaga o‘tkazing.', paymentStepTwo:'«Chekni yuborish»ni bosing va skrinshotni biriktiring.', paymentStepThree:'Tekshiruvdan so‘ng kirish ochiladi, odatda bir necha daqiqada.',
       sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'10 MB gacha rasm yuborishdan oldin siqiladi.',
       contactLabel:'Bog‘lanish uchun kontakt', contactPlaceholder:'Telegram, telefon yoki ism', submitReceipt:'Tekshiruvga yuborish', sendingReceipt:'Yuborilmoqda…', cancelReceipt:'To‘lovga qaytish',
@@ -318,14 +318,14 @@
       copied:'Karta raqami nusxalandi', copyError:'Karta raqamini nusxalab bo‘lmadi', locked:'Obuna', lockedTicket:(n)=>`${n}-bilet obuna bilan ochiladi`, close:'Yopish'
     },
     uz_cyrl: {
-      freeStatus:'1–5-билетлар бепул', accessChecking:'Обуна текширилмоқда…', accessUntil:(date,days)=>`${date} гача очиқ · ${days} кун қолди`,
+      freeStatus:'Барча 65 та билет бепул', accessChecking:'Обуна текширилмоқда…', accessUntil:(date,days)=>`${date} гача очиқ · ${days} кун қолди`,
       accessExpired:'Обуна фаол эмас', subscribe:'Тўлиқ кириш', subTitle:'TurboTest тўлиқ кириш', subDescription:'Барча билетлар, имтиҳон ва хатолар устида ишлаш',
       notTelegram:'Обуна учун TurboTest’ни Telegram ичида очинг', apiError:'Киришни текшириб бўлмади, кейинроқ уриниб кўринг', checking:'Кириш текширилмоқда…',
       activeNotice:(date)=>`PRO ${date} гача фаол`, pendingNotice:'Кириш ҳали очилмади. Чек текширилмоқда.', choosePlan:'Обуна учун тарифни танланг.',
       pendingCheck:'Чек текширилмоқда', statusCheckFailed:'Обуна ҳолатини текшириб бўлмади', retry:'Қайта уриниш',
       days7:'7 кун', days14:'14 кун', month1:'1 ой', month3:'3 ой', popular:'Оммабоп', value:'Фойдали', discount:(n)=>`${n}% чегирма`,
       payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
-      proIncludes:'PRO’да барча 65 та билет, имтиҳон ва хатолар устида ишлаш бор.', howToPay:'Тўлов тартиби',
+      proIncludes:'PRO’да изоҳлар ва видеодарслар мавжуд.', howToPay:'Тўлов тартиби',
       paymentStepOne:'Танланган тариф суммасини картага ўтказинг.', paymentStepTwo:'«Чекни юбориш»ни босинг ва скриншотни бириктиринг.', paymentStepThree:'Текширувдан сўнг кириш очилади, одатда бир неча дақиқада.',
       sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'10 MB гача расм юборишдан олдин сиқилади.',
       contactLabel:'Боғланиш учун контакт', contactPlaceholder:'Telegram, телефон ёки исм', submitReceipt:'Текширувга юбориш', sendingReceipt:'Юборилмоқда…', cancelReceipt:'Тўловга қайтиш',
@@ -372,6 +372,8 @@
   let progress = loadProgress();
   let explanationAudioManifest;
   let explanationAudioQuestion = null;
+  let explanationAudioRequest;
+  let explanationAudioUrl;
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
   let selectedTariffCode = '';
@@ -606,7 +608,7 @@
     const ticketIndex = draft?.ticketIndex ?? 0;
     const size = (DATA ? TICKETS[ticketIndex]?.length : TICKET_SIZES[ticketIndex]) ?? 0;
     $('miniPracticeTitle').textContent = t('ticketN', ticketIndex + 1);
-    $('miniPracticeLabel').textContent = ticketIndex < FREE_TICKET_COUNT ? copy.practice : 'PRO';
+    $('miniPracticeLabel').textContent = copy.practice;
     $('miniPracticeDetail').textContent = draft
       ? `${Object.keys(draft.answers).length} / ${size} ${copy.answered}`
       : `${size} ${t('questionsN')}`;
@@ -615,13 +617,9 @@
 
   function renderMiniProBenefits(list) {
     const copy = miniCopy[activeLang];
-    const count = QUESTION_COUNT.toLocaleString('ru-RU');
-    const tickets = TICKET_SIZES.length;
     const benefits = [
-      ['ticket', [copy.questionBank(count), copy.ticketCount(tickets)]],
       ['play', [copy.videos]],
-      ['book', [copy.explanations]],
-      ...Object.entries(copy.benefits)
+      ['book', [copy.explanations]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
@@ -904,9 +902,9 @@
     set('autodromDescription', autodromText[1]);
     set('autodromSoon', autodromText[2]);
     const design = {
-      ru: {start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билета`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
-      uz: {start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
-      uz_cyrl: {start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
+      ru: {start:'Начать экзамен',free:'Первые билеты',modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
+      uz: {start:'Imtihonni boshlash',free:'Birinchi biletlar',modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
+      uz_cyrl: {start:'Имтиҳонни бошлаш',free:'Биринчи билетлар',modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     const homeOffer = PRO_CONTENT[activeLang];
@@ -993,7 +991,7 @@
   function isTicketUnlocked(ticketNumber) {
     const number = Number(ticketNumber);
     return Number.isInteger(number) && number >= 1
-      && (number <= FREE_TICKET_COUNT || hasAccess());
+      && number <= TICKET_SIZES.length;
   }
 
   function getTicketQuestions(ticketNumber) {
@@ -1077,6 +1075,7 @@
         notice: ''
       };
       if (DATA && fullQuestionBank !== hasAccess()) void ensureQuestions(true);
+      if (!hasAccess() && currentSession && viewQuiz.style.display !== 'none') renderQuestion();
       if (viewHome.style.display !== 'none') renderHome();
       if (!viewLessons.hidden) renderLessonCatalog();
       renderAccessStatus(); renderSubscriptionUI();
@@ -1148,32 +1147,32 @@
     ru: {
       price: (months, price) => `${months} месяца за ${price}`,
       label: 'В подписку входят:',
-      tickets: '65 билетов и 1 287 вопросов для подготовки к экзамену по ПДД.',
+      tickets: 'Пояснения к вопросам и озвучка там, где она доступна.',
       videos: '1 287 видеоуроков: каждый вопрос разобран в отдельном видео. Узнайте, какой ответ правильный и почему.',
       exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
       errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
       progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
-      free: '3 билета и 3 видеоурока бесплатно.'
+      free: 'Все 65 билетов и 3 видеоурока бесплатно.'
     },
     uz: {
       price: (months, price) => `${months} oy ${price} evaziga`,
       label: 'Obunaga quyidagilar kiradi:',
-      tickets: 'YHQ imtihoniga tayyorlanish uchun 65 ta bilet va 1 287 ta savol.',
+      tickets: 'Savollarga izohlar va mavjud audioizohlar.',
       videos: '1 287 ta videodars: har bir savol alohida videoda tushuntirilgan. Qaysi javob to‘g‘ri ekanini va nega to‘g‘riligini bilib oling.',
       exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
       errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
       progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
-      free: '3 ta bilet va 3 ta video dars bepul.'
+      free: 'Barcha 65 ta bilet va 3 ta videodars bepul.'
     },
     uz_cyrl: {
       price: (months, price) => `${months} ой ${price} эвазига`,
       label: 'Обунага қуйидагилар киради:',
-      tickets: 'ЙҲҚ имтиҳонига тайёрланиш учун 65 та билет ва 1 287 та савол.',
+      tickets: 'Саволларга изоҳлар ва мавжуд аудиоизоҳлар.',
       videos: '1 287 та видеодарс: ҳар бир савол алоҳида видеода тушунтирилган. Қайси жавоб тўғри эканини ва нега тўғрилигини билиб олинг.',
       exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
       errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
       progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
-      free: '3 та билет ва 3 та видео дарс бепул.'
+      free: 'Барча 65 та билет ва 3 та видеодарс бепул.'
     }
   };
 
@@ -1236,7 +1235,7 @@
       renderMiniProBenefits($('proOfferFeatures'));
       return true;
     }
-    const features = [['📚', content.tickets], ['🎥', content.videos], ['⏱', content.exam], ['✅', content.errors]];
+    const features = [['📚', content.tickets], ['🎥', content.videos]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
@@ -1678,7 +1677,7 @@
       else if (st.status === 'perfect') statusHtml = `<span class="dot"></span>${t('perfect')}`;
       else if (st.status === 'errors') statusHtml = `<span class="dot"></span>${st.wrong} ${t('errorsWord').toLowerCase()}`;
       else if (st.status === 'started') statusHtml = `<span class="dot"></span>${t('started')} (${st.answered}/${st.total})`;
-      else statusHtml = i < FREE_TICKET_COUNT ? ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang] : 'PRO';
+      else statusHtml = ({ru:'Бесплатно',uz:'Bepul',uz_cyrl:'Бепул'})[activeLang];
 
       btn.innerHTML = `
         <span class="ticket-num">${t('ticket')} ${i + 1}</span>
@@ -1706,14 +1705,33 @@
   function bindGlobal() {
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');
-    explanationButton.addEventListener('click', () => {
-      if (explanationAudioQuestion === null) return;
+    explanationButton.addEventListener('click', async () => {
+      if (!hasAccess() || explanationAudioQuestion === null || explanationAudioRequest) return;
       if (!explanationPlayer.paused) {
         explanationPlayer.pause();
         return;
       }
       if (!explanationPlayer.hasAttribute('src')) {
-        explanationPlayer.src = './audio/uz/' + explanationAudioQuestion + '.mp3';
+        const controller = new AbortController();
+        explanationAudioRequest = controller;
+        try {
+          const base = String(CONFIG.API_URL).replace(/\/$/, '');
+          const response = await fetch(base + '/api/explanation-audio', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: explanationAudioQuestion, initData: getTelegramWebApp()?.initData }),
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error('Audio unavailable');
+          const audio = await response.blob();
+          if (controller.signal.aborted || !hasAccess()) return;
+          explanationAudioUrl = URL.createObjectURL(audio);
+          explanationPlayer.src = explanationAudioUrl;
+        } catch {
+          if (!controller.signal.aborted) explanationButton.hidden = true;
+          return;
+        } finally {
+          if (explanationAudioRequest === controller) explanationAudioRequest = null;
+        }
       }
       explanationPlayer.play().catch(() => {});
     });
@@ -1870,16 +1888,6 @@
     if (numMatch) {
       const n = parseInt(numMatch, 10);
       const exact = byNumber.get(n);
-      if (!hasAccess() && n > FREE_TICKET_COUNT * QUESTIONS_PER_TICKET && n <= QUESTION_COUNT) {
-        const lockedButton = document.createElement('button');
-        lockedButton.type = 'button';
-        lockedButton.className = 'btn';
-        const ticket = Math.ceil(n / QUESTIONS_PER_TICKET);
-        lockedButton.textContent = at('lockedTicket', ticket);
-        lockedButton.onclick = () => openSubscription(ticket);
-        searchResults.replaceChildren(lockedButton);
-        return;
-      }
       if (exact) results.push(exact);
       // also partial number matches
       QUESTIONS.forEach(qq => {
@@ -2103,9 +2111,9 @@
       return;
     }
     $('lessonAvailability').textContent = ({
-      ru: 'Одна подписка PRO открывает тесты и видеоуроки.',
-      uz: 'Bitta PRO obuna testlar va video darslarni ochadi.',
-      uz_cyrl: 'Битта PRO обуна тестлар ва видео дарсларни очади.'
+      ru: 'PRO открывает все доступные видеоуроки.',
+      uz: 'PRO barcha mavjud videodarslarni ochadi.',
+      uz_cyrl: 'PRO барча мавжуд видеодарсларни очади.'
     })[activeLang];
     grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
       const hasFreeLessons = lessonCatalog[number].some(question => isFreeLesson(number, question));
@@ -2175,10 +2183,7 @@
   // ---------- Session ----------
   function startTicket(ticketIndex, jumpToNumber, draft = null) {
     if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
-    const needsPro = ticketIndex >= FREE_TICKET_COUNT;
-    if (!DATA || (needsPro && !fullQuestionBank)) {
-      return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft), needsPro);
-    }
+    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft));
     const ticket = getTicketQuestions(ticketIndex + 1);
     if (!ticket || ticket.length === 0) return;
     const questions = ticket.map(q => q);
@@ -2218,8 +2223,7 @@
   }
 
   function startRandomTicket() {
-    if (!hasAccess()) { openSubscription(); return; }
-    if (!fullQuestionBank) return runWithQuestions(() => startRandomTicket(), true);
+    if (!DATA) return runWithQuestions(() => startRandomTicket());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -2242,8 +2246,7 @@
   }
 
   function startExam() {
-    if (!hasAccess()) { openSubscription(); return; }
-    if (!fullQuestionBank) return runWithQuestions(() => startExam(), true);
+    if (!DATA) return runWithQuestions(() => startExam());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -2278,8 +2281,7 @@
   }
 
   function startErrorsMode(onlyList) {
-    if (!hasAccess()) { openSubscription(); return; }
-    if (!fullQuestionBank) return runWithQuestions(() => startErrorsMode(onlyList), true);
+    if (!DATA) return runWithQuestions(() => startErrorsMode(onlyList));
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
       alert(t('noErrors'));
@@ -2500,7 +2502,7 @@
       explBox.style.display = 'none';
     }
 
-    const canListen = s.mode === 'ticket' && activeLang !== 'ru' && q.explanation_uz
+    const canListen = hasAccess() && s.mode === 'ticket' && activeLang !== 'ru' && (byNumber.get(q.number) || q).explanation_uz
       && revealed && selected !== undefined && !isCorrect(q, selected);
     setExplanationAudio(canListen ? q.number : null);
     updateProgress();
@@ -2509,6 +2511,10 @@
   function setExplanationAudio(questionId) {
     if (questionId === explanationAudioQuestion) return;
     explanationAudioQuestion = questionId;
+    explanationAudioRequest?.abort();
+    explanationAudioRequest = null;
+    if (explanationAudioUrl) URL.revokeObjectURL(explanationAudioUrl);
+    explanationAudioUrl = null;
     const button = $('izohAudioButton');
     const player = $('izohAudio');
     player.pause();
@@ -2542,6 +2548,8 @@
     return q.options || [];
   }
   function getQuestionExplanation(q) {
+    if (!hasAccess()) return '';
+    q = byNumber.get(q.number) || q;
     if (activeLang === 'uz') return q.explanation_uz || q.explanation || '';
     if (activeLang === 'uz_cyrl') return q.explanation_uz_cyrl || q.explanation_uz || q.explanation || '';
     return q.explanation || '';
@@ -2895,7 +2903,7 @@
     }
     questionDataRequest = (async () => {
       const base = String(CONFIG.API_URL).replace(/\/$/, '');
-      const response = await fetch(`${base}/api/questions`, full ? {
+      const response = await fetch(`${base}/api/questions?bank=open-1`, full ? {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ initData: getTelegramWebApp()?.initData })
       } : undefined);
@@ -2911,6 +2919,7 @@
       buildTickets();
       updateLangUI();
       applyI18n();
+      if (currentSession && viewQuiz.style.display !== 'none') renderQuestion();
       if (viewHome.style.display !== 'none') {
         renderHome();
         if (searchInput.value.trim()) handleSearch();
