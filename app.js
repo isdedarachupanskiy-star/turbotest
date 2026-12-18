@@ -878,6 +878,7 @@
   }
 
   function applyI18n() {
+    $('speedGuideOpen').hidden = activeLang !== 'uz';
     document.documentElement.lang = activeLang === 'uz_cyrl' ? 'uz-Cyrl' : (activeLang === 'uz' ? 'uz' : 'ru');
     const titles = {ru:'TurboTest — Подготовка к экзамену ПДД', uz:'TurboTest — PDD imtihoniga tayyorgarlik', uz_cyrl:'TurboTest — ПДД имтиҳонига тайёргарлик'};
     const descriptions = {
@@ -1711,6 +1712,7 @@
   }
   // ---------- Search ----------
   function bindGlobal() {
+    $('speedGuideOpen').addEventListener('click', () => $('speedGuide').showModal());
     $('btnExplanationPro').addEventListener('click', () => openSubscription());
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');

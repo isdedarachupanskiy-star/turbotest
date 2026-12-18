@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=explanation-pro-1">
+  <link rel="stylesheet" href="./mini-app.css?v=speed-guide-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -72,6 +72,9 @@
             <button class="btn mini-practice-action" id="miniPractice" type="button"><span id="miniPracticeAction"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
           </section>
           <a class="mini-all-tickets" href="#freeTickets" data-nav="tickets"><span id="miniAllTickets"></span><span aria-hidden="true">›</span></a>
+          <button class="mini-all-tickets" id="speedGuideOpen" type="button" lang="uz" hidden>
+            <span>Tezlik me’yorlari</span><span aria-hidden="true">›</span>
+          </button>
           <section class="mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
             <h2 id="miniReferralTitle"></h2>
             <p id="miniReferralRule"></p>
@@ -378,6 +381,38 @@
     <a id="channelGateJoin" class="btn btn-primary" href="https://t.me/turbotest_uz" target="_blank" rel="noopener"></a>
     <button id="channelGateCheck" class="btn btn-secondary" type="button"></button>
   </dialog>
-  <script src="./app.js?v=review-pro-1"></script>
+  <dialog class="subscription-dialog speed-guide" id="speedGuide" aria-labelledby="speedGuideTitle" lang="uz">
+    <form method="dialog"><button class="subscription-close" type="submit" aria-label="Yopish">×</button></form>
+    <h2 id="speedGuideTitle">Tezlik me’yorlari</h2>
+    <p>Tezlik chegarasini aniqlashda joy, transport turi va yo‘l belgisiga qarang.</p>
+    <section aria-labelledby="speedInside">
+      <h3 id="speedInside">Aholi punktida</h3>
+      <dl>
+        <div><dt>70 km/soat</dt><dd>Aholi punktlaridagi umumiy chegara.</dd></div>
+        <div><dt>60 km/soat</dt><dd>Shaharlar, viloyat va tuman markazlarida. Toshkent va Nukus ham shu guruhga kiradi.</dd></div>
+        <div><dt>30 km/soat</dt><dd>Belgi o‘rnatilgan maktab yoki bog‘chadan oldin va keyin, 300 metrdan yaqin masofada.</dd></div>
+        <div><dt>20 km/soat</dt><dd>Turar joy dahalarida va uylar orasidagi yondosh hududlarda.</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="speedOutside">
+      <h3 id="speedOutside">Aholi punktidan tashqarida</h3>
+      <dl>
+        <div><dt>100 km/soat</dt><dd>Yengil avtomobil va to‘liq vazni 3,5 tonnagacha bo‘lgan yuk avtomobili.</dd></div>
+        <div><dt>90 km/soat</dt><dd>Shaharlararo avtobus va mikroavtobus.</dd></div>
+        <div><dt>80 km/soat</dt><dd>Boshqa avtobuslar, tirkamali yengil avtomobil, mototsikl, elektromototsikl va 3,5 tonnadan og‘ir yuk avtomobili.</dd></div>
+        <div><dt>70 km/soat</dt><dd>Tirkamali yuk avtomobili.</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="speedSpecial">
+      <h3 id="speedSpecial">Har qanday yo‘lda</h3>
+      <dl>
+        <div><dt>60 km/soat</dt><dd>Yukxonasida odam tashiyotgan yuk avtomobili yoki bolalar guruhini tashkiliy tashiyotgan transport.</dd></div>
+        <div><dt>50 km/soat</dt><dd>Boshqa mexanik transport vositasini shatakka olgan transport.</dd></div>
+      </dl>
+      <p>Xavfli, og‘ir yoki katta o‘lchamli yuk tashilganda va tashkiliy jamlanmada DYHXX bilan kelishilgan tezlikka amal qilinadi.</p>
+    </section>
+    <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">YHQ manbasi · 77–80-bandlar</a>
+  </dialog>
+  <script src="./app.js?v=speed-guide-1"></script>
 </body>
 </html>
