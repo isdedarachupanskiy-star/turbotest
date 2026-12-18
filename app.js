@@ -661,6 +661,7 @@
     const copy = miniCopy[activeLang];
     const strings = {
       miniHomeKicker: copy.kicker, miniHomeTitle: copy.home, miniAllTickets: copy.all,
+      miniAllTicketsDesc: copy.ticketCount(TICKET_SIZES.length),
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
       miniQuestionSummary: copy.questions,
       miniProBenefitsTitle: copy.benefitsTitle,

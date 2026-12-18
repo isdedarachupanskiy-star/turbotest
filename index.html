@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=study-guides-1">
+  <link rel="stylesheet" href="./mini-app.css?v=modes-links-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -71,10 +71,6 @@
             <svg class="mini-practice-art" viewBox="0 0 110 104" aria-hidden="true"><path pathLength="100" d="M8 104V78c0-18 14-32 32-32h20c17 0 30-13 30-30V0M24 104V78c0-9 7-16 16-16h20c26 0 46-20 46-46V0M16 104V78c0-13 11-24 24-24h20c21 0 38-17 38-38V0"/><circle cx="40" cy="54" r="4"/></svg>
             <button class="btn mini-practice-action" id="miniPractice" type="button"><span id="miniPracticeAction"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
           </section>
-          <a class="mini-all-tickets" href="#freeTickets" data-nav="tickets"><span id="miniAllTickets"></span><span aria-hidden="true">›</span></a>
-          <button class="mini-all-tickets" id="speedGuideOpen" type="button" lang="uz" hidden>
-            <span>Shpargalkalar</span><span>PRO</span>
-          </button>
           <section class="mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
             <h2 id="miniReferralTitle"></h2>
             <p id="miniReferralRule"></p>
@@ -118,6 +114,14 @@
             <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
             <a class="btn mode-card autodrom-card" id="autodromLink" href="#view-autodrom" data-nav="autodrom"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
+            <a class="btn mode-card mini-extra-mode" href="#freeTickets" data-nav="tickets">
+              <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-ticket"/></svg>
+              <span><b id="miniAllTickets"></b><small id="miniAllTicketsDesc"></small></span><span class="mode-arrow" aria-hidden="true">›</span>
+            </a>
+            <button class="btn mode-card mini-extra-mode" id="speedGuideOpen" type="button" lang="uz" hidden>
+              <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-book"/></svg>
+              <span><b>Shpargalkalar · PRO</b><small>YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
+            </button>
           </div></section>
         <section class="home-progress"><h2 id="progressTitle">Ваш прогресс</h2>
             <div class="hero-stats" id="heroStats">
@@ -550,6 +554,6 @@
     </details>
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
   </dialog>
-  <script src="./app.js?v=study-guides-pro-1"></script>
+  <script src="./app.js?v=modes-links-1"></script>
 </body>
 </html>
