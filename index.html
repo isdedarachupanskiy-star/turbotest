@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v9">
+  <link rel="stylesheet" href="./mini-app.css?v=izoh-audio-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -225,6 +225,10 @@
               <div class="explanation-text" id="explanationText"></div>
               <div class="explanation-note" id="explanationNote" style="display:none;"></div>
             </div>
+            <button class="izoh-audio" id="izohAudioButton" type="button" aria-pressed="false" hidden>
+              <span aria-hidden="true">🔊</span> Tinglash <span class="izoh-audio-indicator" aria-hidden="true"></span>
+            </button>
+            <audio id="izohAudio" preload="none"></audio>
           </div>
         </div>
 
@@ -370,6 +374,6 @@
     <a id="channelGateJoin" class="btn btn-primary" href="https://t.me/turbotest_uz" target="_blank" rel="noopener"></a>
     <button id="channelGateCheck" class="btn btn-secondary" type="button"></button>
   </dialog>
-  <script src="./app.js?v=channel-gate-1"></script>
+  <script src="./app.js?v=izoh-audio-1"></script>
 </body>
 </html>

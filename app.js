@@ -370,6 +370,8 @@
 
   // ---------- State ----------
   let progress = loadProgress();
+  let explanationAudioManifest;
+  let explanationAudioQuestion = null;
   let currentSession = null; // {mode, ticketIndex, questions, answers: {idx: optionIndex}, revealed: {idx: bool}, startedAt, finishedAt}
   let accessState = { status: 'loading', active: false, pending: false, until: null, daysLeft: 0, notice: '' };
   let selectedTariffCode = '';
@@ -1702,6 +1704,29 @@
   }
   // ---------- Search ----------
   function bindGlobal() {
+    const explanationPlayer = $('izohAudio');
+    const explanationButton = $('izohAudioButton');
+    explanationButton.addEventListener('click', () => {
+      if (explanationAudioQuestion === null) return;
+      if (!explanationPlayer.paused) {
+        explanationPlayer.pause();
+        return;
+      }
+      if (!explanationPlayer.hasAttribute('src')) {
+        explanationPlayer.src = './audio/uz/' + explanationAudioQuestion + '.mp3';
+      }
+      explanationPlayer.play().catch(() => {});
+    });
+    for (const event of ['playing', 'pause', 'ended', 'emptied']) {
+      explanationPlayer.addEventListener(event, () => {
+        explanationButton.setAttribute('aria-pressed', String(
+          Boolean(explanationPlayer.currentSrc) && !explanationPlayer.paused && !explanationPlayer.ended
+        ));
+      });
+    }
+    explanationPlayer.addEventListener('error', () => {
+      if (explanationPlayer.hasAttribute('src')) explanationButton.hidden = true;
+    });
     $('goHome').addEventListener('click', () => goHome());
     $('btnExam').addEventListener('click', startExam);
     document.querySelectorAll('[data-nav]').forEach(link => link.addEventListener('click', event => {
@@ -1728,6 +1753,7 @@
       applyI18n();
     });
     window.addEventListener('pagehide', () => {
+      $('izohAudio').pause();
       lessonPlayer.pause();
       if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     });
@@ -2105,6 +2131,7 @@
   }
 
   function showView(name, scrollBehavior = 'smooth') {
+    if (name !== 'quiz') setExplanationAudio(null);
     if (miniActive()) {
       document.documentElement.dataset.miniView = name;
       if (name === 'quiz') document.querySelector('.mini-jump').open = false;
@@ -2473,7 +2500,35 @@
       explBox.style.display = 'none';
     }
 
+    const canListen = s.mode === 'ticket' && activeLang !== 'ru' && q.explanation_uz
+      && revealed && selected !== undefined && !isCorrect(q, selected);
+    setExplanationAudio(canListen ? q.number : null);
     updateProgress();
+  }
+
+  function setExplanationAudio(questionId) {
+    if (questionId === explanationAudioQuestion) return;
+    explanationAudioQuestion = questionId;
+    const button = $('izohAudioButton');
+    const player = $('izohAudio');
+    player.pause();
+    if (player.hasAttribute('src')) {
+      player.removeAttribute('src');
+      player.load();
+    }
+    button.hidden = true;
+    button.setAttribute('aria-pressed', 'false');
+    if (questionId === null) return;
+    if (!explanationAudioManifest) {
+      explanationAudioManifest = fetch('./audio/uz/manifest.json')
+        .then(response => response.ok ? response.json() : {})
+        .catch(() => ({}));
+    }
+    explanationAudioManifest.then(manifest => {
+      if (explanationAudioQuestion === questionId && Object.hasOwn(manifest, questionId)) {
+        button.hidden = false;
+      }
+    });
   }
 
   function getQuestionText(q) {
