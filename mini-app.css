@@ -319,6 +319,7 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .option-btn.dim { opacity: 1; color: var(--text-muted); }
 [data-mini-app] .answer-feedback { margin: 0; }
 [data-mini-app] .feedback-banner, [data-mini-app] .explanation { border-radius: 11px; box-shadow: none; }
+.explanation-pro-button { margin-top: 8px; }
 .izoh-audio {
   display: inline-flex; align-items: center; gap: 7px; width: fit-content; min-height: 40px;
   margin-top: 7px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 11px;

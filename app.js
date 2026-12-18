@@ -955,6 +955,13 @@
     set('i18nPrev', t('prev'));
     set('i18nNext', currentSession && currentSession.index === currentSession.questions.length-1 ? t('finish') : t('next'));
     set('i18nExplanation', t('explanation'));
+    const [proExplanation, buyPro] = {
+      ru: ['Купите PRO, чтобы узнать, почему этот ответ правильный.', 'Купить PRO'],
+      uz: ['Javob nega to‘g‘ri ekanini bilish uchun PRO obunasini oling.', 'PRO sotib olish'],
+      uz_cyrl: ['Жавоб нега тўғри эканини билиш учун PRO обунасини олинг.', 'PRO сотиб олиш']
+    }[activeLang];
+    set('explanationProText', proExplanation);
+    set('btnExplanationPro', buyPro);
     set('i18nRetry', t('retry'));
     set('i18nRetryErrors', t('retryErrors'));
     set('i18nToTickets', t('toTickets'));
@@ -1703,6 +1710,7 @@
   }
   // ---------- Search ----------
   function bindGlobal() {
+    $('btnExplanationPro').addEventListener('click', () => openSubscription());
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');
     explanationButton.addEventListener('click', async () => {
@@ -2469,6 +2477,9 @@
     const banner = $('feedbackBanner');
     const explBox = $('explanationBox');
     const explText = $('explanationText');
+    const explOffer = $('explanationPro');
+    explOffer.hidden = true;
+    explText.hidden = false;
     if (revealed && selected !== undefined) {
       fb.style.display = '';
       const ok = isCorrect(q, selected);
@@ -2491,8 +2502,11 @@
         note.textContent = t('autoNote');
         note.style.display = q.explanation_type === 'auto' ? '' : 'none';
       } else {
-        explBox.style.display = 'none';
+        const showOffer = !hasAccess();
+        explBox.style.display = showOffer ? '' : 'none';
         explText.textContent = '';
+        explText.hidden = true;
+        explOffer.hidden = !showOffer;
         $('explanationNote').style.display = 'none';
       }
     } else {
