@@ -506,6 +506,7 @@
       ticketCount: tickets => `${tickets} билетов`,
       videos: 'Видеоуроки и разборы',
       explanations: 'Пояснения к каждому вопросу',
+      studyGuides: 'Шпаргалки на узбекском',
       rulesLink: 'ПДД Узбекистана на Lex.uz',
       benefits: {
         check: ['Работа над ошибками'],
@@ -534,6 +535,7 @@
       ticketCount: tickets => `${tickets} ta bilet`,
       videos: 'Videodarslar va sharhlar',
       explanations: 'Har bir savolga izoh',
+      studyGuides: 'Shpargalkalar',
       rulesLink: 'O‘zbekiston YHQ — Lex.uz',
       benefits: {
         check: ['Xatolar ustida ishlash'],
@@ -562,6 +564,7 @@
       ticketCount: tickets => `${tickets} та билет`,
       videos: 'Видеодарслар ва шарҳлар',
       explanations: 'Ҳар бир саволга изоҳ',
+      studyGuides: 'Лотин ёзувидаги шпаргалкалар',
       rulesLink: 'Ўзбекистон ЙҲҚ — Lex.uz',
       benefits: {
         check: ['Хатолар устида ишлаш'],
@@ -620,7 +623,8 @@
     const benefits = [
       ['play', [copy.videos]],
       ['book', [copy.explanations]],
-      ['check', [t('retryErrors')]]
+      ['check', [t('retryErrors')]],
+      ['layers', [copy.studyGuides]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
@@ -1244,7 +1248,7 @@
       renderMiniProBenefits($('proOfferFeatures'));
       return true;
     }
-    const features = [['📚', content.tickets], ['🎥', content.videos], ['✅', content.errors]];
+    const features = [['📚', content.tickets], ['🎥', content.videos], ['✅', content.errors], ['📝', miniCopy[activeLang].studyGuides]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
@@ -1712,7 +1716,10 @@
   }
   // ---------- Search ----------
   function bindGlobal() {
-    $('speedGuideOpen').addEventListener('click', () => $('speedGuide').showModal());
+    $('speedGuideOpen').addEventListener('click', () => {
+      if (!hasAccess()) return openSubscription();
+      $('speedGuide').showModal();
+    });
     $('btnExplanationPro').addEventListener('click', () => openSubscription());
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');
