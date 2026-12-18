@@ -16,7 +16,6 @@ def package(output):
     root = Path(__file__).resolve().parent
     config = (root / "config.js").read_text(encoding="utf-8")
     limits = dict(re.findall(r"(FREE_\w+):\s*(\d+)", config))
-    free_tickets = int(limits["FREE_TICKETS"])
     free_video_ticket = int(limits["FREE_VIDEO_TICKET"])
     free_video_count = int(limits["FREE_VIDEO_COUNT"])
 
@@ -39,8 +38,11 @@ def package(output):
         selected = json.loads(manifest.read_text(encoding="utf-8"))
         published = site / "audio/uz"
         published.mkdir(parents=True)
+        private_audio = output / "r2/explanation-audio/uz"
+        private_audio.mkdir(parents=True)
         for number in selected:
-            shutil.copyfile(audio_dir / f"{int(number)}.mp3", published / f"{int(number)}.mp3")
+            name = f"{int(number)}.mp3"
+            shutil.copyfile(audio_dir / name, private_audio / name)
         shutil.copyfile(manifest, published / manifest.name)
 
     rendered_images = set()
@@ -57,11 +59,12 @@ def package(output):
             rendered_images.add(filename)
         question["image"] = filename
 
-    public_tickets = bank["tickets"][:free_tickets]
-    public_numbers = {number for ticket in public_tickets for number in ticket["question_numbers"]}
-    write_json(output / "r2/questions/free.json", {
-        "tickets": public_tickets,
-        "questions": [question for question in bank["questions"] if question["number"] in public_numbers],
+    write_json(output / "r2/questions/public.json", {
+        "tickets": bank["tickets"],
+        "questions": [
+            {key: value for key, value in question.items() if not key.startswith("explanation")}
+            for question in bank["questions"]
+        ],
     })
     write_json(output / "r2/questions/full.json", bank)
 
