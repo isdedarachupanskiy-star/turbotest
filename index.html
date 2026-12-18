@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v7">
+  <link rel="stylesheet" href="./mini-app.css?v=mini-app-v9">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -98,7 +98,7 @@
                 <li><span class="pro-emoji" aria-hidden="true">✅</span> <span id="heroOfferErrors">Работа над ошибками: повторяйте вопросы, в которых ошиблись.</span></li>
               </ul>
               <p class="hero-offer-progress" id="heroOfferProgress">Прогресс сохраняется. Интерфейс на русском и узбекском.</p>
-              <p class="hero-offer-free"><span class="pro-emoji" aria-hidden="true">🎁</span> <strong id="heroOfferFree">Без подписки: первые 100 вопросов и 100 видеоразборов бесплатно.</strong></p>
+              <p class="hero-offer-free"><span class="pro-emoji" aria-hidden="true">🎁</span> <strong id="heroOfferFree">3 билета и 3 видеоурока бесплатно.</strong></p>
             </div>
             <div class="hero-numbers"><div class="hero-metric"><svg><use href="#icon-layers"/></svg><span><b id="heroQuestionCount">1287</b><small id="heroQuestionsLabel">вопросов</small></span></div><div class="hero-metric"><svg><use href="#icon-ticket"/></svg><span><b id="heroTicketCount">65</b><small id="heroTicketsLabel">билетов</small></span></div><div class="hero-metric"><svg><use href="#icon-target"/></svg><span><b id="heroAccuracy">0%</b><small id="heroAccuracyLabel">точность</small></span></div></div>
             <a class="btn btn-primary hero-start" id="heroStart" href="#freeTickets"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg><span id="heroStartLabel">Начать экзамен</span></a>
@@ -106,7 +106,7 @@
           <div class="hero-art" role="img" aria-label="Chevrolet Malibu EVK404"></div>
         </div>
         <section id="freeTickets" aria-labelledby="freeTicketsTitle">
-          <div class="section-head"><h2 id="freeTicketsTitle">5 бесплатных билетов</h2></div>
+          <div class="section-head"><h2 id="freeTicketsTitle">3 бесплатных билета</h2></div>
           <div class="tickets-grid" id="freeTicketsGrid"></div>
         </section>
         <section class="home-modes" aria-labelledby="modesTitle"><h2 id="modesTitle">Режимы подготовки</h2>
@@ -299,10 +299,8 @@
         <p class="pro-includes" id="proIncludes">В PRO входят все 65 билетов, экзамен и работа над ошибками.</p>
         <div class="pro-offer" id="proOffer" hidden>
           <section class="pro-offer-card" aria-labelledby="proOfferTitle">
-            <p class="pro-offer-badge" id="proOfferBadge"></p>
             <h3 id="proOfferTitle">TurboTest PRO: <span class="pro-offer-price"><span id="proOfferPrice"></span> <span class="pro-emoji" aria-hidden="true">🚗</span></span></h3>
             <p class="pro-offer-terms" id="proOfferTerms"></p>
-            <p class="pro-offer-deadline" id="proOfferDeadline"></p>
             <p class="pro-offer-label" id="proOfferLabel"></p>
             <ul class="pro-offer-features" id="proOfferFeatures"></ul>
             <p class="pro-offer-progress" id="proOfferProgress"></p>
@@ -313,9 +311,14 @@
             <span class="pro-emoji" aria-hidden="true">🎁</span> <strong id="proOfferFreeText"></strong>
           </div>
         </div>
-        <h3 class="pro-offer-other" id="proOfferOther" hidden></h3>
-        <h3 class="mini-only mini-plan-heading" id="miniPlanHeading" hidden></h3>
-        <div class="subscription-plans" id="subscriptionPlans"></div>
+        <section class="subscription-invite mini-referral" id="subscriptionInvite" aria-labelledby="subscriptionInviteTitle" hidden>
+          <h3 id="subscriptionInviteTitle"></h3>
+          <p id="subscriptionInviteRule"></p>
+          <div class="mini-referral-actions">
+            <span id="subscriptionInviteCount" aria-live="polite"></span>
+            <button class="btn btn-secondary" id="subscriptionShare" type="button"></button>
+          </div>
+        </section>
         <section class="payment-panel" id="paymentPanel" hidden>
           <h3 id="paymentTitle">Оплата</h3>
           <div class="card-number-row">
@@ -361,7 +364,7 @@
 
   </div>
 
-  <script src="./config.js?v=pro-release-1"></script>
-  <script src="./app.js?v=mini-app-v8"></script>
+  <script src="./config.js?v=pro-access-1"></script>
+  <script src="./app.js?v=mini-app-v9"></script>
 </body>
 </html>

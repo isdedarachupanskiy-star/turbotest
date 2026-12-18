@@ -6,7 +6,7 @@
   const THEME_KEY = 'pdd_uz_theme';
   const LANG_KEY = 'pdd_uz_lang';
   const CONFIG = window.TURBOTEST_CONFIG || {};
-  const FREE_TICKET_COUNT = Number(CONFIG.FREE_TICKETS) || 5;
+  const FREE_TICKET_COUNT = Number(CONFIG.FREE_TICKETS) || 3;
   const QUESTIONS_PER_TICKET = 20;
   const EXAM_QUESTIONS = 20;
   const EXAM_MINUTES = 25;
@@ -359,6 +359,7 @@
     uz_cyrl: ['Саволлар юкланмоқда…', 'Саволлар юкланмади. Қайта уриниб кўринг.']
   };
   let DATA = null;
+  let fullQuestionBank = false;
   let questionDataRequest;
   let questionDataRequestedByUser = false;
   let QUESTIONS = [];
@@ -430,15 +431,6 @@
     syncLangButtons();
     applyI18n();
     renderHome();
-    let promoDeadlineTimer;
-    const updatePromo = () => {
-      window.clearTimeout(promoDeadlineTimer);
-      const remaining = Date.parse(CONFIG.PRO_PROMO.endsAt) - Date.now();
-      if (remaining <= 0) applyI18n();
-      else promoDeadlineTimer = window.setTimeout(updatePromo, Math.min(remaining, 2147483647));
-    };
-    updatePromo();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) updatePromo(); });
     const connection = navigator.connection;
     if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
       window.setTimeout(() => {
@@ -484,10 +476,11 @@
       questions: 'Список вопросов', review: 'Разобрать ошибки',
       plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
       benefitsTitle: 'Что входит в PRO',
-      invite: 'Пригласить друга',
+      invite: 'Поделиться',
+      inviteClaimed: 'Бонус получен',
       inviteTitle: 'PRO за приглашения',
-      inviteRule: (target, days) => `${target} новых друзей по твоей ссылке — ${days} дней PRO бесплатно.`,
-      inviteCount: (count, target, rewards) => `${count} из ${target} друзей к следующему бонусу${rewards ? ` · недель получено: ${rewards}` : ''}`,
+      inviteRule: (target, days) => `${days} дня PRO бесплатно за ${target} новых друзей.`,
+      inviteCount: (count, target) => `${count}/${target} друзей`,
       inviteRefresh: 'Обновить',
       inviteMessage: 'Готовься к экзамену по ПДД в TurboTest.',
       questionBank: count => `${count} вопросов ПДД`,
@@ -511,10 +504,11 @@
       questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
       plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
       benefitsTitle: 'PRO obunasiga nimalar kiradi',
-      invite: 'Do‘stni taklif qilish',
+      invite: 'Ulashish',
+      inviteClaimed: 'Bonus olindi',
       inviteTitle: 'Takliflar uchun PRO',
       inviteRule: (target, days) => `Havolangiz orqali kelgan ${target} ta yangi do‘st uchun ${days} kunlik bepul PRO.`,
-      inviteCount: (count, target, rewards) => `Keyingi bonus uchun ${count}/${target} do‘st${rewards ? ` · Olingan haftalar: ${rewards}` : ''}`,
+      inviteCount: (count, target) => `${count}/${target} do‘st`,
       inviteRefresh: 'Yangilash',
       inviteMessage: 'TurboTest’da YHQ imtihoniga tayyorlaning.',
       questionBank: count => `${count} ta YHQ savoli`,
@@ -538,10 +532,11 @@
       questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
       plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
       benefitsTitle: 'PRO обунасига нималар киради',
-      invite: 'Дўстни таклиф қилиш',
+      invite: 'Улашиш',
+      inviteClaimed: 'Бонус олинди',
       inviteTitle: 'Таклифлар учун PRO',
       inviteRule: (target, days) => `Ҳаволангиз орқали келган ${target} та янги дўст учун ${days} кунлик бепул PRO.`,
-      inviteCount: (count, target, rewards) => `Кейинги бонус учун ${count}/${target} дўст${rewards ? ` · Олинган ҳафталар: ${rewards}` : ''}`,
+      inviteCount: (count, target) => `${count}/${target} дўст`,
       inviteRefresh: 'Янгилаш',
       inviteMessage: 'TurboTest’да ЙҲҚ имтиҳонига тайёрланинг.',
       questionBank: count => `${count} та ЙҲҚ саволи`,
@@ -603,8 +598,8 @@
 
   function renderMiniProBenefits(list) {
     const copy = miniCopy[activeLang];
-    const count = (DATA ? QUESTIONS.length : QUESTION_COUNT).toLocaleString('ru-RU');
-    const tickets = DATA ? TICKETS.length : TICKET_SIZES.length;
+    const count = QUESTION_COUNT.toLocaleString('ru-RU');
+    const tickets = TICKET_SIZES.length;
     const benefits = [
       ['ticket', [copy.questionBank(count), copy.ticketCount(tickets)]],
       ['play', [copy.videos]],
@@ -647,7 +642,7 @@
     const strings = {
       miniHomeKicker: copy.kicker, miniHomeTitle: copy.home, miniAllTickets: copy.all,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
-      miniQuestionSummary: copy.questions, miniPlanHeading: copy.plans,
+      miniQuestionSummary: copy.questions,
       miniProBenefitsTitle: copy.benefitsTitle,
       miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
     };
@@ -671,12 +666,12 @@
       requestAnimationFrame(() => $('miniReferral').scrollIntoView({ block: 'center', behavior: 'instant' }));
     }
     const copy = miniCopy[activeLang];
-    const { count, target, rewardDays } = miniReferral;
+    const { count, target, rewardDays, claimed } = miniReferral;
     $('miniReferralTitle').textContent = copy.inviteTitle;
     $('miniReferralRule').textContent = copy.inviteRule(target, rewardDays);
-    $('miniReferralCount').textContent = copy.inviteCount(count % target, target, Math.floor(count / target));
+    $('miniReferralCount').textContent = claimed ? copy.inviteClaimed : copy.inviteCount(count, target);
     $('miniReferralProgress').max = target;
-    $('miniReferralProgress').value = count % target;
+    $('miniReferralProgress').value = count;
     $('miniReferralProgress').setAttribute('aria-label', $('miniReferralCount').textContent);
     $('miniInvite').textContent = copy.invite;
     $('miniReferralRefresh').textContent = copy.inviteRefresh;
@@ -686,9 +681,9 @@
   function shareMiniReferral() {
     const userId = telegramUserId();
     const bot = String(CONFIG.BOT_USERNAME || '').replace(/^@/, '');
-    if (!miniReferral || !userId || !/^[A-Za-z0-9_]{5,32}$/.test(bot)) return;
+    if (!userId || !/^[A-Za-z0-9_]{5,32}$/.test(bot)) return;
     const invite = new URL(`https://t.me/${bot}`);
-    invite.searchParams.set('start', `ref_${userId}`);
+    invite.searchParams.set('startapp', `ref_${userId}`);
     const share = new URL('https://t.me/share/url');
     share.searchParams.set('url', invite.href);
     share.searchParams.set('text', miniCopy[activeLang].inviteMessage);
@@ -892,13 +887,13 @@
     set('autodromDescription', autodromText[1]);
     set('autodromSoon', autodromText[2]);
     const design = {
-      ru: {start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билетов`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
+      ru: {start:'Начать экзамен',free:`${FREE_TICKET_COUNT} бесплатных билета`,modes:'Режимы подготовки',progress:'Ваш прогресс',exam:'Проверьте знания как на экзамене',random:'Тренируйтесь на случайных вопросах',errors:'Повторите вопросы с ошибками',nav:['Главная','Видеоуроки','Билеты','Прогресс'], lesson:['Билет 3 · Вопрос 1','Видео на узбекском языке','Загружаем урок…','Видеоурок сейчас недоступен.']},
       uz: {start:'Imtihonni boshlash',free:`${FREE_TICKET_COUNT} ta bepul bilet`,modes:'Tayyorgarlik rejimlari',progress:'Sizning natijalaringiz',exam:'Bilimingizni imtihondagidek sinang',random:'Tasodifiy savollar bilan mashq qiling',errors:'Xato qilgan savollaringizni takrorlang',nav:['Bosh sahifa','Video darslar','Biletlar','Natijalar'], lesson:['3-bilet · 1-savol','Video o‘zbek tilida','Dars yuklanmoqda…','Video dars hozir mavjud emas.']},
       uz_cyrl: {start:'Имтиҳонни бошлаш',free:`${FREE_TICKET_COUNT} та бепул билет`,modes:'Тайёргарлик режимлари',progress:'Сизнинг натижаларингиз',exam:'Билимингизни имтиҳондагидек синаб кўринг',random:'Тасодифий саволлар билан машқ қилинг',errors:'Хато қилган саволларингизни такрорланг',nav:['Бош саҳифа','Видео дарслар','Билетлар','Натижалар'], lesson:['3-билет · 1-савол','Видео ўзбек тилида','Дарс юкланмоқда…','Видео дарс ҳозир мавжуд эмас.']}
     }[activeLang];
     set('i18nBrandSub', t('brandSub'));
     const homeOffer = PRO_CONTENT[activeLang];
-    const promoAvailable = Date.now() < Date.parse(CONFIG.PRO_PROMO.endsAt);
+    const promoAvailable = Boolean(CONFIG.PRO_PROMO);
     $('i18nHeroTitle').classList.toggle('has-promo', promoAvailable);
     $('heroOffer').hidden = !promoAvailable;
     $('heroOfferEmoji').hidden = !promoAvailable;
@@ -975,8 +970,7 @@
   }
 
   function hasAccess() {
-    return (accessState.status === 'active' || accessState.status === 'pro') && accessState.active === true
-      && Number.isFinite(Date.parse(accessState.until)) && Date.parse(accessState.until) > Date.now();
+    return accessState.active === true && Number.isFinite(Date.parse(accessState.until)) && Date.parse(accessState.until) > Date.now();
   }
 
   function isTicketUnlocked(ticketNumber) {
@@ -1035,16 +1029,10 @@
     try {
       if (controller) timeoutId = window.setTimeout(() => controller.abort(), 8000);
       const baseUrl = String(CONFIG.API_URL).replace(/\/$/, '');
-      let response = await fetch(`${baseUrl}/access?initData=${encodeURIComponent(initData)}`, {
-        method: 'GET', headers: { 'Accept': 'application/json' },
+      const response = await fetch(`${baseUrl}/access`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
         ...(controller ? { signal: controller.signal } : {})
       });
-      if (response.status === 404 || response.status === 405) {
-        response = await fetch(`${baseUrl}/api/access`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData }),
-          ...(controller ? { signal: controller.signal } : {})
-        });
-      }
       if (!response.ok) throw new Error(`access API ${response.status}`);
       const data = await response.json();
       const isActive = data.status === 'pro' || data.active === true;
@@ -1056,6 +1044,7 @@
         until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),
         notice: ''
       };
+      if (DATA && fullQuestionBank !== hasAccess()) void ensureQuestions(true);
       if (viewHome.style.display !== 'none') renderHome();
       if (!viewLessons.hidden) renderLessonCatalog();
       renderAccessStatus(); renderSubscriptionUI();
@@ -1084,6 +1073,8 @@
     }
     if (Number.isInteger(Number(ticketNumber))) pendingLockedTicket = Number(ticketNumber);
     receiptFormOpen = false;
+    selectedTariffCode = '';
+    promoQuote = null;
     promoFeedback = '';
     $('subscriptionModal').hidden = false;
     document.body.classList.add('subscription-open');
@@ -1130,7 +1121,7 @@
       exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
       errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
       progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
-      free: 'Без подписки: первые 100 вопросов и 100 видеоразборов бесплатно.'
+      free: '3 билета и 3 видеоурока бесплатно.'
     },
     uz: {
       price: (months, price) => `${months} oy ${price} evaziga`,
@@ -1140,7 +1131,7 @@
       exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
       errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
       progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
-      free: 'Obunasiz: birinchi 100 ta savol va 100 ta videoizoh bepul.'
+      free: '3 ta bilet va 3 ta video dars bepul.'
     },
     uz_cyrl: {
       price: (months, price) => `${months} ой ${price} эвазига`,
@@ -1150,31 +1141,25 @@
       exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
       errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
       progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
-      free: 'Обунасиз: биринчи 100 та савол ва 100 та видеоизоҳ бепул.'
+      free: '3 та билет ва 3 та видео дарс бепул.'
     }
   };
 
   const proOfferCopy = {
     ru: {
-      badge: 'Новогодняя акция',
-      terms: months => `Доступ на ${months} месяца с активации`,
-      deadline: date => `До ${date} включительно · время Ташкента`,
-      other: 'Короткие тарифы', cta: months => `Выбрать ${months} месяца PRO`,
-      unavailable: 'Не удалось подтвердить условия акции. Попробуйте снова.'
+      terms: months => `Один платёж за ${months} месяца доступа`,
+      cta: months => `Выбрать ${months} месяца PRO`,
+      unavailable: 'Не удалось открыть оплату. Попробуйте снова.'
     },
     uz: {
-      badge: 'Yangi yil aksiyasi',
-      terms: months => `Faollashtirilgandan boshlab ${months} oy foydalanish`,
-      deadline: date => `${date} kuni ham amal qiladi · Toshkent vaqti`,
-      other: 'Qisqa muddatli tariflar', cta: months => `${months} oylik PRO’ni tanlash`,
-      unavailable: 'Aksiya shartlarini tasdiqlab bo‘lmadi. Qayta urinib ko‘ring.'
+      terms: months => `${months} oylik PRO uchun bir martalik to‘lov`,
+      cta: months => `${months} oylik PRO’ni tanlash`,
+      unavailable: 'To‘lov sahifasi ochilmadi. Qayta urinib ko‘ring.'
     },
     uz_cyrl: {
-      badge: 'Янги йил акцияси',
-      terms: months => `Фаоллаштирилгандан бошлаб ${months} ой фойдаланиш`,
-      deadline: date => `${date} куни ҳам амал қилади · Тошкент вақти`,
-      other: 'Қисқа муддатли тарифлар', cta: months => `${months} ойлик PRO’ни танлаш`,
-      unavailable: 'Акция шартларини тасдиқлаб бўлмади. Қайта уриниб кўринг.'
+      terms: months => `${months} ойлик PRO учун бир марталик тўлов`,
+      cta: months => `${months} ойлик PRO’ни танлаш`,
+      unavailable: 'Тўлов саҳифаси очилмади. Қайта уриниб кўринг.'
     }
   };
 
@@ -1185,24 +1170,16 @@
 
   function renderProOffer(visible) {
     const offer = CONFIG.PRO_PROMO;
-    const expiresAt = Date.parse(offer?.endsAt);
-    const show = visible && Date.now() < expiresAt;
+    const show = visible && Boolean(offer);
     $('proOffer').hidden = !show;
-    $('proOfferOther').hidden = !show;
     if (!show) return false;
     const copy = proOfferCopy[activeLang];
     const content = PRO_CONTENT[activeLang];
-    const lastDay = new Intl.DateTimeFormat('ru-RU', {
-      day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Tashkent'
-    }).format(expiresAt - 1);
-    $('proOfferBadge').textContent = copy.badge;
     $('proOfferPrice').textContent = promoHeadline(content);
     $('proOfferLabel').textContent = miniActive() ? miniCopy[activeLang].benefitsTitle : content.label;
     $('proOfferProgress').textContent = content.progress;
     $('proOfferTerms').textContent = copy.terms(offer.months);
-    $('proOfferDeadline').textContent = copy.deadline(lastDay);
     $('proOfferFreeText').textContent = content.free;
-    $('proOfferOther').textContent = copy.other;
     const button = $('btnProOffer');
     const label = copy.cta(offer.months);
     if (miniActive()) {
@@ -1319,43 +1296,22 @@
     const showPromo = renderProOffer(!(active || pending || receiptFormOpen));
     $('proIncludes').hidden = active || pending || showPromo;
     $('subscriptionDescription').hidden = showPromo;
-    $('subscriptionPlans').classList.toggle('is-compact', showPromo);
     if (miniActive()) {
       $('miniProBenefits').hidden = showPromo || active || pending || receiptFormOpen;
-      $('miniPlanHeading').hidden = showPromo || active || pending || receiptFormOpen;
       if (!$('miniProBenefits').hidden) renderMiniProBenefits($('miniProFeatureList'));
     }
 
-    const plans = (Array.isArray(CONFIG.TARIFFS) ? CONFIG.TARIFFS : [])
-      .filter(plan => !showPromo || plan.days < 90 || plan.code === selectedTariffCode);
-    $('subscriptionPlans').innerHTML = plans.map(plan => {
-      const title = at(plan.duration);
-      const badge = plan.badge ? `<span class="plan-badge ${plan.badge === 'popular' ? 'is-popular' : 'is-value'}">${at(plan.badge)}</span>` : '';
-      const oldPrice = plan.oldPrice ? `<s>${escapeHtml(formatSum(plan.oldPrice))}</s>` : '';
-      const discount = plan.discount ? `<span class="plan-discount">${at('discount', plan.discount)}</span>` : '';
-      const selected = plan.code === selectedTariffCode;
-      return `<button class="plan-card${selected ? ' is-selected' : ''}" type="button" data-plan-code="${escapeHtml(plan.code)}" aria-pressed="${selected}">
-        ${badge}<span class="plan-duration">${escapeHtml(title)}</span><strong class="plan-price">${escapeHtml(formatSum(plan.price))}</strong>
-        <span class="plan-old-price">${oldPrice}</span>${discount}</button>`;
-    }).join('');
-    $('subscriptionPlans').querySelectorAll('[data-plan-code]').forEach(button => {
-      button.addEventListener('click', () => {
-        selectedTariffCode = button.getAttribute('data-plan-code') || '';
-        receiptFormOpen = false;
-        promoFeedback = '';
-        renderSubscriptionUI();
-        if (!$('paymentPanel').hidden) {
-          trackAnalytics('requisites_shown');
-          if (miniActive()) {
-            $('paymentPanel').scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
-            $('paymentTitle').focus({ preventScroll: true });
-          }
-        }
-      });
-    });
+    const copy = miniCopy[activeLang];
+    $('subscriptionInvite').hidden = active || receiptFormOpen;
+    $('subscriptionInviteTitle').textContent = copy.inviteTitle;
+    $('subscriptionInviteRule').textContent = copy.inviteRule(2, 3);
+    $('subscriptionInviteCount').textContent = miniReferral?.claimed ? copy.inviteClaimed
+      : miniReferral ? copy.inviteCount(miniReferral.count, miniReferral.target) : '';
+    $('subscriptionShare').textContent = copy.invite;
+    $('subscriptionShare').disabled = !inTelegram;
+    $('subscriptionShare').onclick = shareMiniReferral;
 
     const plan = selectedTariff();
-    $('subscriptionPlans').hidden = active || pending || receiptFormOpen;
     $('paymentPanel').hidden = !plan || !inTelegram || active || pending || receiptFormOpen;
     $('receiptPanel').hidden = !receiptFormOpen || !inTelegram || active || pending;
     $('btnReceiptViaBot').hidden = selectedTariffCode === CONFIG.PRO_PROMO.code;
@@ -1586,7 +1542,7 @@
   }
 
   function ticketStatus(ticketIndex) {
-    const total = DATA ? TICKETS[ticketIndex]?.length ?? 0 : TICKET_SIZES[ticketIndex] ?? 0;
+    const total = TICKET_SIZES[ticketIndex] ?? 0;
     const rec = progress.tickets[String(ticketIndex)];
     if (!rec || !total) return { status: 'none', correct: 0, wrong: 0, answered: 0, total };
     const correct = Math.max(0, Math.min(total, Number(rec.correctCount) || 0));
@@ -1650,8 +1606,8 @@
   function renderHome() {
     renderAccessStatus();
     renderMiniHome();
-    const questionCount = DATA ? QUESTIONS.length : QUESTION_COUNT;
-    const ticketSizes = DATA ? TICKETS.map(ticket => ticket.length) : TICKET_SIZES;
+    const questionCount = QUESTION_COUNT;
+    const ticketSizes = TICKET_SIZES;
     $('statTotal').textContent = String(questionCount);
     const solved = Object.values(progress.tickets).filter(t => t && t.answeredCount >= t.total && t.total > 0).length;
     $('statSolved').textContent = String(solved);
@@ -1792,7 +1748,7 @@
         syncLangButtons();
         applyI18n();
         if (!viewHome.style.display || viewHome.style.display !== 'none') { renderHome(); }
-        if (currentSession) { 
+        if (currentSession) {
           if (currentSession.finished && miniActive()) { finishSession(currentSession._lastTimeUp || false, { preview: true }); }
           else if (currentSession.finished) { showResult(currentSession._lastTimeUp || false); }
           else { renderSessionChrome(); renderQuestion(); }
@@ -1846,7 +1802,7 @@
     ticketsGrid.style.display = 'none';
     searchResults.style.display = 'flex';
 
-    if (!DATA) {
+    if (!DATA || (hasAccess() && !fullQuestionBank)) {
       searchResults.textContent = QUESTION_STATUS[activeLang][0];
       void ensureQuestions();
       return;
@@ -1858,6 +1814,16 @@
     if (numMatch) {
       const n = parseInt(numMatch, 10);
       const exact = byNumber.get(n);
+      if (!hasAccess() && n > FREE_TICKET_COUNT * QUESTIONS_PER_TICKET && n <= QUESTION_COUNT) {
+        const lockedButton = document.createElement('button');
+        lockedButton.type = 'button';
+        lockedButton.className = 'btn';
+        const ticket = Math.ceil(n / QUESTIONS_PER_TICKET);
+        lockedButton.textContent = at('lockedTicket', ticket);
+        lockedButton.onclick = () => openSubscription(ticket);
+        searchResults.replaceChildren(lockedButton);
+        return;
+      }
       if (exact) results.push(exact);
       // also partial number matches
       QUESTIONS.forEach(qq => {
@@ -1869,7 +1835,7 @@
         return hay.includes(q);
       });
     }
-    results = results.slice(0, 60);
+    results = results.filter(item => isTicketUnlocked(item.ticket_index + 1)).slice(0, 60);
 
         if (results.length === 0) {
             searchResults.innerHTML = `<div class="sr-empty">${t('nothingFound')} "${escapeHtml(q)}".</div>`;
@@ -2009,12 +1975,16 @@
     $('lessonCard').hidden = true;
   }
 
+  function isFreeLesson(ticket, question) {
+    return ticket === CONFIG.FREE_VIDEO_TICKET && question <= CONFIG.FREE_VIDEO_COUNT;
+  }
+
   async function showLessonVideo(ticket, question) {
     const status = $('lessonStatus');
     status.textContent = lessonVideoMessages[activeLang][0];
     status.hidden = false;
     const filename = 'ticket-' + String(ticket).padStart(2, '0') + '-question-' + String(question).padStart(2, '0') + '-uz.mp4';
-    if (ticket <= (Number(CONFIG.FREE_TICKETS) || 5)) {
+    if (isFreeLesson(ticket, question)) {
       lessonPlayer.src = './video-lessons/' + filename;
       return;
     }
@@ -2060,10 +2030,11 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'btn';
-        button.textContent = question + ' ' + number;
+        const unlocked = isFreeLesson(lessonTicket, number) || hasAccess();
+        button.textContent = question + ' ' + number + (unlocked ? '' : ' · PRO');
         button.setAttribute('aria-pressed', String(number === lessonQuestion));
         button.onclick = () => {
-          if (!isTicketUnlocked(lessonTicket)) return openSubscription(lessonTicket);
+          if (!isFreeLesson(lessonTicket, number) && !hasAccess()) return openSubscription(lessonTicket);
           resetLessonPlayer();
           lessonQuestion = number;
           $('lessonTitle').textContent = t('ticketN', lessonTicket) + ' · ' + button.textContent;
@@ -2075,14 +2046,14 @@
       }));
       return;
     }
-    const freeCount = Number(CONFIG.FREE_TICKETS) || 5;
     $('lessonAvailability').textContent = ({
       ru: 'Одна подписка PRO открывает тесты и видеоуроки.',
       uz: 'Bitta PRO obuna testlar va video darslarni ochadi.',
       uz_cyrl: 'Битта PRO обуна тестлар ва видео дарсларни очади.'
     })[activeLang];
     grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
-      const unlocked = isTicketUnlocked(number);
+      const hasFreeLessons = lessonCatalog[number].some(question => isFreeLesson(number, question));
+      const unlocked = hasFreeLessons || hasAccess();
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'ticket-card status-new' + (unlocked ? '' : ' is-locked');
@@ -2090,9 +2061,9 @@
       card.querySelector('.ticket-num').textContent = t('ticketN', number);
       card.querySelector('path').setAttribute('d', unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3');
       card.querySelector('.ticket-range').textContent = lessonCatalog[number].length + ' ' + t('questionsN');
-      card.querySelector('.ticket-status').textContent = number <= freeCount ? free : 'PRO';
+      card.querySelector('.ticket-status').textContent = hasFreeLessons ? `${CONFIG.FREE_VIDEO_COUNT} · ${free}` : 'PRO';
       card.onclick = () => {
-        if (!isTicketUnlocked(number)) return openSubscription(number);
+        if (!hasFreeLessons && !hasAccess()) return openSubscription(number);
         lessonTicket = number;
         renderLessonCatalog();
         animateMiniContent($('lessonDetail'));
@@ -2147,7 +2118,10 @@
   // ---------- Session ----------
   function startTicket(ticketIndex, jumpToNumber, draft = null) {
     if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
-    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft));
+    const needsPro = ticketIndex >= FREE_TICKET_COUNT;
+    if (!DATA || (needsPro && !fullQuestionBank)) {
+      return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft), needsPro);
+    }
     const ticket = getTicketQuestions(ticketIndex + 1);
     if (!ticket || ticket.length === 0) return;
     const questions = ticket.map(q => q);
@@ -2188,7 +2162,7 @@
 
   function startRandomTicket() {
     if (!hasAccess()) { openSubscription(); return; }
-    if (!DATA) return runWithQuestions(() => startRandomTicket());
+    if (!fullQuestionBank) return runWithQuestions(() => startRandomTicket(), true);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -2212,7 +2186,7 @@
 
   function startExam() {
     if (!hasAccess()) { openSubscription(); return; }
-    if (!DATA) return runWithQuestions(() => startExam());
+    if (!fullQuestionBank) return runWithQuestions(() => startExam(), true);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -2248,7 +2222,7 @@
 
   function startErrorsMode(onlyList) {
     if (!hasAccess()) { openSubscription(); return; }
-    if (!DATA) return runWithQuestions(() => startErrorsMode(onlyList));
+    if (!fullQuestionBank) return runWithQuestions(() => startErrorsMode(onlyList), true);
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
       alert(t('noErrors'));
@@ -2541,7 +2515,7 @@
 
     animateMiniContent($('answerFeedback'), { y: 5, duration: 170 });
 
-    // Auto-advance after a short delay? No - better let user read explanation. 
+    // Keep the explanation visible until the user advances.
     // But provide clear next button.
   }
 
@@ -2823,40 +2797,32 @@
   function escapeAttr(str) {
     return escapeHtml(str).replace(/`/g, '&#96;');
   }
-  function loadQuestionScript(path) {
-    return new Promise(resolve => {
-      const script = document.createElement('script');
-      script.src = path;
-      script.onload = resolve;
-      script.onerror = () => { script.remove(); resolve(); };
-      document.head.appendChild(script);
-    });
-  }
-
-  function ensureQuestions(background = false) {
-    if (DATA) return Promise.resolve(true);
+  function ensureQuestions(background = false, full = hasAccess()) {
+    if (DATA && (fullQuestionBank === full || (!full && hasAccess()))) return Promise.resolve(true);
     const status = $('questionsStatus');
     if (!background) {
       questionDataRequestedByUser = true;
       status.hidden = false;
       status.textContent = QUESTION_STATUS[activeLang][0];
     }
-    if (questionDataRequest) return questionDataRequest;
+    if (questionDataRequest) {
+      return questionDataRequest.then(ready => ready && ensureQuestions(background, full));
+    }
     questionDataRequest = (async () => {
-      await loadQuestionScript('./avtotestu_uz_source/app-data.js');
-      let data = window.AVTOSMART_DATA || window.PDD_DATA;
-      if (!data?.questions?.length) {
-        await loadQuestionScript('./questions.js');
-        data = window.PDD_DATA;
+      const base = String(CONFIG.API_URL).replace(/\/$/, '');
+      const response = await fetch(`${base}/api/questions`, full ? {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: getTelegramWebApp()?.initData })
+      } : undefined);
+      if (!response.ok) throw new Error('Questions unavailable');
+      const data = await response.json();
+      if (!Array.isArray(data?.questions) || !data.questions.length || (full && !hasAccess())) {
+        throw new Error('No questions');
       }
-      if (!data?.questions?.length) {
-        const response = await fetch('./questions.json');
-        if (response.ok) data = await response.json();
-      }
-      if (!Array.isArray(data?.questions) || !data.questions.length) throw new Error('No questions');
       QUESTIONS = data.questions.slice().sort((a, b) => (a.number || 0) - (b.number || 0));
-      QUESTIONS.forEach(question => byNumber.set(question.number, question));
+      byNumber = new Map(QUESTIONS.map(question => [question.number, question]));
       DATA = data;
+      fullQuestionBank = full;
       buildTickets();
       updateLangUI();
       applyI18n();
@@ -2879,8 +2845,8 @@
     return questionDataRequest;
   }
 
-  function runWithQuestions(action) {
-    void ensureQuestions().then(ready => {
+  function runWithQuestions(action, full = hasAccess()) {
+    void ensureQuestions(false, full).then(ready => {
       if (ready && !currentSession && viewHome.style.display !== 'none') action();
     });
   }
