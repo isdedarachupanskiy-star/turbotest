@@ -33,6 +33,15 @@ def package(output):
     for name in ("index.html", "config.js", "app.js", "fonts.css", "style.css", "redesign.css", "mini-app.css"):
         shutil.copyfile(root / name, site / name)
     shutil.copytree(root / "assets", site / "assets")
+    audio_dir = root / "audio/uz"
+    manifest = audio_dir / "manifest.json"
+    if manifest.is_file():
+        selected = json.loads(manifest.read_text(encoding="utf-8"))
+        published = site / "audio/uz"
+        published.mkdir(parents=True)
+        for number in selected:
+            shutil.copyfile(audio_dir / f"{int(number)}.mp3", published / f"{int(number)}.mp3")
+        shutil.copyfile(manifest, published / manifest.name)
 
     rendered_images = set()
     for question in bank["questions"]:
