@@ -1,6 +1,5 @@
 import argparse
 import json
-import re
 import shutil
 from pathlib import Path
 
@@ -14,15 +13,9 @@ def write_json(path, data):
 
 def package(output):
     root = Path(__file__).resolve().parent
-    config = (root / "config.js").read_text(encoding="utf-8")
-    limits = dict(re.findall(r"(FREE_\w+):\s*(\d+)", config))
-    free_video_ticket = int(limits["FREE_VIDEO_TICKET"])
-    free_video_count = int(limits["FREE_VIDEO_COUNT"])
-
     source = (root / "avtotestu_uz_source/app-data.js").read_text(encoding="utf-8")
     bank = json.loads(source.split("=", 1)[1].strip().removesuffix(";"))
     catalog_file = root / "video-lessons/catalog.json"
-    catalog = json.loads(catalog_file.read_text(encoding="utf-8"))
 
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
@@ -68,19 +61,11 @@ def package(output):
     })
     write_json(output / "r2/questions/full.json", bank)
 
-    if catalog[str(free_video_ticket)][:free_video_count] != list(range(1, free_video_count + 1)):
-        raise ValueError("Free videos are missing from the catalog.")
     public_videos = site / "video-lessons"
     public_videos.mkdir()
     shutil.copyfile(catalog_file, public_videos / "catalog.json")
-    video_prefix = f"ticket-{free_video_ticket:02d}-question-"
-    public_names = {f"{video_prefix}{number:02d}-uz.mp4" for number in range(1, free_video_count + 1)}
     for video in (root / "video-lessons").glob("*.mp4"):
         shutil.copyfile(video, output / "r2" / video.name)
-        if video.name in public_names:
-            shutil.copyfile(video, public_videos / video.name)
-    if len(list(public_videos.glob("*.mp4"))) != free_video_count:
-        raise ValueError("Free video files are missing.")
 
 
 if __name__ == "__main__":
