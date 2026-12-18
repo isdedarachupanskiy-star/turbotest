@@ -293,7 +293,7 @@
       pendingCheck:'Чек на проверке', statusCheckFailed:'Не удалось проверить статус подписки', retry:'Повторить',
       days7:'7 дней', days14:'14 дней', month1:'1 месяц', month3:'3 месяца', popular:'Популярный', value:'Выгодно', discount:(n)=>`Скидка ${n}%`,
       payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
-      proIncludes:'В PRO доступны пояснения и видеоуроки.', howToPay:'Как оплатить',
+      proIncludes:'В PRO доступны пояснения, видеоуроки и работа над ошибками.', howToPay:'Как оплатить',
       paymentStepOne:'Переведите сумму выбранного тарифа на карту.', paymentStepTwo:'Нажмите «Отправить чек» и прикрепите скриншот.', paymentStepThree:'После проверки доступ откроется, обычно за несколько минут.',
       sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Изображение до 10 МБ будет сжато перед отправкой.',
       contactLabel:'Контакт для связи', contactPlaceholder:'Telegram, телефон или имя', submitReceipt:'Отправить на проверку', sendingReceipt:'Отправляем…', cancelReceipt:'Назад к оплате',
@@ -309,7 +309,7 @@
       pendingCheck:'Chek tekshirilmoqda', statusCheckFailed:'Obuna holatini tekshirib bo‘lmadi', retry:'Qayta urinish',
       days7:'7 kun', days14:'14 kun', month1:'1 oy', month3:'3 oy', popular:'Ommabop', value:'Foydali', discount:(n)=>`${n}% chegirma`,
       payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
-      proIncludes:'PRO’da izohlar va videodarslar mavjud.', howToPay:'To‘lov tartibi',
+      proIncludes:'PRO’da izohlar, videodarslar va xatolar ustida ishlash mavjud.', howToPay:'To‘lov tartibi',
       paymentStepOne:'Tanlangan tarif summasini kartaga o‘tkazing.', paymentStepTwo:'«Chekni yuborish»ni bosing va skrinshotni biriktiring.', paymentStepThree:'Tekshiruvdan so‘ng kirish ochiladi, odatda bir necha daqiqada.',
       sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'10 MB gacha rasm yuborishdan oldin siqiladi.',
       contactLabel:'Bog‘lanish uchun kontakt', contactPlaceholder:'Telegram, telefon yoki ism', submitReceipt:'Tekshiruvga yuborish', sendingReceipt:'Yuborilmoqda…', cancelReceipt:'To‘lovga qaytish',
@@ -325,7 +325,7 @@
       pendingCheck:'Чек текширилмоқда', statusCheckFailed:'Обуна ҳолатини текшириб бўлмади', retry:'Қайта уриниш',
       days7:'7 кун', days14:'14 кун', month1:'1 ой', month3:'3 ой', popular:'Оммабоп', value:'Фойдали', discount:(n)=>`${n}% чегирма`,
       payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
-      proIncludes:'PRO’да изоҳлар ва видеодарслар мавжуд.', howToPay:'Тўлов тартиби',
+      proIncludes:'PRO’да изоҳлар, видеодарслар ва хатолар устида ишлаш мавжуд.', howToPay:'Тўлов тартиби',
       paymentStepOne:'Танланган тариф суммасини картага ўтказинг.', paymentStepTwo:'«Чекни юбориш»ни босинг ва скриншотни бириктиринг.', paymentStepThree:'Текширувдан сўнг кириш очилади, одатда бир неча дақиқада.',
       sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'10 MB гача расм юборишдан олдин сиқилади.',
       contactLabel:'Боғланиш учун контакт', contactPlaceholder:'Telegram, телефон ёки исм', submitReceipt:'Текширувга юбориш', sendingReceipt:'Юборилмоқда…', cancelReceipt:'Тўловга қайтиш',
@@ -619,7 +619,8 @@
     const copy = miniCopy[activeLang];
     const benefits = [
       ['play', [copy.videos]],
-      ['book', [copy.explanations]]
+      ['book', [copy.explanations]],
+      ['check', [t('retryErrors')]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
@@ -1242,7 +1243,7 @@
       renderMiniProBenefits($('proOfferFeatures'));
       return true;
     }
-    const features = [['📚', content.tickets], ['🎥', content.videos]];
+    const features = [['📚', content.tickets], ['🎥', content.videos], ['✅', content.errors]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
@@ -2289,6 +2290,7 @@
   }
 
   function startErrorsMode(onlyList) {
+    if (!hasAccess()) return openSubscription();
     if (!DATA) return runWithQuestions(() => startErrorsMode(onlyList));
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
