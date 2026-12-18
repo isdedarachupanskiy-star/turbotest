@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=speed-guide-1">
+  <link rel="stylesheet" href="./mini-app.css?v=study-guides-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -73,7 +73,7 @@
           </section>
           <a class="mini-all-tickets" href="#freeTickets" data-nav="tickets"><span id="miniAllTickets"></span><span aria-hidden="true">›</span></a>
           <button class="mini-all-tickets" id="speedGuideOpen" type="button" lang="uz" hidden>
-            <span>Tezlik me’yorlari</span><span aria-hidden="true">›</span>
+            <span>Shpargalkalar</span><span aria-hidden="true">›</span>
           </button>
           <section class="mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
             <h2 id="miniReferralTitle"></h2>
@@ -383,7 +383,9 @@
   </dialog>
   <dialog class="subscription-dialog speed-guide" id="speedGuide" aria-labelledby="speedGuideTitle" lang="uz">
     <form method="dialog"><button class="subscription-close" type="submit" aria-label="Yopish">×</button></form>
-    <h2 id="speedGuideTitle">Tezlik me’yorlari</h2>
+    <h2 id="speedGuideTitle">Shpargalkalar</h2>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Tezlik me’yorlari</summary>
     <p>Tezlik chegarasini aniqlashda joy, transport turi va yo‘l belgisiga qarang.</p>
     <section aria-labelledby="speedInside">
       <h3 id="speedInside">Aholi punktida</h3>
@@ -417,6 +419,135 @@
         <div><dt>DYHXX</dt><dd>Og‘ir, katta o‘lchamli yoki xavfli yuk tashishda va tashkiliy jamlanmada kelishilgan tezlikka amal qilinadi.</dd></div>
       </dl>
     </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Tezlik va reaksiya</summary>
+      <section>
+        <h3>Reaksiya davrida bosib o‘tiladigan yo‘l</h3>
+        <dl>
+          <div><dt>1 soniya</dt><dd>Hisob uchun olingan reaksiya vaqti. Bu vaqtda avtomobil hali tormozlanmaydi.</dd></div>
+          <div><dt>20 m</dt><dd>72 km/soat tezlikda.</dd></div>
+          <div><dt>25 m</dt><dd>90 km/soat tezlikda.</dd></div>
+          <div><dt>30 m</dt><dd>108 km/soat tezlikda.</dd></div>
+        </dl>
+      </section>
+      <p>Bir soniyalik masofani topish uchun km/soatdagi tezlikni 3,6 ga bo‘ling. Bu faqat reaksiya masofasi.</p>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>To‘xtash mumkin bo‘lmagan masofalar</summary>
+      <section>
+        <h3>To‘xtash</h3>
+        <dl>
+          <div><dt>10 m</dt><dd>Piyodalar o‘tish joyi yoki velosiped yo‘lkasi bilan kesishuvning oldida. O‘tish joyining o‘zida ham to‘xtamang.</dd></div>
+          <div><dt>15 m</dt><dd>Bekatning ikki tomonida. Yo‘nalishli transportga xalaqit bermasdan yo‘lovchi mindirish yoki tushirish mumkin.</dd></div>
+          <div><dt>30 m</dt><dd>Kesishayotgan qatnov qismi chetiga yaqin joyda hamda qayrilib olish joyining ikki tomonida.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>To‘xtab turish va quvib o‘tish</h3>
+        <dl>
+          <div><dt>50 m</dt><dd>Temir yo‘l kesishmasining oldi va orqasida to‘xtab turish taqiqlanadi.</dd></div>
+          <div><dt>100 m</dt><dd>Temir yo‘l kesishmasidan oldin shu masofadan yaqin joyda va kesishmaning o‘zida quvib o‘tish taqiqlanadi.</dd></div>
+        </dl>
+      </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Avariya va ogohlantirish belgilari</summary>
+      <section>
+        <h3>Majburiy to‘xtaganda avariya belgisi</h3>
+        <dl>
+          <div><dt>15 m</dt><dd>Aholi punktida avtomobildan kamida shu masofaga qo‘ying.</dd></div>
+          <div><dt>30 m</dt><dd>Aholi punktidan tashqarida avtomobildan kamida shu masofaga qo‘ying.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>Xavfli joygacha ogohlantiruvchi belgilar</h3>
+        <dl>
+          <div><dt>50–100 m</dt><dd>Aholi punktida odatiy o‘rnatish masofasi.</dd></div>
+          <div><dt>150–300 m</dt><dd>Aholi punktidan tashqarida odatiy masofa. Qo‘shimcha lavha boshqa masofani ko‘rsatishi mumkin.</dd></div>
+        </dl>
+      </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Transport vositasi o‘lchamlari</summary>
+      <section>
+        <h3>DYHXX bilan kelishish chegaralari</h3>
+        <dl>
+          <div><dt>12 m</dt><dd>Yakka avtotransport vositasining uzunligi.</dd></div>
+          <div><dt>2,55 m</dt><dd>Umumiy kenglik. Refrijerator va izotermik kuzovlarda chegara 2,6 m.</dd></div>
+          <div><dt>4 m</dt><dd>Yo‘l sathidan hisoblangan balandlik.</dd></div>
+          <div><dt>20 m</dt><dd>Yarim tirkama yoki tirkamali avtopoyezd uzunligi. Shatakka olishda ham ulagich bilan jami uzunlik 20 metrdan oshmasligi kerak.</dd></div>
+        </dl>
+      </section>
+      <p>Yuk bilan ham, yuksiz ham o‘lchamni tekshiring. Belgilangan chegaradan katta gabaritli yuk uchun DYHXX bilan kelishing.</p>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Yukni joylashtirish</summary>
+      <section>
+        <h3>Yukning chiqishi va balandligi</h3>
+        <dl>
+          <div><dt>0,5 m</dt><dd>Yengil avtomobil tomidagi yuk avtomobil gabaritidan shu miqdordan ortiq chiqmasligi kerak. Velosipedda shu miqdordan ortiq uzun yoki keng yuk tashish taqiqlanadi.</dd></div>
+          <div><dt>1 m</dt><dd>Tom yukxonasidagi yuk balandligi chegarasi. Maxsus moslamaga mahkamlangan velosipedlar uchun istisno bor.</dd></div>
+          <div><dt>2 m</dt><dd>Yuk old yoki orqa tomonga bundan ortiq chiqsa, DYHXX bilan kelishiladi.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>Yuk belgisi va yo‘lovchi tashish</h3>
+        <dl>
+          <div><dt>0,4 m / 1 m</dt><dd>Yuk yon tomonga 0,4 metrdan, old yoki orqa tomonga 1 metrdan ko‘p chiqsa, katta o‘lchamli yuk belgisi kerak.</dd></div>
+          <div><dt>1,3 m</dt><dd>Yo‘lovchi tashishga mo‘ljallangan yukxona bortining eng kam balandligi.</dd></div>
+          <div><dt>0,3–0,5 m</dt><dd>Yukxonadagi mahkamlangan o‘rindiqlarning polga nisbatan balandligi.</dd></div>
+        </dl>
+      </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Shatakka olish</summary>
+      <section>
+        <h3>Ulagich va umumiy uzunlik</h3>
+        <dl>
+          <div><dt>4–6 m</dt><dd>Egiluvchan ulagichda ikki transport vositasi orasidagi masofa.</dd></div>
+          <div><dt>4 m</dt><dd>Qattiq ulagichda eng katta masofa.</dd></div>
+          <div><dt>20 m</dt><dd>Ikki transport vositasi va ulagichning eng katta jami uzunligi.</dd></div>
+        </dl>
+      </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Shina protektori</summary>
+      <section>
+        <h3>Naqshning eng kam qoldiq balandligi</h3>
+        <dl>
+          <div><dt>0,8 mm</dt><dd>Mototsikl, elektromototsikl, moped, skuter va kichik mototransport.</dd></div>
+          <div><dt>1 mm</dt><dd>N2, N3, O3 va O4 toifalari.</dd></div>
+          <div><dt>1,6 mm</dt><dd>M1, N1, O1 va O2 toifalari.</dd></div>
+          <div><dt>2 mm</dt><dd>M2 va M3 toifalari.</dd></div>
+        </dl>
+      </section>
+    </details>
+    <details name="guide-topics" class="guide-topic">
+      <summary>Rul va tormoz tizimi</summary>
+      <section>
+        <h3>Rul lyuftining eng yuqori qiymati</h3>
+        <dl>
+          <div><dt>10°</dt><dd>M1.</dd></div>
+          <div><dt>20°</dt><dd>M2, M3 va N1.</dd></div>
+          <div><dt>25°</dt><dd>N2 va N3.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>To‘xtab turish tormozi ushlab turishi kerak bo‘lgan qiyalik</h3>
+        <dl>
+          <div><dt>16%</dt><dd>To‘liq jihozlangan transport vositalari uchun umumiy sinov ko‘rsatkichi.</dd></div>
+          <div><dt>25%</dt><dd>To‘liq jihozlangan yengil avtomobil va avtobus.</dd></div>
+          <div><dt>31%</dt><dd>To‘liq jihozlangan yuk avtomobili va avtopoyezd.</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h3>Pnevmatik tormoz yuritmasi</h3>
+        <dl>
+          <div><dt>0,05 MPa</dt><dd>Dvigatel o‘chiq bo‘lganda bosim bundan ko‘p tushmasligi kerak: boshqaruv qismlari ulanmaganida 30 daqiqada, ulanganida 15 daqiqada.</dd></div>
+        </dl>
+      </section>
+    </details>
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
   </dialog>
   <script src="./app.js?v=speed-guide-1"></script>
