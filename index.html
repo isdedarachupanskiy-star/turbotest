@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=pro-release-1">
-  <link rel="stylesheet" href="./mini-app.css?v=modes-links-1">
+  <link rel="stylesheet" href="./mini-app.css?v=mini-ux-v4-1">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -62,26 +62,14 @@
         <section class="mini-only mini-home" aria-labelledby="miniHomeTitle">
           <p class="mini-kicker" id="miniHomeKicker"></p>
           <h1 id="miniHomeTitle"></h1>
+          <p class="mini-bank"><strong id="miniPracticeLabel"></strong><span id="miniBank"></span></p>
           <section class="mini-practice" aria-labelledby="miniPracticeTitle">
             <div>
-              <p id="miniPracticeLabel"></p>
               <h2 id="miniPracticeTitle"></h2>
               <p id="miniPracticeDetail"></p>
             </div>
             <svg class="mini-practice-art" viewBox="0 0 110 104" aria-hidden="true"><path pathLength="100" d="M8 104V78c0-18 14-32 32-32h20c17 0 30-13 30-30V0M24 104V78c0-9 7-16 16-16h20c26 0 46-20 46-46V0M16 104V78c0-13 11-24 24-24h20c21 0 38-17 38-38V0"/><circle cx="40" cy="54" r="4"/></svg>
             <button class="btn mini-practice-action" id="miniPractice" type="button"><span id="miniPracticeAction"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-          </section>
-          <section class="mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
-            <h2 id="miniReferralTitle"></h2>
-            <p id="miniReferralRule"></p>
-            <div class="mini-referral-progress">
-              <progress id="miniReferralProgress"></progress>
-              <span id="miniReferralCount" aria-live="polite"></span>
-            </div>
-            <div class="mini-referral-actions">
-              <button class="btn btn-primary" id="miniInvite" type="button"></button>
-              <button class="btn btn-secondary" id="miniReferralRefresh" type="button"></button>
-            </div>
           </section>
         </section>
         <h1 class="mini-only mini-tickets-title" id="miniTicketsTitle"></h1>
@@ -105,28 +93,40 @@
           <div class="hero-art" role="img" aria-label="Chevrolet Malibu EVK404"></div>
         </div>
         <section id="freeTickets" aria-labelledby="freeTicketsTitle">
-          <div class="section-head"><h2 id="freeTicketsTitle">Первые билеты</h2></div>
+          <div class="section-head"><h2 id="freeTicketsTitle">Все билеты</h2></div>
           <div class="tickets-grid" id="freeTicketsGrid"></div>
         </section>
+        <a class="btn mode-card mini-only mini-all-tickets" href="#freeTickets" data-nav="tickets">
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-ticket"/></svg>
+          <span><b id="miniAllTickets"></b><small id="miniAllTicketsDesc"></small></span><span class="mode-arrow" aria-hidden="true">›</span>
+        </a>
         <section class="home-modes" aria-labelledby="modesTitle"><h2 id="modesTitle">Режимы подготовки</h2>
           <div class="hero-actions">
             <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Начать экзамен · Pro</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
             <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
             <a class="btn mode-card autodrom-card" id="autodromLink" href="#view-autodrom" data-nav="autodrom"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
-            <a class="btn mode-card mini-extra-mode" href="#freeTickets" data-nav="tickets">
-              <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-ticket"/></svg>
-              <span><b id="miniAllTickets"></b><small id="miniAllTicketsDesc"></small></span><span class="mode-arrow" aria-hidden="true">›</span>
-            </a>
             <a class="btn mode-card mini-extra-mode" href="#view-lessons" data-nav="lessons">
               <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
               <span><b id="modeLessonsTitle">Видеоуроки · PRO</b></span><span class="mode-arrow" aria-hidden="true">›</span>
             </a>
-            <button class="btn mode-card mini-extra-mode" id="speedGuideOpen" type="button" lang="uz" hidden>
+            <button class="btn mode-card mini-extra-mode" id="speedGuideOpen" type="button" hidden>
               <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-book"/></svg>
-              <span><b>Shpargalkalar · PRO</b><small>YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
+              <span><b id="speedGuideLabel">Shpargalkalar · PRO</b><small id="speedGuideDetail">YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
             </button>
           </div></section>
+        <section class="mini-only mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
+          <h2 id="miniReferralTitle" tabindex="-1"></h2>
+          <p id="miniReferralRule"></p>
+          <div class="mini-referral-progress">
+            <progress id="miniReferralProgress"></progress>
+            <span id="miniReferralCount" aria-live="polite"></span>
+          </div>
+          <div class="mini-referral-actions">
+            <button class="btn btn-primary" id="miniInvite" type="button"></button>
+            <button class="btn btn-secondary" id="miniReferralRefresh" type="button"></button>
+          </div>
+        </section>
         <section class="home-progress"><h2 id="progressTitle">Ваш прогресс</h2>
             <div class="hero-stats" id="heroStats">
               <span hidden><span id="statTotal">—</span><span id="i18nStatQuestions">вопросов</span></span>
@@ -151,7 +151,7 @@
         </div>
 
         <div class="premium-status" id="premiumStatus" aria-live="polite">
-          <span id="premiumStatusText">Бесплатно доступны билеты 1–5</span>
+          <span id="premiumStatusText">Все 65 билетов и 1 287 вопросов бесплатны</span>
           <button class="premium-status-link" id="btnOpenSubscription" type="button"><span id="i18nSubscribe">Полный доступ</span></button>
         </div>
 
@@ -310,7 +310,7 @@
           <h3 id="miniProBenefitsTitle"></h3>
           <ul class="mini-pro-feature-grid" id="miniProFeatureList"></ul>
         </section>
-        <p class="subscription-description" id="subscriptionDescription">Все билеты, экзамен, работа над ошибками</p>
+        <p class="subscription-description" id="subscriptionDescription">Пробный экзамен, видеоуроки, пояснения, работа над ошибками и шпаргалки</p>
         <p class="subscription-notice" id="subscriptionNotice" aria-live="polite"></p>
         <div class="subscription-status-actions" id="subscriptionStatusActions" hidden>
           <button class="btn btn-secondary" id="btnRetryAccess" type="button">Повторить</button>
@@ -326,18 +326,20 @@
             <button class="btn btn-primary" id="btnProOffer" type="button"></button>
             <p class="pro-offer-feedback" id="proOfferFeedback" role="status"></p>
           </section>
+          <section class="mini-only pro-refer-card" id="proReferCard" aria-labelledby="proReferTitle" hidden>
+            <h3 id="proReferTitle"></h3>
+            <p id="proReferRule"></p>
+            <div class="pro-refer-status">
+              <progress id="proReferProgress"></progress>
+              <span id="proReferCount" aria-live="polite"></span>
+            </div>
+            <button class="btn btn-secondary" id="proReferShare" type="button"></button>
+          </section>
           <div class="pro-offer-free">
             <span class="pro-emoji" aria-hidden="true">🎁</span> <strong id="proOfferFreeText"></strong>
+            <button class="mini-only pro-continue-free" id="proContinueFree" type="button"></button>
           </div>
         </div>
-        <section class="subscription-invite mini-referral" id="subscriptionInvite" aria-labelledby="subscriptionInviteTitle" hidden>
-          <h3 id="subscriptionInviteTitle"></h3>
-          <p id="subscriptionInviteRule"></p>
-          <div class="mini-referral-actions">
-            <span id="subscriptionInviteCount" aria-live="polite"></span>
-            <button class="btn btn-secondary" id="subscriptionShare" type="button"></button>
-          </div>
-        </section>
         <section class="payment-panel" id="paymentPanel" hidden>
           <h3 id="paymentTitle">Оплата</h3>
           <div class="card-number-row">
@@ -389,11 +391,13 @@
     <a id="channelGateJoin" class="btn btn-primary" href="https://t.me/turbotest_uz" target="_blank" rel="noopener"></a>
     <button id="channelGateCheck" class="btn btn-secondary" type="button"></button>
   </dialog>
-  <dialog class="subscription-dialog speed-guide" id="speedGuide" aria-labelledby="speedGuideTitle" lang="uz">
-    <form method="dialog"><button class="subscription-close" type="submit" aria-label="Yopish">×</button></form>
+  <dialog class="subscription-dialog speed-guide" id="speedGuide" aria-labelledby="speedGuideTitle">
+    <form method="dialog"><button class="subscription-close" id="speedGuideClose" type="submit" aria-label="Yopish">×</button></form>
     <h2 id="speedGuideTitle">Shpargalkalar</h2>
+    <p id="speedGuideLanguage" hidden></p>
+    <div lang="uz-Latn">
     <details name="guide-topics" class="guide-topic">
-      <summary>Tezlik me’yorlari</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0M12 15l4-4M6 16h2m0-6 2 2m5-3 1 2m1 5h1"/><circle cx="12" cy="15" r="1"/></svg><span>Tezlik me’yorlari</span></summary>
     <p>Tezlik chegarasini aniqlashda joy, transport turi va yo‘l belgisiga qarang.</p>
     <section aria-labelledby="speedInside">
       <h3 id="speedInside">Aholi punktida</h3>
@@ -429,7 +433,7 @@
     </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Tezlik va reaksiya</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="14" r="7"/><path d="M10 3h4m-2 0v4m5 1 2-2m-7 4v4l2 2"/></svg><span>Tezlik va reaksiya</span></summary>
       <section>
         <h3>Reaksiya davrida bosib o‘tiladigan yo‘l</h3>
         <dl>
@@ -442,7 +446,7 @@
       <p>Bir soniyalik masofani topish uchun km/soatdagi tezlikni 3,6 ga bo‘ling. Bu faqat reaksiya masofasi.</p>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>To‘xtash mumkin bo‘lmagan masofalar</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m4 15 11-11 5 5L9 20zM9 11l2 2m1-5 2 2m1-5 2 2m-11 7 2 2"/></svg><span>To‘xtash mumkin bo‘lmagan masofalar</span></summary>
       <section>
         <h3>To‘xtash</h3>
         <dl>
@@ -460,7 +464,7 @@
       </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Avariya va ogohlantirish belgilari</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span>Avariya va ogohlantirish belgilari</span></summary>
       <section>
         <h3>Majburiy to‘xtaganda avariya belgisi</h3>
         <dl>
@@ -477,7 +481,7 @@
       </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Transport vositasi o‘lchamlari</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7zM3 4v16m18-16v16M9 4h6m-6 16h6M3 12h2m14 0h2"/></svg><span>Transport vositasi o‘lchamlari</span></summary>
       <section>
         <h3>DYHXX bilan kelishish chegaralari</h3>
         <dl>
@@ -490,7 +494,7 @@
       <p>Yuk bilan ham, yuksiz ham o‘lchamni tekshiring. Belgilangan chegaradan katta gabaritli yuk uchun DYHXX bilan kelishing.</p>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Yukni joylashtirish</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4m-8 4v10M8 5l8 4"/></svg><span>Yukni joylashtirish</span></summary>
       <section>
         <h3>Yukning chiqishi va balandligi</h3>
         <dl>
@@ -509,7 +513,7 @@
       </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Shatakka olish</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 7l3-3a4 4 0 0 1 6 6l-3 3m0 4-3 3a4 4 0 0 1-6-6l3-3m0 4 6-6"/></svg><span>Shatakka olish</span></summary>
       <section>
         <h3>Ulagich va umumiy uzunlik</h3>
         <dl>
@@ -520,7 +524,7 @@
       </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Shina protektori</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m8 5 1 3m6-3-1 3m4 3 3 1m-15 0-3 1m5 6 1-3m6 3-1-3"/></svg><span>Shina protektori</span></summary>
       <section>
         <h3>Naqshning eng kam qoldiq balandligi</h3>
         <dl>
@@ -532,7 +536,7 @@
       </section>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary>Rul va tormoz tizimi</summary>
+      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m4 8 6 3m10-3-6 3m-2 3v7"/></svg><span>Rul va tormoz tizimi</span></summary>
       <section>
         <h3>Rul lyuftining eng yuqori qiymati</h3>
         <dl>
@@ -557,7 +561,8 @@
       </section>
     </details>
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
+    </div>
   </dialog>
-  <script src="./app.js?v=ticket-on-demand-1"></script>
+  <script src="./app.js?v=mini-ux-v4-ticket-1"></script>
 </body>
 </html>
