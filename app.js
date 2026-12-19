@@ -481,6 +481,7 @@
   const MINI_DRAFT_KEY = 'turbotest.mini.ticket-draft';
   let miniProTrigger = null;
   let miniReferral = null;
+  let referralRequest = 0;
   let openMiniInvite = new URLSearchParams(window.location.search).get('invite') === '1';
   const miniAnimations = new WeakMap();
   const miniCopy = {
@@ -493,7 +494,7 @@
       invite: 'Поделиться',
       inviteClaimed: 'Бонус получен',
       inviteTitle: 'PRO за приглашения',
-      inviteRule: (target, days) => `${days} дня PRO бесплатно за ${target} новых друзей.`,
+      inviteRule: (target, days) => `Пригласи ${target} друзей по своей ссылке — получи ${days} дня подписки бесплатно.`,
       inviteCount: (count, target) => `${count}/${target} друзей`,
       inviteRefresh: 'Обновить',
       inviteMessage: 'Готовься к экзамену по ПДД в TurboTest.',
@@ -522,7 +523,7 @@
       invite: 'Ulashish',
       inviteClaimed: 'Bonus olindi',
       inviteTitle: 'Takliflar uchun PRO',
-      inviteRule: (target, days) => `Havolangiz orqali kelgan ${target} ta yangi do‘st uchun ${days} kunlik bepul PRO.`,
+      inviteRule: (target, days) => `Havolangiz orqali ${target} ta yangi do‘stni taklif qiling — ${days} kunlik obuna bepul.`,
       inviteCount: (count, target) => `${count}/${target} do‘st`,
       inviteRefresh: 'Yangilash',
       inviteMessage: 'TurboTest’da YHQ imtihoniga tayyorlaning.',
@@ -551,7 +552,7 @@
       invite: 'Улашиш',
       inviteClaimed: 'Бонус олинди',
       inviteTitle: 'Таклифлар учун PRO',
-      inviteRule: (target, days) => `Ҳаволангиз орқали келган ${target} та янги дўст учун ${days} кунлик бепул PRO.`,
+      inviteRule: (target, days) => `Ҳаволангиз орқали ${target} та янги дўстни таклиф қилинг — ${days} кунлик обуна бепул.`,
       inviteCount: (count, target) => `${count}/${target} дўст`,
       inviteRefresh: 'Янгилаш',
       inviteMessage: 'TurboTest’да ЙҲҚ имтиҳонига тайёрланинг.',
@@ -572,6 +573,52 @@
       soon: 'Тренажёр ҳозирча мавжуд эмас', morePractice: 'Билетларга'
     }
   };
+
+
+  const miniUx = {
+    ru: {
+      bank: (n, q) => n + ' билетов · ' + q + ' вопросов',
+      free: 'Бесплатно', start: 'Начать тест', modes: 'Дополнительные режимы',
+      all: n => n + ' билетов бесплатно', video: 'Видео',
+      guide: 'Шпаргалки', guideDetail: '9 памяток · узбекский (латиница)', guideLanguage: 'Памятки на узбекском языке (латиница).',
+      exam: 'Пробный экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
+      random: n => n + ' случайных вопросов', randomHelp: 'Новая подборка при каждом запуске',
+      errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
+      benefits: 'Что даёт подписка', videos: 'Видеоуроки', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)',
+      invite: 'Пригласите друзей', share: 'Поделиться ссылкой',
+      freeLine: (n,q) => n + ' билетов и ' + q + ' вопросов бесплатно',
+      subTitle: 'Подписка TurboTest', close: 'Закрыть', continueFree: 'Продолжить бесплатно', referTitle: 'Подписка за приглашения'
+    },
+    uz: {
+      bank: (n, q) => n + ' ta bilet · ' + q + ' ta savol',
+      free: 'Bepul', start: 'Testni boshlash', modes: 'Qo‘shimcha rejimlar',
+      all: n => n + ' ta bilet bepul', video: 'Video',
+      guide: 'Eslatmalar', guideDetail: 'YHQ bo‘yicha 9 ta qisqa eslatma', guideLanguage: '',
+      exam: 'Sinov imtihoni', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
+      random: n => n + ' ta tasodifiy savol', randomHelp: 'Har safar yangi savollar to‘plami',
+      errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
+      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma',
+      invite: 'Do‘stlarni taklif qiling', share: 'Havolani ulashish',
+      freeLine: (n,q) => n + ' ta bilet va ' + q + ' ta savol bepul',
+      subTitle: 'TurboTest obunasi', close: 'Yopish', continueFree: 'Bepul davom ettirish', referTitle: 'Takliflar uchun obuna'
+    },
+    uz_cyrl: {
+      bank: (n, q) => n + ' та билет · ' + q + ' та савол',
+      free: 'Бепул', start: 'Тестни бошлаш', modes: 'Қўшимча режимлар',
+      all: n => n + ' та билет бепул', video: 'Видео',
+      guide: 'Эслатмалар', guideDetail: '9 та эслатма · лотин ёзувида', guideLanguage: 'Эслатмалар ўзбек тилида, лотин ёзувида.',
+      exam: 'Синов имтиҳони', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
+      random: n => n + ' та тасодифий савол', randomHelp: 'Ҳар сафар янги саволлар тўплами',
+      errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
+      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида',
+      invite: 'Дўстларни таклиф қилинг', share: 'Ҳаволани улашиш',
+      freeLine: (n,q) => n + ' та билет ва ' + q + ' та савол бепул',
+      subTitle: 'TurboTest обунаси', close: 'Ёпиш', continueFree: 'Бепул давом эттириш', referTitle: 'Таклифлар учун обуна'
+    }
+  };
+
+  const miniBankSize = TICKET_SIZES.reduce((total, size) => total + size, 0).toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   function miniActive() { return document.documentElement.hasAttribute('data-mini-app'); }
 
@@ -606,20 +653,22 @@
     const ticketIndex = draft?.ticketIndex ?? 0;
     const size = getTicketQuestions(ticketIndex + 1)?.length ?? TICKET_SIZES[ticketIndex] ?? 0;
     $('miniPracticeTitle').textContent = t('ticketN', ticketIndex + 1);
-    $('miniPracticeLabel').textContent = copy.practice;
+    $('miniPracticeLabel').textContent = miniUx[activeLang].free;
     $('miniPracticeDetail').textContent = draft
       ? `${Object.keys(draft.answers).length} / ${size} ${copy.answered}`
       : `${size} ${t('questionsN')}`;
-    $('miniPracticeAction').textContent = draft ? copy.resume : copy.start;
+    $('miniPracticeAction').textContent = draft ? copy.resume : miniUx[activeLang].start;
   }
 
   function renderMiniProBenefits(list) {
-    const copy = miniCopy[activeLang];
+    const copy = miniUx[activeLang];
     const benefits = [
+      ['target', [copy.exam, copy.timer(EXAM_QUESTIONS, EXAM_MINUTES)]],
+      ['ticket', [copy.random(QUESTIONS_PER_TICKET)]],
+      ['check', [copy.errors]],
+      ['book', [copy.explanations, copy.audio]],
       ['play', [copy.videos]],
-      ['book', [copy.explanations]],
-      ['check', [t('retryErrors')]],
-      ['layers', [copy.studyGuides]]
+      ['layers', [copy.guide, copy.guideOffer]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
@@ -643,7 +692,7 @@
         link.href = activeLang === 'ru' ? 'https://lex.uz/ru/docs/5953887' : 'https://lex.uz/uz/docs/-5953883';
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.textContent = copy.rulesLink;
+        link.textContent = miniCopy[activeLang].rulesLink;
         text.append(link);
       }
       item.append(svg, text);
@@ -654,18 +703,31 @@
   function renderMiniCopy() {
     if (!miniActive()) return;
     const copy = miniCopy[activeLang];
+    const ux = miniUx[activeLang];
     const strings = {
       miniHomeKicker: copy.kicker, miniHomeTitle: copy.home, miniAllTickets: copy.all,
-      miniAllTicketsDesc: copy.ticketCount(TICKET_SIZES.length),
+      miniBank: ux.bank(TICKET_SIZES.length, miniBankSize),
+      proContinueFree: ux.continueFree,
+      miniAllTicketsDesc: ux.all(TICKET_SIZES.length),
+      modesTitle: ux.modes,
+      i18nBtnExam: ux.exam + ' · PRO', modeExamDesc: ux.timer(EXAM_QUESTIONS, EXAM_MINUTES),
+      i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET) + ' · PRO', modeRandomDesc: ux.randomHelp,
+      i18nBtnErrors: ux.errors + ' · PRO', modeErrorsDesc: ux.errorsHelp,
+      modeLessonsTitle: ux.videos + ' · PRO',
+      speedGuideLabel: ux.guide + ' · PRO', speedGuideDetail: ux.guideDetail,
+      speedGuideNavLabel: ux.guide, speedGuideTitle: ux.guide, speedGuideLanguage: ux.guideLanguage,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
       miniQuestionSummary: copy.questions,
-      miniProBenefitsTitle: copy.benefitsTitle,
+      miniProBenefitsTitle: ux.benefits,
       miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
     };
     for (const [id, value] of Object.entries(strings)) $(id).textContent = value;
+    $('speedGuideOpen').hidden = false;
+    $('speedGuideLanguage').hidden = !ux.guideLanguage;
+    $('speedGuideClose').setAttribute('aria-label', ux.close);
     document.querySelectorAll('.mobile-nav [data-nav]').forEach(link => {
       const page = link.dataset.nav;
-      link.querySelector('span').textContent = copy.nav[navPages.indexOf(page)] + (page === 'lessons' ? ' · PRO' : '');
+      link.querySelector('span').textContent = page === 'lessons' ? ux.video : copy.nav[navPages.indexOf(page)];
     });
     renderMiniHome();
     renderMiniReferral();
@@ -676,23 +738,44 @@
     const valid = miniReferral && Number.isInteger(miniReferral.count) && miniReferral.count >= 0
       && Number.isInteger(miniReferral.target) && miniReferral.target > 0
       && Number.isInteger(miniReferral.rewardDays) && miniReferral.rewardDays > 0;
-    $('miniReferral').hidden = !valid;
-    if (!valid) return;
+    const visible = valid && miniReferral.count < miniReferral.target && miniReferral.claimed === false
+      && !hasAccess() && accessState.status === 'free';
+    $('miniReferral').hidden = !visible;
+    $('proReferCard').hidden = !visible;
+    if (!visible) return;
     if (openMiniInvite) {
       openMiniInvite = false;
-      requestAnimationFrame(() => $('miniReferral').scrollIntoView({ block: 'center', behavior: 'instant' }));
+      goToMiniReferral();
     }
     const copy = miniCopy[activeLang];
-    const { count, target, rewardDays, claimed } = miniReferral;
-    $('miniReferralTitle').textContent = copy.inviteTitle;
+    const { count, target, rewardDays } = miniReferral;
+    $('miniReferralTitle').textContent = miniUx[activeLang].invite;
     $('miniReferralRule').textContent = copy.inviteRule(target, rewardDays);
-    $('miniReferralCount').textContent = claimed ? copy.inviteClaimed : copy.inviteCount(count, target);
+    $('miniReferralCount').textContent = copy.inviteCount(count, target);
+    const lux = miniUx[activeLang];
+    $('proReferTitle').textContent = lux.referTitle;
+    $('proReferRule').textContent = copy.inviteRule(target, rewardDays);
+    $('proReferCount').textContent = copy.inviteCount(count, target);
+    $('proReferProgress').max = target;
+    $('proReferProgress').value = count;
+    $('proReferProgress').setAttribute('aria-label', $('proReferCount').textContent);
+    $('proReferShare').textContent = lux.share;
     $('miniReferralProgress').max = target;
     $('miniReferralProgress').value = count;
     $('miniReferralProgress').setAttribute('aria-label', $('miniReferralCount').textContent);
-    $('miniInvite').textContent = copy.invite;
+    $('miniInvite').textContent = miniUx[activeLang].share;
     $('miniReferralRefresh').textContent = copy.inviteRefresh;
     $('miniReferralRefresh').disabled = accessState.status === 'checking';
+  }
+
+  function goToMiniReferral() {
+    if ($('miniReferral').hidden) return;
+    if (!$('subscriptionModal').hidden) closeSubscription();
+    selectNavPage('home');
+    requestAnimationFrame(() => {
+      $('miniReferral').scrollIntoView({ block: 'center', behavior: 'instant' });
+      $('miniReferralTitle').focus({ preventScroll: true });
+    });
   }
 
   function shareMiniReferral() {
@@ -728,6 +811,12 @@
     root.dataset.miniView = 'home';
     const nav = document.querySelector('.mobile-nav');
     nav.children[0].after(nav.querySelector('[data-nav="tickets"]'));
+    const guideNav = document.createElement('button');
+    guideNav.type = 'button';
+    guideNav.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-book"/></svg><span id="speedGuideNavLabel"></span>';
+    guideNav.setAttribute('aria-haspopup', 'dialog');
+    guideNav.addEventListener('click', openSpeedGuide);
+    nav.querySelector('[data-nav="autodrom"]').replaceWith(guideNav);
     $('freeTickets').before(viewHome.querySelector('.toolbar'));
     const dots = $('qDots');
     const jump = document.createElement('details');
@@ -751,7 +840,21 @@
     });
     $('proOfferTitle').firstChild.textContent = '';
     $('proOfferFeatures').classList.add('mini-pro-feature-grid');
-    $('proOfferLabel').before($('btnProOffer'), $('proOfferFeedback'));
+    const benefits = document.createElement('details');
+    benefits.className = 'mini-offer-details';
+    const benefitLabel = document.createElement('summary');
+    benefitLabel.id = 'proOfferLabel';
+    $('proOfferLabel').replaceWith(benefits);
+    benefits.append(benefitLabel, $('proOfferFeatures'));
+    $('proOfferFeedback').after(benefits);
+    $('proContinueFree').addEventListener('click', () => {
+      closeSubscription();
+      if (['quiz', 'result'].includes(root.dataset.miniView)) return;
+      selectNavPage('tickets');
+      $('miniTicketsTitle').tabIndex = -1;
+      $('miniTicketsTitle').focus({ preventScroll: true });
+    });
+    $('proReferShare').addEventListener('click', shareMiniReferral);
     $('paymentTitle').after($('paymentAmount'));
     $('paymentTitle').tabIndex = -1;
     const syncInsets = () => {
@@ -879,7 +982,7 @@
   }
 
   function applyI18n() {
-    $('speedGuideOpen').hidden = activeLang !== 'uz';
+    $('speedGuideOpen').hidden = !miniActive() && activeLang !== 'uz';
     document.documentElement.lang = activeLang === 'uz_cyrl' ? 'uz-Cyrl' : (activeLang === 'uz' ? 'uz' : 'ru');
     const titles = {ru:'TurboTest — Подготовка к экзамену ПДД', uz:'TurboTest — PDD imtihoniga tayyorgarlik', uz_cyrl:'TurboTest — ПДД имтиҳонига тайёргарлик'};
     const descriptions = {
@@ -1060,6 +1163,8 @@
   }
 
   async function refreshAccess({ manual = false } = {}) {
+    const request = ++referralRequest;
+    miniReferral = null;
     const telegram = getTelegramWebApp();
     const initData = typeof telegram?.initData === 'string' ? telegram.initData : '';
     if (!telegram || !initData) {
@@ -1104,7 +1209,9 @@
       const isActive = data.status === 'pro' || data.active === true;
       const isPending = data.status === 'pending';
       if (typeof data.active !== 'boolean' && !['free', 'pending', 'pro'].includes(data.status)) throw new Error('invalid access response');
-      if (miniActive() && data.referral) miniReferral = data.referral;
+      if (miniActive() && request === referralRequest && data.status === 'free' && !isActive) {
+        miniReferral = data.referral || null;
+      }
       accessState = {
         status: isActive ? 'active' : (isPending ? 'pending' : 'free'), active: isActive, pending: isPending,
         until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),
@@ -1215,17 +1322,17 @@
   const proOfferCopy = {
     ru: {
       terms: months => `Один платёж за ${months} месяца доступа`,
-      cta: months => `Выбрать ${months} месяца PRO`,
+      cta: months => `Купить на ${months} месяца`,
       unavailable: 'Не удалось открыть оплату. Попробуйте снова.'
     },
     uz: {
       terms: months => `${months} oylik PRO uchun bir martalik to‘lov`,
-      cta: months => `${months} oylik PRO’ni tanlash`,
+      cta: months => `${months} oyga obuna sotib olish`,
       unavailable: 'To‘lov sahifasi ochilmadi. Qayta urinib ko‘ring.'
     },
     uz_cyrl: {
       terms: months => `${months} ойлик PRO учун бир марталик тўлов`,
-      cta: months => `${months} ойлик PRO’ни танлаш`,
+      cta: months => `${months} ойга обуна сотиб олиш`,
       unavailable: 'Тўлов саҳифаси очилмади. Қайта уриниб кўринг.'
     }
   };
@@ -1243,27 +1350,13 @@
     const copy = proOfferCopy[activeLang];
     const content = PRO_CONTENT[activeLang];
     $('proOfferPrice').textContent = promoHeadline(content);
-    $('proOfferLabel').textContent = miniActive() ? miniCopy[activeLang].benefitsTitle : content.label;
+    $('proOfferLabel').textContent = miniActive() ? miniUx[activeLang].benefits : content.label;
     $('proOfferProgress').textContent = content.progress;
     $('proOfferTerms').textContent = copy.terms(offer.months);
-    $('proOfferFreeText').textContent = content.free;
+    $('proOfferFreeText').textContent = miniActive()
+      ? miniUx[activeLang].freeLine(TICKET_SIZES.length, miniBankSize) : content.free;
     const button = $('btnProOffer');
-    const label = copy.cta(offer.months);
-    if (miniActive()) {
-      const action = document.createElement('span');
-      action.className = 'pro-cta-action';
-      action.textContent = label;
-      const price = document.createElement('strong');
-      price.className = 'pro-cta-price';
-      price.textContent = formatSum(offer.price);
-      const arrow = document.createElement('span');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.textContent = '›';
-      price.append(arrow);
-      button.replaceChildren(action, price);
-    } else {
-      button.textContent = label;
-    }
+    button.textContent = copy.cta(offer.months);
     button.disabled = promoQuoteLoading;
     button.setAttribute('aria-busy', String(promoQuoteLoading));
     $('proOfferFeedback').textContent = promoFeedback === 'notTelegram' ? at('notTelegram') : copy[promoFeedback] || '';
@@ -1327,7 +1420,7 @@
   function renderSubscriptionUI() {
     const modal = $('subscriptionModal');
     if (!modal || modal.hidden) return;
-    $('subscriptionTitle').textContent = miniActive() ? 'TurboTest PRO' : at('subTitle');
+    $('subscriptionTitle').textContent = miniActive() ? miniUx[activeLang].subTitle : at('subTitle');
     $('subscriptionDescription').textContent = at('subDescription');
     $('paymentTitle').textContent = at('payment');
     $('btnCopyCard').textContent = at('copyCard');
@@ -1360,23 +1453,14 @@
     $('subscriptionNotice').textContent = notice;
     $('subscriptionNotice').classList.toggle('is-error', accessState.status === 'error');
     $('subscriptionStatusActions').hidden = !inTelegram || !(active || pending || accessState.status === 'error');
-    const showPromo = renderProOffer(!(active || pending || receiptFormOpen));
+    const allowOffer = miniActive() ? accessState.status === 'free' : !active && !pending;
+    const showPromo = renderProOffer(allowOffer && !receiptFormOpen);
     $('proIncludes').hidden = active || pending || showPromo;
     $('subscriptionDescription').hidden = showPromo;
     if (miniActive()) {
       $('miniProBenefits').hidden = showPromo || active || pending || receiptFormOpen;
       if (!$('miniProBenefits').hidden) renderMiniProBenefits($('miniProFeatureList'));
     }
-
-    const copy = miniCopy[activeLang];
-    $('subscriptionInvite').hidden = active || receiptFormOpen;
-    $('subscriptionInviteTitle').textContent = copy.inviteTitle;
-    $('subscriptionInviteRule').textContent = copy.inviteRule(2, 3);
-    $('subscriptionInviteCount').textContent = miniReferral?.claimed ? copy.inviteClaimed
-      : miniReferral ? copy.inviteCount(miniReferral.count, miniReferral.target) : '';
-    $('subscriptionShare').textContent = copy.invite;
-    $('subscriptionShare').disabled = !inTelegram;
-    $('subscriptionShare').onclick = shareMiniReferral;
 
     const plan = selectedTariff();
     $('paymentPanel').hidden = !plan || !inTelegram || active || pending || receiptFormOpen;
@@ -1738,11 +1822,13 @@
     return many;
   }
   // ---------- Search ----------
+  function openSpeedGuide() {
+    if (!hasAccess()) return openSubscription();
+    $('speedGuide').showModal();
+  }
+
   function bindGlobal() {
-    $('speedGuideOpen').addEventListener('click', () => {
-      if (!hasAccess()) return openSubscription();
-      $('speedGuide').showModal();
-    });
+    $('speedGuideOpen').addEventListener('click', openSpeedGuide);
     $('btnExplanationPro').addEventListener('click', () => openSubscription());
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');
