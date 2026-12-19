@@ -365,6 +365,9 @@
   let QUESTIONS = [];
   let TICKETS = []; // array of arrays of question objects
   let byNumber = new Map();
+  const publicTickets = new Map();
+  const publicTicketRequests = new Map();
+  let ticketOpenRequest = 0;
   let activeLang = launchLanguage();
   if (!['ru','uz','uz_cyrl'].includes(activeLang)) activeLang = 'ru';
 
@@ -450,14 +453,6 @@
     });
     applyI18n();
     renderHome();
-    const connection = navigator.connection;
-    if (!connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType)) {
-      window.setTimeout(() => {
-        if (document.visibilityState === 'visible' && viewHome.style.display !== 'none') {
-          void ensureQuestions(true);
-        }
-      }, 1200);
-    }
     const sdk = $('telegramSdk');
     const connect = () => {
       initTelegramWebApp();
@@ -609,7 +604,7 @@
     const copy = miniCopy[activeLang];
     const draft = miniDraft();
     const ticketIndex = draft?.ticketIndex ?? 0;
-    const size = (DATA ? TICKETS[ticketIndex]?.length : TICKET_SIZES[ticketIndex]) ?? 0;
+    const size = getTicketQuestions(ticketIndex + 1)?.length ?? TICKET_SIZES[ticketIndex] ?? 0;
     $('miniPracticeTitle').textContent = t('ticketN', ticketIndex + 1);
     $('miniPracticeLabel').textContent = copy.practice;
     $('miniPracticeDetail').textContent = draft
@@ -1013,7 +1008,31 @@
 
   function getTicketQuestions(ticketNumber) {
     if (!isTicketUnlocked(ticketNumber)) return null;
-    return TICKETS[Number(ticketNumber) - 1] || null;
+    const number = Number(ticketNumber);
+    const bankTicket = !fullQuestionBank || hasAccess() ? TICKETS[number - 1] : null;
+    return bankTicket || publicTickets.get(number) || null;
+  }
+
+  function loadPublicTicket(number) {
+    if (publicTickets.has(number)) return Promise.resolve(publicTickets.get(number));
+    if (publicTicketRequests.has(number)) return publicTicketRequests.get(number);
+    const request = fetch('./question-tickets/open-1/' + number + '.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Ticket unavailable');
+        return response.json();
+      }).then(data => {
+        const questions = data?.questions;
+        if (data?.number !== number || !Array.isArray(questions)
+          || questions.length !== TICKET_SIZES[number - 1]
+          || questions.some(q => !q || q.ticket_number !== number || !Array.isArray(q.options))
+          || new Set(questions.map(q => q.number)).size !== questions.length) {
+          throw new Error('Invalid ticket');
+        }
+        publicTickets.set(number, questions);
+        return questions;
+      }).finally(() => publicTicketRequests.delete(number));
+    publicTicketRequests.set(number, request);
+    return request;
   }
 
   function telegramUserId() {
@@ -1091,8 +1110,8 @@
         until: data.until || null, daysLeft: Math.max(0, Number(data.daysLeft) || 0),
         notice: ''
       };
-      if (DATA && fullQuestionBank !== hasAccess()) void ensureQuestions(true);
-      if (!hasAccess() && currentSession && viewQuiz.style.display !== 'none') renderQuestion();
+      if (fullQuestionBank && !hasAccess()) void ensureQuestions(true, false);
+      if (currentSession && viewQuiz.style.display !== 'none') renderQuestion();
       if (viewHome.style.display !== 'none') renderHome();
       if (!viewLessons.hidden) renderLessonCatalog();
       renderAccessStatus(); renderSubscriptionUI();
@@ -1632,7 +1651,7 @@
     saveProgress();
   }
   function recomputeTicketProgress(ticketIndex) {
-    const t = TICKETS[ticketIndex];
+    const t = getTicketQuestions(ticketIndex + 1);
     if (!t) return;
     let correctCount = 0;
     let answeredCount = 0;
@@ -1773,6 +1792,8 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (currentSession && document.body.classList.contains('is-quiz')) return;
+      ticketOpenRequest++;
+      $('questionsStatus').hidden = true;
       selectNavPage(link.dataset.nav);
     }));
     $('lessonBack').addEventListener('click', () => {
@@ -2185,6 +2206,8 @@
   }
 
   function goHome(page = 'home') {
+    ticketOpenRequest++;
+    $('questionsStatus').hidden = true;
     stopTimer();
     if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     currentSession = null;
@@ -2194,11 +2217,38 @@
   }
 
   // ---------- Session ----------
-  function startTicket(ticketIndex, jumpToNumber, draft = null) {
-    if (!isTicketUnlocked(ticketIndex + 1)) { pendingLockedTicket = ticketIndex + 1; openSubscription(ticketIndex + 1); return; }
-    if (!DATA) return runWithQuestions(() => startTicket(ticketIndex, jumpToNumber, draft));
-    const ticket = getTicketQuestions(ticketIndex + 1);
-    if (!ticket || ticket.length === 0) return;
+  async function startTicket(ticketIndex, jumpToNumber, draft = null) {
+    const number = ticketIndex + 1;
+    if (!isTicketUnlocked(number)) { pendingLockedTicket = number; openSubscription(number); return; }
+    const opening = ++ticketOpenRequest;
+    const previousSession = currentSession;
+    const status = $('questionsStatus');
+    const stillOpening = () => opening === ticketOpenRequest && previousSession === currentSession
+      && !$('channelGate').open && $('subscriptionModal').hidden;
+    let ticket = getTicketQuestions(number);
+    if (!ticket) {
+      status.hidden = false;
+      status.textContent = QUESTION_STATUS[activeLang][0];
+      try {
+        ticket = await loadPublicTicket(number);
+      } catch {
+        // Keep the existing public API as a fallback if Pages assets are missing or stale.
+        if (!stillOpening()) {
+          if (opening === ticketOpenRequest) status.hidden = true;
+          return;
+        }
+        if (await ensureQuestions(false, false)) ticket = getTicketQuestions(number);
+      }
+      if (!stillOpening()) {
+        if (opening === ticketOpenRequest) status.hidden = true;
+        return;
+      }
+    }
+    if (!ticket?.length) {
+      status.textContent = QUESTION_STATUS[activeLang][1];
+      return;
+    }
+    status.hidden = true;
     const questions = ticket.map(q => q);
     currentSession = {
       mode: 'ticket',
@@ -2237,7 +2287,7 @@
 
   function startRandomTicket() {
     if (!hasAccess()) return openSubscription();
-    if (!DATA) return runWithQuestions(() => startRandomTicket());
+    if (!fullQuestionBank) return runWithQuestions(() => startRandomTicket());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -2261,7 +2311,7 @@
 
   function startExam() {
     if (!hasAccess()) return openSubscription();
-    if (!DATA) return runWithQuestions(() => startExam());
+    if (!fullQuestionBank) return runWithQuestions(() => startExam());
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -2297,7 +2347,7 @@
 
   function startErrorsMode(onlyList) {
     if (!hasAccess()) return openSubscription();
-    if (!DATA) return runWithQuestions(() => startErrorsMode(onlyList));
+    if (!fullQuestionBank) return runWithQuestions(() => startErrorsMode(onlyList));
     const list = onlyList || getWrongQuestions();
     if (list.length === 0) {
       alert(t('noErrors'));
@@ -2524,6 +2574,9 @@
       explBox.style.display = 'none';
     }
 
+    if (revealed && hasAccess() && s.mode === 'ticket' && !fullQuestionBank && !questionDataRequest) {
+      void ensureQuestions(true, true);
+    }
     const canListen = hasAccess() && s.mode === 'ticket' && activeLang !== 'ru' && (byNumber.get(q.number) || q).explanation_uz
       && revealed && selected !== undefined && !isCorrect(q, selected);
     setExplanationAudio(canListen ? q.number : null);
