@@ -73,6 +73,9 @@ def package(output):
     public_videos = site / "video-lessons"
     public_videos.mkdir()
     shutil.copyfile(catalog_file, public_videos / "catalog.json")
+    for folder in sorted((root / "video-lessons").iterdir()):
+        if folder.is_dir():
+            shutil.copytree(folder, public_videos / folder.name)
     for video in (root / "video-lessons").glob("*.mp4"):
         shutil.copyfile(video, output / "r2" / video.name)
 
