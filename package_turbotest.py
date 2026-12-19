@@ -52,12 +52,21 @@ def package(output):
             rendered_images.add(filename)
         question["image"] = filename
 
+    public_questions = [
+        {key: value for key, value in question.items() if not key.startswith("explanation")}
+        for question in bank["questions"]
+    ]
+    public_by_number = {question["number"]: question for question in public_questions}
+    for ticket in bank["tickets"]:
+        number = ticket["number"]
+        write_json(site / f"question-tickets/open-1/{number}.json", {
+            "number": number,
+            "questions": [public_by_number[qid] for qid in ticket["question_numbers"]],
+        })
+
     write_json(output / "r2/questions/public.json", {
         "tickets": bank["tickets"],
-        "questions": [
-            {key: value for key, value in question.items() if not key.startswith("explanation")}
-            for question in bank["questions"]
-        ],
+        "questions": public_questions,
     })
     write_json(output / "r2/questions/full.json", bank)
 
