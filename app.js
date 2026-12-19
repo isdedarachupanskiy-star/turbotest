@@ -293,7 +293,7 @@
       pendingCheck:'Чек на проверке', statusCheckFailed:'Не удалось проверить статус подписки', retry:'Повторить',
       days7:'7 дней', days14:'14 дней', month1:'1 месяц', month3:'3 месяца', popular:'Популярный', value:'Выгодно', discount:(n)=>`Скидка ${n}%`,
       payment:'Оплата', copyCard:'Скопировать номер карты', cardholder:'Владелец карты', userId:(id)=>`Ваш ID: ${id}`, userIdMissing:'Ваш ID появится при открытии в Telegram',
-      proIncludes:'В PRO доступны пояснения, видеоуроки и работа над ошибками.', howToPay:'Как оплатить',
+      proIncludes:'В PRO доступны пояснения и работа над ошибками.', howToPay:'Как оплатить',
       paymentStepOne:'Переведите сумму выбранного тарифа на карту.', paymentStepTwo:'Нажмите «Отправить чек» и прикрепите скриншот.', paymentStepThree:'После проверки доступ откроется, обычно за несколько минут.',
       sendReceipt:'Отправить чек', checkAccess:'Проверить доступ', receiptTitle:'Отправить чек', chooseImage:'Выбрать изображение', receiptFileNote:'Изображение до 10 МБ будет сжато перед отправкой.',
       contactLabel:'Контакт для связи', contactPlaceholder:'Telegram, телефон или имя', submitReceipt:'Отправить на проверку', sendingReceipt:'Отправляем…', cancelReceipt:'Назад к оплате',
@@ -309,7 +309,7 @@
       pendingCheck:'Chek tekshirilmoqda', statusCheckFailed:'Obuna holatini tekshirib bo‘lmadi', retry:'Qayta urinish',
       days7:'7 kun', days14:'14 kun', month1:'1 oy', month3:'3 oy', popular:'Ommabop', value:'Foydali', discount:(n)=>`${n}% chegirma`,
       payment:'To‘lov', copyCard:'Karta raqamini nusxalash', cardholder:'Karta egasi', userId:(id)=>`ID raqamingiz: ${id}`, userIdMissing:'ID raqamingiz Telegram’da ko‘rinadi',
-      proIncludes:'PRO’da izohlar, videodarslar va xatolar ustida ishlash mavjud.', howToPay:'To‘lov tartibi',
+      proIncludes:'PRO’da izohlar va xatolar ustida ishlash mavjud.', howToPay:'To‘lov tartibi',
       paymentStepOne:'Tanlangan tarif summasini kartaga o‘tkazing.', paymentStepTwo:'«Chekni yuborish»ni bosing va skrinshotni biriktiring.', paymentStepThree:'Tekshiruvdan so‘ng kirish ochiladi, odatda bir necha daqiqada.',
       sendReceipt:'Chekni yuborish', checkAccess:'Kirishni tekshirish', receiptTitle:'Chekni yuborish', chooseImage:'Rasmni tanlash', receiptFileNote:'10 MB gacha rasm yuborishdan oldin siqiladi.',
       contactLabel:'Bog‘lanish uchun kontakt', contactPlaceholder:'Telegram, telefon yoki ism', submitReceipt:'Tekshiruvga yuborish', sendingReceipt:'Yuborilmoqda…', cancelReceipt:'To‘lovga qaytish',
@@ -325,7 +325,7 @@
       pendingCheck:'Чек текширилмоқда', statusCheckFailed:'Обуна ҳолатини текшириб бўлмади', retry:'Қайта уриниш',
       days7:'7 кун', days14:'14 кун', month1:'1 ой', month3:'3 ой', popular:'Оммабоп', value:'Фойдали', discount:(n)=>`${n}% чегирма`,
       payment:'Тўлов', copyCard:'Карта рақамини нусхалаш', cardholder:'Карта эгаси', userId:(id)=>`ID рақамингиз: ${id}`, userIdMissing:'ID рақамингиз Telegram’да кўринади',
-      proIncludes:'PRO’да изоҳлар, видеодарслар ва хатолар устида ишлаш мавжуд.', howToPay:'Тўлов тартиби',
+      proIncludes:'PRO’да изоҳлар ва хатолар устида ишлаш мавжуд.', howToPay:'Тўлов тартиби',
       paymentStepOne:'Танланган тариф суммасини картага ўтказинг.', paymentStepTwo:'«Чекни юбориш»ни босинг ва скриншотни бириктиринг.', paymentStepThree:'Текширувдан сўнг кириш очилади, одатда бир неча дақиқада.',
       sendReceipt:'Чекни юбориш', checkAccess:'Киришни текшириш', receiptTitle:'Чекни юбориш', chooseImage:'Расмни танлаш', receiptFileNote:'10 MB гача расм юборишдан олдин сиқилади.',
       contactLabel:'Боғланиш учун контакт', contactPlaceholder:'Telegram, телефон ёки исм', submitReceipt:'Текширувга юбориш', sendingReceipt:'Юборилмоқда…', cancelReceipt:'Тўловга қайтиш',
@@ -396,23 +396,11 @@
   const viewHome = $('view-home');
   const viewLessons = $('view-lessons');
   const viewAutodrom = $('view-autodrom');
-  const lessonPlayer = $('lessonPlayer');
-  const lessonLabels = {
-    ru: ['К билетам', 'Вопрос', 'Бесплатно'],
-    uz: ['Biletlarga qaytish', 'Savol', 'Bepul'],
-    uz_cyrl: ['Билетларга қайтиш', 'Савол', 'Бепул']
+  const lessonSoon = {
+    ru: 'Работаем над этим. Очень скоро!',
+    uz: 'Videodarslarni tayyorlayapmiz. Tez orada!',
+    uz_cyrl: 'Видеодарсларни тайёрлаяпмиз. Тез орада!'
   };
-  let lessonCatalog;
-  let lessonTicket;
-  let lessonQuestion;
-  let lessonCatalogRequest;
-  const lessonVideoMessages = {
-    ru: ['Загружаем урок…', 'Видеоурок сейчас недоступен.'],
-    uz: ['Dars yuklanmoqda…', 'Video dars hozir mavjud emas.'],
-    uz_cyrl: ['Дарс юкланмоқда…', 'Видео дарс ҳозир мавжуд эмас.']
-  };
-  let privateLessonRequest;
-  let privateLessonUrl;
   const navPages = ['home', 'lessons', 'autodrom', 'tickets', 'progress'];
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const viewQuiz = $('view-quiz');
@@ -474,7 +462,8 @@
     const sdk = $('telegramSdk');
     const connect = () => {
       initTelegramWebApp();
-      openTicketLanding(launch);
+      if (launch.get('open') === 'lessons' || (!launch.has('open') && location.hash === '#view-lessons')) selectNavPage('lessons');
+      else openTicketLanding(launch);
       void refreshAccess();
     };
     if (getTelegramWebApp() || sdk.dataset.done) connect();
@@ -603,7 +592,7 @@
       exam: 'Пробный экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
       random: n => n + ' случайных вопросов', randomHelp: 'Новая подборка при каждом запуске',
       errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
-      benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Уроки по вопросам из билетов', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
+      benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Скоро', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
       invite: 'Пригласите друзей', share: 'Поделиться ссылкой',
       freeLine: (n,q) => n + ' билетов и ' + q + ' вопросов бесплатно',
       subTitle: 'Подписка TurboTest', close: 'Закрыть', continueFree: 'Продолжить бесплатно', referTitle: 'Подписка за приглашения'
@@ -616,7 +605,7 @@
       exam: 'Sinov imtihoni', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
       random: n => n + ' ta tasodifiy savol', randomHelp: 'Har safar yangi savollar to‘plami',
       errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
-      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Bilet savollari bo‘yicha darslar', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
+      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Tez orada', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
       invite: 'Do‘stlarni taklif qiling', share: 'Havolani ulashish',
       freeLine: (n,q) => n + ' ta bilet va ' + q + ' ta savol bepul',
       subTitle: 'TurboTest obunasi', close: 'Yopish', continueFree: 'Bepul davom ettirish', referTitle: 'Takliflar uchun obuna'
@@ -629,7 +618,7 @@
       exam: 'Синов имтиҳони', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
       random: n => n + ' та тасодифий савол', randomHelp: 'Ҳар сафар янги саволлар тўплами',
       errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
-      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Билет саволлари бўйича дарслар', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
+      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Тез орада', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
       invite: 'Дўстларни таклиф қилинг', share: 'Ҳаволани улашиш',
       freeLine: (n,q) => n + ' та билет ва ' + q + ' та савол бепул',
       subTitle: 'TurboTest обунаси', close: 'Ёпиш', continueFree: 'Бепул давом эттириш', referTitle: 'Таклифлар учун обуна'
@@ -732,7 +721,7 @@
       i18nBtnExam: ux.exam + ' · PRO', modeExamDesc: ux.timer(EXAM_QUESTIONS, EXAM_MINUTES),
       i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET) + ' · PRO', modeRandomDesc: ux.randomHelp,
       i18nBtnErrors: ux.errors + ' · PRO', modeErrorsDesc: ux.errorsHelp,
-      modeLessonsTitle: ux.videos + ' · PRO',
+      modeLessonsTitle: ux.videos,
       speedGuideLabel: ux.guide + ' · PRO', speedGuideDetail: ux.guideDetail,
       speedGuideNavLabel: ux.guide, speedGuideTitle: ux.guide, speedGuideLanguage: ux.guideLanguage,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
@@ -939,10 +928,6 @@
       else closeSubscription();
       return;
     }
-    if (miniActive() && !viewLessons.hidden && lessonTicket) {
-      $('lessonBack').click();
-      return;
-    }
     if (!viewAutodrom.hidden) {
       selectNavPage('home');
     } else if (viewQuiz.style.display !== 'none') {
@@ -1045,20 +1030,13 @@
     set('modeExamDesc', design.exam); set('modeRandomDesc', design.random); set('modeErrorsDesc', design.errors);
     set('heroQuestionsLabel', t('statQuestions')); set('heroTicketsLabel', t('tickets')); set('heroAccuracyLabel', t('accuracyLabel'));
     const navLabels = [...design.nav];
-    navLabels[1] += ' · PRO';
     navLabels.splice(2, 0, autodromText[0]);
     document.querySelectorAll('nav [data-nav]').forEach(link => {
       link.querySelector('span').textContent = navLabels[navPages.indexOf(link.dataset.nav)];
     });
-    $('lessonsTitle').textContent = design.nav[1] + ' · PRO';
-    set('modeLessonsTitle', design.nav[1] + ' · PRO');
-    const [lessonTitle, lessonLanguage, loading, unavailable] = design.lesson;
-    const [back, question] = lessonLabels[activeLang];
-    $('lessonBack').textContent = '← ' + back;
-    $('lessonTitle').textContent = lessonQuestion ? t('ticketN', lessonTicket) + ' · ' + question + ' ' + lessonQuestion : lessonTitle;
-    renderLessonCatalog();
-    $('lessonLanguage').textContent = lessonLanguage;
-    $('lessonStatus').textContent = lessonPlayer.error ? unavailable : loading;
+    set('lessonsTitle', miniUx[activeLang].videos);
+    set('modeLessonsTitle', miniUx[activeLang].videos);
+    set('lessonStatus', lessonSoon[activeLang]);
     set('i18nStatQuestions', t('statQuestions'));
     set('i18nStatSolved', t('statSolved'));
     set('i18nStatErrors', t('statErrors'));
@@ -1235,7 +1213,6 @@
       if (fullQuestionBank && !hasAccess()) void ensureQuestions(true, false);
       if (currentSession && viewQuiz.style.display !== 'none') renderQuestion();
       if (viewHome.style.display !== 'none') renderHome();
-      if (!viewLessons.hidden) renderLessonCatalog();
       renderAccessStatus(); renderSubscriptionUI();
       return hasAccess();
     } catch {
@@ -1306,7 +1283,7 @@
       price: (months, price) => `${months} месяца за ${price}`,
       label: 'В подписку входят:',
       tickets: 'Пояснения к вопросам и озвучка там, где она доступна.',
-      videos: '1 287 видеоуроков: каждый вопрос разобран в отдельном видео. Узнайте, какой ответ правильный и почему.',
+      videos: 'Видеоуроки скоро появятся.',
       exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
       errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
       progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
@@ -1316,7 +1293,7 @@
       price: (months, price) => `${months} oy ${price} evaziga`,
       label: 'Obunaga quyidagilar kiradi:',
       tickets: 'Savollarga izohlar va mavjud audioizohlar.',
-      videos: '1 287 ta videodars: har bir savol alohida videoda tushuntirilgan. Qaysi javob to‘g‘ri ekanini va nega to‘g‘riligini bilib oling.',
+      videos: 'Videodarslar tez orada chiqadi.',
       exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
       errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
       progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
@@ -1326,7 +1303,7 @@
       price: (months, price) => `${months} ой ${price} эвазига`,
       label: 'Обунага қуйидагилар киради:',
       tickets: 'Саволларга изоҳлар ва мавжуд аудиоизоҳлар.',
-      videos: '1 287 та видеодарс: ҳар бир савол алоҳида видеода тушунтирилган. Қайси жавоб тўғри эканини ва нега тўғрилигини билиб олинг.',
+      videos: 'Видеодарслар тез орада чиқади.',
       exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
       errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
       progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
@@ -1902,26 +1879,8 @@
       $('questionsStatus').hidden = true;
       selectNavPage(link.dataset.nav);
     }));
-    $('lessonBack').addEventListener('click', () => {
-      resetLessonPlayer();
-      lessonTicket = null;
-      renderLessonCatalog();
-      animateMiniContent($('lessonTickets'));
-      $('lessonTickets').querySelector('button')?.focus();
-    });
-    lessonPlayer.addEventListener('loadedmetadata', () => {
-      $('lessonStatus').hidden = true;
-      $('lessonCard').hidden = false;
-      animateMiniContent($('lessonCard'));
-    });
-    lessonPlayer.addEventListener('error', () => {
-      $('lessonCard').hidden = true;
-      $('lessonStatus').hidden = false;
-      applyI18n();
-    });
     window.addEventListener('pagehide', () => {
       $('izohAudio').pause();
-      lessonPlayer.pause();
       if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     });
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
@@ -2099,7 +2058,6 @@
   let navAnimation;
 
   function selectNavPage(page) {
-    if (page === 'lessons' && !hasAccess()) return openSubscription();
     const views = { home: viewHome, lessons: viewLessons, autodrom: viewAutodrom };
     const previous = !viewLessons.hidden ? 'lessons' : !viewAutodrom.hidden ? 'autodrom' : 'home';
     const next = Object.hasOwn(views, page) ? page : 'home';
@@ -2122,10 +2080,6 @@
       }
       root.dataset.miniPage = page;
       showView(next, 'instant');
-      if (next === 'lessons') {
-        renderLessonCatalog();
-        loadLessonCatalog();
-      }
       return;
     }
 
@@ -2140,142 +2094,12 @@
         );
       }
     }
-    if (next === 'lessons') {
-      renderLessonCatalog();
-      loadLessonCatalog();
-    }
     if (page === 'tickets' || page === 'progress') {
       const target = page === 'tickets' ? $('freeTickets') : $('heroStats');
       target.scrollIntoView({ behavior: changedView ? 'instant' : scrollBehavior });
     } else if (!changedView) {
       window.scrollTo({ top: 0, behavior: scrollBehavior });
     }
-  }
-
-  function loadLessonCatalog() {
-    if (lessonCatalog || lessonCatalogRequest) return;
-    $('lessonStatus').hidden = false;
-    lessonCatalogRequest = fetch('./video-lessons/catalog.json')
-      .then(response => {
-        if (!response.ok) throw new Error('catalog unavailable');
-        return response.json();
-      })
-      .then(catalog => {
-        lessonCatalog = catalog;
-        $('lessonStatus').hidden = true;
-        renderLessonCatalog();
-      })
-      .catch(() => {
-        $('lessonStatus').hidden = false;
-        $('lessonStatus').textContent = ({
-          ru: 'Каталог видеоуроков временно недоступен.',
-          uz: 'Video darslar katalogi vaqtincha mavjud emas.',
-          uz_cyrl: 'Видео дарслар каталоги вақтинча мавжуд эмас.'
-        })[activeLang];
-      })
-      .finally(() => { lessonCatalogRequest = null; });
-  }
-
-  function resetLessonPlayer() {
-    privateLessonRequest?.abort();
-    privateLessonRequest = null;
-    if (privateLessonUrl) URL.revokeObjectURL(privateLessonUrl);
-    privateLessonUrl = null;
-    lessonPlayer.pause();
-    lessonPlayer.removeAttribute('src');
-    lessonPlayer.load();
-    lessonQuestion = null;
-    $('lessonStatus').hidden = true;
-    $('lessonCard').hidden = true;
-  }
-
-  async function showLessonVideo(ticket, question) {
-    if (!hasAccess()) return openSubscription();
-    const status = $('lessonStatus');
-    status.textContent = lessonVideoMessages[activeLang][0];
-    status.hidden = false;
-    const initData = getTelegramWebApp()?.initData;
-    if (!initData || !CONFIG.API_URL) {
-      status.textContent = lessonVideoMessages[activeLang][1];
-      return;
-    }
-    const controller = new AbortController();
-    privateLessonRequest = controller;
-    try {
-      const response = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/video-lesson', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ticket, question, initData }),
-        signal: controller.signal
-      });
-      if (!response.ok) throw new Error('video unavailable');
-      const video = await response.blob();
-      if (controller.signal.aborted) return;
-      privateLessonUrl = URL.createObjectURL(video);
-      lessonPlayer.src = privateLessonUrl;
-    } catch {
-      if (!controller.signal.aborted) status.textContent = lessonVideoMessages[activeLang][1];
-    } finally {
-      if (privateLessonRequest === controller) privateLessonRequest = null;
-    }
-  }
-
-  function renderLessonCatalog() {
-    if (!lessonCatalog) return;
-    const grid = $('lessonTickets');
-    const detail = $('lessonDetail');
-    const list = $('lessonQuestions');
-    const [, question] = lessonLabels[activeLang];
-    grid.hidden = Boolean(lessonTicket);
-    detail.hidden = !lessonTicket;
-    $('lessonAvailability').hidden = Boolean(lessonTicket);
-    if (lessonTicket) {
-      $('lessonTicketTitle').textContent = t('ticketN', lessonTicket);
-      list.replaceChildren(...lessonCatalog[lessonTicket].map(number => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'btn';
-        const unlocked = hasAccess();
-        button.textContent = question + ' ' + number + (unlocked ? '' : ' · PRO');
-        button.setAttribute('aria-pressed', String(number === lessonQuestion));
-        button.onclick = () => {
-          if (!hasAccess()) return openSubscription(lessonTicket);
-          resetLessonPlayer();
-          lessonQuestion = number;
-          $('lessonTitle').textContent = t('ticketN', lessonTicket) + ' · ' + button.textContent;
-          void showLessonVideo(lessonTicket, number);
-          list.querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');
-          button.setAttribute('aria-pressed','true');
-        };
-        return button;
-      }));
-      return;
-    }
-    $('lessonAvailability').textContent = ({
-      ru: 'PRO открывает все доступные видеоуроки.',
-      uz: 'PRO barcha mavjud videodarslarni ochadi.',
-      uz_cyrl: 'PRO барча мавжуд видеодарсларни очади.'
-    })[activeLang];
-    grid.replaceChildren(...Object.keys(lessonCatalog).map(Number).sort((a,b) => a-b).map(number => {
-      const unlocked = hasAccess();
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'ticket-card status-new' + (unlocked ? '' : ' is-locked');
-      card.innerHTML = '<span class="ticket-num"></span><svg class="ticket-access-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path/></svg><span class="ticket-range"></span><span class="ticket-status"></span>';
-      card.querySelector('.ticket-num').textContent = t('ticketN', number);
-      card.querySelector('path').setAttribute('d', unlocked ? 'M9 10V7a4 4 0 0 1 7.5-2' : 'M8 10V7a4 4 0 0 1 8 0v3');
-      card.querySelector('.ticket-range').textContent = lessonCatalog[number].length + ' ' + t('questionsN');
-      card.querySelector('.ticket-status').textContent = 'PRO';
-      card.onclick = () => {
-        if (!hasAccess()) return openSubscription(number);
-        lessonTicket = number;
-        renderLessonCatalog();
-        animateMiniContent($('lessonDetail'));
-        $('lessonBack').focus();
-        window.scrollTo({top: 0, behavior: 'instant'});
-      };
-      return card;
-    }));
   }
 
   function showView(name, scrollBehavior = 'smooth') {
@@ -2287,10 +2111,6 @@
     viewLessons.hidden = name !== 'lessons';
     viewAutodrom.hidden = name !== 'autodrom';
     document.body.classList.toggle('is-autodrom', name === 'autodrom');
-    if (viewLessons.hidden && lessonTicket) {
-      resetLessonPlayer();
-      lessonTicket = null;
-    }
     viewHome.style.display = name === 'home' ? '' : 'none';
     viewQuiz.style.display = name === 'quiz' ? '' : 'none';
     viewResult.style.display = name === 'result' ? '' : 'none';
