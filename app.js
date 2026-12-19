@@ -432,6 +432,23 @@
   const resultTitle = $('resultTitle');
 
   // ---------- Init ----------
+
+  function openTicketLanding(query) {
+    const page = query.get('open');
+    if ((page !== 'tickets' && page !== 'ticket') || currentSession) return;
+    selectNavPage('tickets');
+    if (page !== 'ticket') return;
+    const input = query.get('ticket');
+    if (!/^[1-9]\d?$/.test(input || '') || !isTicketUnlocked(Number(input))) return;
+    window.requestAnimationFrame(() => {
+      if (currentSession || $('channelGate').open || (miniActive() && document.documentElement.dataset.miniPage !== 'tickets')) return;
+      const card = $('ticket-card-' + input);
+      if (!card) return;
+      card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      card.focus({ preventScroll: true });
+    });
+  }
+
   function init() {
     applyTheme(readStorage(THEME_KEY, 'dark'));
     bindGlobal();
@@ -453,9 +470,11 @@
     });
     applyI18n();
     renderHome();
+    const launch = new URLSearchParams(window.location.search);
     const sdk = $('telegramSdk');
     const connect = () => {
       initTelegramWebApp();
+      openTicketLanding(launch);
       void refreshAccess();
     };
     if (getTelegramWebApp() || sdk.dataset.done) connect();
@@ -463,7 +482,7 @@
       sdk.addEventListener('load', connect, { once: true });
       sdk.addEventListener('error', connect, { once: true });
     }
-    if (new URLSearchParams(window.location.search).get('open') === 'pro') {
+    if (launch.get('open') === 'pro') {
       window.requestAnimationFrame(() => openSubscription());
     }
   }
@@ -1775,6 +1794,7 @@
 
     ticketsMeta.textContent = t('ticketsMeta', ticketSizes.length, questionCount);
 
+    const focusedTicket = document.activeElement?.id;
     const freeTicketsGrid = $('freeTicketsGrid');
     freeTicketsGrid.replaceChildren();
     ticketsGrid.innerHTML = '';
@@ -1782,6 +1802,7 @@
       const st = ticketStatus(i);
       const unlocked = isTicketUnlocked(i + 1);
       const btn = document.createElement('button');
+      btn.id = 'ticket-card-' + (i + 1);
       btn.className = `ticket-card status-${st.status === 'none' ? 'new' : st.status}`;
       btn.classList.toggle('is-locked', !unlocked);
       if (st.status === 'perfect') btn.classList.add('status-perfect');
@@ -1809,6 +1830,9 @@
       const grid = i < FREE_TICKET_COUNT ? freeTicketsGrid : ticketsGrid;
       grid.appendChild(btn);
     });
+    if (/^ticket-card-[1-9]\d?$/.test(focusedTicket || '') && !$('channelGate').open) {
+      $(focusedTicket)?.focus({ preventScroll: true });
+    }
   }
 
   function plural(n, one, few, many) {
