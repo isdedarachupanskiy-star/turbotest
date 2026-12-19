@@ -584,7 +584,7 @@
       exam: 'Пробный экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
       random: n => n + ' случайных вопросов', randomHelp: 'Новая подборка при каждом запуске',
       errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
-      benefits: 'Что даёт подписка', videos: 'Видеоуроки', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)',
+      benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Уроки по вопросам из билетов', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
       invite: 'Пригласите друзей', share: 'Поделиться ссылкой',
       freeLine: (n,q) => n + ' билетов и ' + q + ' вопросов бесплатно',
       subTitle: 'Подписка TurboTest', close: 'Закрыть', continueFree: 'Продолжить бесплатно', referTitle: 'Подписка за приглашения'
@@ -597,7 +597,7 @@
       exam: 'Sinov imtihoni', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
       random: n => n + ' ta tasodifiy savol', randomHelp: 'Har safar yangi savollar to‘plami',
       errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
-      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma',
+      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Bilet savollari bo‘yicha darslar', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
       invite: 'Do‘stlarni taklif qiling', share: 'Havolani ulashish',
       freeLine: (n,q) => n + ' ta bilet va ' + q + ' ta savol bepul',
       subTitle: 'TurboTest obunasi', close: 'Yopish', continueFree: 'Bepul davom ettirish', referTitle: 'Takliflar uchun obuna'
@@ -610,7 +610,7 @@
       exam: 'Синов имтиҳони', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
       random: n => n + ' та тасодифий савол', randomHelp: 'Ҳар сафар янги саволлар тўплами',
       errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
-      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида',
+      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Билет саволлари бўйича дарслар', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
       invite: 'Дўстларни таклиф қилинг', share: 'Ҳаволани улашиш',
       freeLine: (n,q) => n + ' та билет ва ' + q + ' та савол бепул',
       subTitle: 'TurboTest обунаси', close: 'Ёпиш', continueFree: 'Бепул давом эттириш', referTitle: 'Таклифлар учун обуна'
@@ -664,10 +664,10 @@
     const copy = miniUx[activeLang];
     const benefits = [
       ['target', [copy.exam, copy.timer(EXAM_QUESTIONS, EXAM_MINUTES)]],
-      ['ticket', [copy.random(QUESTIONS_PER_TICKET)]],
-      ['check', [copy.errors]],
+      ['ticket', [copy.random(QUESTIONS_PER_TICKET), copy.randomHelp]],
+      ['check', [copy.errors, copy.errorsHelp]],
       ['book', [copy.explanations, copy.audio]],
-      ['play', [copy.videos]],
+      ['play', [copy.videos, copy.videoOffer]],
       ['layers', [copy.guide, copy.guideOffer]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
@@ -718,7 +718,7 @@
       speedGuideNavLabel: ux.guide, speedGuideTitle: ux.guide, speedGuideLanguage: ux.guideLanguage,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
       miniQuestionSummary: copy.questions,
-      miniProBenefitsTitle: ux.benefits,
+      miniProBenefitsTitle: ux.benefits, explanationProLabel: ux.lockedExplanation,
       miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
     };
     for (const [id, value] of Object.entries(strings)) $(id).textContent = value;
@@ -838,15 +838,11 @@
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && accessState.status !== 'checking') void refreshAccess();
     });
+    $('explanationBox').after($('explanationPro'));
+    $('explanationProText').hidden = true;
+    $('feedbackBanner').setAttribute('role', 'status');
     $('proOfferTitle').firstChild.textContent = '';
     $('proOfferFeatures').classList.add('mini-pro-feature-grid');
-    const benefits = document.createElement('details');
-    benefits.className = 'mini-offer-details';
-    const benefitLabel = document.createElement('summary');
-    benefitLabel.id = 'proOfferLabel';
-    $('proOfferLabel').replaceWith(benefits);
-    benefits.append(benefitLabel, $('proOfferFeatures'));
-    $('proOfferFeedback').after(benefits);
     $('proContinueFree').addEventListener('click', () => {
       closeSubscription();
       if (['quiz', 'result'].includes(root.dataset.miniView)) return;
@@ -1069,7 +1065,7 @@
       uz_cyrl: ['Жавоб нега тўғри эканини билиш учун PRO обунасини олинг.', 'PRO сотиб олиш']
     }[activeLang];
     set('explanationProText', proExplanation);
-    set('btnExplanationPro', buyPro);
+    set('explanationProLabel', buyPro);
     set('i18nRetry', t('retry'));
     set('i18nRetryErrors', t('retryErrors'));
     set('i18nToTickets', t('toTickets'));
@@ -2628,6 +2624,7 @@
       fb.style.display = '';
       const ok = isCorrect(q, selected);
       banner.className = 'feedback-banner ' + (ok ? 'ok' : 'bad');
+      if (miniActive() && !hasAccess()) banner.classList.add('mini-feedback-sr');
       if (ok) {
         banner.textContent = t('correct');
       } else {
@@ -2647,7 +2644,7 @@
         note.style.display = q.explanation_type === 'auto' ? '' : 'none';
       } else {
         const showOffer = !hasAccess();
-        explBox.style.display = showOffer ? '' : 'none';
+        explBox.style.display = showOffer && !miniActive() ? '' : 'none';
         explText.textContent = '';
         explText.hidden = true;
         explOffer.hidden = !showOffer;

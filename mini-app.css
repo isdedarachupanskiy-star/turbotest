@@ -318,6 +318,16 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .answer-feedback { margin: 0; }
 [data-mini-app] .feedback-banner, [data-mini-app] .explanation { border-radius: 11px; box-shadow: none; }
 .explanation-pro-button { margin-top: 8px; }
+.mini-explanation-lock { display: none; }
+[data-mini-app] .feedback-banner.mini-feedback-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+[data-mini-app] #btnExplanationPro {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  margin-top: 0; white-space: normal; text-align: start;
+}
+[data-mini-app] .mini-explanation-lock { display: block; flex: none; }
 .izoh-audio {
   display: inline-flex; align-items: center; gap: 7px; width: fit-content; min-height: 40px;
   margin-top: 7px; padding: 5px 11px; border: 1px solid var(--border); border-radius: 11px;
@@ -415,10 +425,8 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .pro-offer-card .pro-offer-price { color: var(--mini-accent); font-size: clamp(1.25rem, 5vw, 1.75rem); }
 [data-mini-app] .pro-offer-card :is(.pro-offer-terms, .pro-offer-deadline, .pro-offer-progress, .pro-offer-feedback) { color: var(--mini-card-muted); }
 [data-mini-app] .pro-offer-badge { justify-self: start; color: var(--mini-accent); border-color: var(--mini-card-line); background: transparent; }
-[data-mini-app] .mini-offer-details { border-top: 1px solid var(--mini-card-line); }
-[data-mini-app] .mini-offer-details summary {
-  min-height: 44px; padding: 12px 0; color: var(--mini-card-ink);
-  font-size: .87rem; font-weight: 700; cursor: pointer;
+[data-mini-app] .pro-offer-card .pro-offer-label {
+  border-color: var(--mini-card-line); color: var(--mini-card-ink);
 }
 [data-mini-app] .pro-offer-card .btn { background: var(--mini-accent); color: var(--mini-accent-ink); min-height: 45px; }
 [data-mini-app] #btnProOffer {
