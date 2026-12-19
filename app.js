@@ -1037,6 +1037,7 @@
     set('lessonsTitle', miniUx[activeLang].videos);
     set('modeLessonsTitle', miniUx[activeLang].videos);
     set('lessonStatus', lessonSoon[activeLang]);
+    renderLessons();
     set('i18nStatQuestions', t('statQuestions'));
     set('i18nStatSolved', t('statSolved'));
     set('i18nStatErrors', t('statErrors'));
@@ -1090,6 +1091,67 @@
     renderAccessStatus();
     renderMiniCopy();
     renderSubscriptionUI();
+  }
+
+  const lessonCatalog = { loaded: false, loading: false, items: [] };
+  const lessonText = {
+    ru: { ticket: 'Билет', question: 'Вопрос', locked: 'Открыть в PRO' },
+    uz: { ticket: 'Bilet', question: 'Savol', locked: 'PRO bilan ochish' },
+    uz_cyrl: { ticket: 'Билет', question: 'Савол', locked: 'PRO билан очиш' }
+  };
+
+  function renderLessons() {
+    const list = $('lessonList');
+    if (!list) return;
+    if (!lessonCatalog.loaded) {
+      if (!lessonCatalog.loading) {
+        lessonCatalog.loading = true;
+        fetch('./video-lessons/catalog.json', { cache: 'no-cache' })
+          .then(r => r.json())
+          .then(d => { lessonCatalog.items = Array.isArray(d.lessons) ? d.lessons : []; })
+          .catch(() => { lessonCatalog.items = []; })
+          .then(() => { lessonCatalog.loaded = true; lessonCatalog.loading = false; renderLessons(); });
+      }
+      return;
+    }
+    const status = $('lessonStatus');
+    if (!lessonCatalog.items.length) { list.textContent = ''; list.dataset.signature = ''; if (status) status.hidden = false; return; }
+    if (status) status.hidden = true;
+    const tx = lessonText[activeLang] || lessonText.ru;
+    const freeCount = Number(CONFIG.FREE_VIDEO_COUNT) || 0;
+    const open = hasAccess();
+    // Do not rebuild the list while a video may be playing.
+    const signature = [activeLang, open, lessonCatalog.items.length].join('|');
+    if (list.dataset.signature === signature) return;
+    list.dataset.signature = signature;
+    list.textContent = '';
+    lessonCatalog.items.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'lesson-card';
+      card.style.marginBottom = '14px';
+      const copy = document.createElement('div');
+      copy.className = 'lesson-copy';
+      const title = document.createElement('h2');
+      title.textContent = `${tx.ticket} ${item.ticket} · ${tx.question} ${item.question}`;
+      copy.appendChild(title);
+      card.appendChild(copy);
+      if (open || index < freeCount) {
+        const video = document.createElement('video');
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.src = item.src;
+        card.appendChild(video);
+      } else {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn';
+        btn.textContent = '🔒 ' + tx.locked;
+        btn.addEventListener('click', () => openSubscription(item.ticket));
+        card.appendChild(btn);
+      }
+      list.appendChild(card);
+    });
   }
 
   function hasAccess() {
@@ -1146,6 +1208,7 @@
   }
 
   function renderAccessStatus() {
+    renderLessons();
     renderMiniReferral();
     const label = $('premiumStatusText');
     if (!label) return;

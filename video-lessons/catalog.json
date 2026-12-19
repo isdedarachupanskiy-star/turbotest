@@ -1,1 +1,64 @@
-{}
+{
+  "lessons": [
+    {
+      "id": "b01q01",
+      "ticket": 1,
+      "question": 1,
+      "src": "video-lessons/bilet01/q01.mp4"
+    },
+    {
+      "id": "b01q02",
+      "ticket": 1,
+      "question": 2,
+      "src": "video-lessons/bilet01/q02.mp4"
+    },
+    {
+      "id": "b01q03",
+      "ticket": 1,
+      "question": 3,
+      "src": "video-lessons/bilet01/q03.mp4"
+    },
+    {
+      "id": "b01q04",
+      "ticket": 1,
+      "question": 4,
+      "src": "video-lessons/bilet01/q04.mp4"
+    },
+    {
+      "id": "b01q05",
+      "ticket": 1,
+      "question": 5,
+      "src": "video-lessons/bilet01/q05.mp4"
+    },
+    {
+      "id": "b01q06",
+      "ticket": 1,
+      "question": 6,
+      "src": "video-lessons/bilet01/q06.mp4"
+    },
+    {
+      "id": "b01q07",
+      "ticket": 1,
+      "question": 7,
+      "src": "video-lessons/bilet01/q07.mp4"
+    },
+    {
+      "id": "b01q08",
+      "ticket": 1,
+      "question": 8,
+      "src": "video-lessons/bilet01/q08.mp4"
+    },
+    {
+      "id": "b01q09",
+      "ticket": 1,
+      "question": 9,
+      "src": "video-lessons/bilet01/q09.mp4"
+    },
+    {
+      "id": "b01q10",
+      "ticket": 1,
+      "question": 10,
+      "src": "video-lessons/bilet01/q10.mp4"
+    }
+  ]
+}
