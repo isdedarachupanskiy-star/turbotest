@@ -590,8 +590,8 @@
       free: 'Бесплатно', start: 'Начать тест', modes: 'Дополнительные режимы',
       all: n => n + ' билетов бесплатно', video: 'Видео',
       guide: 'Шпаргалки', guideDetail: '9 памяток · узбекский (латиница)', guideLanguage: 'Памятки на узбекском языке (латиница).',
-      exam: 'Пробный экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
-      random: n => n + ' случайных вопросов', randomHelp: 'Новая подборка при каждом запуске',
+      exam: 'Экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
+      random: 'Случайные билеты', randomHelp: 'Новая подборка при каждом запуске',
       errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
       difficult: 'Сложные вопросы', noDifficult: 'Нет отмеченных сложных вопросов.', modeVideos: 'Видеоуроки',
       benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Скоро', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
@@ -604,8 +604,8 @@
       free: 'Bepul', start: 'Testni boshlash', modes: 'Qo‘shimcha rejimlar',
       all: n => n + ' ta bilet bepul', video: 'Video',
       guide: 'Eslatmalar', guideDetail: 'YHQ bo‘yicha 9 ta qisqa eslatma', guideLanguage: '',
-      exam: 'Sinov imtihoni', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
-      random: n => n + ' ta tasodifiy savol', randomHelp: 'Har safar yangi savollar to‘plami',
+      exam: 'Real imtihon', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
+      random: 'Tasodifiy biletlar', randomHelp: 'Har safar yangi savollar to‘plami',
       errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
       difficult: 'Qiyin savollar', noDifficult: 'Qiyin deb belgilangan savollar yo‘q.', modeVideos: 'Video darslar',
       benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Tez orada', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
@@ -618,8 +618,8 @@
       free: 'Бепул', start: 'Тестни бошлаш', modes: 'Қўшимча режимлар',
       all: n => n + ' та билет бепул', video: 'Видео',
       guide: 'Эслатмалар', guideDetail: '9 та эслатма · лотин ёзувида', guideLanguage: 'Эслатмалар ўзбек тилида, лотин ёзувида.',
-      exam: 'Синов имтиҳони', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
-      random: n => n + ' та тасодифий савол', randomHelp: 'Ҳар сафар янги саволлар тўплами',
+      exam: 'Реал имтиҳон', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
+      random: 'Тасодифий билетлар', randomHelp: 'Ҳар сафар янги саволлар тўплами',
       errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
       difficult: 'Қийин саволлар', noDifficult: 'Қийин деб белгиланган саволлар йўқ.', modeVideos: 'Видео дарслар',
       benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Тез орада', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
@@ -722,7 +722,7 @@
       miniAllTicketsDesc: ux.all(TICKET_SIZES.length),
       modesTitle: ux.modes,
       i18nBtnExam: ux.exam, modeExamDesc: ux.timer(EXAM_QUESTIONS, EXAM_MINUTES),
-      i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET), modeRandomDesc: ux.randomHelp,
+      i18nBtnRandom: ux.random, modeRandomDesc: ux.randomHelp,
       i18nBtnErrors: ux.errors + ' · PRO', modeErrorsDesc: ux.errorsHelp,
       modeLessonsTitle: ux.modeVideos + ' · PRO',
       speedGuideLabel: ux.guide + ' · PRO', speedGuideDetail: ux.guideDetail,
@@ -1047,7 +1047,7 @@
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
     set('i18nBtnExam', miniUx[activeLang].exam);
-    set('i18nBtnRandom', miniUx[activeLang].random(QUESTIONS_PER_TICKET));
+    set('i18nBtnRandom', miniUx[activeLang].random);
     set('i18nBtnErrors', t('btnErrors') + ' · PRO');
     const si = $('searchInput');
     if (si) { si.placeholder = t('searchPlaceholder'); si.setAttribute('aria-label', t('searchLabel')); }
