@@ -33,8 +33,17 @@ const numberToQuestion = new Map(publicBank.questions.map(q => [q.number, q]));
 for (const t of publicBank.tickets) {
   const chunk = JSON.parse(ticket(t.number));
   assert.equal(chunk.number, t.number);
-  assert.deepEqual(chunk.questions, t.question_numbers.map(n => numberToQuestion.get(n)));
-  assert(chunk.questions.every(q => Object.keys(q).every(k => !k.startsWith('explanation'))));
+  const hasExplanation = ([key]) => key.startsWith('explanation');
+  assert.deepEqual(chunk.questions.map(q => Object.fromEntries(Object.entries(q).filter(entry => !hasExplanation(entry)))),
+    t.question_numbers.map(n => numberToQuestion.get(n)));
+  for (const q of chunk.questions) {
+    const details = Object.fromEntries(Object.entries(q).filter(hasExplanation));
+    if (t.number !== 1) assert.deepEqual(details, {});
+    else {
+      assert.deepEqual(details, Object.fromEntries(Object.entries(fullBank.questions.find(item => item.number === q.number)).filter(hasExplanation)));
+      for (const key of ['explanation', 'explanation_uz', 'explanation_uz_cyrl']) assert(details[key]?.trim());
+    }
+  }
 }
 assert(!fs.existsSync(path.join(root,'site/r2/questions/full.json')));
 assert(fullBank.questions.some(q => q.explanation));
@@ -118,7 +127,11 @@ async function test() {
     await delay(1500); assert.deepEqual(free.banks, []); assert.deepEqual(free.chunks, []);
     assert.equal(await free.p.locator('#freeTicketsGrid .ticket-card,#ticketsGrid .ticket-card').count(), 65);
     await free.p.locator(first).first().click(); await exactQuestion(free.p,1);
-    await free.p.locator('.option-btn').first().click(); await free.p.locator('#quizBack').click();
+    await free.p.locator('.option-btn').first().click();
+    await free.p.locator('#explanationText').waitFor({state:'visible'});
+    assert.equal(await free.p.locator('#explanationText').textContent(), fullBank.questions[0].explanation);
+    assert.equal(await free.p.locator('#btnExplanationPro').isVisible(), false);
+    await free.p.locator('#quizBack').click();
     await free.p.locator(first).first().click(); await exactQuestion(free.p,1);
     assert.deepEqual(free.chunks,[1]); assert.deepEqual(free.banks,[]);
     await free.p.locator('#quizBack').click();
@@ -127,6 +140,8 @@ async function test() {
     for(let i=0;i<7;i++) {
       await exactQuestion(free.p,1281+i);
       await free.p.locator('.option-btn').first().click();
+      assert.equal(await free.p.locator('#explanationText').isVisible(), false);
+      assert.equal(await free.p.locator('#btnExplanationPro').isVisible(), true);
       await free.p.locator('#nextQ').click();
     }
     await free.p.locator('#resultScore').waitFor();
@@ -144,7 +159,11 @@ async function test() {
 
     const mini = await openPage('new','free');
     await mini.p.locator('#miniPractice').click(); await exactQuestion(mini.p,1);
-    await mini.p.locator('.option-btn').first().click(); await mini.p.locator('#nextQ').click(); await exactQuestion(mini.p,2);
+    await mini.p.locator('.option-btn').first().click();
+    await mini.p.locator('#explanationText').waitFor({state:'visible'});
+    assert.equal(await mini.p.locator('#explanationText').textContent(), fullBank.questions[0].explanation);
+    assert.equal(await mini.p.locator('#btnExplanationPro').isVisible(), false);
+    await mini.p.locator('#nextQ').click(); await exactQuestion(mini.p,2);
     await mini.p.reload({waitUntil:'domcontentloaded'});
     await mini.p.locator('#miniPractice').click(); await exactQuestion(mini.p,2);
     await mini.p.locator('#quizBack').click();

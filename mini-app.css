@@ -128,18 +128,35 @@ html[data-mini-app][data-theme="light"] {
   padding: 8px 14px; color: var(--mini-accent-ink); background: var(--mini-accent); font-weight: 800;
 }
 [data-mini-app] .mini-practice-action svg { width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.8; fill: none; }
-[data-mini-app][data-mini-page="home"] #view-home > .mini-referral:not([hidden]) {
-  display: grid !important; gap: 8px; margin-top: 14px; padding: 13px;
-  border: 1px solid var(--border); border-radius: 13px; background: var(--bg-elev);
+[data-mini-app] .home-modes .mini-referral:not([hidden]) {
+  display: block !important; margin-block: 2px 10px; border-radius: 12px;
+  background: var(--bg-elev);
 }
-[data-mini-app] .mini-referral :is(h2, h3) { margin: 0; font-size: 1rem; }
-[data-mini-app] .mini-referral p, [data-mini-app] .mini-referral-progress span {
-  color: var(--text-muted); font-size: .78rem; line-height: 1.45;
+[data-mini-app] .mini-referral-toggle {
+  display: grid; grid-template-columns: 21px minmax(0, 1fr) 17px; align-items: center; gap: 10px;
+  width: 100%; min-height: 54px; padding: 9px 13px; border: 1px solid transparent; border-radius: inherit;
+  background: var(--mini-accent); color: var(--mini-accent-ink); text-align: start; font: inherit; cursor: pointer;
 }
-[data-mini-app] .mini-referral-progress { display: grid; gap: 3px; }
-[data-mini-app] .mini-referral progress { width: 100%; height: 6px; accent-color: var(--primary); }
-[data-mini-app] .mini-referral-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-[data-mini-app] .mini-referral-actions .btn { flex: 1 1 auto; padding-inline: 8px; font-size: .8rem; }
+[data-mini-app] .mini-referral-toggle:hover { background: color-mix(in srgb, var(--mini-accent) 85%, #fff); }
+[data-mini-app] .mini-referral-toggle strong { font-size: 1rem; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+[data-mini-app] .mini-referral-toggle svg {
+  width: 100%; color: inherit; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+[data-mini-app] .mini-referral-toggle[aria-expanded="true"] { border-end-start-radius: 0; border-end-end-radius: 0; }
+[data-mini-app] .mini-referral-toggle[aria-expanded="true"] .mini-referral-chevron { transform: rotate(180deg); }
+[data-mini-app] .mini-referral-body:not([hidden]) {
+  display: grid; gap: 12px; padding: 12px;
+  border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px;
+}
+[data-mini-app] .mini-referral p { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.5; }
+[data-mini-app] .mini-referral-progress {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  color: var(--text-muted); font-size: .95rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+[data-mini-app] .mini-referral progress { width: 100%; min-width: 0; height: 8px; accent-color: var(--primary); }
+[data-mini-app] .mini-referral-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+[data-mini-app] .mini-referral-actions .btn { min-width: 0; min-height: 44px; padding-inline: 8px; font-size: 1rem; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 340px) { [data-mini-app] .mini-referral-actions { grid-template-columns: 1fr; } }
 [data-mini-app] .mini-bank { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; margin: 0 0 14px; color: var(--text-muted); }
 [data-mini-app] #miniPracticeLabel { display: inline-block; border-radius: 6px; padding: 3px 8px; color: var(--success); background: var(--success-soft); font-weight: 800; }
 [data-mini-app][data-mini-page="home"] #view-home > .mini-all-tickets { display: grid !important; margin-top: 8px; }
@@ -437,25 +454,6 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] #btnProOffer:hover:not(:disabled) { background: #b0e8ff; }
 [data-mini-app] #btnProOffer:focus-visible { outline-color: var(--mini-accent); }
 [data-mini-app] .pro-continue-free { display: block !important; grid-column: 1 / -1; min-height: 44px; padding: 9px 5px; font: inherit; color: var(--primary); background: none; border: 0; text-decoration: underline; cursor: pointer; }
-[data-mini-app] .pro-refer-card:not([hidden]) {
-  display: grid !important; gap: 7px; padding: 12px;
-  border: 1px solid var(--mini-card-line); border-inline-start: 3px solid var(--primary);
-  border-radius: 12px; background: var(--mini-card); color: var(--mini-card-ink);
-}
-[data-mini-app] .pro-refer-card h3 { margin: 0; color: inherit; font-size: 1rem; text-wrap: balance; }
-[data-mini-app] .pro-refer-card p { margin: 0; color: var(--mini-card-ink); font-size: .88rem; line-height: 1.4; }
-[data-mini-app] .pro-refer-status {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
-  color: var(--mini-card-muted); font-size: .77rem; font-variant-numeric: tabular-nums;
-}
-[data-mini-app] .pro-refer-status progress { width: 100%; min-width: 0; height: 7px; accent-color: var(--primary); }
-[data-mini-app] #proReferShare {
-  width: 100%; min-height: 46px; border: 1px solid var(--primary);
-  background: var(--primary-soft); color: var(--mini-card-ink); white-space: normal; overflow-wrap: anywhere; line-height: 1.3;
-}
-[data-mini-app] #proReferShare:hover { background: var(--bg-soft-2); }
-[data-mini-app][data-theme="light"] #proReferShare { color: var(--primary); }
-[data-mini-app] :is(#proReferShare, #proContinueFree):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 [data-mini-app] .pro-offer-card .mini-pro-feature-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   overflow-wrap: anywhere;
@@ -467,7 +465,7 @@ html[data-mini-app][data-theme="light"] {
 [data-mini-app] .pro-offer-free { background: var(--primary-soft); border: 0; padding: 7px 9px; font-size: .77rem; }
 @media (max-height: 600px) {
   [data-mini-app] #subscriptionModal .subscription-dialog { padding-top: 12px; }
-  [data-mini-app] .pro-offer-card, [data-mini-app] .pro-refer-card:not([hidden]) { padding-block: 9px; }
+  [data-mini-app] .pro-offer-card { padding-block: 9px; }
 }
 [data-mini-app] .mini-plan-heading:not([hidden]) { display: block !important; font-size: .99rem; margin: 10px 0 6px; }
 [data-mini-app] .subscription-plans:not([hidden]) { display: grid; grid-template-columns: minmax(0,1fr); gap: 5px; }

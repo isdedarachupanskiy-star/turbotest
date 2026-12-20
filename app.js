@@ -287,7 +287,7 @@
   const ACCESS_I18N = {
     ru: {
       freeStatus:'Все 65 билетов бесплатны', accessChecking:'Проверяем подписку…', accessUntil:(date,days)=>`Доступ до ${date} · осталось ${days} дн.`,
-      accessExpired:'Подписка не активна', subscribe:'Полный доступ', subTitle:'Полный доступ TurboTest', subDescription:'Все билеты, экзамен, работа над ошибками',
+      accessExpired:'Подписка не активна', subscribe:'Полный доступ', subTitle:'Полный доступ TurboTest', subDescription:'Видеоуроки, пояснения и работа над ошибками',
       notTelegram:'Для подписки откройте TurboTest в Telegram', apiError:'Не удалось проверить доступ, попробуйте позже', checking:'Проверяем доступ…',
       activeNotice:(date)=>`PRO активен до ${date}`, pendingNotice:'Доступ пока не открыт. Мы проверяем ваш чек.', choosePlan:'Выберите тариф для оформления подписки.',
       pendingCheck:'Чек на проверке', statusCheckFailed:'Не удалось проверить статус подписки', retry:'Повторить',
@@ -303,7 +303,7 @@
     },
     uz: {
       freeStatus:'Barcha 65 ta bilet bepul', accessChecking:'Obuna tekshirilmoqda…', accessUntil:(date,days)=>`${date} gacha ochiq · ${days} kun qoldi`,
-      accessExpired:'Obuna faol emas', subscribe:'To‘liq kirish', subTitle:'TurboTest to‘liq kirish', subDescription:'Barcha biletlar, imtihon va xatolar ustida ishlash',
+      accessExpired:'Obuna faol emas', subscribe:'To‘liq kirish', subTitle:'TurboTest to‘liq kirish', subDescription:'Videodarslar, izohlar va xatolar ustida ishlash',
       notTelegram:'Obuna uchun TurboTest’ni Telegram ichida oching', apiError:'Kirishni tekshirib bo‘lmadi, keyinroq urinib ko‘ring', checking:'Kirish tekshirilmoqda…',
       activeNotice:(date)=>`PRO ${date} gacha faol`, pendingNotice:'Kirish hali ochilmadi. Chekingiz tekshirilmoqda.', choosePlan:'Obuna uchun tarifni tanlang.',
       pendingCheck:'Chek tekshirilmoqda', statusCheckFailed:'Obuna holatini tekshirib bo‘lmadi', retry:'Qayta urinish',
@@ -319,7 +319,7 @@
     },
     uz_cyrl: {
       freeStatus:'Барча 65 та билет бепул', accessChecking:'Обуна текширилмоқда…', accessUntil:(date,days)=>`${date} гача очиқ · ${days} кун қолди`,
-      accessExpired:'Обуна фаол эмас', subscribe:'Тўлиқ кириш', subTitle:'TurboTest тўлиқ кириш', subDescription:'Барча билетлар, имтиҳон ва хатолар устида ишлаш',
+      accessExpired:'Обуна фаол эмас', subscribe:'Тўлиқ кириш', subTitle:'TurboTest тўлиқ кириш', subDescription:'Видеодарслар, изоҳлар ва хатолар устида ишлаш',
       notTelegram:'Обуна учун TurboTest’ни Telegram ичида очинг', apiError:'Киришни текшириб бўлмади, кейинроқ уриниб кўринг', checking:'Кириш текширилмоқда…',
       activeNotice:(date)=>`PRO ${date} гача фаол`, pendingNotice:'Кириш ҳали очилмади. Чек текширилмоқда.', choosePlan:'Обуна учун тарифни танланг.',
       pendingCheck:'Чек текширилмоқда', statusCheckFailed:'Обуна ҳолатини текшириб бўлмади', retry:'Қайта уриниш',
@@ -497,12 +497,12 @@
     ru: {
       kicker: 'Теория вождения', home: 'Подготовка к экзамену', practice: 'Бесплатная тренировка',
       start: 'Решать билет', resume: 'Продолжить билет', answered: 'отвечено', all: 'Все билеты',
-      questions: 'Список вопросов', review: 'Разобрать ошибки',
+      questions: 'Список вопросов', review: 'Разобрать ошибки', reviewLocked: 'Для просмотра ошибок нужен PRO',
       plans: 'Выберите срок доступа', total: 'К оплате за весь срок',
       benefitsTitle: 'Что входит в PRO',
       invite: 'Поделиться',
       inviteClaimed: 'Бонус получен',
-      inviteTitle: 'PRO за приглашения',
+      inviteTitle: 'PRO за приглашения', inviteTeaser: 'Получить бесплатно PRO',
       inviteRule: (target, days) => `Пригласи ${target} друзей по своей ссылке — получи ${days} дня подписки бесплатно.`,
       inviteCount: (count, target) => `${count}/${target} друзей`,
       inviteRefresh: 'Обновить',
@@ -526,12 +526,12 @@
     uz: {
       kicker: 'Haydovchilik nazariyasi', home: 'Imtihonga tayyorgarlik', practice: 'Bepul mashq',
       start: 'Biletni yechish', resume: 'Biletni davom ettirish', answered: 'javob berildi', all: 'Barcha biletlar',
-      questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish',
+      questions: 'Savollar ro‘yxati', review: 'Xatolarni ko‘rib chiqish', reviewLocked: 'Xatolarni ko‘rish uchun PRO kerak',
       plans: 'Obuna muddatini tanlang', total: 'Butun muddat uchun to‘lov',
       benefitsTitle: 'PRO obunasiga nimalar kiradi',
       invite: 'Ulashish',
       inviteClaimed: 'Bonus olindi',
-      inviteTitle: 'Takliflar uchun PRO',
+      inviteTitle: 'Takliflar uchun PRO', inviteTeaser: 'Bepul PRO olish',
       inviteRule: (target, days) => `Havolangiz orqali ${target} ta yangi do‘stni taklif qiling — ${days} kunlik obuna bepul.`,
       inviteCount: (count, target) => `${count}/${target} do‘st`,
       inviteRefresh: 'Yangilash',
@@ -555,12 +555,12 @@
     uz_cyrl: {
       kicker: 'Ҳайдовчилик назарияси', home: 'Имтиҳонга тайёргарлик', practice: 'Бепул машқ',
       start: 'Билетни ечиш', resume: 'Билетни давом эттириш', answered: 'жавоб берилди', all: 'Барча билетлар',
-      questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш',
+      questions: 'Саволлар рўйхати', review: 'Хатоларни кўриб чиқиш', reviewLocked: 'Хатоларни кўриш учун PRO керак',
       plans: 'Обуна муддатини танланг', total: 'Бутун муддат учун тўлов',
       benefitsTitle: 'PRO обунасига нималар киради',
       invite: 'Улашиш',
       inviteClaimed: 'Бонус олинди',
-      inviteTitle: 'Таклифлар учун PRO',
+      inviteTitle: 'Таклифлар учун PRO', inviteTeaser: 'Бепул PRO олиш',
       inviteRule: (target, days) => `Ҳаволангиз орқали ${target} та янги дўстни таклиф қилинг — ${days} кунлик обуна бепул.`,
       inviteCount: (count, target) => `${count}/${target} дўст`,
       inviteRefresh: 'Янгилаш',
@@ -593,6 +593,7 @@
       exam: 'Пробный экзамен', timer: (questions, minutes) => questions + ' вопросов за ' + minutes + ' минут',
       random: n => n + ' случайных вопросов', randomHelp: 'Новая подборка при каждом запуске',
       errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
+      difficult: 'Сложные вопросы', noDifficult: 'Нет отмеченных сложных вопросов.', modeVideos: 'Видеоуроки',
       benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Скоро', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
       invite: 'Пригласите друзей', share: 'Поделиться ссылкой',
       freeLine: (n,q) => n + ' билетов и ' + q + ' вопросов бесплатно',
@@ -606,6 +607,7 @@
       exam: 'Sinov imtihoni', timer: (questions, minutes) => minutes + ' daqiqada ' + questions + ' ta savol',
       random: n => n + ' ta tasodifiy savol', randomHelp: 'Har safar yangi savollar to‘plami',
       errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
+      difficult: 'Qiyin savollar', noDifficult: 'Qiyin deb belgilangan savollar yo‘q.', modeVideos: 'Video darslar',
       benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Tez orada', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
       invite: 'Do‘stlarni taklif qiling', share: 'Havolani ulashish',
       freeLine: (n,q) => n + ' ta bilet va ' + q + ' ta savol bepul',
@@ -619,6 +621,7 @@
       exam: 'Синов имтиҳони', timer: (questions, minutes) => minutes + ' дақиқада ' + questions + ' та савол',
       random: n => n + ' та тасодифий савол', randomHelp: 'Ҳар сафар янги саволлар тўплами',
       errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
+      difficult: 'Қийин саволлар', noDifficult: 'Қийин деб белгиланган саволлар йўқ.', modeVideos: 'Видео дарслар',
       benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Тез орада', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
       invite: 'Дўстларни таклиф қилинг', share: 'Ҳаволани улашиш',
       freeLine: (n,q) => n + ' та билет ва ' + q + ' та савол бепул',
@@ -672,8 +675,7 @@
   function renderMiniProBenefits(list) {
     const copy = miniUx[activeLang];
     const benefits = [
-      ['target', [copy.exam, copy.timer(EXAM_QUESTIONS, EXAM_MINUTES)]],
-      ['ticket', [copy.random(QUESTIONS_PER_TICKET), copy.randomHelp]],
+      ['ticket', [copy.difficult]],
       ['check', [copy.errors, copy.errorsHelp]],
       ['book', [copy.explanations, copy.audio]],
       ['play', [copy.videos, copy.videoOffer]],
@@ -719,13 +721,13 @@
       proContinueFree: ux.continueFree,
       miniAllTicketsDesc: ux.all(TICKET_SIZES.length),
       modesTitle: ux.modes,
-      i18nBtnExam: ux.exam + ' · PRO', modeExamDesc: ux.timer(EXAM_QUESTIONS, EXAM_MINUTES),
-      i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET) + ' · PRO', modeRandomDesc: ux.randomHelp,
+      i18nBtnExam: ux.exam, modeExamDesc: ux.timer(EXAM_QUESTIONS, EXAM_MINUTES),
+      i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET), modeRandomDesc: ux.randomHelp,
       i18nBtnErrors: ux.errors + ' · PRO', modeErrorsDesc: ux.errorsHelp,
-      modeLessonsTitle: ux.videos,
-      speedGuideLabel: ux.guide, speedGuideDetail: ux.guideDetail,
+      modeLessonsTitle: ux.modeVideos + ' · PRO',
+      speedGuideLabel: ux.guide + ' · PRO', speedGuideDetail: ux.guideDetail,
       speedGuideNavLabel: ux.guide, speedGuideTitle: ux.guide, speedGuideLanguage: ux.guideLanguage,
-      miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
+      miniTicketsTitle: t('ticketsTitle'),
       miniQuestionSummary: copy.questions,
       miniProBenefitsTitle: ux.benefits, explanationProLabel: ux.lockedExplanation,
       miniAutodromLabel: copy.nav[2], autodromSoon: copy.soon, miniAutodromTickets: copy.morePractice
@@ -750,31 +752,27 @@
     const visible = valid && miniReferral.count < miniReferral.target && miniReferral.claimed === false
       && !hasAccess() && accessState.status === 'free';
     $('miniReferral').hidden = !visible;
-    $('proReferCard').hidden = !visible;
     if (!visible) return;
-    if (openMiniInvite) {
-      openMiniInvite = false;
-      goToMiniReferral();
-    }
     const copy = miniCopy[activeLang];
     const { count, target, rewardDays } = miniReferral;
-    $('miniReferralTitle').textContent = miniUx[activeLang].invite;
+    $('miniReferralTitle').textContent = copy.inviteTeaser;
     $('miniReferralRule').textContent = copy.inviteRule(target, rewardDays);
     $('miniReferralCount').textContent = copy.inviteCount(count, target);
-    const lux = miniUx[activeLang];
-    $('proReferTitle').textContent = lux.referTitle;
-    $('proReferRule').textContent = copy.inviteRule(target, rewardDays);
-    $('proReferCount').textContent = copy.inviteCount(count, target);
-    $('proReferProgress').max = target;
-    $('proReferProgress').value = count;
-    $('proReferProgress').setAttribute('aria-label', $('proReferCount').textContent);
-    $('proReferShare').textContent = lux.share;
     $('miniReferralProgress').max = target;
     $('miniReferralProgress').value = count;
     $('miniReferralProgress').setAttribute('aria-label', $('miniReferralCount').textContent);
     $('miniInvite').textContent = miniUx[activeLang].share;
     $('miniReferralRefresh').textContent = copy.inviteRefresh;
     $('miniReferralRefresh').disabled = accessState.status === 'checking';
+    if (openMiniInvite) {
+      openMiniInvite = false;
+      goToMiniReferral();
+    }
+  }
+
+  function setMiniReferralExpanded(open) {
+    $('miniReferralToggle').setAttribute('aria-expanded', String(open));
+    $('miniReferralBody').hidden = !open;
   }
 
   function goToMiniReferral() {
@@ -782,8 +780,9 @@
     if (!$('subscriptionModal').hidden) closeSubscription();
     selectNavPage('home');
     requestAnimationFrame(() => {
-      $('miniReferral').scrollIntoView({ block: 'center', behavior: 'instant' });
-      $('miniReferralTitle').focus({ preventScroll: true });
+      setMiniReferralExpanded(true);
+      $('miniReferralToggle').scrollIntoView({ block: 'center', behavior: 'instant' });
+      $('miniReferralToggle').focus({ preventScroll: true });
     });
   }
 
@@ -859,7 +858,7 @@
       $('miniTicketsTitle').tabIndex = -1;
       $('miniTicketsTitle').focus({ preventScroll: true });
     });
-    $('proReferShare').addEventListener('click', shareMiniReferral);
+    $('miniReferralToggle').addEventListener('click', () => setMiniReferralExpanded($('miniReferralBody').hidden));
     $('paymentTitle').after($('paymentAmount'));
     $('paymentTitle').tabIndex = -1;
     const syncInsets = () => {
@@ -1025,7 +1024,6 @@
     set('heroOfferLabel', homeOffer.label);
     set('heroOfferTickets', homeOffer.tickets);
     set('heroOfferVideos', homeOffer.videos);
-    set('heroOfferExam', homeOffer.exam);
     set('heroOfferErrors', homeOffer.errors);
     set('heroOfferProgress', homeOffer.progress);
     set('heroOfferFree', homeOffer.free);
@@ -1038,7 +1036,7 @@
       link.querySelector('span').textContent = navLabels[navPages.indexOf(link.dataset.nav)];
     });
     set('lessonsTitle', miniUx[activeLang].videos);
-    set('modeLessonsTitle', miniUx[activeLang].videos);
+    set('modeLessonsTitle', miniUx[activeLang].modeVideos + ' · PRO');
     set('lessonStatus', lessonSoon[activeLang]);
     renderLessons();
     set('i18nStatQuestions', t('statQuestions'));
@@ -1048,8 +1046,8 @@
     set('i18nStatAccuracy', t('statAccuracy'));
     $('qDots').setAttribute('aria-label', t('questionNavigation'));
     $('homeAccuracyProgress').setAttribute('aria-label', t('statAccuracy'));
-    set('i18nBtnExam', design.start + ' · PRO');
-    set('i18nBtnRandom', t('btnRandom') + ' · PRO');
+    set('i18nBtnExam', miniUx[activeLang].exam);
+    set('i18nBtnRandom', miniUx[activeLang].random(QUESTIONS_PER_TICKET));
     set('i18nBtnErrors', t('btnErrors') + ' · PRO');
     const si = $('searchInput');
     if (si) { si.placeholder = t('searchPlaceholder'); si.setAttribute('aria-label', t('searchLabel')); }
@@ -1134,6 +1132,12 @@
     activeLessonBlock = currentSession.lessonBlock;
     lessonFilter = [...currentSession.lessonMissed];
     returnToLessons();
+  }
+  function openDifficultLessons() {
+    if (!hasAccess()) return openSubscription();
+    lessonFilter = 'difficult';
+    selectNavPage('lessons');
+    renderLessons();
   }
   function openNextLessonBlock() {
     if (!currentSession?.lessonBlock) return;
@@ -1308,7 +1312,14 @@
     if (status) status.hidden = true;
     const tx = lessonCopy();
     const open = hasAccess();
-    const signature = [activeLang, open, activeLessonBlock, Array.isArray(lessonFilter) ? lessonFilter.join(',') : lessonFilter].join('|');
+    if (!open && lessonFilter === 'difficult') lessonFilter = null;
+    const local = lessonProgress();
+    const difficultOnly = lessonFilter === 'difficult';
+    if (difficultOnly && !lessonCatalog.items.some(item => item.block === activeLessonBlock && local.difficult.has(item.global))) {
+      activeLessonBlock = lessonCatalog.items.find(item => local.difficult.has(item.global))?.block ?? activeLessonBlock;
+    }
+    const signature = [activeLang, open, activeLessonBlock, Array.isArray(lessonFilter) ? lessonFilter.join(',') : lessonFilter,
+      difficultOnly ? [...local.difficult].join(',') : ''].join('|');
     if (list.dataset.signature === signature) return;
     closeLessonMedia();
     list.dataset.signature = signature;
@@ -1330,13 +1341,12 @@
     const blockItems = lessonCatalog.items.filter(item => item.block === activeLessonBlock);
     const availableAnswers = new Map(lessonCatalog.practice.filter(q => q.block === activeLessonBlock).map(q => [q.number, q]));
     const ui = lessonDesignCopy(), flow = lessonFlow();
-    const local = lessonProgress();
     const savedIds = new Set([...local.errors, ...local.difficult]);
     const savedHere = blockItems.filter(item => savedIds.has(item.global)).length;
     const exactReview = Array.isArray(lessonFilter) ? new Set(lessonFilter) : null;
     const reviewing = lessonFilter !== null;
-    const shown = exactReview ? blockItems.filter(item => exactReview.has(item.global))
-      : reviewing ? blockItems.filter(item => savedIds.has(item.global)) : blockItems;
+    const shownIds = difficultOnly ? local.difficult : exactReview || (reviewing ? savedIds : null);
+    const shown = shownIds ? blockItems.filter(item => shownIds.has(item.global)) : blockItems;
     const blockIndex = availableBlocks.indexOf(activeLessonBlock);
     const changeBlock = (number, focusId) => {
       activeLessonBlock = number;
@@ -1414,9 +1424,11 @@
 
     const listHead = document.createElement('div');
     listHead.className = 'ld-list-head';
-    listHead.append(textNode('h2', exactReview ? ui.review : reviewing ? flow.saved : ui.list), textNode('span', ui.count(shown.length), 'ld-list-count'));
+    const difficultCopy = miniUx[activeLang];
+    listHead.append(textNode('h2', difficultOnly ? difficultCopy.difficult : exactReview ? ui.review : reviewing ? flow.saved : ui.list),
+      textNode('span', ui.count(shown.length), 'ld-list-count'));
     list.append(listHead);
-    if (!shown.length) list.append(textNode('p', ui.empty, 'ld-empty'));
+    if (!shown.length) list.append(textNode('p', difficultOnly ? difficultCopy.noDifficult : ui.empty, 'ld-empty'));
     const rows = document.createElement('div');
     rows.className = 'learning-rows ld-rows';
     shown.forEach(item => {
@@ -1518,7 +1530,7 @@
   function loadPublicTicket(number) {
     if (publicTickets.has(number)) return Promise.resolve(publicTickets.get(number));
     if (publicTicketRequests.has(number)) return publicTicketRequests.get(number);
-    const request = fetch('./question-tickets/open-1/' + number + '.json')
+    const request = fetch('./question-tickets/open-1/' + number + '.json' + (number === 1 ? '?v=first-explanations-1' : ''))
       .then(response => {
         if (!response.ok) throw new Error('Ticket unavailable');
         return response.json();
@@ -1552,6 +1564,8 @@
   }
 
   function renderAccessStatus() {
+    const copy = miniCopy[activeLang];
+    $('miniReviewLabel').textContent = hasAccess() ? copy.review : copy.reviewLocked;
     const guide = $('speedGuide');
     if (guide?.open) {
       guide.dataset.pro = hasAccess() ? 'yes' : 'no';
@@ -2425,7 +2439,7 @@
       if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     });
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
-    $('btnMyErrors').addEventListener('click', startErrorsMode);
+    $('btnMyErrors').addEventListener('click', () => startErrorsMode());
     $('btnOpenSubscription').addEventListener('click', () => openSubscription());
     $('btnHeaderPro').addEventListener('click', () => openSubscription());
     $('btnProOffer').addEventListener('click', selectProOffer);
@@ -2720,7 +2734,7 @@
     const stillOpening = () => opening === ticketOpenRequest && previousSession === currentSession
       && !$('channelGate').open && $('subscriptionModal').hidden;
     let ticket = getTicketQuestions(number);
-    if (!ticket) {
+    if (!ticket || (number === 1 && !hasAccess() && !publicTickets.has(number))) {
       status.hidden = false;
       status.textContent = QUESTION_STATUS[activeLang][0];
       try {
@@ -2780,8 +2794,7 @@
   }
 
   function startRandomTicket() {
-    if (!hasAccess()) return openSubscription();
-    if (!fullQuestionBank) return runWithQuestions(() => startRandomTicket());
+    if (!DATA || fullQuestionBank !== hasAccess()) return runWithQuestions(startRandomTicket);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(QUESTIONS_PER_TICKET, shuffled.length));
@@ -2804,8 +2817,7 @@
   }
 
   function startExam() {
-    if (!hasAccess()) return openSubscription();
-    if (!fullQuestionBank) return runWithQuestions(() => startExam());
+    if (!DATA || fullQuestionBank !== hasAccess()) return runWithQuestions(startExam);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
     const pick = shuffled.slice(0, Math.min(EXAM_QUESTIONS, shuffled.length));
@@ -3056,7 +3068,7 @@
         note.textContent = t('autoNote');
         note.style.display = q.explanation_type === 'auto' ? '' : 'none';
       } else {
-        const showOffer = !hasAccess();
+        const showOffer = !hasAccess() && !isFirstTicketExplanation(q);
         explBox.style.display = showOffer && !miniActive() ? '' : 'none';
         explText.textContent = '';
         explText.hidden = true;
@@ -3118,10 +3130,15 @@
     if (activeLang === 'uz_cyrl') return (Array.isArray(q.options_uz_cyrl) && q.options_uz_cyrl.length ? q.options_uz_cyrl : (Array.isArray(q.options_uz) && q.options_uz.length ? q.options_uz : q.options)) || [];
     return q.options || [];
   }
+  function isFirstTicketExplanation(q) {
+    return currentSession?.mode === 'ticket' && currentSession.ticketIndex === 0 && !currentSession.lessonBlock
+      && q.ticket_index === 0 && q.ticket_number === 1;
+  }
+
   function getQuestionExplanation(q) {
-    if (!hasAccess()) return '';
     if (currentSession?.lessonBlock) return ''; // This test uses the explanations inside its matching video lessons.
-    q = byNumber.get(q.number) || q;
+    if (!hasAccess() && !isFirstTicketExplanation(q)) return '';
+    if (hasAccess() && fullQuestionBank) q = byNumber.get(q.number) || q;
     if (activeLang === 'uz') return q.explanation_uz || q.explanation || '';
     if (activeLang === 'uz_cyrl') return q.explanation_uz_cyrl || q.explanation_uz || q.explanation || '';
     return q.explanation || '';

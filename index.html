@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=lessons-astra-2">
-  <link rel="stylesheet" href="./mini-app.css?v=guides-metrics4">
+  <link rel="stylesheet" href="./mini-app.css?v=guides-metrics4-inline-referral-2">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -81,7 +81,6 @@
               <ul class="hero-offer-list">
                 <li><span class="pro-emoji" aria-hidden="true">📚</span> <span id="heroOfferTickets">Пояснения к вопросам и озвучка там, где она доступна.</span></li>
                 <li><span class="pro-emoji" aria-hidden="true">🎥</span> <span id="heroOfferVideos">Видеоуроки скоро появятся.</span></li>
-                <li><span class="pro-emoji" aria-hidden="true">⏱</span> <span id="heroOfferExam">Режим экзамена: 20 вопросов за 25 минут.</span></li>
                 <li><span class="pro-emoji" aria-hidden="true">✅</span> <span id="heroOfferErrors">Работа над ошибками: повторяйте вопросы, в которых ошиблись.</span></li>
               </ul>
               <p class="hero-offer-progress" id="heroOfferProgress">Прогресс сохраняется. Интерфейс на русском и узбекском.</p>
@@ -101,32 +100,34 @@
           <span><b id="miniAllTickets"></b><small id="miniAllTicketsDesc"></small></span><span class="mode-arrow" aria-hidden="true">›</span>
         </a>
         <section class="home-modes" aria-labelledby="modesTitle"><h2 id="modesTitle">Режимы подготовки</h2>
+          <section class="mini-only mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
+            <button class="mini-referral-toggle" id="miniReferralToggle" type="button" aria-expanded="false" aria-controls="miniReferralBody">
+              <svg class="mini-referral-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10h16v3H4zM6 13v7h12v-7M12 10v10M12 10C7 10 5 7 7 5c2-2 5 1 5 5Zm0 0c5 0 7-3 5-5-2-2-5 1-5 5Z"/></svg>
+              <strong id="miniReferralTitle"></strong>
+              <svg class="mini-referral-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>
+            </button>
+            <div class="mini-referral-body" id="miniReferralBody" hidden>
+              <p id="miniReferralRule"></p>
+              <div class="mini-referral-progress">
+                <progress id="miniReferralProgress"></progress>
+                <span id="miniReferralCount" aria-live="polite"></span>
+              </div>
+              <div class="mini-referral-actions">
+                <button class="btn btn-primary" id="miniInvite" type="button"></button>
+                <button class="btn btn-secondary" id="miniReferralRefresh" type="button"></button>
+              </div>
+            </div>
+          </section>
           <div class="hero-actions">
-            <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Начать экзамен · Pro</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
-            <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">Случайный билет</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
-            <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Мои ошибки</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
-            <a class="btn mode-card autodrom-card" id="autodromLink" href="#view-autodrom" data-nav="autodrom"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
             <a class="btn mode-card mini-extra-mode" href="#view-lessons" data-nav="lessons">
               <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-              <span><b id="modeLessonsTitle">Видеоуроки</b></span><span class="mode-arrow" aria-hidden="true">›</span>
+              <span><b id="modeLessonsTitle">Видеоуроки · PRO</b></span><span class="mode-arrow" aria-hidden="true">›</span>
             </a>
             <button class="btn mode-card mini-extra-mode" id="speedGuideOpen" type="button" hidden>
               <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-book"/></svg>
-              <span><b id="speedGuideLabel">Shpargalkalar</b><small id="speedGuideDetail">YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
+              <span><b id="speedGuideLabel">Eslatmalar · PRO</b><small id="speedGuideDetail">YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
             </button>
           </div></section>
-        <section class="mini-only mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
-          <h2 id="miniReferralTitle" tabindex="-1"></h2>
-          <p id="miniReferralRule"></p>
-          <div class="mini-referral-progress">
-            <progress id="miniReferralProgress"></progress>
-            <span id="miniReferralCount" aria-live="polite"></span>
-          </div>
-          <div class="mini-referral-actions">
-            <button class="btn btn-primary" id="miniInvite" type="button"></button>
-            <button class="btn btn-secondary" id="miniReferralRefresh" type="button"></button>
-          </div>
-        </section>
         <section class="home-progress"><h2 id="progressTitle">Ваш прогресс</h2>
             <div class="hero-stats" id="heroStats">
               <span hidden><span id="statTotal">—</span><span id="i18nStatQuestions">вопросов</span></span>
@@ -231,6 +232,10 @@
             <button class="izoh-audio" id="izohAudioButton" type="button" aria-pressed="false" hidden>
               <span aria-hidden="true">🔊</span> Tinglash <span class="izoh-audio-indicator" aria-hidden="true"></span>
             </button>
+            <button class="btn mode-card" id="btnMyErrors"><svg class="mode-icon warning-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v5m0 3v.1"/></svg><span><b id="i18nBtnErrors">Работа над ошибками · PRO</b><small id="modeErrorsDesc">Повторите вопросы с ошибками</small></span><span class="mode-arrow">›</span></button>
+            <button class="btn mode-card" id="btnExam"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M9 2h6"/></svg><span><b id="i18nBtnExam">Пробный экзамен</b><small id="modeExamDesc">Проверьте свои знания как на экзамене</small></span><span class="mode-arrow">›</span></button>
+            <button class="btn mode-card" id="btnRandomTicket"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h3c5 0 6 10 12 10h3m-3-3 3 3-3 3M3 17h3c2 0 3-1 4-3m4-4c1-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg><span><b id="i18nBtnRandom">20 случайных вопросов</b><small id="modeRandomDesc">Тренируйтесь на случайных вопросах</small></span><span class="mode-arrow">›</span></button>
+            <a class="btn mode-card autodrom-card" id="autodromLink" href="#view-autodrom" data-nav="autodrom"><svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 11h18M12 12v9m-4-9 1 3h6l1-3"/></svg><span><b id="autodromTitle">Автодром</b><small id="autodromDescription">Тренажёр практического экзамена</small></span><span class="mode-arrow">›</span></a>
             <audio id="izohAudio" preload="none"></audio>
           </div>
         </div>
@@ -316,15 +321,6 @@
             <p class="pro-offer-progress" id="proOfferProgress"></p>
             <button class="btn btn-primary" id="btnProOffer" type="button"></button>
             <p class="pro-offer-feedback" id="proOfferFeedback" role="status"></p>
-          </section>
-          <section class="mini-only pro-refer-card" id="proReferCard" aria-labelledby="proReferTitle" hidden>
-            <h3 id="proReferTitle"></h3>
-            <p id="proReferRule"></p>
-            <div class="pro-refer-status">
-              <progress id="proReferProgress"></progress>
-              <span id="proReferCount" aria-live="polite"></span>
-            </div>
-            <button class="btn btn-secondary" id="proReferShare" type="button"></button>
           </section>
           <div class="pro-offer-free">
             <span class="pro-emoji" aria-hidden="true">🎁</span> <strong id="proOfferFreeText"></strong>
@@ -460,6 +456,6 @@
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
     </div>
   </dialog>
-  <script src="./app.js?v=lessons-astra-2-guides-1"></script>
+  <script src="./app.js?v=lessons-astra-2-guides-1-ticket1-modes-referral-2"></script>
 </body>
 </html>

@@ -57,12 +57,23 @@ def package(output):
         for question in bank["questions"]
     ]
     public_by_number = {question["number"]: question for question in public_questions}
+    first_ticket = next(ticket for ticket in bank["tickets"] if ticket["number"] == 1)
+    if first_ticket["question_numbers"] != list(range(1, 21)):
+        raise ValueError("First ticket question IDs have changed; check free explanation scope.")
+    first_ticket_explanations = {
+        question["number"]: {
+            field: question[field] for field in ("explanation", "explanation_uz", "explanation_uz_cyrl", "explanation_type")
+            if field in question
+        }
+        for question in bank["questions"]
+        if question["ticket_number"] == 1 and question["number"] in first_ticket["question_numbers"]
+    }
     for ticket in bank["tickets"]:
         number = ticket["number"]
-        write_json(site / f"question-tickets/open-1/{number}.json", {
-            "number": number,
-            "questions": [public_by_number[qid] for qid in ticket["question_numbers"]],
-        })
+        questions = [public_by_number[qid] for qid in ticket["question_numbers"]]
+        if number == 1:
+            questions = [{**question, **first_ticket_explanations[question["number"]]} for question in questions]
+        write_json(site / f"question-tickets/open-1/{number}.json", {"number": number, "questions": questions})
 
     write_json(output / "r2/questions/public.json", {
         "tickets": bank["tickets"],
