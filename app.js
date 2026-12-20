@@ -1109,11 +1109,11 @@
     try {
       const data = JSON.parse(readStorage(lessonProgressKey(), '{}'));
       const ids = values => new Set((Array.isArray(values) ? values : []).filter(n => Number.isInteger(n) && n > 0));
-      return { errors: ids(data.errors), difficult: ids(data.difficult) };
-    } catch { return { errors: new Set(), difficult: new Set() }; }
+      return { errors: ids(data.errors), difficult: ids(data.difficult), watched: ids(data.watched) };
+    } catch { return { errors: new Set(), difficult: new Set(), watched: new Set() }; }
   }
   function saveLessonProgress(data) {
-    writeStorage(lessonProgressKey(), JSON.stringify({ errors: [...data.errors], difficult: [...data.difficult] }));
+    writeStorage(lessonProgressKey(), JSON.stringify({ errors: [...data.errors], difficult: [...data.difficult], watched: [...data.watched] }));
   }
   function setDifficultLabel(session, q) {
     const label = $('lessonMarkDifficult');
@@ -1148,6 +1148,51 @@
     uz_cyrl: { block:'Ўқув блоки', question:'Савол', free:'Бепул', pro:'PRO', intro:'3 та видео бепул. Тест ва хатоларни такрорлаш ҳамма учун очиқ.', watch:'Кўриш', start:'Тестни бошлаш · 10 та савол', test:'1-блок тести', review:'Мустаҳкамлаш', repeat:'Хатоларни такрорлаш', again:'Тестни такрорлаш', back:'Видеодарсларга қайтиш', loading:'Видео юкланмоқда…', error:'Видео очилмади. Қайта уриниб кўринг.', future:'Кейинги ўқув блоклари', soon:'Бу блок тайёрланмоқда.' }
   };
   const lessonCopy = () => lessonText[activeLang] || lessonText.ru;
+  const lessonRuPlural = new Intl.PluralRules('ru');
+  const lessonDesign = {
+    ru:{blockTitle:n=>'Блок '+n,
+      blockInfo:(n,m)=>'В '+n+'-м блоке '+m+' '+({one:'урок',few:'урока',many:'уроков',other:'урока'}[lessonRuPlural.select(m)]),
+      available:'Уроки в блоке',watched:'Просмотрено',minutes:'Тесты бесплатны',all:'Уроки',saved:'Мои ошибки',review:'Видео по ошибкам',test:'Пройти тест',watch:'Смотреть видео',close:'Закрыть',video:'Видео',ready:'Доступно',count:n=>n+' видео',coverage:(n,m)=>n+' из '+m,starterSummary:'3 видеоурока',proSummary:'Видео с PRO',next:'Дальше',prev:'Назад',empty:'Здесь появятся ошибки и сохранённые вопросы.',list:'Все вопросы',opened:'Видео открыто',watchedLabel:'Просмотрено'},
+    uz:{blockTitle:n=>n+'-blok',blockInfo:(n,m)=>n+'-blokda '+m+' ta dars',
+      available:'Blokdagi darslar',watched:'Ko‘rilgan',minutes:'Testlar bepul',all:'Darslar',saved:'Xatolarim',review:'Xatolar bo‘yicha videolar',test:'Testni boshlash',watch:'Videoni ko‘rish',close:'Yopish',video:'Video',ready:'Mavjud',count:n=>n+' ta video',coverage:(n,m)=>m+' tadan '+n+' tasi',starterSummary:'3 ta videodars',proSummary:'Videolar PRO bilan',next:'Keyingi',prev:'Oldingi',empty:'Xatolar va saqlangan savollar shu yerda ko‘rinadi.',list:'Barcha savollar',opened:'Video ochildi',watchedLabel:'Ko‘rilgan'},
+    uz_cyrl:{blockTitle:n=>n+'-блок',blockInfo:(n,m)=>n+'-блокда '+m+' та дарс',
+      available:'Блокдаги дарслар',watched:'Кўрилган',minutes:'Тестлар бепул',all:'Дарслар',saved:'Хатоларим',review:'Хатолар бўйича видеолар',test:'Тестни бошлаш',watch:'Видеони кўриш',close:'Ёпиш',video:'Видео',ready:'Мавжуд',count:n=>n+' та видео',coverage:(n,m)=>m+' тадан '+n+' таси',starterSummary:'3 та видеодарс',proSummary:'Видеолар PRO билан',next:'Кейинги',prev:'Олдинги',empty:'Хатолар ва сақланган саволлар шу ерда кўринади.',list:'Барча саволлар',opened:'Видео очилди',watchedLabel:'Кўрилган'}
+  };
+  const lessonDesignCopy = () => lessonDesign[activeLang] || lessonDesign.ru;
+  function lessonMiniIcon(name) {
+    const geometry = {
+      play:'<path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
+      lock:'<rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/>',
+      next:'<path d="m9 5 6 7-6 7"/>', prev:'<path d="m15 5-6 7 6 7"/>',
+      arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>', down:'<path d="m5 9 7 6 7-6"/>',
+      check:'<path d="m5 12 4 4 10-10"/>', close:'<path d="m6 6 12 12M18 6 6 18"/>',
+      lesson:'<path d="M5 5h13a2 2 0 0 1 2 2v11H7a2 2 0 0 1-2-2z"/><path d="M5 15h15M9 8h7m-7 3h4"/>',
+      saved:'<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/><path d="M9 8h6"/>'
+    };
+    const span = document.createElement('span');
+    span.className = 'ld-icon';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + geometry[name] + '</svg>';
+    return span;
+  }
+  function paintLessonProgress() {
+    const block = lessonCatalog.items.filter(item => item.block === activeLessonBlock);
+    const data = lessonProgress();
+    const shown = block.filter(item => data.watched.has(item.global)).length;
+    const meter = $('ldMeter');
+    const count = $('ldWatchedCount');
+    if (meter && count) {
+      meter.max = Math.max(1, block.length);
+      meter.value = shown;
+      count.textContent = shown + ' / ' + block.length;
+    }
+    $('lessonList')?.querySelectorAll('.learning-row').forEach(row => {
+      row.classList.toggle('ld-watched', data.watched.has(Number(row.dataset.global)));
+      const dot = row.querySelector('.ld-watched-mark');
+      if (dot) dot.hidden = !data.watched.has(Number(row.dataset.global));
+    });
+  }
+
 
   function closeLessonMedia() {
     if (!lessonMedia) return;
@@ -1163,7 +1208,7 @@
   }
 
   async function openLessonMedia(item, button, slot) {
-    const tx = lessonCopy();
+    const tx = lessonCopy(), ui = lessonDesignCopy();
     if (lessonMedia?.slot === slot) { closeLessonMedia(); return; }
     closeLessonMedia();
     if (!item.free && !hasAccess()) return openSubscription();
@@ -1172,21 +1217,49 @@
     const state = { player, request, slot, button, url: null };
     lessonMedia = state;
     button.setAttribute('aria-expanded', 'true');
+    const bar = document.createElement('div');
+    bar.className = 'ld-playerbar';
+    const title = document.createElement('span');
+    title.textContent = ui.video + ' ' + String(item.local).padStart(2, '0');
+    const close = document.createElement('button');
+    close.className = 'ld-close';
+    close.type = 'button';
+    close.append(lessonMiniIcon('close'), document.createTextNode(ui.close));
+    close.addEventListener('click', () => {
+      if (lessonMedia === state) { closeLessonMedia(); button.focus({ preventScroll: true }); }
+    });
+    bar.append(title, close);
+    const pending = document.createElement('p');
+    pending.className = 'ld-loading';
+    pending.setAttribute('role', 'status');
+    pending.textContent = tx.loading;
+    slot.replaceChildren(bar, pending);
     player.controls = true;
     player.playsInline = true;
     player.preload = 'metadata';
-    player.addEventListener('error', () => {
+    player.addEventListener('ended', () => {
+      const data = lessonProgress();
+      data.watched.add(item.global);
+      saveLessonProgress(data);
+      paintLessonProgress();
+    }, { once: true });
+    const showError = () => {
       if (lessonMedia !== state) return;
       closeLessonMedia();
-      slot.textContent = tx.error;
-    });
+      const error = document.createElement('p');
+      error.className = 'ld-loading';
+      error.setAttribute('role', 'status');
+      error.textContent = tx.error;
+      slot.replaceChildren(error);
+    };
+    player.addEventListener('error', showError);
+    player.addEventListener('loadedmetadata', () => pending.remove(), { once: true });
     try {
       if (item.free) {
         player.src = item.src;
       } else {
         const initData = getTelegramWebApp()?.initData;
         if (!initData || !CONFIG.API_URL) throw new Error('Telegram required');
-        slot.textContent = tx.loading;
         const response = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/video-lesson', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ticket: item.ticket, question: item.question, initData }),
@@ -1198,13 +1271,8 @@
         state.url = URL.createObjectURL(blob);
         player.src = state.url;
       }
-      slot.replaceChildren(player);
-    } catch {
-      if (lessonMedia === state) {
-        closeLessonMedia();
-        slot.textContent = tx.error;
-      }
-    }
+      slot.append(player);
+    } catch { showError(); }
   }
 
   function renderLessons() {
@@ -1242,6 +1310,7 @@
     if (list.dataset.signature === signature) return;
     closeLessonMedia();
     list.dataset.signature = signature;
+    const title = $('lessonsTitle');
     list.replaceChildren();
     function textNode(tag, value, css) {
       const el = document.createElement(tag);
@@ -1257,92 +1326,136 @@
     }
     const availableBlocks = [...new Set(lessonCatalog.items.map(item => item.block))];
     const blockItems = lessonCatalog.items.filter(item => item.block === activeLessonBlock);
-    const picker = document.createElement('label');
-    picker.className = 'learning-block-picker';
-    picker.append(textNode('span', tx.block));
-    const blockSelect = document.createElement('select');
-    blockSelect.className = 'btn';
-    blockSelect.id = 'lessonBlockSelect';
-    for (const number of availableBlocks) {
-      const count = lessonCatalog.items.filter(item => item.block === number).length;
-      const option = textNode('option', String(number).padStart(2, '0') + ' · ' + count + '/10');
-      option.value = String(number);
-      blockSelect.append(option);
-    }
-    blockSelect.value = String(activeLessonBlock);
-    blockSelect.addEventListener('change', () => {
-      activeLessonBlock = Number(blockSelect.value);
-      lessonFilter = null;
-      renderLessons();
-      $('lessonBlockSelect')?.focus({ preventScroll: true });
-    });
-    picker.append(blockSelect);
-    const intro = activeLessonBlock === 1 ? tx.intro : ({
-      ru: 'Видео с PRO. Тест и повтор ошибок доступны всем.',
-      uz: 'Videolar PRO bilan ochiladi. Test va xatolarni takrorlash bepul.',
-      uz_cyrl: 'Видеолар PRO билан очилади. Тест ва хатоларни такрорлаш бепул.'
-    })[activeLang];
-    list.append(picker, textNode('p', intro, 'learning-intro'));
-    const flow = lessonFlow();
-    const savedItems = lessonProgress();
-    const savedIds = new Set([...savedItems.errors, ...savedItems.difficult]);
+    const availableAnswers = new Map(lessonCatalog.practice.filter(q => q.block === activeLessonBlock).map(q => [q.number, q]));
+    const ui = lessonDesignCopy(), flow = lessonFlow();
+    const local = lessonProgress();
+    const savedIds = new Set([...local.errors, ...local.difficult]);
+    const savedHere = blockItems.filter(item => savedIds.has(item.global)).length;
     const exactReview = Array.isArray(lessonFilter) ? new Set(lessonFilter) : null;
     const reviewing = lessonFilter !== null;
     const shown = exactReview ? blockItems.filter(item => exactReview.has(item.global))
       : reviewing ? blockItems.filter(item => savedIds.has(item.global)) : blockItems;
-    if (reviewing) list.append(textNode('h2', exactReview ? flow.reviewTitle : flow.saved, 'learning-title'));
-    list.append(button(reviewing ? flow.all : flow.saved, 'btn learning-saved', () => {
-      lessonFilter = reviewing ? null : 'saved';
+    const blockIndex = availableBlocks.indexOf(activeLessonBlock);
+    const changeBlock = (number, focusId) => {
+      activeLessonBlock = number;
+      lessonFilter = null;
       renderLessons();
-    }));
-    if (reviewing && !shown.length) list.append(textNode('p', flow.none, 'learning-intro'));
+      const target = $(focusId);
+      const other = $(focusId === 'lessonBlockPrev' ? 'lessonBlockNext' : 'lessonBlockPrev');
+      (target?.disabled ? other : target)?.focus({ preventScroll: true });
+    };
+
+    const summary = document.createElement('section');
+    summary.className = 'ld-summary';
+    const lead = document.createElement('div');
+    lead.className = 'ld-block-nav';
+    lead.setAttribute('role','group');
+    lead.setAttribute('aria-label', tx.block);
+    const badge = textNode('span', ui.blockTitle(activeLessonBlock), 'ld-block-number');
+    const before = button('', 'ld-step', () => changeBlock(availableBlocks[blockIndex-1], 'lessonBlockPrev'));
+    before.id = 'lessonBlockPrev';
+    before.setAttribute('aria-label', ui.prev);
+    before.disabled = blockIndex <= 0;
+    before.append(lessonMiniIcon('prev'));
+    const after = button('', 'ld-step', () => changeBlock(availableBlocks[blockIndex+1], 'lessonBlockNext'));
+    after.id = 'lessonBlockNext';
+    after.setAttribute('aria-label', ui.next);
+    after.disabled = blockIndex >= availableBlocks.length - 1;
+    after.append(lessonMiniIcon('next'));
+    const heading = document.createElement('div');
+    heading.className = 'ld-heading-row';
+    const detail = textNode('p', ui.blockInfo(activeLessonBlock, blockItems.length), 'ld-block-detail');
+    detail.id = 'lessonBlockCount';
+    lead.setAttribute('aria-describedby', detail.id);
+    const blockDisplay = document.createElement('div');
+    blockDisplay.className = 'ld-block-display';
+    blockDisplay.append(badge, detail);
+    lead.append(before, blockDisplay, after);
+    heading.append(title, lead);
+    const access = activeLessonBlock === 1 ? ui.starterSummary :
+      (open ? ui.count(blockItems.length) : ui.proSummary);
+    const metrics = document.createElement('div');
+    metrics.className = 'ld-metrics';
+    const progressHead = document.createElement('div');
+    progressHead.className = 'ld-track-label';
+    const count = textNode('span', '', 'ld-count');
+    count.id = 'ldWatchedCount';
+    progressHead.append(textNode('span', ui.watched), count);
+    const meter = document.createElement('progress');
+    meter.id = 'ldMeter';
+    meter.setAttribute('aria-label', ui.watched);
+    metrics.append(progressHead, meter);
+    const action = button('', 'ld-primary learning-test', () => startLessonPractice());
+    action.append(lessonMiniIcon('lesson'), textNode('span', ui.test), lessonMiniIcon('arrow'));
+    const accessGroup = document.createElement('div');
+    accessGroup.className = 'ld-access-group';
+    accessGroup.append(textNode('p', access, 'ld-access'), textNode('p', ui.minutes, 'ld-access'));
+    const meta = document.createElement('div');
+    meta.className = 'ld-summary-meta';
+    meta.append(accessGroup, metrics);
+    summary.append(heading, meta, action);
+    list.append(summary);
+
+    const tabs = document.createElement('div');
+    tabs.className = 'ld-tabs';
+    const pickTab = (filter,id) => { lessonFilter = filter; renderLessons(); $(id)?.focus({ preventScroll:true }); };
+    const tabAll = button(ui.all, 'ld-tab', () => pickTab(null,'ldAllVideos'));
+    tabAll.id = 'ldAllVideos';
+    tabAll.setAttribute('aria-pressed', reviewing ? 'false' : 'true');
+    const tabSaved = button('', 'ld-tab learning-saved', () => pickTab('saved','ldSavedVideos'));
+    tabSaved.id = 'ldSavedVideos';
+    tabSaved.setAttribute('aria-pressed', reviewing ? 'true' : 'false');
+    tabSaved.append(lessonMiniIcon('saved'), textNode('span',ui.saved));
+    if (savedHere) tabSaved.append(textNode('span', String(savedHere), 'ld-tab-badge'));
+    tabs.append(tabAll, tabSaved);
+    list.append(tabs);
+
+    const listHead = document.createElement('div');
+    listHead.className = 'ld-list-head';
+    listHead.append(textNode('h2', exactReview ? ui.review : reviewing ? flow.saved : ui.list), textNode('span', ui.count(shown.length), 'ld-list-count'));
+    list.append(listHead);
+    if (!shown.length) list.append(textNode('p', ui.empty, 'ld-empty'));
     const rows = document.createElement('div');
-    rows.className = 'learning-rows';
+    rows.className = 'learning-rows ld-rows';
     shown.forEach(item => {
       const row = document.createElement('section');
-      row.className = 'learning-row';
+      row.className = 'learning-row ld-row';
       row.dataset.question = String(item.local);
       row.dataset.global = String(item.global);
-      const heading = document.createElement('header');
-      const title = textNode('h3', tx.question + ' ' + String(item.local).padStart(2, '0'));
-      const chip = textNode('span', item.free ? tx.free : tx.pro, 'learning-chip' + (item.free ? ' is-free' : ''));
+      const title = availableAnswers.get(item.global);
+      const question = title ? getQuestionText(title) : tx.question + ' ' + String(item.local).padStart(2, '0');
       const slot = document.createElement('div');
-      slot.className = 'learning-media';
+      slot.className = 'learning-media ld-player';
       slot.id = 'lesson-media-' + item.local;
-      slot.setAttribute('role', 'status');
       const unlocked = item.free || open;
-      const play = button(unlocked ? tx.watch : '🔒 ' + tx.pro, 'btn learning-watch', () => openLessonMedia(item, play, slot));
-      play.setAttribute('aria-label', title.textContent + ' · ' + play.textContent);
+      const play = button('', 'ld-video-row learning-watch', () => openLessonMedia(item, play, slot));
+      play.setAttribute('aria-label', (unlocked ? ui.watch : tx.pro) + ' · ' + tx.question + ' ' + item.local + ' · ' + question);
+      play.title = question;
+      const number = textNode('span', String(item.local).padStart(2, '0'), 'ld-row-number');
+      const detail = document.createElement('span');
+      detail.className = 'ld-row-detail';
+      const meta = document.createElement('span');
+      meta.className = 'ld-row-meta';
+      meta.append(textNode('span', item.free ? tx.free : tx.pro, 'ld-tag' + (item.free ? ' ld-tag-free' : '')));
+      const watched = textNode('span', '', 'ld-watched-mark');
+      watched.append(lessonMiniIcon('check'));
+      watched.title = ui.watchedLabel;
+      watched.hidden = true;
+      meta.append(watched);
+      detail.append(textNode('span', question, 'ld-row-title'), meta);
+      const glyph = document.createElement('span');
+      glyph.className = 'ld-play-glyph' + (!unlocked ? ' ld-locked' : '');
+      glyph.append(lessonMiniIcon(unlocked ? 'play' : 'lock'));
+      play.append(number, detail, glyph);
       if (unlocked) {
         play.setAttribute('aria-controls', slot.id);
         play.setAttribute('aria-expanded', 'false');
       }
-      heading.append(title, chip, play);
-      row.append(heading, slot);
+      row.append(play, slot);
       rows.appendChild(row);
     });
-    list.append(rows);
-    if (!reviewing) list.append(button(tx.start.replace('10', String(blockItems.length)), 'btn btn-primary learning-test', () => startLessonPractice()));
-    const next = document.createElement('details');
-    next.className = 'learning-future';
-    const numbers = document.createElement('div');
-    numbers.className = 'learning-future-grid';
-    const statusLine = textNode('p', '', 'learning-status');
-    statusLine.setAttribute('role', 'status');
-    next.append(textNode('summary', tx.future), numbers, statusLine);
-    next.addEventListener('toggle', () => {
-      if (!next.open || numbers.childElementCount) return;
-      const last = Math.max(...availableBlocks);
-      for (let number = last + 1; number <= Math.ceil(TICKET_SIZES.reduce((a, b) => a + b, 0) / 10); number++) {
-        const lock = button(String(number).padStart(2, '0') + (open ? '' : ' 🔒'), 'btn', () => {
-          if (!hasAccess()) return openSubscription();
-          statusLine.textContent = tx.soon;
-        });
-        lock.setAttribute('aria-label', tx.block + ' ' + number + ' · ' + (open ? tx.soon : tx.pro));
-        numbers.append(lock);
-      }
-    });
-    list.append(next);
+    if (shown.length) list.append(rows);
+    paintLessonProgress();
     const credit = textNode('p', 'Voice: Gapiring v2 by Gapi (CC BY 4.0).', 'learning-credit');
     const license = textNode('a', ' CC BY 4.0');
     license.href = 'https://creativecommons.org/licenses/by/4.0/';
@@ -2206,6 +2319,13 @@
       if (event.target === $('subscriptionModal')) closeSubscription();
     });
     document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && lessonMedia && $('subscriptionModal').hidden) {
+        const target = lessonMedia.button;
+        closeLessonMedia();
+        target.focus({ preventScroll: true });
+        event.preventDefault();
+        return;
+      }
       if (event.key === 'Escape' && !$('subscriptionModal').hidden) closeSubscription();
       if (event.key === 'Escape') $('langSwitch').open = false;
     });
@@ -3121,11 +3241,16 @@
     }
 
     const learning = Boolean(s?.lessonBlock);
+    resultCard.classList.toggle('ld-lesson-result', learning);
+    if (learning) {
+      resultTitle.textContent = ({ru:'Тест завершён', uz:'Test yakunlandi', uz_cyrl:'Тест якунланди'})[activeLang];
+      $('resultVerdict').textContent = lessonDesignCopy().coverage(correct, total);
+    }
     const tx = lessonCopy();
     $('lessonResultStage').hidden = !learning;
     $('lessonResultStage').textContent = learning ? tx.review : '';
     const flow = lessonFlow();
-    $('lessonResultVideos').textContent = flow.review;
+    $('lessonResultVideos').textContent = learning && mistakes.length ? flow.review + ' · ' + mistakes.length : flow.review;
     $('lessonResultVideos').hidden = !learning || !mistakes.length;
     $('lessonNextBlock').textContent = flow.next;
     $('lessonNextBlock').hidden = !learning || !nextLessonBlock(s.lessonBlock);
