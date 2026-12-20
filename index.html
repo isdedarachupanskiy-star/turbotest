@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./redesign.css?v=lessons-astra-2">
-  <link rel="stylesheet" href="./mini-app.css?v=mini-ux-guide-icons-2">
+  <link rel="stylesheet" href="./mini-app.css?v=guides-metrics4">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
 <body>
@@ -112,7 +112,7 @@
             </a>
             <button class="btn mode-card mini-extra-mode" id="speedGuideOpen" type="button" hidden>
               <svg class="mode-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="#icon-book"/></svg>
-              <span><b id="speedGuideLabel">Shpargalkalar · PRO</b><small id="speedGuideDetail">YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
+              <span><b id="speedGuideLabel">Shpargalkalar</b><small id="speedGuideDetail">YHQ bo‘yicha 9 ta qisqa eslatma</small></span><span class="mode-arrow" aria-hidden="true">›</span>
             </button>
           </div></section>
         <section class="mini-only mini-referral" id="miniReferral" aria-labelledby="miniReferralTitle" hidden>
@@ -389,171 +389,77 @@
     <div lang="uz-Latn">
     <details name="guide-topics" class="guide-topic">
       <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="guide-wash" d="M3.1 17.7a9.3 9.3 0 1 1 17.8 0l-1 1.8H4.1z"/><path d="M4.2 18.5a9.2 9.2 0 1 1 15.6 0M5.5 12l1.3.5M8.3 6.8l.8 1.3M12 5.8v1.5M18.6 12.5l-1.3.4M12 15.3l4.2-5.4"/><circle cx="12" cy="15.3" r="1.25" fill="currentColor" stroke="none"/></svg><span>Tezlik me’yorlari</span></summary>
+      <div class="guide-topic-body" data-guide-layout="speed">
     <p>Tezlik chegarasini aniqlashda joy, transport turi va yo‘l belgisiga qarang.</p>
-    <section aria-labelledby="speedInside">
+    <section data-guide-group="1" aria-labelledby="speedInside">
       <h3 id="speedInside">Aholi punktida</h3>
       <dl>
-        <div><dt>70 km/soat</dt><dd>Aholi punktlaridagi umumiy chegara.</dd></div>
-        <div><dt>60 km/soat</dt><dd>Shaharlar, viloyat va tuman markazlarida. Toshkent va Nukus ham shu guruhga kiradi.</dd></div>
-        <div><dt>30 km/soat</dt><dd>Belgi o‘rnatilgan maktab yoki bog‘chadan oldin va keyin, 300 metrdan yaqin masofada.</dd></div>
-        <div><dt>20 km/soat</dt><dd>Turar joy dahalarida va uylar orasidagi yondosh hududlarda.</dd></div>
+        <div class="guide-rule"><dt>Aholi punktlaridagi umumiy chegara.</dt><dd data-guide-numeric><span class="guide-amount">70</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Shaharlar, viloyat va tuman markazlarida. Toshkent va Nukus ham shu guruhga kiradi.</dt><dd data-guide-numeric><span class="guide-amount">60</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Belgi o‘rnatilgan maktab yoki bog‘chadan oldin va keyin, 300 metrdan yaqin masofada.</dt><dd data-guide-numeric><span class="guide-amount">30</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Turar joy dahalarida va uylar orasidagi yondosh hududlarda.</dt><dd data-guide-numeric><span class="guide-amount">20</span> <span class="guide-unit">km/soat</span></dd></div>
       </dl>
     </section>
-    <section aria-labelledby="speedOutside">
+    <section data-guide-group="2" aria-labelledby="speedOutside">
       <h3 id="speedOutside">Aholi punktidan tashqarida</h3>
       <dl>
-        <div><dt>100 km/soat</dt><dd>Yengil avtomobil va to‘liq vazni 3,5 tonnagacha bo‘lgan yuk avtomobili.</dd></div>
-        <div><dt>90 km/soat</dt><dd>Shaharlararo avtobus va mikroavtobus.</dd></div>
-        <div><dt>80 km/soat</dt><dd>Boshqa avtobuslar, tirkamali yengil avtomobil, mototsikl, elektromototsikl va 3,5 tonnadan og‘ir yuk avtomobili.</dd></div>
-        <div><dt>70 km/soat</dt><dd>Tirkamali yuk avtomobili.</dd></div>
+        <div class="guide-rule"><dt>Yengil avtomobil va to‘liq vazni 3,5 tonnagacha bo‘lgan yuk avtomobili.</dt><dd data-guide-numeric><span class="guide-amount">100</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Shaharlararo avtobus va mikroavtobus.</dt><dd data-guide-numeric><span class="guide-amount">90</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Boshqa avtobuslar, tirkamali yengil avtomobil, mototsikl, elektromototsikl va 3,5 tonnadan og‘ir yuk avtomobili.</dt><dd data-guide-numeric><span class="guide-amount">80</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Tirkamali yuk avtomobili.</dt><dd data-guide-numeric><span class="guide-amount">70</span> <span class="guide-unit">km/soat</span></dd></div>
       </dl>
     </section>
-    <section aria-labelledby="speedSpecial">
+    <section data-guide-group="3" aria-labelledby="speedSpecial">
       <h3 id="speedSpecial">Har qanday yo‘lda</h3>
       <dl>
-        <div><dt>60 km/soat</dt><dd>Yukxonasida odam tashiyotgan yuk avtomobili yoki bolalar guruhini tashkiliy tashiyotgan transport.</dd></div>
-        <div><dt>50 km/soat</dt><dd>Boshqa mexanik transport vositasini shatakka olgan transport.</dd></div>
+        <div class="guide-rule"><dt>Yukxonasida odam tashiyotgan yuk avtomobili yoki bolalar guruhini tashkiliy tashiyotgan transport.</dt><dd data-guide-numeric><span class="guide-amount">60</span> <span class="guide-unit">km/soat</span></dd></div>
+        <div class="guide-rule"><dt>Boshqa mexanik transport vositasini shatakka olgan transport.</dt><dd data-guide-numeric><span class="guide-amount">50</span> <span class="guide-unit">km/soat</span></dd></div>
       </dl>
     </section>
-    <section aria-labelledby="speedExceptions">
+    <section data-guide-group="4" aria-labelledby="speedExceptions">
       <h3 id="speedExceptions">Alohida holatlar</h3>
       <dl>
-        <div><dt>8 km/soatdan kam</dt><dd>Shunday tezlikda yuradigan sekin transport vositasi temir yo‘l kesishmasidan o‘tishi uchun temir yo‘l mas’ulining ruxsati kerak.</dd></div>
-        <div><dt>DYHXX</dt><dd>Og‘ir, katta o‘lchamli yoki xavfli yuk tashishda va tashkiliy jamlanmada kelishilgan tezlikka amal qilinadi.</dd></div>
+        <div class="guide-rule"><dt>Shunday tezlikda yuradigan sekin transport vositasi temir yo‘l kesishmasidan o‘tishi uchun temir yo‘l mas’ulining ruxsati kerak.</dt><dd data-guide-numeric><span class="guide-amount">8</span> <span class="guide-unit">km/soatdan kam</span></dd></div>
+        <div class="guide-rule"><dt>Og‘ir, katta o‘lchamli yoki xavfli yuk tashishda va tashkiliy jamlanmada kelishilgan tezlikka amal qilinadi.</dt><dd>DYHXX</dd></div>
       </dl>
     </section>
+      </div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="14" r="8"/><circle cx="12" cy="14" r="8"/><path d="M9.5 2.3h5M12 2.5v3M18 7.7l1.5-1.6M12 14l3.3-4.2"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg><span>Tezlik va reaksiya</span></summary>
-      <section>
-        <h3>Reaksiya davrida bosib o‘tiladigan yo‘l</h3>
-        <dl>
-          <div><dt>1 soniya</dt><dd>Hisob uchun olingan reaksiya vaqti. Bu vaqtda avtomobil hali tormozlanmaydi.</dd></div>
-          <div><dt>20 m</dt><dd>72 km/soat tezlikda.</dd></div>
-          <div><dt>25 m</dt><dd>90 km/soat tezlikda.</dd></div>
-          <div><dt>30 m</dt><dd>108 km/soat tezlikda.</dd></div>
-        </dl>
-      </section>
-      <p>Bir soniyalik masofani topish uchun km/soatdagi tezlikni 3,6 ga bo‘ling. Bu faqat reaksiya masofasi.</p>
+      <summary data-guide-paid="2"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="14" r="8"/><circle cx="12" cy="14" r="8"/><path d="M9.5 2.3h5M12 2.5v3M18 7.7l1.5-1.6M12 14l3.3-4.2"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg><span>Tezlik va reaksiya</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="motion"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6" stroke-width="2.6"/></svg><span>To‘xtash mumkin bo‘lmagan masofalar</span></summary>
-      <section>
-        <h3>To‘xtash</h3>
-        <dl>
-          <div><dt>10 m</dt><dd>Piyodalar o‘tish joyi yoki velosiped yo‘lkasi bilan kesishuvning oldida. O‘tish joyining o‘zida ham to‘xtamang.</dd></div>
-          <div><dt>15 m</dt><dd>Bekatning ikki tomonida. Yo‘nalishli transportga xalaqit bermasdan yo‘lovchi mindirish yoki tushirish mumkin.</dd></div>
-          <div><dt>30 m</dt><dd>Kesishayotgan qatnov qismi chetiga yaqin joyda hamda qayrilib olish joyining ikki tomonida.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h3>To‘xtab turish va quvib o‘tish</h3>
-        <dl>
-          <div><dt>50 m</dt><dd>Temir yo‘l kesishmasining oldi va orqasida to‘xtab turish taqiqlanadi.</dd></div>
-          <div><dt>100 m</dt><dd>Temir yo‘l kesishmasidan oldin shu masofadan yaqin joyda va kesishmaning o‘zida quvib o‘tish taqiqlanadi.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="3"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6" stroke-width="2.6"/></svg><span>To‘xtash mumkin bo‘lmagan masofalar</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="clearance"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="guide-wash" d="M10.4 4.3a1.9 1.9 0 0 1 3.2 0l7.8 13.9a1.7 1.7 0 0 1-1.5 2.5H4.1a1.7 1.7 0 0 1-1.5-2.5z"/><path d="M10.4 4.3a1.9 1.9 0 0 1 3.2 0l7.8 13.9a1.7 1.7 0 0 1-1.5 2.5H4.1a1.7 1.7 0 0 1-1.5-2.5zM12 8.4v5.3"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>Avariya va ogohlantirish belgilari</span></summary>
-      <section>
-        <h3>Majburiy to‘xtaganda avariya belgisi</h3>
-        <dl>
-          <div><dt>15 m</dt><dd>Aholi punktida avtomobildan kamida shu masofaga qo‘ying.</dd></div>
-          <div><dt>30 m</dt><dd>Aholi punktidan tashqarida avtomobildan kamida shu masofaga qo‘ying.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h3>Xavfli joygacha ogohlantiruvchi belgilar</h3>
-        <dl>
-          <div><dt>50–100 m</dt><dd>Aholi punktida odatiy o‘rnatish masofasi.</dd></div>
-          <div><dt>150–300 m</dt><dd>Aholi punktidan tashqarida odatiy masofa. Qo‘shimcha lavha boshqa masofani ko‘rsatishi mumkin.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="4"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="guide-wash" d="M10.4 4.3a1.9 1.9 0 0 1 3.2 0l7.8 13.9a1.7 1.7 0 0 1-1.5 2.5H4.1a1.7 1.7 0 0 1-1.5-2.5z"/><path d="M10.4 4.3a1.9 1.9 0 0 1 3.2 0l7.8 13.9a1.7 1.7 0 0 1-1.5 2.5H4.1a1.7 1.7 0 0 1-1.5-2.5zM12 8.4v5.3"/><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></svg><span>Avariya va ogohlantirish belgilari</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="sign"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-45 12 12)"><rect class="guide-wash" x="2.4" y="7.6" width="19.2" height="8.8" rx="1.4"/><rect x="2.4" y="7.6" width="19.2" height="8.8" rx="1.4"/><path d="M6.5 8v3.3M10 8v1.9M13.7 8v3.3M17.4 8v1.9"/></g></svg><span>Transport vositasi o‘lchamlari</span></summary>
-      <section>
-        <h3>DYHXX bilan kelishish chegaralari</h3>
-        <dl>
-          <div><dt>12 m</dt><dd>Yakka avtotransport vositasining uzunligi.</dd></div>
-          <div><dt>2,55 m</dt><dd>Umumiy kenglik. Refrijerator va izotermik kuzovlarda chegara 2,6 m.</dd></div>
-          <div><dt>4 m</dt><dd>Yo‘l sathidan hisoblangan balandlik.</dd></div>
-          <div><dt>20 m</dt><dd>Yarim tirkama yoki tirkamali avtopoyezd uzunligi. Shatakka olishda ham ulagich bilan jami uzunlik 20 metrdan oshmasligi kerak.</dd></div>
-        </dl>
-      </section>
-      <p>Yuk bilan ham, yuksiz ham o‘lchamni tekshiring. Belgilangan chegaradan katta gabaritli yuk uchun DYHXX bilan kelishing.</p>
+      <summary data-guide-paid="5"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-45 12 12)"><rect class="guide-wash" x="2.4" y="7.6" width="19.2" height="8.8" rx="1.4"/><rect x="2.4" y="7.6" width="19.2" height="8.8" rx="1.4"/><path d="M6.5 8v3.3M10 8v1.9M13.7 8v3.3M17.4 8v1.9"/></g></svg><span>Transport vositasi o‘lchamlari</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="dimension"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="guide-wash" d="m12 2.8 8.6 4.7v9.1L12 21.3l-8.6-4.7V7.5z"/><path d="m12 2.8 8.6 4.7v9.1L12 21.3l-8.6-4.7V7.5zM3.6 7.7l8.4 4.6 8.4-4.6M12 12.3v8.5M7.8 5l8.5 4.6v3.2"/></svg><span>Yukni joylashtirish</span></summary>
-      <section>
-        <h3>Yukning chiqishi va balandligi</h3>
-        <dl>
-          <div><dt>0,5 m</dt><dd>Yengil avtomobil tomidagi yuk avtomobil gabaritidan shu miqdordan ortiq chiqmasligi kerak. Velosipedda shu miqdordan ortiq uzun yoki keng yuk tashish taqiqlanadi.</dd></div>
-          <div><dt>1 m</dt><dd>Tom yukxonasidagi yuk balandligi chegarasi. Maxsus moslamaga mahkamlangan velosipedlar uchun istisno bor.</dd></div>
-          <div><dt>2 m</dt><dd>Yuk old yoki orqa tomonga bundan ortiq chiqsa, DYHXX bilan kelishiladi.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h3>Yuk belgisi va yo‘lovchi tashish</h3>
-        <dl>
-          <div><dt>0,4 m / 1 m</dt><dd>Yuk yon tomonga 0,4 metrdan, old yoki orqa tomonga 1 metrdan ko‘p chiqsa, katta o‘lchamli yuk belgisi kerak.</dd></div>
-          <div><dt>1,3 m</dt><dd>Yo‘lovchi tashishga mo‘ljallangan yukxona bortining eng kam balandligi.</dd></div>
-          <div><dt>0,3–0,5 m</dt><dd>Yukxonadagi mahkamlangan o‘rindiqlarning polga nisbatan balandligi.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="6"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path class="guide-wash" d="m12 2.8 8.6 4.7v9.1L12 21.3l-8.6-4.7V7.5z"/><path d="m12 2.8 8.6 4.7v9.1L12 21.3l-8.6-4.7V7.5zM3.6 7.7l8.4 4.6 8.4-4.6M12 12.3v8.5M7.8 5l8.5 4.6v3.2"/></svg><span>Yukni joylashtirish</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="cargo"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m10.2 7.7 2.8-2.8a4.3 4.3 0 0 1 6.1 6.1l-3.3 3.3a4.3 4.3 0 0 1-6.1 0M13.8 16.3 11 19.1a4.3 4.3 0 0 1-6.1-6.1l3.3-3.3a4.3 4.3 0 0 1 6.1 0" stroke-width="2.35"/></svg><span>Shatakka olish</span></summary>
-      <section>
-        <h3>Ulagich va umumiy uzunlik</h3>
-        <dl>
-          <div><dt>4–6 m</dt><dd>Egiluvchan ulagichda ikki transport vositasi orasidagi masofa.</dd></div>
-          <div><dt>4 m</dt><dd>Qattiq ulagichda eng katta masofa.</dd></div>
-          <div><dt>20 m</dt><dd>Ikki transport vositasi va ulagichning eng katta jami uzunligi.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="7"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m10.2 7.7 2.8-2.8a4.3 4.3 0 0 1 6.1 6.1l-3.3 3.3a4.3 4.3 0 0 1-6.1 0M13.8 16.3 11 19.1a4.3 4.3 0 0 1-6.1-6.1l3.3-3.3a4.3 4.3 0 0 1 6.1 0" stroke-width="2.35"/></svg><span>Shatakka olish</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="tow"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="4"/><path d="m9.3 3.6 1.8 1.6m4.2-1.2 1 2m3.6 2.2-1.1 1.9m1.5 5.1-2-.2m-1.8 4.3-1.4-1.7m-5 2.8-.8-2.1M4.6 17l1.6-1.5m-3-4.9 2 .6"/></svg><span>Shina protektori</span></summary>
-      <section>
-        <h3>Naqshning eng kam qoldiq balandligi</h3>
-        <dl>
-          <div><dt>0,8 mm</dt><dd>Mototsikl, elektromototsikl, moped, skuter va kichik mototransport.</dd></div>
-          <div><dt>1 mm</dt><dd>N2, N3, O3 va O4 toifalari.</dd></div>
-          <div><dt>1,6 mm</dt><dd>M1, N1, O1 va O2 toifalari.</dd></div>
-          <div><dt>2 mm</dt><dd>M2 va M3 toifalari.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="8"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="4"/><path d="m9.3 3.6 1.8 1.6m4.2-1.2 1 2m3.6 2.2-1.1 1.9m1.5 5.1-2-.2m-1.8 4.3-1.4-1.7m-5 2.8-.8-2.1M4.6 17l1.6-1.5m-3-4.9 2 .6"/></svg><span>Shina protektori</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="tire"></div>
     </details>
     <details name="guide-topics" class="guide-topic">
-      <summary><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9.1"/><circle cx="12" cy="12" r="9.1"/><path d="M3.4 9c3.6-.6 5.6.2 8.6.2s5-.8 8.6-.2M4 12c4.2.7 6.6 3.8 6.4 8.6m9.6-8.6c-4.2.7-6.6 3.8-6.4 8.6"/><circle cx="12" cy="12.1" r="1" fill="currentColor" stroke="none"/></svg><span>Rul va tormoz tizimi</span></summary>
-      <section>
-        <h3>Rul lyuftining eng yuqori qiymati</h3>
-        <dl>
-          <div><dt>10°</dt><dd>M1.</dd></div>
-          <div><dt>20°</dt><dd>M2, M3 va N1.</dd></div>
-          <div><dt>25°</dt><dd>N2 va N3.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h3>To‘xtab turish tormozi ushlab turishi kerak bo‘lgan qiyalik</h3>
-        <dl>
-          <div><dt>16%</dt><dd>To‘liq jihozlangan transport vositalari uchun umumiy sinov ko‘rsatkichi.</dd></div>
-          <div><dt>25%</dt><dd>To‘liq jihozlangan yengil avtomobil va avtobus.</dd></div>
-          <div><dt>31%</dt><dd>To‘liq jihozlangan yuk avtomobili va avtopoyezd.</dd></div>
-        </dl>
-      </section>
-      <section>
-        <h3>Pnevmatik tormoz yuritmasi</h3>
-        <dl>
-          <div><dt>0,05 MPa</dt><dd>Dvigatel o‘chiq bo‘lganda bosim bundan ko‘p tushmasligi kerak: boshqaruv qismlari ulanmaganida 30 daqiqada, ulanganida 15 daqiqada.</dd></div>
-        </dl>
-      </section>
+      <summary data-guide-paid="9"><svg class="guide-topic-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle class="guide-wash" cx="12" cy="12" r="9.1"/><circle cx="12" cy="12" r="9.1"/><path d="M3.4 9c3.6-.6 5.6.2 8.6.2s5-.8 8.6-.2M4 12c4.2.7 6.6 3.8 6.4 8.6m9.6-8.6c-4.2.7-6.6 3.8-6.4 8.6"/><circle cx="12" cy="12.1" r="1" fill="currentColor" stroke="none"/></svg><span>Rul va tormoz tizimi</span><span class="guide-pro-lock" aria-label="PRO"><svg viewBox="0 0 20 20" width="13" height="13" fill="none" aria-hidden="true"><rect x="4.5" y="8.5" width="11" height="8" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8.5V6a3 3 0 1 1 6 0v2.5" stroke="currentColor" stroke-width="1.4"/></svg>PRO</span></summary>
+      <div class="guide-topic-body" data-guide-layout="steering"></div>
     </details>
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
     </div>
   </dialog>
-  <script src="./app.js?v=lessons-astra-2"></script>
+  <script src="./app.js?v=lessons-astra-2-guides-1"></script>
 </body>
 </html>

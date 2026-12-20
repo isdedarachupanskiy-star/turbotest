@@ -459,6 +459,7 @@
     applyI18n();
     renderHome();
     const launch = new URLSearchParams(window.location.search);
+    if (launch.get('open') === 'guides') window.requestAnimationFrame(openSpeedGuide);
     const sdk = $('telegramSdk');
     const connect = () => {
       initTelegramWebApp();
@@ -722,7 +723,7 @@
       i18nBtnRandom: ux.random(QUESTIONS_PER_TICKET) + ' · PRO', modeRandomDesc: ux.randomHelp,
       i18nBtnErrors: ux.errors + ' · PRO', modeErrorsDesc: ux.errorsHelp,
       modeLessonsTitle: ux.videos,
-      speedGuideLabel: ux.guide + ' · PRO', speedGuideDetail: ux.guideDetail,
+      speedGuideLabel: ux.guide, speedGuideDetail: ux.guideDetail,
       speedGuideNavLabel: ux.guide, speedGuideTitle: ux.guide, speedGuideLanguage: ux.guideLanguage,
       miniTicketsTitle: t('ticketsTitle'), miniReviewLabel: copy.review,
       miniQuestionSummary: copy.questions,
@@ -915,7 +916,7 @@
     const backButton = telegram && telegram.BackButton;
     if (!backButton) return;
     try {
-      if (viewName === 'quiz' || viewName === 'result' || viewName === 'autodrom'
+      if ($('speedGuide').open || viewName === 'quiz' || viewName === 'result' || viewName === 'autodrom'
           || (miniActive() && (document.documentElement.dataset.miniPage !== 'home' || !$('subscriptionModal').hidden))) {
         if (typeof backButton.show === 'function') backButton.show();
       } else if (typeof backButton.hide === 'function') backButton.hide();
@@ -923,6 +924,7 @@
   }
 
   function handleTelegramBack() {
+    if ($('speedGuide').open) { $('speedGuide').close(); return; }
     if (miniActive() && !$('subscriptionModal').hidden) {
       if (receiptFormOpen) $('btnCancelReceipt').click();
       else closeSubscription();
@@ -1550,6 +1552,17 @@
   }
 
   function renderAccessStatus() {
+    const guide = $('speedGuide');
+    if (guide?.open) {
+      guide.dataset.pro = hasAccess() ? 'yes' : 'no';
+      if (!hasAccess()) for (const summary of guide.querySelectorAll('summary[data-guide-paid]')) {
+        const card = summary.parentElement;
+        guidePending.get(card)?.abort();
+        guidePending.delete(card);
+        card.open = false;
+        card.querySelector('.guide-topic-body')?.replaceChildren();
+      }
+    }
     renderLessons();
     renderMiniReferral();
     const label = $('premiumStatusText');
@@ -2224,13 +2237,135 @@
     return many;
   }
   // ---------- Search ----------
+  const guidePending = new Map();
+  const guideStatusCopy = () => ({
+    ru: { busy: 'Загружаем…', failure: 'Памятка не загрузилась.', retry: 'Повторить' },
+    uz: { busy: 'Yuklanmoqda…', failure: 'Eslatma yuklanmadi.', retry: 'Qayta urinish' },
+    uz_cyrl: { busy: 'Юкланмоқда…', failure: 'Эслатма юкланмади.', retry: 'Қайта уриниш' }
+  }[activeLang]);
   function openSpeedGuide() {
-    if (!hasAccess()) return openSubscription();
-    $('speedGuide').showModal();
+    const guide = $('speedGuide');
+    guide.dataset.pro = hasAccess() ? 'yes' : 'no';
+    if (!guide.open) guide.showModal();
+    updateTelegramBackButton(document.documentElement.dataset.miniView);
+  }
+  function privateGuideBody(topic, data) {
+    const text = (tag, value) => {
+      const node = document.createElement(tag);
+      node.textContent = value; return node;
+    };
+    if (!Array.isArray(data) || !data.length || data.length > 8) throw Error('Guide data');
+    const content = document.createDocumentFragment();
+    let group=0;
+    for(const block of data){
+      if (typeof block?.paragraph === 'string' && block.paragraph.length <= 1500){content.append(text('p',block.paragraph));continue;}
+      if (typeof block?.heading !== 'string' || !Array.isArray(block.rows) || !block.rows.length || block.rows.length > 16) throw Error('Guide rules');
+      const section = document.createElement('section');
+      section.dataset.guideGroup=String(++group);
+      const h = text('h3', block.heading);
+      if (block.id && /^[a-z][a-z0-9-]{0,32}$/i.test(block.id)){h.id=block.id;section.setAttribute('aria-labelledby',block.id);}
+      const list=document.createElement('dl');
+      for(const rule of block.rows){
+        if(typeof rule?.context!=='string'||typeof rule?.answer!=='string'||rule.context.length>1500||rule.answer.length>180)throw Error('Guide rule');
+        const row=document.createElement('div');row.className='guide-rule';
+        const value=document.createElement('dd');
+        const m=/^(\d+(?:[.,–−-]\d+)*)(\s*)([^\d<>]+)$/u.exec(rule.answer);
+        if(m){
+          value.dataset.guideNumeric=''; if (m[1].includes('–')) value.dataset.guideRange=''; if (/^[%°]$/u.test(m[3])) value.dataset.guideSymbol='';
+          const number=text('span',m[1].replace(/(?<=\d)–(?=\d)/g,' – ')),unit=text('span',m[3]);
+          number.className='guide-amount';unit.className='guide-unit';
+          value.append(number,document.createTextNode(m[2]),unit);
+        }else{
+          const compound=/^(\d+(?:[.,–−-]\d+)*)(\s+)(m)(\s*\/\s*)(\d+(?:[.,–−-]\d+)*)(\s+)(m)$/u.exec(rule.answer);
+          if(compound){
+            value.dataset.guideCompound='';
+            const pair=(n,space,u)=>{
+              const group=document.createElement('span');group.className='guide-inline-pair';
+              const amount=text('span',n),unit=text('span',u);
+              amount.className='guide-amount';unit.className='guide-unit';
+              group.append(amount,document.createTextNode(space),unit);return group;
+            };
+            value.append(pair(compound[1],compound[2],compound[3]),text('span',compound[4]),pair(compound[5],compound[6],compound[7]));
+          }else value.textContent=rule.answer;
+        }
+        row.append(text('dt',rule.context),value);list.append(row);
+      }
+      section.append(h,list);content.append(section);
+    }
+    topic.replaceChildren(content);
+  }
+  async function loadPrivateGuide(card) {
+    const guide = $('speedGuide');
+    const summary = card.querySelector('summary[data-guide-paid]');
+    const slot = card.querySelector('.guide-topic-body');
+    const topic = Number(summary?.dataset.guidePaid);
+    if(!summary || !slot || !guide.open || !card.open || guidePending.has(card)) return;
+    if(!hasAccess()){card.open=false;return;}
+    const initData = getTelegramWebApp()?.initData;
+    const copy = guideStatusCopy();
+    if(!initData || !CONFIG.API_URL){card.open=false;return;}
+    const ctrl=new AbortController();
+    const timeout=window.setTimeout(()=>ctrl.abort(),8000);
+    guidePending.set(card,ctrl);
+    const status=document.createElement('p');
+    status.className='guide-load';status.setAttribute('role','status');status.textContent=copy.busy;
+    slot.replaceChildren(status);
+    try{
+      const reply=await fetch(String(CONFIG.API_URL).replace(/\/$/,'')+'/api/cheat-sheets',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({initData,topic}),cache:'no-store',signal:ctrl.signal
+      });
+      if(!guide.open||!card.open||guidePending.get(card)!==ctrl)return;
+      if(reply.status===401||reply.status===403){
+        guide.close(); openSubscription(); return;
+      }
+      if(!reply.ok)throw Error('Guide request');
+      const body=await reply.json();
+      if(body?.version!==1||body?.topic!==topic)throw Error('Guide response');
+      if(guide.open&&card.open&&guidePending.get(card)===ctrl&&hasAccess())privateGuideBody(slot,body.content);
+    } catch {
+      if(guide.open&&card.open&&guidePending.get(card)===ctrl){
+        status.textContent=copy.failure;
+        const retry=document.createElement('button');retry.type='button';retry.className='btn btn-secondary guide-retry';retry.textContent=copy.retry;
+        retry.addEventListener('click',()=>void loadPrivateGuide(card));
+        slot.replaceChildren(status,retry);
+      }
+    } finally {
+      window.clearTimeout(timeout);
+      if(guidePending.get(card)===ctrl)guidePending.delete(card);
+    }
+  }
+  function bindPrivateGuide() {
+    const guide = $('speedGuide');
+    const paid = [...guide.querySelectorAll('summary[data-guide-paid]')];
+    const clear = card => {
+      guidePending.get(card)?.abort();guidePending.delete(card);
+      card.querySelector('.guide-topic-body')?.replaceChildren();
+    };
+    for(const summary of paid){
+      const card=summary.parentElement;
+      summary.addEventListener('click',event=>{
+        if(!hasAccess()){
+          event.preventDefault();guide.close();openSubscription();
+        }
+      });
+      card.addEventListener('toggle',()=>{if(card.open&&guide.open)void loadPrivateGuide(card);else clear(card);});
+    }
+    const emptyPaid = () => {
+      for(const summary of paid){const card=summary.parentElement;card.open=false;clear(card);}
+    };
+    guide.addEventListener('close',()=>{
+      emptyPaid();updateTelegramBackButton(document.documentElement.dataset.miniView);
+    });
+    window.addEventListener('pagehide',()=>{
+      if(guide.open)guide.close();
+      emptyPaid();
+    });
   }
 
   function bindGlobal() {
     $('speedGuideOpen').addEventListener('click', openSpeedGuide);
+    bindPrivateGuide();
     $('btnExplanationPro').addEventListener('click', () => openSubscription());
     const explanationPlayer = $('izohAudio');
     const explanationButton = $('izohAudioButton');
