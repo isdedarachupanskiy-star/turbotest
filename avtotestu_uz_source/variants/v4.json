@@ -179,70 +179,70 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "Agar jonlantirishni (reanimatsiyani) 2 kishi bir vaqtda olib borganda yurakni bilvosita massaj qilish va sun'iy nafas oldirish qanday bajariladi?",
+                "text": "Yo‘l-transport hodisasida jarohatlanganlar bo‘lsa, hodisaga daxldor haydovchi nima qilishi shart?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Bir marta ko'krak qafasi bosiladi, bir marta havo puflanadi va hokazo",
+                        "text": "Hodisadan keyin yo‘lni davom ettirishi",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "2-3 marta havo puflangandan so'ng 15 marta ko'krak qafasi bosiladi",
+                        "text": "Yordam chaqirmasdan kutib turishi",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Ikki marta havo puflanadi, so'ng yurak sohasi 30 marta bosiladi va hokazo",
+                        "text": "Birinchi yordam choralarini ko‘rishi, tez yordam va qutqaruv xizmatlarini chaqirishi",
                         "is_correct": true
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Агар жонлантиришни (реанимацияни) 2 киши бир вақтда олиб борганда юракни билвосита массаж қилиш ва сунъий нафас олдириш қандай бажарилади?",
+                "text": "Йўл-транспорт ҳодисасида жароҳатланганлар бўлса, ҳодисага дахлдор ҳайдовчи нима қилиши шарт?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Бир марта кўкрак қафаси босилади, бир марта ҳаво пуфланади ва ҳоказо",
+                        "text": "Ҳодисадан кейин йўлни давом эттириши",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "2-3 марта ҳаво пуфлангандан сўнг 15 марта кўкрак қафаси босилади",
+                        "text": "Ёрдам чақирмасдан кутиб туриши",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Икки марта ҳаво пуфланади, сўнг юрак соҳаси 30 марта босилади ва ҳоказо",
+                        "text": "Биринчи ёрдам чораларини кўриши, тез ёрдам ва қутқарув хизматларини чақириши",
                         "is_correct": true
                     }
                 ]
             },
             "ru": {
-                "text": "Как выполнять непрямой массаж сердца и искусственное дыхание, если оживление (реанимацию) проводят 2 человека одновременно?",
+                "text": "Что должен сделать причастный к ДТП водитель, если есть пострадавшие?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Один раз надавливать на грудную клетку, один раз вдувать воздух и т. д.",
+                        "text": "Продолжить движение",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "После 2-3 раз вдуваний воздуха 15 раз надавливать на грудную клетку",
+                        "text": "Ждать, не вызывая помощь",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Два раза вдувать воздух, затем 30 раз надавливать на область сердца и т. д.",
+                        "text": "Принять меры первой помощи, вызвать скорую и аварийно-спасательные службы",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "Agar jabrlanuvchida yurak urishi faoliyati va nafas olishi to'xtagan bo'lsa, yurakning tashqi massaji bilan birga sun'iy nafas oldirish amalga oshiriladi. Bunday hollarda tin (nafas) olish oraliqlarida ko'krak qafasi 30 marta keskin bosiladi.",
-            "uz_cyr": "Агар жабрланувчида юрак уриши фаолияти ва нафас олиши тўхтаган бўлса, юракнинг ташқи массажи билан бирга сунъий нафас олдириш амалга оширилади. Бундай ҳолларда тин (нафас) олиш оралиқларида кўкрак қафаси 30 марта кескин босилади.",
-            "ru": "Если у пострадавшего остановились сердцебиение и дыхание, проводят искусственное дыхание вместе с наружным массажем сердца. В таких случаях между вдохами нажимают на грудную клетку 30 раз резкими толчками."
+            "uz_lat": "Jarohatlanganlar bo‘lsa, haydovchi birinchi yordam choralarini ko‘rishi kerak. Shuningdek, tez tibbiy yordam va favqulodda qutqaruv xizmatlarini chaqiradi.",
+            "uz_cyr": "13-банд: жароҳатланганларга биринчи ёрдам чораларини кўриш, тез тиббий ёрдам ва фавқулодда қутқарув хизматларини чақириш керак.",
+            "ru": "Пункт 13: причастный водитель принимает меры первой помощи пострадавшим и вызывает скорую медицинскую помощь и аварийно-спасательные службы."
         }
     },
     {

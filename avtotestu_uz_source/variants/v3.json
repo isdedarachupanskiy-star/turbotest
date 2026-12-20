@@ -1522,12 +1522,12 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Transport vositalari haydovchilari",
+                        "text": "Yo‘lda harakatlanayotgan boshqa transport vositalarining haydovchilari",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Velosiped yo'lkasidan harakatlanayotgan velosiped va moped haydovchilari",
+                        "text": "Velosiped yo‘lkasidan kelayotgan velosipedchilar va individual harakatlanish vositalarini boshqarayotgan shaxslar",
                         "is_correct": true
                     }
                 ]
@@ -1537,12 +1537,12 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Транспорт воситалари ҳайдовчилари",
+                        "text": "Йўлда ҳаракатланаётган бошқа транспорт воситаларининг ҳайдовчилари",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Велосипед йўлкасидан ҳаракатланаётган велосипед ва мопед ҳайдовчилари",
+                        "text": "Велосипед йўлкасидан келаётган велосипедчилар ва индивидуал ҳаракатланиш воситаларини бошқараётган шахслар",
                         "is_correct": true
                     }
                 ]
@@ -1552,21 +1552,21 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Водители велосипедов и мопедов, движущиеся по велосипедной дорожке",
-                        "is_correct": true
+                        "text": "Водители других транспортных средств, движущихся по дороге",
+                        "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Водители транспортных средств",
-                        "is_correct": false
+                        "text": "Велосипедисты и пользователи средств индивидуальной мобильности, движущиеся по велодорожке",
+                        "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "Yo‘l harakati qoidalarining 169 bandiga asosan, chorrahadan tashqaridagi tartibga solinmagan velosiped yo‘lkasi bilan yo‘l kesishmasida velosiped va moped haydovchilari yo‘lda harakatlanayotgan boshqa transport vositalariga yo‘l berishlari kerak.",
-            "uz_cyr": "Йўл ҳаракати қоидаларининг 169 бандига асосан, чорраҳадан ташқаридаги тартибга солинмаган велосипед йўлкаси билан йўл кесишмасида велосипед ва мопед ҳайдовчилари йўлда ҳаракатланаётган бошқа транспорт воситаларига йўл беришлари керак.",
-            "ru": "Согласно пункту 169 ПДД, при пересечении с нерегулируемой велодорожкой за пределами перекрестка водители велосипедов и мопедов обязаны уступать дорогу другим транспортным средствам, движущимся по дороге."
+            "uz_lat": "Chorrahadan tashqaridagi bu kesishma tartibga solinmagan. Velosiped yoki individual harakatlanish vositasida kelayotganlar yo‘ldagi boshqa transport vositalariga yo‘l beradi.",
+            "uz_cyr": "169-банд: чорраҳадан ташқаридаги тартибга солинмаган кесишмада велосипед ва индивидуал ҳаракатланиш воситалари йўлдаги бошқа транспорт воситаларига йўл беради.",
+            "ru": "Пункт 169: на нерегулируемом пересечении велосипедной дорожки с дорогой вне перекрёстка велосипедисты и пользователи средств индивидуальной мобильности уступают другим транспортным средствам, движущимся по дороге."
         }
     }
 ]

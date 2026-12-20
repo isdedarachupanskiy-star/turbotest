@@ -256,47 +256,47 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "G'ildiraklarning yo'l bilan ilashishi yo'qolganda (kuchli yomg'ir, sel yoki suv toshgan yo'l qismlari) haydovchi:",
+                "text": "Haydovchi aniqlay oladigan xavf yuzaga kelsa, nima qilishi shart?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Tezlikni oshirish lozim",
+                        "text": "Tezlikni oshirishi",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Tormoz tepkisini keskin bosish bilan tezlikni kamaytirish lozim",
+                        "text": "Tezlikni o‘zgartirmay harakatni davom ettirishi",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Dvigatel bilan tormozlash orqali tezlikni kamaytirishi lozim",
+                        "text": "Tezlikni to‘xtay oladigan darajagacha pasaytirishi yoki to‘siqni boshqalarga xavf tug‘dirmay aylanib o‘tishi",
                         "is_correct": true
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Ғилдиракларнинг йўл билан илашиши йўқолганда (кучли ёмғир, сел ёки сув тошган йўл қисмлари) ҳайдовчи:",
+                "text": "Ҳайдовчи аниқлай оладиган хавф юзага келса, нима қилиши шарт?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Тезликни ошириш лозим",
+                        "text": "Тезликни ошириши",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Тормоз тепкисини кескин босиш билан тезликни камайтириш лозим",
+                        "text": "Тезликни ўзгартирмай ҳаракатни давом эттириши",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Двигател билан тормозлаш орқали тезликни камайтириши лозим",
+                        "text": "Тезликни тўхтай оладиган даражагача пасайтириши ёки тўсиқни бошқаларга хавф туғдирмай айланиб ўтиши",
                         "is_correct": true
                     }
                 ]
             },
             "ru": {
-                "text": "При потере сцепления колёс с дорогой (сильный дождь, сель или затопленные участки дороги) водитель должен:",
+                "text": "Что обязан сделать водитель, если возникла опасность, которую он может обнаружить?",
                 "options": [
                     {
                         "id": 1,
@@ -305,21 +305,21 @@
                     },
                     {
                         "id": 2,
-                        "text": "Снизить скорость, резко нажав на педаль тормоза",
+                        "text": "Продолжить движение с прежней скоростью",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Снизить скорость торможением двигателем",
+                        "text": "Снизить скорость до возможности остановиться либо объехать препятствие, не создавая опасности другим",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "Yomg'ir yog'ayotganida g'ildiraklar bilan qoplama orasida albatta suv qoladi (ayniqsa yedirilgan shina protektorida) va bu o'z navbatida \"Suv ponasi\"ni hosil qiladi. Oqibatda g'ildiraklar sirpana boshlaydi. Bunda haydovchi tezlikni dvigatel yordamida pasaytirishi kerak, aks holda tezlikning keskin pasayishi avtomobilning sirpanib ketishiga olib keladi.",
-            "uz_cyr": "Ёмғир ёғаётганида ғилдираклар билан қоплама орасида албатта сув қолади (айниқса едирилган шина протекторида) ва бу ўз навбатида \"Сув понаси\"ни ҳосил қилади. Оқибатда ғилдираклар сирпана бошлайди. Бунда ҳайдовчи тезликни двигател ёрдамида пасайтириши керак, акс ҳолда тезликнинг кескин пасайиши автомобилнинг сирпаниб кетишига олиб келади.",
-            "ru": "Когда идет дождь, вода обязательно останется между колесами и покрытием дороги (особенно при изношенном протекторе шин), а это, в свою очередь, образует «аквапланирование». В результате колёса начинают скользить. В этом случае водитель должен снизить скорость с помощью двигателя, иначе резкое снижение скорости приведет к заносу автомобиля."
+            "uz_lat": "Xavfni ko‘rganda tezlikni to‘liq to‘xtash mumkin bo‘lgan darajagacha pasaytiring. Yoki to‘siqni boshqa harakat ishtirokchilariga xavf tug‘dirmasdan aylanib o‘ting.",
+            "uz_cyr": "77-банд: хавф юзага келса, тезликни тўлиқ тўхташ мумкин бўлган даражагача пасайтириш ёки тўсиқни бошқаларга хавф туғдирмасдан айланиб ўтиш керак.",
+            "ru": "Пункт 77: при обнаруживаемой опасности водитель обязан снизить скорость до возможности полной остановки либо объехать препятствие без опасности для других."
         }
     },
     {

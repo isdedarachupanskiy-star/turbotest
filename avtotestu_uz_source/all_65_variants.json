@@ -4780,12 +4780,12 @@
             "options": [
               {
                 "id": 1,
-                "text": "Transport vositalari haydovchilari",
+                "text": "Yo‘lda harakatlanayotgan boshqa transport vositalarining haydovchilari",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Velosiped yo'lkasidan harakatlanayotgan velosiped va moped haydovchilari",
+                "text": "Velosiped yo‘lkasidan kelayotgan velosipedchilar va individual harakatlanish vositalarini boshqarayotgan shaxslar",
                 "is_correct": true
               }
             ]
@@ -4795,12 +4795,12 @@
             "options": [
               {
                 "id": 1,
-                "text": "Транспорт воситалари ҳайдовчилари",
+                "text": "Йўлда ҳаракатланаётган бошқа транспорт воситаларининг ҳайдовчилари",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Велосипед йўлкасидан ҳаракатланаётган велосипед ва мопед ҳайдовчилари",
+                "text": "Велосипед йўлкасидан келаётган велосипедчилар ва индивидуал ҳаракатланиш воситаларини бошқараётган шахслар",
                 "is_correct": true
               }
             ]
@@ -4810,21 +4810,21 @@
             "options": [
               {
                 "id": 1,
-                "text": "Водители велосипедов и мопедов, движущиеся по велосипедной дорожке",
-                "is_correct": true
+                "text": "Водители других транспортных средств, движущихся по дороге",
+                "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Водители транспортных средств",
-                "is_correct": false
+                "text": "Велосипедисты и пользователи средств индивидуальной мобильности, движущиеся по велодорожке",
+                "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "Yo‘l harakati qoidalarining 169 bandiga asosan, chorrahadan tashqaridagi tartibga solinmagan velosiped yo‘lkasi bilan yo‘l kesishmasida velosiped va moped haydovchilari yo‘lda harakatlanayotgan boshqa transport vositalariga yo‘l berishlari kerak.",
-          "uz_cyr": "Йўл ҳаракати қоидаларининг 169 бандига асосан, чорраҳадан ташқаридаги тартибга солинмаган велосипед йўлкаси билан йўл кесишмасида велосипед ва мопед ҳайдовчилари йўлда ҳаракатланаётган бошқа транспорт воситаларига йўл беришлари керак.",
-          "ru": "Согласно пункту 169 ПДД, при пересечении с нерегулируемой велодорожкой за пределами перекрестка водители велосипедов и мопедов обязаны уступать дорогу другим транспортным средствам, движущимся по дороге."
+          "uz_lat": "Chorrahadan tashqaridagi bu kesishma tartibga solinmagan. Velosiped yoki individual harakatlanish vositasida kelayotganlar yo‘ldagi boshqa transport vositalariga yo‘l beradi.",
+          "uz_cyr": "169-банд: чорраҳадан ташқаридаги тартибга солинмаган кесишмада велосипед ва индивидуал ҳаракатланиш воситалари йўлдаги бошқа транспорт воситаларига йўл беради.",
+          "ru": "Пункт 169: на нерегулируемом пересечении велосипедной дорожки с дорогой вне перекрёстка велосипедисты и пользователи средств индивидуальной мобильности уступают другим транспортным средствам, движущимся по дороге."
         }
       }
     ]
@@ -5012,70 +5012,70 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "Agar jonlantirishni (reanimatsiyani) 2 kishi bir vaqtda olib borganda yurakni bilvosita massaj qilish va sun'iy nafas oldirish qanday bajariladi?",
+            "text": "Yo‘l-transport hodisasida jarohatlanganlar bo‘lsa, hodisaga daxldor haydovchi nima qilishi shart?",
             "options": [
               {
                 "id": 1,
-                "text": "Bir marta ko'krak qafasi bosiladi, bir marta havo puflanadi va hokazo",
+                "text": "Hodisadan keyin yo‘lni davom ettirishi",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "2-3 marta havo puflangandan so'ng 15 marta ko'krak qafasi bosiladi",
+                "text": "Yordam chaqirmasdan kutib turishi",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Ikki marta havo puflanadi, so'ng yurak sohasi 30 marta bosiladi va hokazo",
+                "text": "Birinchi yordam choralarini ko‘rishi, tez yordam va qutqaruv xizmatlarini chaqirishi",
                 "is_correct": true
               }
             ]
           },
           "uz_cyr": {
-            "text": "Агар жонлантиришни (реанимацияни) 2 киши бир вақтда олиб борганда юракни билвосита массаж қилиш ва сунъий нафас олдириш қандай бажарилади?",
+            "text": "Йўл-транспорт ҳодисасида жароҳатланганлар бўлса, ҳодисага дахлдор ҳайдовчи нима қилиши шарт?",
             "options": [
               {
                 "id": 1,
-                "text": "Бир марта кўкрак қафаси босилади, бир марта ҳаво пуфланади ва ҳоказо",
+                "text": "Ҳодисадан кейин йўлни давом эттириши",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "2-3 марта ҳаво пуфлангандан сўнг 15 марта кўкрак қафаси босилади",
+                "text": "Ёрдам чақирмасдан кутиб туриши",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Икки марта ҳаво пуфланади, сўнг юрак соҳаси 30 марта босилади ва ҳоказо",
+                "text": "Биринчи ёрдам чораларини кўриши, тез ёрдам ва қутқарув хизматларини чақириши",
                 "is_correct": true
               }
             ]
           },
           "ru": {
-            "text": "Как выполнять непрямой массаж сердца и искусственное дыхание, если оживление (реанимацию) проводят 2 человека одновременно?",
+            "text": "Что должен сделать причастный к ДТП водитель, если есть пострадавшие?",
             "options": [
               {
                 "id": 1,
-                "text": "Один раз надавливать на грудную клетку, один раз вдувать воздух и т. д.",
+                "text": "Продолжить движение",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "После 2-3 раз вдуваний воздуха 15 раз надавливать на грудную клетку",
+                "text": "Ждать, не вызывая помощь",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Два раза вдувать воздух, затем 30 раз надавливать на область сердца и т. д.",
+                "text": "Принять меры первой помощи, вызвать скорую и аварийно-спасательные службы",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "Agar jabrlanuvchida yurak urishi faoliyati va nafas olishi to'xtagan bo'lsa, yurakning tashqi massaji bilan birga sun'iy nafas oldirish amalga oshiriladi. Bunday hollarda tin (nafas) olish oraliqlarida ko'krak qafasi 30 marta keskin bosiladi.",
-          "uz_cyr": "Агар жабрланувчида юрак уриши фаолияти ва нафас олиши тўхтаган бўлса, юракнинг ташқи массажи билан бирга сунъий нафас олдириш амалга оширилади. Бундай ҳолларда тин (нафас) олиш оралиқларида кўкрак қафаси 30 марта кескин босилади.",
-          "ru": "Если у пострадавшего остановились сердцебиение и дыхание, проводят искусственное дыхание вместе с наружным массажем сердца. В таких случаях между вдохами нажимают на грудную клетку 30 раз резкими толчками."
+          "uz_lat": "Jarohatlanganlar bo‘lsa, haydovchi birinchi yordam choralarini ko‘rishi kerak. Shuningdek, tez tibbiy yordam va favqulodda qutqaruv xizmatlarini chaqiradi.",
+          "uz_cyr": "13-банд: жароҳатланганларга биринчи ёрдам чораларини кўриш, тез тиббий ёрдам ва фавқулодда қутқарув хизматларини чақириш керак.",
+          "ru": "Пункт 13: причастный водитель принимает меры первой помощи пострадавшим и вызывает скорую медицинскую помощь и аварийно-спасательные службы."
         }
       },
       {
@@ -7563,7 +7563,7 @@
               },
               {
                 "id": 2,
-                "text": "29 bob 186 band",
+                "text": "30 bob va 191 band",
                 "is_correct": true
               },
               {
@@ -7583,7 +7583,7 @@
               },
               {
                 "id": 2,
-                "text": "29 боб 186 банд",
+                "text": "30 боб ва 191 банд",
                 "is_correct": true
               },
               {
@@ -7603,7 +7603,7 @@
               },
               {
                 "id": 2,
-                "text": "29 глав, 186 пунктов",
+                "text": "30 глав и 191 пункт",
                 "is_correct": true
               },
               {
@@ -7615,9 +7615,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "Yo‘l harakati qoidalarida 29 bob va 186 band mavjud. Shu sababli to‘g‘ri javob — 29 bob 186 band.",
-          "uz_cyr": "Йўл ҳаракати қоидаларида 29 боб ва 186 банд мавжуд. Шу сабабли тўғри жавоб — 29 боб 186 банд.",
-          "ru": "Правила дорожного движения содержат 29 глав и 186 пунктов. Поэтому правильный ответ — 29 глав и 186 пунктов."
+          "uz_lat": "Amaldagi Yo‘l harakati qoidalarining asosiy matnida 30 ta bob va 191 ta raqamlangan band bor. 29 va 186 — oxirgi oddiy raqamlar. 17¹-bob, 12¹–12³ hamda 115¹–115²-bandlar ham hisobga olinadi.",
+          "uz_cyr": "Амалдаги Йўл ҳаракати қоидаларининг асосий матнида 30 та боб ва 191 та рақамланган банд бор. 29 ва 186 — охирги оддий рақамлар. 17¹-боб, 12¹–12³ ҳамда 115¹–115²-бандлар ҳам ҳисобга олинади.",
+          "ru": "Основной текст действующих ПДД включает 30 глав и 191 пронумерованный пункт. 29 и 186 — последние обычные номера. Учитываются также глава 17¹, пункты 12¹–12³ и 115¹–115²."
         }
       },
       {
@@ -8281,7 +8281,7 @@
               },
               {
                 "id": 3,
-                "text": "Yo'l qatnov qismining piyodalar kesib o'tishi mo'ljallangan, 5.16.1, 5.16.2 yo'l belgilari va 1.14.1-1.14.3 yo'l chiziqlari bilan ajratilgan bo'lagi.",
+                "text": "Qatnov qismining piyodalar yo‘lni kesib o‘tishi uchun ajratilgan, 5.16.1, 5.16.2, 5.48 belgilari va 1.14.1–1.14.4 yoki 1.29.1–1.29.3 chiziqlari bilan belgilangan qismi.",
                 "is_correct": true
               }
             ]
@@ -8301,7 +8301,7 @@
               },
               {
                 "id": 3,
-                "text": "Йўл қатнов қисмининг пиёдалар кесиб ўтиши мўлжалланган, 5.16.1, 5.16.2 йўл белгилари ва 1.14.1-1.14.3 йўл чизиқлари билан ажратилган бўлаги.",
+                "text": "Қатнов қисмининг пиёдалар йўлни кесиб ўтиши учун ажратилган, 5.16.1, 5.16.2, 5.48 белгилари ва 1.14.1–1.14.4 ёки 1.29.1–1.29.3 чизиқлари билан белгиланган қисми.",
                 "is_correct": true
               }
             ]
@@ -8321,16 +8321,16 @@
               },
               {
                 "id": 3,
-                "text": "Часть проезжей части, предназначенная для перехода пешеходов, обозначенная знаками 5.16.1, 5.16.2 и разметкой 1.14.1–1.14.3.",
+                "text": "Часть проезжей части, выделенная для перехода пешеходов и обозначенная знаками 5.16.1, 5.16.2, 5.48 и разметкой 1.14.1–1.14.4 или 1.29.1–1.29.3.",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "Yo‘l harakati qoidalarining 6 bandiga asosan, piyodalar o‘tish joyi — qatnov qismidagi 5.16.1, 5.16.2 yo‘l belgilari va 1.14.1 — 1.14.4 yo‘l chiziqlari bilan belgilangan va piyodalar yo‘lni kesib o‘tishda harakatlanishlari uchun ajratilgan joy.\r\nYo‘l chiziqlari bo‘lmasa, piyodalar o‘tish joyining kengligi 5.16.1 va 5.16.2 yo‘l belgilari orasidagi masofa bilan aniqlanadi.",
-          "uz_cyr": "Йўл ҳаракати қоидаларининг 6 бандига асосан, пиёдалар ўтиш жойи — қатнов қисмидаги 5.16.1, 5.16.2 йўл белгилари ва 1.14.1 — 1.14.4 йўл чизиқлари билан белгиланган ва пиёдалар йўлни кесиб ўтишда ҳаракатланишлари учун ажратилган жой.\r\nЙўл чизиқлари бўлмаса, пиёдалар ўтиш жойининг кенглиги 5.16.1 ва 5.16.2 йўл белгилари орасидаги масофа билан аниқланади.",
-          "ru": "В соответствии с пунктом 6 ПДД пешеходным переходом признается место, обозначенное дорожными знаками 5.16.1, 5.16.2 и разметкой 1.14.1–1.14.4 и отведенное для пешеходов при переходе проезжей части. \r\nПри отсутствии разметки ширина пешеходного перехода определяется расстоянием между дорожными знаками 5.16.1 и 5.16.2."
+          "uz_lat": "Yo‘l harakati qoidalarining 6-bandi: piyodalar o‘tish joyi — piyodalar yo‘lni kesib o‘tishi uchun qatnov qismida ajratilgan joy. U 5.16.1, 5.16.2, 5.48 belgilari va 1.14.1–1.14.4 yoki 1.29.1–1.29.3 chiziqlari bilan belgilanadi. Chiziqlar bo‘lmasa, kengligi 5.16.1 va 5.16.2 belgilari orasidagi masofa bilan aniqlanadi.",
+          "uz_cyr": "Йўл ҳаракати қоидаларининг 6-банди: пиёдалар ўтиш жойи — пиёдалар йўлни кесиб ўтиши учун қатнов қисмида ажратилган жой. У 5.16.1, 5.16.2, 5.48 белгилари ва 1.14.1–1.14.4 ёки 1.29.1–1.29.3 чизиқлари билан белгиланади. Чизиқлар бўлмаса, кенглиги 5.16.1 ва 5.16.2 белгилари орасидаги масофа билан аниқланади.",
+          "ru": "По пункту 6 ПДД пешеходный переход выделен на проезжей части для перехода пешеходов. Он обозначается знаками 5.16.1, 5.16.2, 5.48 и разметкой 1.14.1–1.14.4 или 1.29.1–1.29.3. Если разметки нет, ширину перехода определяет расстояние между знаками 5.16.1 и 5.16.2."
         }
       },
       {
@@ -9367,7 +9367,7 @@
               },
               {
                 "id": 2,
-                "text": "Ishlab chiqargan korxona tomonidan ko'zda tutilgan orqa himoya vositasi, loyto'sgich va sachratmagichlar bo'lmasa",
+                "text": "Transport vositasi konstruksiyasida ko‘zda tutilgan orqa himoya vositasi va loy to‘sgichlar bo‘lmasa",
                 "is_correct": false
               },
               {
@@ -9392,7 +9392,7 @@
               },
               {
                 "id": 2,
-                "text": "Ишлаб чиқарган корхона томонидан кўзда тутилган орқа ҳимоя воситаси, лойтўсгич ва сачратмагичлар бўлмаса",
+                "text": "Транспорт воситаси конструкциясида кўзда тутилган орқа ҳимоя воситаси ва лой тўсгичлар бўлмаса",
                 "is_correct": false
               },
               {
@@ -9417,7 +9417,7 @@
               },
               {
                 "id": 2,
-                "text": "Отсутствуют предусмотренные изготовителем заднее защитное устройство, грязевые щитки и брызговики",
+                "text": "Отсутствуют предусмотренные конструкцией заднее защитное устройство и грязезащитные фартуки",
                 "is_correct": false
               },
               {
@@ -9434,9 +9434,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 3-ilovasi “Transport vositalaridan foydalanishni taqiqlovchi shartlar”, 4-bo‘limining 4.1-bandiga asosan: Oyna tozalagich belgilangan tartibda ishlamayotgan bo‘lsa, 6-bo‘limining 6.3-bandiga asosan: ishlatib bo'lingan gazlarni chiqarib tashlash tizimi buzuq bo‘lsa, 7-bo‘limining 7.7-bandiga asosan: transport vositasi konstruksiyasida ko‘zda tutilgan orqa himoya vositasi, loy to‘sgich va sachratmagichlar bo‘lmasa transport vositalaridan foydalanish taqiqlanadi.\r\nShunga ko‘ra, sanab o‘tilgan barcha sharoitlarda transport vositalaridan foydalanish taqiqlanadi.",
-          "uz_cyr": "ЙҲҚ 3-иловаси “Транспорт воситаларидан фойдаланишни тақиқловчи шартлар”, 4-бўлимининг 4.1-бандига асосан: Ойна тозалагич белгиланган тартибда ишламаётган бўлса, 6-бўлимининг 6.3-бандига асосан: ишлатиб бўлинган газларни чиқариб ташлаш тизими бузуқ бўлса, 7-бўлимининг 7.7-бандига асосан: транспорт воситаси конструкциясида кўзда тутилган орқа ҳимоя воситаси, лой тўсгич ва сачратмагичлар бўлмаса транспорт воситаларидан фойдаланиш тақиқланади.\r\nШунга кўра, санаб ўтилган барча шароитларда транспорт воситаларидан фойдаланиш тақиқланади.",
-          "ru": "В соответствии с приложением 3 «Условия, запрещающие эксплуатацию транспортных средств»: согласно пункту 4.1 раздела 4 — если стеклоочиститель не работает в установленном порядке; согласно пункту 6.3 раздела 6 — если неисправна система выпуска отработавших газов; согласно пункту 7.7 раздела 7 — если отсутствуют предусмотренные конструкцией транспортного средства заднее защитное устройство, грязевые щитки и брызговики; в этих случаях эксплуатация транспортных средств запрещается.\r\nСледовательно, эксплуатация транспортных средств запрещена при всех перечисленных условиях."
+          "uz_lat": "Yo‘l harakati qoidalarining 3-ilovasi: 4.1-band — oyna tozalagich belgilangan tartibda ishlamasa; 6.3-band — ishlatilgan gazlarni chiqarish tizimi nosoz bo‘lsa; 7.7-band — konstruksiyada ko‘zda tutilgan orqa himoya vositasi va loy to‘sgichlar bo‘lmasa. Bu holatlarning har birida transport vositasidan foydalanish taqiqlanadi.",
+          "uz_cyr": "Йўл ҳаракати қоидаларининг 3-иловаси: 4.1-банд — ойна тозалагич белгиланган тартибда ишламаса; 6.3-банд — ишлатилган газларни чиқариш тизими носоз бўлса; 7.7-банд — конструкцияда кўзда тутилган орқа ҳимоя воситаси ва лой тўсгичлар бўлмаса. Бу ҳолатларнинг ҳар бирида транспорт воситасидан фойдаланиш тақиқланади.",
+          "ru": "Приложение 3 к ПДД: пункт 4.1 — стеклоочиститель не работает в установленном режиме; пункт 6.3 — неисправна система выпуска отработавших газов; пункт 7.7 — отсутствуют предусмотренные конструкцией заднее защитное устройство и грязезащитные фартуки. В каждом из этих случаев эксплуатация транспортного средства запрещена."
         }
       },
       {
@@ -10054,47 +10054,47 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "G'ildiraklarning yo'l bilan ilashishi yo'qolganda (kuchli yomg'ir, sel yoki suv toshgan yo'l qismlari) haydovchi:",
+            "text": "Haydovchi aniqlay oladigan xavf yuzaga kelsa, nima qilishi shart?",
             "options": [
               {
                 "id": 1,
-                "text": "Tezlikni oshirish lozim",
+                "text": "Tezlikni oshirishi",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Tormoz tepkisini keskin bosish bilan tezlikni kamaytirish lozim",
+                "text": "Tezlikni o‘zgartirmay harakatni davom ettirishi",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Dvigatel bilan tormozlash orqali tezlikni kamaytirishi lozim",
+                "text": "Tezlikni to‘xtay oladigan darajagacha pasaytirishi yoki to‘siqni boshqalarga xavf tug‘dirmay aylanib o‘tishi",
                 "is_correct": true
               }
             ]
           },
           "uz_cyr": {
-            "text": "Ғилдиракларнинг йўл билан илашиши йўқолганда (кучли ёмғир, сел ёки сув тошган йўл қисмлари) ҳайдовчи:",
+            "text": "Ҳайдовчи аниқлай оладиган хавф юзага келса, нима қилиши шарт?",
             "options": [
               {
                 "id": 1,
-                "text": "Тезликни ошириш лозим",
+                "text": "Тезликни ошириши",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Тормоз тепкисини кескин босиш билан тезликни камайтириш лозим",
+                "text": "Тезликни ўзгартирмай ҳаракатни давом эттириши",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Двигател билан тормозлаш орқали тезликни камайтириши лозим",
+                "text": "Тезликни тўхтай оладиган даражагача пасайтириши ёки тўсиқни бошқаларга хавф туғдирмай айланиб ўтиши",
                 "is_correct": true
               }
             ]
           },
           "ru": {
-            "text": "При потере сцепления колёс с дорогой (сильный дождь, сель или затопленные участки дороги) водитель должен:",
+            "text": "Что обязан сделать водитель, если возникла опасность, которую он может обнаружить?",
             "options": [
               {
                 "id": 1,
@@ -10103,21 +10103,21 @@
               },
               {
                 "id": 2,
-                "text": "Снизить скорость, резко нажав на педаль тормоза",
+                "text": "Продолжить движение с прежней скоростью",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Снизить скорость торможением двигателем",
+                "text": "Снизить скорость до возможности остановиться либо объехать препятствие, не создавая опасности другим",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "Yomg'ir yog'ayotganida g'ildiraklar bilan qoplama orasida albatta suv qoladi (ayniqsa yedirilgan shina protektorida) va bu o'z navbatida \"Suv ponasi\"ni hosil qiladi. Oqibatda g'ildiraklar sirpana boshlaydi. Bunda haydovchi tezlikni dvigatel yordamida pasaytirishi kerak, aks holda tezlikning keskin pasayishi avtomobilning sirpanib ketishiga olib keladi.",
-          "uz_cyr": "Ёмғир ёғаётганида ғилдираклар билан қоплама орасида албатта сув қолади (айниқса едирилган шина протекторида) ва бу ўз навбатида \"Сув понаси\"ни ҳосил қилади. Оқибатда ғилдираклар сирпана бошлайди. Бунда ҳайдовчи тезликни двигател ёрдамида пасайтириши керак, акс ҳолда тезликнинг кескин пасайиши автомобилнинг сирпаниб кетишига олиб келади.",
-          "ru": "Когда идет дождь, вода обязательно останется между колесами и покрытием дороги (особенно при изношенном протекторе шин), а это, в свою очередь, образует «аквапланирование». В результате колёса начинают скользить. В этом случае водитель должен снизить скорость с помощью двигателя, иначе резкое снижение скорости приведет к заносу автомобиля."
+          "uz_lat": "Xavfni ko‘rganda tezlikni to‘liq to‘xtash mumkin bo‘lgan darajagacha pasaytiring. Yoki to‘siqni boshqa harakat ishtirokchilariga xavf tug‘dirmasdan aylanib o‘ting.",
+          "uz_cyr": "77-банд: хавф юзага келса, тезликни тўлиқ тўхташ мумкин бўлган даражагача пасайтириш ёки тўсиқни бошқаларга хавф туғдирмасдан айланиб ўтиш керак.",
+          "ru": "Пункт 77: при обнаруживаемой опасности водитель обязан снизить скорость до возможности полной остановки либо объехать препятствие без опасности для других."
         }
       },
       {

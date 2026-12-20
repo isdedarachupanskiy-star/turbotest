@@ -178,7 +178,7 @@
                     },
                     {
                         "id": 3,
-                        "text": "Yo'l qatnov qismining piyodalar kesib o'tishi mo'ljallangan, 5.16.1, 5.16.2 yo'l belgilari va 1.14.1-1.14.3 yo'l chiziqlari bilan ajratilgan bo'lagi.",
+                        "text": "Qatnov qismining piyodalar yo‘lni kesib o‘tishi uchun ajratilgan, 5.16.1, 5.16.2, 5.48 belgilari va 1.14.1–1.14.4 yoki 1.29.1–1.29.3 chiziqlari bilan belgilangan qismi.",
                         "is_correct": true
                     }
                 ]
@@ -198,7 +198,7 @@
                     },
                     {
                         "id": 3,
-                        "text": "Йўл қатнов қисмининг пиёдалар кесиб ўтиши мўлжалланган, 5.16.1, 5.16.2 йўл белгилари ва 1.14.1-1.14.3 йўл чизиқлари билан ажратилган бўлаги.",
+                        "text": "Қатнов қисмининг пиёдалар йўлни кесиб ўтиши учун ажратилган, 5.16.1, 5.16.2, 5.48 белгилари ва 1.14.1–1.14.4 ёки 1.29.1–1.29.3 чизиқлари билан белгиланган қисми.",
                         "is_correct": true
                     }
                 ]
@@ -218,16 +218,16 @@
                     },
                     {
                         "id": 3,
-                        "text": "Часть проезжей части, предназначенная для перехода пешеходов, обозначенная знаками 5.16.1, 5.16.2 и разметкой 1.14.1–1.14.3.",
+                        "text": "Часть проезжей части, выделенная для перехода пешеходов и обозначенная знаками 5.16.1, 5.16.2, 5.48 и разметкой 1.14.1–1.14.4 или 1.29.1–1.29.3.",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "Yo‘l harakati qoidalarining 6 bandiga asosan, piyodalar o‘tish joyi — qatnov qismidagi 5.16.1, 5.16.2 yo‘l belgilari va 1.14.1 — 1.14.4 yo‘l chiziqlari bilan belgilangan va piyodalar yo‘lni kesib o‘tishda harakatlanishlari uchun ajratilgan joy.\r\nYo‘l chiziqlari bo‘lmasa, piyodalar o‘tish joyining kengligi 5.16.1 va 5.16.2 yo‘l belgilari orasidagi masofa bilan aniqlanadi.",
-            "uz_cyr": "Йўл ҳаракати қоидаларининг 6 бандига асосан, пиёдалар ўтиш жойи — қатнов қисмидаги 5.16.1, 5.16.2 йўл белгилари ва 1.14.1 — 1.14.4 йўл чизиқлари билан белгиланган ва пиёдалар йўлни кесиб ўтишда ҳаракатланишлари учун ажратилган жой.\r\nЙўл чизиқлари бўлмаса, пиёдалар ўтиш жойининг кенглиги 5.16.1 ва 5.16.2 йўл белгилари орасидаги масофа билан аниқланади.",
-            "ru": "В соответствии с пунктом 6 ПДД пешеходным переходом признается место, обозначенное дорожными знаками 5.16.1, 5.16.2 и разметкой 1.14.1–1.14.4 и отведенное для пешеходов при переходе проезжей части. \r\nПри отсутствии разметки ширина пешеходного перехода определяется расстоянием между дорожными знаками 5.16.1 и 5.16.2."
+            "uz_lat": "Yo‘l harakati qoidalarining 6-bandi: piyodalar o‘tish joyi — piyodalar yo‘lni kesib o‘tishi uchun qatnov qismida ajratilgan joy. U 5.16.1, 5.16.2, 5.48 belgilari va 1.14.1–1.14.4 yoki 1.29.1–1.29.3 chiziqlari bilan belgilanadi. Chiziqlar bo‘lmasa, kengligi 5.16.1 va 5.16.2 belgilari orasidagi masofa bilan aniqlanadi.",
+            "uz_cyr": "Йўл ҳаракати қоидаларининг 6-банди: пиёдалар ўтиш жойи — пиёдалар йўлни кесиб ўтиши учун қатнов қисмида ажратилган жой. У 5.16.1, 5.16.2, 5.48 белгилари ва 1.14.1–1.14.4 ёки 1.29.1–1.29.3 чизиқлари билан белгиланади. Чизиқлар бўлмаса, кенглиги 5.16.1 ва 5.16.2 белгилари орасидаги масофа билан аниқланади.",
+            "ru": "По пункту 6 ПДД пешеходный переход выделен на проезжей части для перехода пешеходов. Он обозначается знаками 5.16.1, 5.16.2, 5.48 и разметкой 1.14.1–1.14.4 или 1.29.1–1.29.3. Если разметки нет, ширину перехода определяет расстояние между знаками 5.16.1 и 5.16.2."
         }
     },
     {
@@ -1264,7 +1264,7 @@
                     },
                     {
                         "id": 2,
-                        "text": "Ishlab chiqargan korxona tomonidan ko'zda tutilgan orqa himoya vositasi, loyto'sgich va sachratmagichlar bo'lmasa",
+                        "text": "Transport vositasi konstruksiyasida ko‘zda tutilgan orqa himoya vositasi va loy to‘sgichlar bo‘lmasa",
                         "is_correct": false
                     },
                     {
@@ -1289,7 +1289,7 @@
                     },
                     {
                         "id": 2,
-                        "text": "Ишлаб чиқарган корхона томонидан кўзда тутилган орқа ҳимоя воситаси, лойтўсгич ва сачратмагичлар бўлмаса",
+                        "text": "Транспорт воситаси конструкциясида кўзда тутилган орқа ҳимоя воситаси ва лой тўсгичлар бўлмаса",
                         "is_correct": false
                     },
                     {
@@ -1314,7 +1314,7 @@
                     },
                     {
                         "id": 2,
-                        "text": "Отсутствуют предусмотренные изготовителем заднее защитное устройство, грязевые щитки и брызговики",
+                        "text": "Отсутствуют предусмотренные конструкцией заднее защитное устройство и грязезащитные фартуки",
                         "is_correct": false
                     },
                     {
@@ -1331,9 +1331,9 @@
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 3-ilovasi “Transport vositalaridan foydalanishni taqiqlovchi shartlar”, 4-bo‘limining 4.1-bandiga asosan: Oyna tozalagich belgilangan tartibda ishlamayotgan bo‘lsa, 6-bo‘limining 6.3-bandiga asosan: ishlatib bo'lingan gazlarni chiqarib tashlash tizimi buzuq bo‘lsa, 7-bo‘limining 7.7-bandiga asosan: transport vositasi konstruksiyasida ko‘zda tutilgan orqa himoya vositasi, loy to‘sgich va sachratmagichlar bo‘lmasa transport vositalaridan foydalanish taqiqlanadi.\r\nShunga ko‘ra, sanab o‘tilgan barcha sharoitlarda transport vositalaridan foydalanish taqiqlanadi.",
-            "uz_cyr": "ЙҲҚ 3-иловаси “Транспорт воситаларидан фойдаланишни тақиқловчи шартлар”, 4-бўлимининг 4.1-бандига асосан: Ойна тозалагич белгиланган тартибда ишламаётган бўлса, 6-бўлимининг 6.3-бандига асосан: ишлатиб бўлинган газларни чиқариб ташлаш тизими бузуқ бўлса, 7-бўлимининг 7.7-бандига асосан: транспорт воситаси конструкциясида кўзда тутилган орқа ҳимоя воситаси, лой тўсгич ва сачратмагичлар бўлмаса транспорт воситаларидан фойдаланиш тақиқланади.\r\nШунга кўра, санаб ўтилган барча шароитларда транспорт воситаларидан фойдаланиш тақиқланади.",
-            "ru": "В соответствии с приложением 3 «Условия, запрещающие эксплуатацию транспортных средств»: согласно пункту 4.1 раздела 4 — если стеклоочиститель не работает в установленном порядке; согласно пункту 6.3 раздела 6 — если неисправна система выпуска отработавших газов; согласно пункту 7.7 раздела 7 — если отсутствуют предусмотренные конструкцией транспортного средства заднее защитное устройство, грязевые щитки и брызговики; в этих случаях эксплуатация транспортных средств запрещается.\r\nСледовательно, эксплуатация транспортных средств запрещена при всех перечисленных условиях."
+            "uz_lat": "Yo‘l harakati qoidalarining 3-ilovasi: 4.1-band — oyna tozalagich belgilangan tartibda ishlamasa; 6.3-band — ishlatilgan gazlarni chiqarish tizimi nosoz bo‘lsa; 7.7-band — konstruksiyada ko‘zda tutilgan orqa himoya vositasi va loy to‘sgichlar bo‘lmasa. Bu holatlarning har birida transport vositasidan foydalanish taqiqlanadi.",
+            "uz_cyr": "Йўл ҳаракати қоидаларининг 3-иловаси: 4.1-банд — ойна тозалагич белгиланган тартибда ишламаса; 6.3-банд — ишлатилган газларни чиқариш тизими носоз бўлса; 7.7-банд — конструкцияда кўзда тутилган орқа ҳимоя воситаси ва лой тўсгичлар бўлмаса. Бу ҳолатларнинг ҳар бирида транспорт воситасидан фойдаланиш тақиқланади.",
+            "ru": "Приложение 3 к ПДД: пункт 4.1 — стеклоочиститель не работает в установленном режиме; пункт 6.3 — неисправна система выпуска отработавших газов; пункт 7.7 — отсутствуют предусмотренные конструкцией заднее защитное устройство и грязезащитные фартуки. В каждом из этих случаев эксплуатация транспортного средства запрещена."
         }
     },
     {
