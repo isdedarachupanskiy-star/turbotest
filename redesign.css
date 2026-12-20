@@ -265,3 +265,8 @@ body.is-quiz .desktop-nav { display:none; }
 
 .learning-block-picker { display: grid; gap: .35rem; max-width: 16rem; }
 .learning-block-picker select { width: 100%; min-height: 44px; color: var(--text); background: var(--bg); }
+
+.learning-saved { justify-self: start; min-height: 42px; }
+#lessonMarkDifficult { margin-block: .35rem .55rem; }
+#lessonMarkDifficult[aria-pressed="true"] { color: #78eab1; }
+#lessonMarkDifficult[hidden], #lessonResultVideos[hidden], #lessonNextBlock[hidden], #lessonResultStage[hidden] { display: none !important; }

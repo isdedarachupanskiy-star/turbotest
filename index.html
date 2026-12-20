@@ -11,7 +11,7 @@
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
   <link rel="stylesheet" href="./fonts.css">
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./redesign.css?v=lessons-course-3">
+  <link rel="stylesheet" href="./redesign.css?v=lessons-course-4">
   <link rel="stylesheet" href="./mini-app.css?v=mini-ux-guide-icons-2">
   <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
 </head>
@@ -215,6 +215,7 @@
             <img id="qImage" src="" alt="Иллюстрация к вопросу" loading="lazy">
           </div>
           <p class="question-text" id="qText"></p>
+          <button type="button" id="lessonMarkDifficult" class="btn learning-saved" aria-pressed="false" hidden></button>
           <div class="options" id="optionsList"></div>
           <div class="answer-feedback" id="answerFeedback" style="display:none;">
             <div class="feedback-banner" id="feedbackBanner"></div>
@@ -271,6 +272,8 @@
 
           <div class="result-actions">
             <h2 id="lessonResultStage" class="learning-result-stage" hidden></h2>
+            <button class="btn btn-secondary" type="button" id="lessonResultVideos" hidden></button>
+            <button class="btn btn-secondary" type="button" id="lessonNextBlock" hidden></button>
             <button class="btn btn-primary" id="btnRetry"><span id="i18nRetry">Пройти заново</span></button>
             <button class="btn btn-secondary" id="btnRetryErrors"><span id="i18nRetryErrors">Работа над ошибками</span></button>
             <button class="btn btn-secondary" id="btnShareResult"><span id="i18nShareResult">Поделиться результатом</span></button>
@@ -551,6 +554,6 @@
     <a class="speed-source" href="https://lex.uz/docs/-5953883" target="_blank" rel="noopener">Yo‘l harakati qoidalari</a>
     </div>
   </dialog>
-  <script src="./app.js?v=lessons-course-3"></script>
+  <script src="./app.js?v=lessons-course-4"></script>
 </body>
 </html>
