@@ -933,6 +933,7 @@
     } else if (viewQuiz.style.display !== 'none') {
       $('quizBack').click();
     } else if (viewResult.style.display !== 'none') {
+      if (currentSession?.lessonBlock) return returnToLessons();
       goHome(miniActive() ? 'tickets' : 'home');
     } else if (miniActive()) {
       selectNavPage('home');
@@ -1093,69 +1094,233 @@
     renderSubscriptionUI();
   }
 
-  const lessonCatalog = { loaded: false, loading: false, items: [] };
+  const lessonCatalog = { loaded: false, loading: false, items: [], practice: [] };
+  let lessonMedia = null;
+  let activeLessonBlock = 1;
   const lessonText = {
-    ru: { ticket: 'Билет', question: 'Вопрос', locked: 'Открыть в PRO', soon: 'Скоро' },
-    uz: { ticket: 'Bilet', question: 'Savol', locked: 'PRO bilan ochish', soon: 'Tez orada' },
-    uz_cyrl: { ticket: 'Билет', question: 'Савол', locked: 'PRO билан очиш', soon: 'Тез орада' }
+    ru: { block:'Учебный блок', question:'Вопрос', free:'Бесплатно', pro:'PRO', intro:'3 видео бесплатно. Тест и повтор ошибок доступны всем.', watch:'Смотреть', start:'Пройти тест · 10 вопросов', test:'Тест по блоку 1', review:'Закрепление', repeat:'Повторить ошибки', again:'Повторить тест', back:'К видеоурокам', loading:'Загружаем видео…', error:'Видео не открылось. Попробуйте ещё раз.', future:'Следующие учебные блоки', soon:'Этот блок ещё готовится.' },
+    uz: { block:'O‘quv bloki', question:'Savol', free:'Bepul', pro:'PRO', intro:'3 ta video bepul. Test va xatolarni takrorlash hamma uchun ochiq.', watch:'Ko‘rish', start:'Testni boshlash · 10 ta savol', test:'1-blok testi', review:'Mustahkamlash', repeat:'Xatolarni takrorlash', again:'Testni takrorlash', back:'Videodarslarga qaytish', loading:'Video yuklanmoqda…', error:'Video ochilmadi. Qayta urinib ko‘ring.', future:'Keyingi o‘quv bloklari', soon:'Bu blok tayyorlanmoqda.' },
+    uz_cyrl: { block:'Ўқув блоки', question:'Савол', free:'Бепул', pro:'PRO', intro:'3 та видео бепул. Тест ва хатоларни такрорлаш ҳамма учун очиқ.', watch:'Кўриш', start:'Тестни бошлаш · 10 та савол', test:'1-блок тести', review:'Мустаҳкамлаш', repeat:'Хатоларни такрорлаш', again:'Тестни такрорлаш', back:'Видеодарсларга қайтиш', loading:'Видео юкланмоқда…', error:'Видео очилмади. Қайта уриниб кўринг.', future:'Кейинги ўқув блоклари', soon:'Бу блок тайёрланмоқда.' }
   };
+  const lessonCopy = () => lessonText[activeLang] || lessonText.ru;
+
+  function closeLessonMedia() {
+    if (!lessonMedia) return;
+    const { player, request, url, slot, button } = lessonMedia;
+    lessonMedia = null;
+    request.abort();
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+    if (url) URL.revokeObjectURL(url);
+    slot.replaceChildren();
+    button.setAttribute('aria-expanded', 'false');
+  }
+
+  async function openLessonMedia(item, button, slot) {
+    const tx = lessonCopy();
+    if (lessonMedia?.slot === slot) { closeLessonMedia(); return; }
+    closeLessonMedia();
+    if (!item.free && !hasAccess()) return openSubscription();
+    const player = document.createElement('video');
+    const request = new AbortController();
+    const state = { player, request, slot, button, url: null };
+    lessonMedia = state;
+    button.setAttribute('aria-expanded', 'true');
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = 'metadata';
+    player.addEventListener('error', () => {
+      if (lessonMedia !== state) return;
+      closeLessonMedia();
+      slot.textContent = tx.error;
+    });
+    try {
+      if (item.free) {
+        player.src = item.src;
+      } else {
+        const initData = getTelegramWebApp()?.initData;
+        if (!initData || !CONFIG.API_URL) throw new Error('Telegram required');
+        slot.textContent = tx.loading;
+        const response = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/video-lesson', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ticket: item.ticket, question: item.question, initData }),
+          signal: request.signal
+        });
+        if (!response.ok || !(response.headers.get('content-type') || '').startsWith('video/')) throw new Error('Lesson unavailable');
+        const blob = await response.blob();
+        if (lessonMedia !== state) return;
+        state.url = URL.createObjectURL(blob);
+        player.src = state.url;
+      }
+      slot.replaceChildren(player);
+    } catch {
+      if (lessonMedia === state) {
+        closeLessonMedia();
+        slot.textContent = tx.error;
+      }
+    }
+  }
 
   function renderLessons() {
     const list = $('lessonList');
-    if (!list) return;
+    if (!list || viewLessons.hidden) return;
+    const status = $('lessonStatus');
     if (!lessonCatalog.loaded) {
       if (!lessonCatalog.loading) {
         lessonCatalog.loading = true;
-        fetch('./video-lessons/catalog.json', { cache: 'no-cache' })
-          .then(r => r.json())
-          .then(d => { lessonCatalog.items = Array.isArray(d.lessons) ? d.lessons : []; })
-          .catch(() => { lessonCatalog.items = []; })
-          .then(() => { lessonCatalog.loaded = true; lessonCatalog.loading = false; renderLessons(); });
+        fetch('./video-lessons/catalog.json?v=course-3', { cache: 'no-cache' })
+          .then(r => { if (!r.ok) throw new Error('Catalog unavailable'); return r.json(); })
+          .then(d => {
+            const items = d.lessons;
+            const practice = d.practice;
+            if (!Array.isArray(items) || !Array.isArray(practice) || items.length < 3 || practice.length !== items.length
+                || !items.every((item,i) => Number.isInteger(item.global) && item.global > (items[i-1]?.global ?? 0)
+                  && item.block === Math.ceil(item.global / 10) && item.local === (item.global - 1) % 10 + 1
+                  && item.sourceId === 't_' + item.ticket + '_q_' + item.question && item.free === (item.global <= 3)
+                  && (i < 3 ? item.global === i + 1 && item.src === 'video-lessons/bilet01/q0' + (i + 1) + '.mp4' : !item.src)
+                  && practice[i].number === item.global && practice[i].block === item.block
+                  && practice[i].sourceId === item.sourceId)) throw new Error('Invalid lesson catalog');
+            lessonCatalog.items = items;
+            lessonCatalog.practice = practice;
+          })
+          .catch(() => { lessonCatalog.items = []; lessonCatalog.practice = []; })
+          .finally(() => { lessonCatalog.loaded = true; lessonCatalog.loading = false; renderLessons(); });
       }
       return;
     }
-    const status = $('lessonStatus');
-    if (!lessonCatalog.items.length) { list.textContent = ''; list.dataset.signature = ''; if (status) status.hidden = false; return; }
+    if (!lessonCatalog.items.length) { list.replaceChildren(); if (status) status.hidden = false; return; }
     if (status) status.hidden = true;
-    const tx = lessonText[activeLang] || lessonText.ru;
-    const freeCount = Number(CONFIG.FREE_VIDEO_COUNT) || 0;
+    const tx = lessonCopy();
     const open = hasAccess();
-    // Do not rebuild the list while a video may be playing.
-    const signature = [activeLang, open, lessonCatalog.items.length].join('|');
+    const signature = [activeLang, open, activeLessonBlock].join('|');
     if (list.dataset.signature === signature) return;
+    closeLessonMedia();
     list.dataset.signature = signature;
-    list.textContent = '';
-    lessonCatalog.items.forEach((item, index) => {
-      const card = document.createElement('div');
-      card.className = 'lesson-card';
-      card.style.marginBottom = '14px';
-      const copy = document.createElement('div');
-      copy.className = 'lesson-copy';
-      const title = document.createElement('h2');
-      title.textContent = `${tx.ticket} ${item.ticket} · ${tx.question} ${item.question}`;
-      copy.appendChild(title);
-      card.appendChild(copy);
-      if ((open || item.free === true) && item.src) {
-        const video = document.createElement('video');
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = 'metadata';
-        video.src = item.src;
-        card.appendChild(video);
-      } else if (open) {
-        const soon = document.createElement('p');
-        soon.textContent = tx.soon;
-        card.appendChild(soon);
-      } else {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn';
-        btn.textContent = '🔒 ' + tx.locked;
-        btn.addEventListener('click', () => openSubscription(item.ticket));
-        card.appendChild(btn);
-      }
-      list.appendChild(card);
+    list.replaceChildren();
+    function textNode(tag, value, css) {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      if (css) el.className = css;
+      return el;
+    }
+    function button(label, css, action) {
+      const el = textNode('button', label, css);
+      el.type = 'button';
+      el.addEventListener('click', action);
+      return el;
+    }
+    const availableBlocks = [...new Set(lessonCatalog.items.map(item => item.block))];
+    const blockItems = lessonCatalog.items.filter(item => item.block === activeLessonBlock);
+    const picker = document.createElement('label');
+    picker.className = 'learning-block-picker';
+    picker.append(textNode('span', tx.block));
+    const blockSelect = document.createElement('select');
+    blockSelect.className = 'btn';
+    blockSelect.id = 'lessonBlockSelect';
+    for (const number of availableBlocks) {
+      const count = lessonCatalog.items.filter(item => item.block === number).length;
+      const option = textNode('option', String(number).padStart(2, '0') + ' · ' + count + '/10');
+      option.value = String(number);
+      blockSelect.append(option);
+    }
+    blockSelect.value = String(activeLessonBlock);
+    blockSelect.addEventListener('change', () => {
+      activeLessonBlock = Number(blockSelect.value);
+      renderLessons();
+      $('lessonBlockSelect')?.focus({ preventScroll: true });
     });
+    picker.append(blockSelect);
+    const intro = activeLessonBlock === 1 ? tx.intro : ({
+      ru: 'Видео с PRO. Тест и повтор ошибок доступны всем.',
+      uz: 'Videolar PRO bilan ochiladi. Test va xatolarni takrorlash bepul.',
+      uz_cyrl: 'Видеолар PRO билан очилади. Тест ва хатоларни такрорлаш бепул.'
+    })[activeLang];
+    list.append(picker, textNode('p', intro, 'learning-intro'));
+    const rows = document.createElement('div');
+    rows.className = 'learning-rows';
+    blockItems.forEach(item => {
+      const row = document.createElement('section');
+      row.className = 'learning-row';
+      row.dataset.question = String(item.local);
+      row.dataset.global = String(item.global);
+      const heading = document.createElement('header');
+      const title = textNode('h3', tx.question + ' ' + String(item.local).padStart(2, '0'));
+      const chip = textNode('span', item.free ? tx.free : tx.pro, 'learning-chip' + (item.free ? ' is-free' : ''));
+      const slot = document.createElement('div');
+      slot.className = 'learning-media';
+      slot.id = 'lesson-media-' + item.local;
+      slot.setAttribute('role', 'status');
+      const unlocked = item.free || open;
+      const play = button(unlocked ? tx.watch : '🔒 ' + tx.pro, 'btn learning-watch', () => openLessonMedia(item, play, slot));
+      play.setAttribute('aria-label', title.textContent + ' · ' + play.textContent);
+      if (unlocked) {
+        play.setAttribute('aria-controls', slot.id);
+        play.setAttribute('aria-expanded', 'false');
+      }
+      heading.append(title, chip, play);
+      row.append(heading, slot);
+      rows.appendChild(row);
+    });
+    list.append(rows, button(tx.start.replace('10', String(blockItems.length)), 'btn btn-primary learning-test', () => startLessonPractice()));
+    const next = document.createElement('details');
+    next.className = 'learning-future';
+    const numbers = document.createElement('div');
+    numbers.className = 'learning-future-grid';
+    const statusLine = textNode('p', '', 'learning-status');
+    statusLine.setAttribute('role', 'status');
+    next.append(textNode('summary', tx.future), numbers, statusLine);
+    next.addEventListener('toggle', () => {
+      if (!next.open || numbers.childElementCount) return;
+      const last = Math.max(...availableBlocks);
+      for (let number = last + 1; number <= Math.ceil(TICKET_SIZES.reduce((a, b) => a + b, 0) / 10); number++) {
+        const lock = button(String(number).padStart(2, '0') + (open ? '' : ' 🔒'), 'btn', () => {
+          if (!hasAccess()) return openSubscription();
+          statusLine.textContent = tx.soon;
+        });
+        lock.setAttribute('aria-label', tx.block + ' ' + number + ' · ' + (open ? tx.soon : tx.pro));
+        numbers.append(lock);
+      }
+    });
+    list.append(next);
+    const credit = textNode('p', 'Voice: Gapiring v2 by Gapi (CC BY 4.0).', 'learning-credit');
+    const license = textNode('a', ' CC BY 4.0');
+    license.href = 'https://creativecommons.org/licenses/by/4.0/';
+    license.rel = 'noopener noreferrer';
+    license.target = '_blank';
+    const voice = textNode('a', 'Gapiring v2 by Gapi');
+    voice.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
+    voice.rel = license.rel;
+    voice.target = '_blank';
+    credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
+    list.append(credit);
+  }
+
+  async function startLessonPractice(onlyList = null, block = activeLessonBlock) {
+    const tx = lessonCopy();
+    const chosen = lessonCatalog.practice.filter(q => q.block === block);
+    if (!onlyList && !chosen.length) return;
+    const previous = currentSession;
+    const images = new Map();
+    const requestBlock = activeLessonBlock;
+    if (!onlyList) {
+      try {
+        const tickets = [...new Set(chosen.map(q => q.ticket_number))];
+        const originals = (await Promise.all(tickets.map(ticket => getTicketQuestions(ticket) || loadPublicTicket(ticket)))).flat();
+        for (const item of originals) images.set(item.number, item.image);
+      } catch { alert(tx.error); return; }
+      if (previous !== currentSession || requestBlock !== activeLessonBlock || (viewLessons.hidden && !previous?.lessonBlock)) return;
+    }
+    const questions = onlyList || chosen.map(q => ({ ...q, image: images.get(q.number) || '' }));
+    if (questions.some(q => q.needsImage && !q.image)) { alert(tx.error); return; }
+    currentSession = {
+      lessonBlock: block, mode: onlyList ? 'errors' : 'lesson-test', ticketIndex: null,
+      title: onlyList ? tx.review : tx.test.replace('1', String(block)), modeLabel: tx.block + ' ' + String(block).padStart(2, '0'), questions,
+      answers: {}, revealed: {}, index: 0, startedAt: Date.now(), finished: false, examEndsAt: null
+    };
+    showView('quiz');
+    renderSessionChrome();
+    renderQuestion();
   }
 
   function hasAccess() {
@@ -1948,6 +2113,7 @@
     }));
     window.addEventListener('pagehide', () => {
       $('izohAudio').pause();
+      closeLessonMedia();
       if (currentSession && !currentSession.finished) saveMiniDraft(currentSession);
     });
     $('btnRandomTicket').addEventListener('click', startRandomTicket);
@@ -2018,6 +2184,7 @@
         if (!confirm(t('exitExam'))) return;
       }
       stopTimer();
+      if (currentSession?.lessonBlock) return returnToLessons();
       goHome(miniActive() ? document.documentElement.dataset.miniPage : 'home');
     });
     $('prevQ').addEventListener('click', () => goToQuestion(currentSession.index - 1));
@@ -2033,7 +2200,7 @@
     $('btnRetry').addEventListener('click', retrySession);
     $('btnRetryErrors').addEventListener('click', retryOnlyErrors);
     $('btnShareResult').addEventListener('click', shareResult);
-    $('btnResultHome').addEventListener('click', () => goHome(miniActive() ? 'tickets' : 'home'));
+    $('btnResultHome').addEventListener('click', () => currentSession?.lessonBlock ? returnToLessons() : goHome(miniActive() ? 'tickets' : 'home'));
   }
 
   function handleSearch() {
@@ -2169,13 +2336,20 @@
     }
   }
 
+  function returnToLessons() {
+    currentSession = null;
+    selectNavPage('lessons');
+  }
+
   function showView(name, scrollBehavior = 'smooth') {
     if (name !== 'quiz') setExplanationAudio(null);
+    if (name !== 'lessons') closeLessonMedia();
     if (miniActive()) {
       document.documentElement.dataset.miniView = name;
       if (name === 'quiz') document.querySelector('.mini-jump').open = false;
     }
     viewLessons.hidden = name !== 'lessons';
+    if (name === 'lessons') renderLessons();
     viewAutodrom.hidden = name !== 'autodrom';
     document.body.classList.toggle('is-autodrom', name === 'autodrom');
     viewHome.style.display = name === 'home' ? '' : 'none';
@@ -2618,6 +2792,7 @@
   }
   function getQuestionExplanation(q) {
     if (!hasAccess()) return '';
+    if (currentSession?.lessonBlock) return ''; // This test uses the explanations inside its matching video lessons.
     q = byNumber.get(q.number) || q;
     if (activeLang === 'uz') return q.explanation_uz || q.explanation || '';
     if (activeLang === 'uz_cyrl') return q.explanation_uz_cyrl || q.explanation_uz || q.explanation || '';
@@ -2667,7 +2842,7 @@
     }
 
     const correct = isCorrect(q, optionIndex);
-    markAnswer(q.number, optionIndex, correct);
+    if (!s.lessonBlock) markAnswer(q.number, optionIndex, correct);
     saveMiniDraft(s);
     triggerAnswerHaptic(correct);
 
@@ -2726,7 +2901,7 @@
         wrong++;
         mistakes.push({ q, selected: null, index: i });
         // mark as wrong in global errors? only if user actually saw/answered - better mark as wrong so they repeat
-        if (!preview) markAnswer(q.number, -1, false);
+        if (!preview && !s.lessonBlock) markAnswer(q.number, -1, false);
       } else if (isCorrect(q, sel)) {
         correct++;
       } else {
@@ -2861,6 +3036,13 @@
       });
     }
 
+    const learning = Boolean(s?.lessonBlock);
+    const tx = lessonCopy();
+    $('lessonResultStage').hidden = !learning;
+    $('lessonResultStage').textContent = learning ? tx.review : '';
+    $('i18nRetry').textContent = learning ? tx.again : t('retry');
+    $('i18nRetryErrors').textContent = learning ? tx.repeat : t('retryErrors');
+    $('i18nToTickets').textContent = learning ? tx.back : t('toTickets');
     // buttons visibility
     $('btnRetryErrors').style.display = mistakes.length > 0 ? '' : 'none';
   }
@@ -2874,6 +3056,7 @@
   function retrySession() {
     const s = currentSession;
     if (!s) { goHome(); return; }
+    if (s.lessonBlock) { startLessonPractice(null, s.lessonBlock); return; }
     if (s.mode === 'ticket' && s.ticketIndex !== null) {
       startTicket(s.ticketIndex);
       return;
@@ -2902,6 +3085,7 @@
       alert(t('noErrorsSession'));
       return;
     }
+    if (s.lessonBlock) { startLessonPractice(wrong, s.lessonBlock); return; }
     startErrorsMode(wrong);
   }
 

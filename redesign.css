@@ -241,3 +241,27 @@ body.is-quiz .desktop-nav { display:none; }
 .pro-emoji { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
 .hero h1:not(.has-promo) .hero-offer-brand { display: none; }
 #btnReceiptViaBot[hidden] { display: none; }
+
+/* Ordered lesson block: reuse the current TurboTest surfaces and accents. */
+#lessonList { display: grid; gap: .75rem; margin-block: .75rem; min-width: 0; }
+.learning-title, .learning-intro, .learning-credit { margin: 0; }
+.learning-intro, .learning-credit, .learning-status { opacity: .8; }
+.learning-rows { display: grid; gap: .5rem; }
+.learning-row { min-width: 0; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 18%, transparent); border-radius: .8rem; padding: .55rem .65rem; }
+.learning-row header { display: grid; grid-template-columns: minmax(0,1fr) 4.25rem 5.35rem; align-items: center; gap: .5rem; }
+.learning-row h3 { font-size: .86rem; margin: 0; min-width: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.learning-chip { font-size: .69rem; font-weight: 700; border-radius: 999px; padding: .24rem .25rem; color: #72d8fb; text-align: center; background: #38bdf81a; }
+.learning-chip.is-free { color: #78eab1; background: #22c55e1a; }
+.learning-watch.btn { padding: .3rem; min-height: 42px; min-width: 0; font-size: .82rem; white-space: nowrap; }
+.learning-media:not(:empty) { margin-top: .6rem; }
+.learning-media video { display: block; width: min(100%, 22rem); max-height: min(70dvh, 39rem); margin: auto; border-radius: .6rem; background: #080d17; }
+.learning-test { justify-self: start; }
+.learning-future summary { cursor: pointer; padding: .5rem 0; }
+.learning-future-grid { display: grid; gap: .35rem; grid-template-columns: repeat(auto-fit, minmax(3.2rem, 1fr)); }
+.learning-future-grid .btn { min-height: 40px; padding: .3rem; }
+.learning-credit { font-size: .75rem; }
+
+.learning-result-stage { flex: 0 0 100%; margin: 0; font-size: 1.1rem; }
+
+.learning-block-picker { display: grid; gap: .35rem; max-width: 16rem; }
+.learning-block-picker select { width: 100%; min-height: 44px; color: var(--text); background: var(--bg); }
