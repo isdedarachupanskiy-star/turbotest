@@ -849,3 +849,17 @@ html[data-theme="light"] #speedGuide .guide-topic-body[data-guide-layout]{--cond
   justify-content:start;
  }
 }
+
+/* Telegram-only video lesson view control and player. */
+[data-mini-app] #view-lessons .tt-lesson-modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 12px;padding:4px;border:1px solid var(--ld-line);border-radius:12px;background:var(--ld-surface, var(--bg))}
+[data-mini-app] #view-lessons .tt-lesson-mode{min-height:42px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--ld-muted);font:inherit;font-weight:700;cursor:pointer}
+[data-mini-app] #view-lessons .tt-lesson-mode[aria-pressed=true]{background:var(--ld-accent-soft);color:var(--ld-accent)}
+[data-mini-app] #view-lessons .tt-lesson-mode:focus-visible,
+[data-mini-app] #view-lessons .tt-road-saved:focus-visible{outline:2px solid var(--ld-accent);outline-offset:1px}
+[data-mini-app] #view-lessons .tt-lesson-mode:disabled{opacity:.55;cursor:default}
+[data-mini-app] #view-lessons .tt-road-saved{float:right;margin:1px 0 4px 8px;min-height:32px;padding:4px 8px;border:1px solid var(--ld-line);border-radius:8px;background:transparent;color:var(--ld-accent);font:inherit;font-size:.8rem;cursor:pointer}
+[data-mini-app] #view-lessons .tt-road-player{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--ld-line);border-radius:14px;background:var(--ld-surface,var(--bg));color:var(--text);overflow:auto}
+[data-mini-app] #view-lessons .tt-road-player::backdrop{background:#050b16c9}
+[data-mini-app] #view-lessons .tt-road-player .ld-player{padding:10px}
+[data-mini-app] #view-lessons .tt-road-player video{display:block;max-height:72dvh}
+[data-mini-app] #view-lessons .tt-road-player .learning-credit{margin:0;padding:0 10px 10px}

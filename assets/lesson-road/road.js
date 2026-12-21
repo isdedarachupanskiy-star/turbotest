@@ -54,7 +54,7 @@ export function mountRoad({items, watched, lang, open, select, icon, data, jump}
         button.type='button';button.dataset.tprLesson=n;
         button.setAttribute('aria-label',[index,title,item.free?say('Бесплатно','Bepul','Бепул'):'PRO'].join(' · '));
         button.append(icon(watched.has(n)?'check':canPlay?'play':'lock'),elem('span','tpr-number',index));
-        button.addEventListener('click',()=>select(item));stop.append(button);
+        button.addEventListener('click',()=>select(item,button));stop.append(button);
         if(title!==index)stop.append(elem('span','tpr-title',title));
         const image=m?.[1]&&data.thumbs[m[1]];
         if(image){
