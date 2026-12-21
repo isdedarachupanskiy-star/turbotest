@@ -922,6 +922,12 @@
   }
 
   function handleTelegramBack() {
+    if (lessonMedia?.dialog) {
+      const trigger = lessonMedia.button;
+      closeLessonMedia();
+      trigger.focus({ preventScroll: true });
+      return;
+    }
     if ($('speedGuide').open) { $('speedGuide').close(); return; }
     if (miniActive() && !$('subscriptionModal').hidden) {
       if (receiptFormOpen) $('btnCancelReceipt').click();
@@ -1201,7 +1207,7 @@
 
   function closeLessonMedia() {
     if (!lessonMedia) return;
-    const { player, request, url, slot, button } = lessonMedia;
+    const { player, request, url, slot, button, dialog } = lessonMedia;
     lessonMedia = null;
     request.abort();
     player.pause();
@@ -1210,22 +1216,25 @@
     if (url) URL.revokeObjectURL(url);
     slot.replaceChildren();
     button.setAttribute('aria-expanded', 'false');
+    dialog?.close();
+    dialog?.remove();
+    if (dialog?.restorePosition && button.isConnected) dialog.restorePosition();
   }
 
-  async function openLessonMedia(item, button, slot) {
+  async function openLessonMedia(item, button, slot, dialog = null) {
     const tx = lessonCopy(), ui = lessonDesignCopy();
     if (lessonMedia?.slot === slot) { closeLessonMedia(); return; }
     closeLessonMedia();
     if (!item.free && !hasAccess()) return openSubscription();
     const player = document.createElement('video');
     const request = new AbortController();
-    const state = { player, request, slot, button, url: null };
+    const state = { player, request, slot, button, dialog, url: null };
     lessonMedia = state;
     button.setAttribute('aria-expanded', 'true');
     const bar = document.createElement('div');
     bar.className = 'ld-playerbar';
     const title = document.createElement('span');
-    title.textContent = ui.video + ' ' + String(item.local).padStart(2, '0');
+    title.textContent = ui.video + ' ' + (dialog ? '№' + String(item.global).padStart(3, '0') : String(item.local).padStart(2, '0'));
     const close = document.createElement('button');
     close.className = 'ld-close';
     close.type = 'button';
@@ -1247,15 +1256,19 @@
       data.watched.add(item.global);
       saveLessonProgress(data);
       paintLessonProgress();
+      if (dialog && !button.classList.contains('is-watched')) {
+        button.classList.add('is-watched');
+        button.firstElementChild?.replaceWith(lessonMiniIcon('check'));
+      }
     }, { once: true });
     const showError = () => {
       if (lessonMedia !== state) return;
-      closeLessonMedia();
+      if (!dialog) closeLessonMedia();
       const error = document.createElement('p');
       error.className = 'ld-loading';
       error.setAttribute('role', 'status');
       error.textContent = tx.error;
-      slot.replaceChildren(error);
+      slot.replaceChildren(...(dialog ? [bar, error] : [error]));
     };
     player.addEventListener('error', showError);
     player.addEventListener('loadedmetadata', () => pending.remove(), { once: true });
@@ -1307,6 +1320,9 @@
 
   let lessonRoadPack;
   let lessonRoadRequest;
+  let lessonRoadFailed = false;
+  const lessonDisplayKey = 'turbotest.lesson-display';
+  let lessonDisplay = readStorage(lessonDisplayKey) === 'blocks' ? 'blocks' : 'road';
   function prepareLessonRoad() {
     if (lessonRoadRequest) return;
     const css = document.createElement('link');
@@ -1314,37 +1330,75 @@
     css.href = './assets/lesson-road/road.css?v=1';
     document.head.append(css);
     lessonRoadRequest = Promise.all([
-      import('./assets/lesson-road/road.js?v=1'),
+      import('./assets/lesson-road/road.js?v=2'),
       fetch('./assets/lesson-road/road.json?v=1').then(response => {
         if (!response.ok) throw new Error('Lesson road unavailable');
         return response.json();
       })
     ]).then(([module, data]) => {
       lessonRoadPack = { ...module, data };
-      delete $('lessonList').dataset.signature;
-      renderLessons();
-    }).catch(() => css.remove());
+      if (lessonDisplay === 'road' && lessonFilter === null) {
+        delete $('lessonList').dataset.signature;
+        renderLessons();
+      }
+    }).catch(() => {
+      css.remove();
+      lessonRoadFailed = true;
+      if (lessonDisplay === 'road' && lessonFilter === null) {
+        delete $('lessonList').dataset.signature;
+        renderLessons();
+      }
+    });
   }
-  function focusRoadLesson(item) {
+  function lessonVoiceCredit() {
+    const credit = document.createElement('p');
+    credit.className = 'learning-credit';
+    const license = document.createElement('a');
+    license.textContent = ' CC BY 4.0';
+    license.href = 'https://creativecommons.org/licenses/by/4.0/';
+    license.rel = 'noopener noreferrer';
+    license.target = '_blank';
+    const voice = document.createElement('a');
+    voice.textContent = 'Gapiring v2 by Gapi';
+    voice.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
+    voice.rel = license.rel;
+    voice.target = '_blank';
+    credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
+    return credit;
+  }
+
+  function focusRoadLesson(item, trigger) {
     if (!item.free && !hasAccess()) { openSubscription(); return; }
-    if (!lessonCatalog.items.includes(item)) return;
-    if (activeLessonBlock !== item.block || lessonFilter !== null) {
-      activeLessonBlock = item.block;
-      lessonFilter = null;
-      renderLessons();
-    }
-    const row = $('lessonList').querySelector('.learning-row[data-global="' + item.global + '"]');
-    const play = row?.querySelector('.learning-watch');
-    if (!play) return;
-    row.scrollIntoView({ block: 'start' });
-    play.focus({ preventScroll: true });
-    play.click();
+    if (!lessonCatalog.items.includes(item) || !trigger?.isConnected) return;
+    closeLessonMedia();
+    const dialog = document.createElement('dialog');
+    const page = document.scrollingElement;
+    const top = page.scrollTop;
+    const left = page.scrollLeft;
+    // Native dialog focus can move the page; keep the selected road position.
+    dialog.restorePosition = () => page.scrollTo({ top, left, behavior: 'instant' });
+    dialog.className = 'tt-road-player';
+    dialog.setAttribute('aria-label', trigger.getAttribute('aria-label') || lessonDesignCopy().watch);
+    const slot = document.createElement('div');
+    slot.className = 'learning-media ld-player';
+    dialog.append(slot, lessonVoiceCredit());
+    $('lessonList').append(dialog);
+    dialog.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeLessonMedia();
+      trigger.focus({ preventScroll: true });
+    });
+    dialog.showModal();
+    void openLessonMedia(item, trigger, slot, dialog);
+    slot.querySelector('.ld-close')?.focus({ preventScroll: true });
+    dialog.restorePosition();
   }
 
   function renderLessons() {
     const list = $('lessonList');
     if (!list || viewLessons.hidden) return;
     const status = $('lessonStatus');
+    const title = $('lessonsTitle');
     const scope=wantedLessonCatalogScope();
     if (lessonCatalog.scope!==scope) {
       lessonCatalog.scope=scope;
@@ -1353,6 +1407,7 @@
       lessonCatalog.items=[]; lessonCatalog.practice=[];
       delete list.dataset.signature;
       if (!scope && activeLessonBlock>13) activeLessonBlock=1;
+      if (title) viewLessons.prepend(title);
       closeLessonMedia(); list.replaceChildren();
     }
     if (!lessonCatalog.loaded) {
@@ -1379,7 +1434,12 @@
       }
       return;
     }
-    if (!lessonCatalog.items.length) { list.replaceChildren(); if (status) status.hidden = false; return; }
+    if (!lessonCatalog.items.length) {
+      if (title) viewLessons.prepend(title);
+      list.replaceChildren();
+      if (status) status.hidden = false;
+      return;
+    }
     if (status) status.hidden = true;
     const tx = lessonCopy();
     const open = hasAccess();
@@ -1389,12 +1449,13 @@
     if (difficultOnly && !lessonCatalog.items.some(item => item.block === activeLessonBlock && local.difficult.has(item.global))) {
       activeLessonBlock = lessonCatalog.items.find(item => local.difficult.has(item.global))?.block ?? activeLessonBlock;
     }
-    const signature = [activeLang, open, activeLessonBlock, Array.isArray(lessonFilter) ? lessonFilter.join(',') : lessonFilter,
+    const miniModes = miniActive() && isTelegramMiniApp();
+    const showRoad = miniModes && lessonDisplay === 'road' && lessonFilter === null && !lessonRoadFailed;
+    const signature = [activeLang, open, activeLessonBlock, miniModes ? (showRoad ? 'road' : 'blocks') : '', Array.isArray(lessonFilter) ? lessonFilter.join(',') : lessonFilter,
       difficultOnly ? [...local.difficult].join(',') : ''].join('|');
     if (list.dataset.signature === signature) return;
     closeLessonMedia();
     list.dataset.signature = signature;
-    const title = $('lessonsTitle');
     list.replaceChildren();
     function textNode(tag, value, css) {
       const el = document.createElement(tag);
@@ -1408,6 +1469,62 @@
       el.addEventListener('click', action);
       return el;
     }
+    if (miniModes) {
+      const [label, roadLabel, blocksLabel] = {
+        ru: ['Вид видеоуроков', 'Дорожка', 'Блоки'],
+        uz: ['Videodarslar ko‘rinishi', 'Yo‘l', 'Bloklar'],
+        uz_cyrl: ['Видеодарслар кўриниши', 'Йўл', 'Блоклар']
+      }[activeLang];
+      const modes = document.createElement('div');
+      modes.className = 'tt-lesson-modes';
+      modes.setAttribute('role', 'group');
+      modes.setAttribute('aria-label', label);
+      for (const [mode, name] of [['road', roadLabel], ['blocks', blocksLabel]]) {
+        const control = button(name, 'tt-lesson-mode', () => {
+          if ((mode === 'road') === showRoad && lessonFilter === null) return;
+          lessonDisplay = mode;
+          writeStorage(lessonDisplayKey, mode);
+          lessonFilter = null;
+          renderLessons();
+          $('tt-lesson-mode-' + mode)?.focus({ preventScroll: true });
+        });
+        control.id = 'tt-lesson-mode-' + mode;
+        control.setAttribute('aria-pressed', String((mode === 'road') === showRoad));
+        if (mode === 'road' && lessonRoadFailed) control.disabled = true;
+        modes.append(control);
+      }
+      if (showRoad && title) list.append(title);
+      list.append(modes);
+      if (showRoad) {
+        const saved = button(lessonDesignCopy().saved, 'tt-road-saved', () => {
+          lessonFilter = 'saved';
+          renderLessons();
+          $('ldSavedVideos')?.focus({ preventScroll: true });
+        });
+        if (lessonRoadPack) {
+          try {
+            list.append(saved, lessonRoadPack.mountRoad({
+              items: lessonCatalog.items, watched: local.watched, lang: activeLang,
+              open, select: focusRoadLesson, icon: lessonMiniIcon,
+              data: lessonRoadPack.data,
+              jump: section => section?.scrollIntoView({ block: 'start' })
+            }));
+          } catch {
+            lessonRoadFailed = true;
+            renderLessons();
+          }
+        } else {
+          const loading = textNode('p', {
+            ru: 'Загружаем дорожку…', uz: 'Yo‘l yuklanmoqda…', uz_cyrl: 'Йўл юкланмоқда…'
+          }[activeLang], 'ld-loading');
+          loading.setAttribute('role', 'status');
+          list.append(loading);
+          prepareLessonRoad();
+        }
+        return;
+      }
+    }
+
     const availableBlocks = [...new Set(lessonCatalog.items.map(item => item.block))];
     const blockItems = lessonCatalog.items.filter(item => item.block === activeLessonBlock);
     const availableAnswers = new Map(lessonCatalog.practice.filter(q => q.block === activeLessonBlock).map(q => [q.number, q]));
@@ -1481,7 +1598,15 @@
 
     const tabs = document.createElement('div');
     tabs.className = 'ld-tabs';
-    const pickTab = (filter,id) => { lessonFilter = filter; renderLessons(); $(id)?.focus({ preventScroll:true }); };
+    const pickTab = (filter,id) => {
+      if (miniModes && filter === null) {
+        lessonDisplay = 'blocks';
+        writeStorage(lessonDisplayKey, 'blocks');
+      }
+      lessonFilter = filter;
+      renderLessons();
+      $(id)?.focus({ preventScroll:true });
+    };
     const tabAll = button(ui.all, 'ld-tab', () => pickTab(null,'ldAllVideos'));
     tabAll.id = 'ldAllVideos';
     tabAll.setAttribute('aria-pressed', reviewing ? 'false' : 'true');
@@ -1492,21 +1617,6 @@
     if (savedHere) tabSaved.append(textNode('span', String(savedHere), 'ld-tab-badge'));
     tabs.append(tabAll, tabSaved);
     list.append(tabs);
-
-    // The web site and saved/incorrect-lesson views keep the existing player list.
-    if (miniActive() && isTelegramMiniApp() && !reviewing) {
-      if (lessonRoadPack) {
-        try {
-          list.append(lessonRoadPack.mountRoad({
-            items: lessonCatalog.items, watched: local.watched, lang: activeLang,
-            open, select: focusRoadLesson, icon: lessonMiniIcon,
-            data: lessonRoadPack.data,
-            jump: section => section?.scrollIntoView({ block: 'start' })
-          }));
-        } catch { /* Keep the working lesson list if the road cannot be rendered. */ }
-      } else prepareLessonRoad();
-    }
-
 
     const listHead = document.createElement('div');
     listHead.className = 'ld-list-head';
@@ -1556,17 +1666,7 @@
     });
     if (shown.length) list.append(rows);
     paintLessonProgress();
-    const credit = textNode('p', 'Voice: Gapiring v2 by Gapi (CC BY 4.0).', 'learning-credit');
-    const license = textNode('a', ' CC BY 4.0');
-    license.href = 'https://creativecommons.org/licenses/by/4.0/';
-    license.rel = 'noopener noreferrer';
-    license.target = '_blank';
-    const voice = textNode('a', 'Gapiring v2 by Gapi');
-    voice.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
-    voice.rel = license.rel;
-    voice.target = '_blank';
-    credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
-    list.append(credit);
+    list.append(lessonVoiceCredit());
   }
 
   async function startLessonPractice(onlyList = null, block = activeLessonBlock) {
