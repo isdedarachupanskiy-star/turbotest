@@ -1093,7 +1093,7 @@
     renderSubscriptionUI();
   }
 
-  const lessonCatalog = { loaded: false, loading: false, items: [], practice: [] };
+  const lessonCatalog = { loaded: false, loading: false, items: [], practice: [], scope: '' };
   let lessonMedia = null;
   let activeLessonBlock = 1;
   let lessonFilter = null;
@@ -1280,16 +1280,51 @@
     } catch { showError(); }
   }
 
+  function wantedLessonCatalogScope() {
+    return isTelegramMiniApp() && hasAccess() ? getTelegramWebApp().initData : '';
+  }
+  async function getLessonCatalogForScope(session) {
+    const response = await fetch('./video-lessons/catalog.json?v=course-3', {cache:'no-cache'});
+    if (!response.ok) throw Error('Catalog unavailable');
+    const base = await response.json();
+    if (!session || !CONFIG.API_URL) return base;
+    try {
+      const privateResponse = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/mini-lesson-catalog',{
+        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:session})
+      });
+      if (!privateResponse.ok) return base;
+      const extra = await privateResponse.json();
+      if (!Array.isArray(extra.lessons) || !Array.isArray(extra.practice) || extra.lessons.length!==extra.practice.length ||
+          !extra.lessons.every((l,i)=>Number.isInteger(l.global) && l.global>130 && l.global<=350 &&
+            (i===0 || l.global>extra.lessons[i-1].global) && l.free===false && !l.src &&
+            l.block===Math.ceil(l.global/10) && l.local===(l.global-1)%10+1 &&
+            l.ticket===Math.ceil(l.global/20) && l.question===(l.global-1)%20+1 &&
+            l.sourceId==='t_'+l.ticket+'_q_'+l.question && extra.practice[i]?.number===l.global &&
+            extra.practice[i].sourceId===l.sourceId && extra.practice[i].block===l.block)) return base;
+      return {lessons:[...base.lessons,...extra.lessons],practice:[...base.practice,...extra.practice]};
+    } catch { return base; }
+  }
   function renderLessons() {
     const list = $('lessonList');
     if (!list || viewLessons.hidden) return;
     const status = $('lessonStatus');
+    const scope=wantedLessonCatalogScope();
+    if (lessonCatalog.scope!==scope) {
+      lessonCatalog.scope=scope;
+      lessonCatalog.loaded=false;
+      lessonCatalog.loading=false;
+      lessonCatalog.items=[]; lessonCatalog.practice=[];
+      delete list.dataset.signature;
+      if (!scope && activeLessonBlock>13) activeLessonBlock=1;
+      closeLessonMedia(); list.replaceChildren();
+    }
     if (!lessonCatalog.loaded) {
       if (!lessonCatalog.loading) {
         lessonCatalog.loading = true;
-        fetch('./video-lessons/catalog.json?v=course-3', { cache: 'no-cache' })
-          .then(r => { if (!r.ok) throw new Error('Catalog unavailable'); return r.json(); })
+        const requestId=(lessonCatalog.requestId||0)+1; lessonCatalog.requestId=requestId;
+        getLessonCatalogForScope(scope)
           .then(d => {
+            if (lessonCatalog.requestId!==requestId || wantedLessonCatalogScope()!==scope) return;
             const items = d.lessons;
             const practice = d.practice;
             if (!Array.isArray(items) || !Array.isArray(practice) || items.length < 3 || practice.length !== items.length
@@ -1302,8 +1337,8 @@
             lessonCatalog.items = items;
             lessonCatalog.practice = practice;
           })
-          .catch(() => { lessonCatalog.items = []; lessonCatalog.practice = []; })
-          .finally(() => { lessonCatalog.loaded = true; lessonCatalog.loading = false; renderLessons(); });
+          .catch(() => { if (lessonCatalog.requestId===requestId) { lessonCatalog.items=[]; lessonCatalog.practice=[]; } })
+          .finally(() => { if (lessonCatalog.requestId!==requestId) return; lessonCatalog.loaded=true; lessonCatalog.loading=false; renderLessons(); });
       }
       return;
     }
