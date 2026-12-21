@@ -594,7 +594,7 @@
       random: 'Случайные билеты', randomHelp: 'Новая подборка при каждом запуске',
       errors: 'Работа над ошибками', errorsHelp: 'Повторите вопросы, в которых ошиблись',
       difficult: 'Сложные вопросы', noDifficult: 'Нет отмеченных сложных вопросов.', modeVideos: 'Видеоуроки',
-      benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: 'Скоро', explanations: 'Разборы ответов', audio: 'В части вопросов есть аудио на узбекском.', guideOffer: '9 памяток · узбекский (латиница)', lockedExplanation: 'Открыть разбор в PRO',
+      benefits: 'В подписку входят', videos: 'Видеоуроки', videoOffer: '130 уроков уже доступны, первые 3 бесплатно', explanations: 'Разбор каждого вопроса', explanationHelp: 'Узнайте, почему именно этот ответ правильный', proGuide: 'Шпаргалки по ПДД', guideOffer: '9 коротких шпаргалок для повторения правил перед экзаменом (на узбекском, латиница)', lockedExplanation: 'Открыть разбор в PRO',
       invite: 'Пригласите друзей', share: 'Поделиться ссылкой',
       freeLine: (n,q) => n + ' билетов и ' + q + ' вопросов бесплатно',
       subTitle: 'Подписка TurboTest', close: 'Закрыть', continueFree: 'Продолжить бесплатно', referTitle: 'Подписка за приглашения'
@@ -608,7 +608,7 @@
       random: 'Tasodifiy biletlar', randomHelp: 'Har safar yangi savollar to‘plami',
       errors: 'Xatolar ustida ishlash', errorsHelp: 'Xato qilgan savollaringizni qayta yeching',
       difficult: 'Qiyin savollar', noDifficult: 'Qiyin deb belgilangan savollar yo‘q.', modeVideos: 'Video darslar',
-      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: 'Tez orada', explanations: 'Javoblarga izohlar', audio: 'Ayrim izohlar audio shaklida.', guideOffer: '9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
+      benefits: 'Obunaga nimalar kiradi?', videos: 'Videodarslar', videoOffer: '130 ta dars tayyor, dastlabki 3 tasi bepul', explanations: 'Har bir savolga izoh', explanationHelp: 'Nega aynan shu javob to‘g‘ri ekanini bilib oling', proGuide: 'YHQ shpargalkalari', guideOffer: 'Imtihon oldidan qoidalarni takrorlash uchun 9 ta qisqa eslatma', lockedExplanation: 'Izohni PRO bilan ochish',
       invite: 'Do‘stlarni taklif qiling', share: 'Havolani ulashish',
       freeLine: (n,q) => n + ' ta bilet va ' + q + ' ta savol bepul',
       subTitle: 'TurboTest obunasi', close: 'Yopish', continueFree: 'Bepul davom ettirish', referTitle: 'Takliflar uchun obuna'
@@ -622,7 +622,7 @@
       random: 'Тасодифий билетлар', randomHelp: 'Ҳар сафар янги саволлар тўплами',
       errors: 'Хатолар устида ишлаш', errorsHelp: 'Хато қилган саволларингизни қайта ечинг',
       difficult: 'Қийин саволлар', noDifficult: 'Қийин деб белгиланган саволлар йўқ.', modeVideos: 'Видео дарслар',
-      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: 'Тез орада', explanations: 'Жавобларга изоҳлар', audio: 'Айрим изоҳлар аудио шаклида.', guideOffer: '9 та эслатма · лотин ёзувида', lockedExplanation: 'Изоҳни PRO билан очиш',
+      benefits: 'Обунага нималар киради?', videos: 'Видеодарслар', videoOffer: '130 та дарс тайёр, дастлабки 3 таси бепул', explanations: 'Ҳар бир саволга изоҳ', explanationHelp: 'Нега айнан шу жавоб тўғри эканини билиб олинг', proGuide: 'ЙҲҚ шпаргалкалари', guideOffer: 'Имтиҳон олдидан қоидаларни такрорлаш учун 9 та қисқа эслатма (лотин ёзувида)', lockedExplanation: 'Изоҳни PRO билан очиш',
       invite: 'Дўстларни таклиф қилинг', share: 'Ҳаволани улашиш',
       freeLine: (n,q) => n + ' та билет ва ' + q + ' та савол бепул',
       subTitle: 'TurboTest обунаси', close: 'Ёпиш', continueFree: 'Бепул давом эттириш', referTitle: 'Таклифлар учун обуна'
@@ -675,11 +675,10 @@
   function renderMiniProBenefits(list) {
     const copy = miniUx[activeLang];
     const benefits = [
-      ['ticket', [copy.difficult]],
       ['check', [copy.errors, copy.errorsHelp]],
-      ['book', [copy.explanations, copy.audio]],
+      ['book', [copy.explanations, copy.explanationHelp]],
       ['play', [copy.videos, copy.videoOffer]],
-      ['layers', [copy.guide, copy.guideOffer]]
+      ['layers', [copy.proGuide, copy.guideOffer]]
     ];
     list.replaceChildren(...benefits.map(([symbol, [title, detail]]) => {
       const item = document.createElement('li');
@@ -1714,8 +1713,8 @@
     ru: {
       price: (months, price) => `${months} месяца за ${price}`,
       label: 'В подписку входят:',
-      tickets: 'Пояснения к вопросам и озвучка там, где она доступна.',
-      videos: 'Видеоуроки скоро появятся.',
+      tickets: 'Разбор каждого вопроса: почему именно этот ответ правильный.',
+      videos: '130 видеоуроков уже доступны. Первые 3 бесплатно.',
       exam: `Режим экзамена: ${EXAM_QUESTIONS} вопросов за ${EXAM_MINUTES} минут.`,
       errors: 'Работа над ошибками: повторяйте вопросы, в которых ошиблись.',
       progress: 'Прогресс сохраняется. Интерфейс на русском и узбекском.',
@@ -1724,8 +1723,8 @@
     uz: {
       price: (months, price) => `${months} oy ${price} evaziga`,
       label: 'Obunaga quyidagilar kiradi:',
-      tickets: 'Savollarga izohlar va mavjud audioizohlar.',
-      videos: 'Videodarslar tez orada chiqadi.',
+      tickets: 'Har bir savolga izoh: nega aynan shu javob to‘g‘ri?',
+      videos: '130 ta videodars tayyor. Dastlabki 3 tasi bepul.',
       exam: `Imtihon rejimi: ${EXAM_MINUTES} daqiqada ${EXAM_QUESTIONS} ta savol.`,
       errors: 'Xatolar ustida ishlash: xato qilgan savollaringizni takrorlang.',
       progress: 'Natijalar saqlanadi. Interfeys rus va o‘zbek tillarida.',
@@ -1734,8 +1733,8 @@
     uz_cyrl: {
       price: (months, price) => `${months} ой ${price} эвазига`,
       label: 'Обунага қуйидагилар киради:',
-      tickets: 'Саволларга изоҳлар ва мавжуд аудиоизоҳлар.',
-      videos: 'Видеодарслар тез орада чиқади.',
+      tickets: 'Ҳар бир саволга изоҳ: нега айнан шу жавоб тўғри?',
+      videos: '130 та видеодарс тайёр. Дастлабки 3 таси бепул.',
       exam: `Имтиҳон режими: ${EXAM_MINUTES} дақиқада ${EXAM_QUESTIONS} та савол.`,
       errors: 'Хатолар устида ишлаш: хато қилган саволларингизни такрорланг.',
       progress: 'Натижалар сақланади. Интерфейс рус ва ўзбек тилларида.',
@@ -1788,7 +1787,7 @@
       renderMiniProBenefits($('proOfferFeatures'));
       return true;
     }
-    const features = [['📚', content.tickets], ['🎥', content.videos], ['✅', content.errors], ['📝', miniCopy[activeLang].studyGuides]];
+    const features = [['📚', content.tickets], ['🎥', content.videos], ['✅', content.errors], ['📝', `${miniUx[activeLang].proGuide}: ${miniUx[activeLang].guideOffer}`]];
     $('proOfferFeatures').replaceChildren(...features.map(([icon, feature]) => {
       const item = document.createElement('li');
       const marker = document.createElement('span');
