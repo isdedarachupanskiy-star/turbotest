@@ -1233,8 +1233,11 @@
     button.setAttribute('aria-expanded', 'true');
     const bar = document.createElement('div');
     bar.className = 'ld-playerbar';
-    const title = document.createElement('span');
-    title.textContent = ui.video + ' ' + (dialog ? '№' + String(item.global).padStart(3, '0') : String(item.local).padStart(2, '0'));
+    if (!dialog) {
+      const title = document.createElement('span');
+      title.textContent = ui.video + ' ' + String(item.local).padStart(2, '0');
+      bar.append(title);
+    }
     const close = document.createElement('button');
     close.className = 'ld-close';
     close.type = 'button';
@@ -1242,7 +1245,8 @@
     close.addEventListener('click', () => {
       if (lessonMedia === state) { closeLessonMedia(); button.focus({ preventScroll: true }); }
     });
-    bar.append(title, close);
+    if (dialog) close.style.marginInlineStart = 'auto';
+    bar.append(close);
     const pending = document.createElement('p');
     pending.className = 'ld-loading';
     pending.setAttribute('role', 'status');
@@ -1330,7 +1334,7 @@
     css.href = './assets/lesson-road/road.css?v=1';
     document.head.append(css);
     lessonRoadRequest = Promise.all([
-      import('./assets/lesson-road/road.js?v=2'),
+      import('./assets/lesson-road/road.js?v=3'),
       fetch('./assets/lesson-road/road.json?v=1').then(response => {
         if (!response.ok) throw new Error('Lesson road unavailable');
         return response.json();
