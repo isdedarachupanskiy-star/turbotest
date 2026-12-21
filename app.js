@@ -1304,6 +1304,43 @@
       return {lessons:[...base.lessons,...extra.lessons],practice:[...base.practice,...extra.practice]};
     } catch { return base; }
   }
+
+  let lessonRoadPack;
+  let lessonRoadRequest;
+  function prepareLessonRoad() {
+    if (lessonRoadRequest) return;
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = './assets/lesson-road/road.css?v=1';
+    document.head.append(css);
+    lessonRoadRequest = Promise.all([
+      import('./assets/lesson-road/road.js?v=1'),
+      fetch('./assets/lesson-road/road.json?v=1').then(response => {
+        if (!response.ok) throw new Error('Lesson road unavailable');
+        return response.json();
+      })
+    ]).then(([module, data]) => {
+      lessonRoadPack = { ...module, data };
+      delete $('lessonList').dataset.signature;
+      renderLessons();
+    }).catch(() => css.remove());
+  }
+  function focusRoadLesson(item) {
+    if (!item.free && !hasAccess()) { openSubscription(); return; }
+    if (!lessonCatalog.items.includes(item)) return;
+    if (activeLessonBlock !== item.block || lessonFilter !== null) {
+      activeLessonBlock = item.block;
+      lessonFilter = null;
+      renderLessons();
+    }
+    const row = $('lessonList').querySelector('.learning-row[data-global="' + item.global + '"]');
+    const play = row?.querySelector('.learning-watch');
+    if (!play) return;
+    row.scrollIntoView({ block: 'start' });
+    play.focus({ preventScroll: true });
+    play.click();
+  }
+
   function renderLessons() {
     const list = $('lessonList');
     if (!list || viewLessons.hidden) return;
@@ -1455,6 +1492,21 @@
     if (savedHere) tabSaved.append(textNode('span', String(savedHere), 'ld-tab-badge'));
     tabs.append(tabAll, tabSaved);
     list.append(tabs);
+
+    // The web site and saved/incorrect-lesson views keep the existing player list.
+    if (miniActive() && isTelegramMiniApp() && !reviewing) {
+      if (lessonRoadPack) {
+        try {
+          list.append(lessonRoadPack.mountRoad({
+            items: lessonCatalog.items, watched: local.watched, lang: activeLang,
+            open, select: focusRoadLesson, icon: lessonMiniIcon,
+            data: lessonRoadPack.data,
+            jump: section => section?.scrollIntoView({ block: 'start' })
+          }));
+        } catch { /* Keep the working lesson list if the road cannot be rendered. */ }
+      } else prepareLessonRoad();
+    }
+
 
     const listHead = document.createElement('div');
     listHead.className = 'ld-list-head';
