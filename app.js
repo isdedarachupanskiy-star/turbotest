@@ -1307,12 +1307,12 @@
     if (!session || !CONFIG.API_URL) return base;
     try {
       const privateResponse = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/mini-lesson-catalog',{
-        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:session,lessonCatalogMax:400})
+        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:session,lessonCatalogMax:500})
       });
       if (!privateResponse.ok) return base;
       const extra = await privateResponse.json();
       if (!Array.isArray(extra.lessons) || !Array.isArray(extra.practice) || extra.lessons.length!==extra.practice.length ||
-          !extra.lessons.every((l,i)=>Number.isInteger(l.global) && l.global>130 && l.global<=400 &&
+          !extra.lessons.every((l,i)=>Number.isInteger(l.global) && l.global>130 && l.global<=500 &&
             (i===0 || l.global>extra.lessons[i-1].global) && l.free===false && !l.src &&
             l.block===Math.ceil(l.global/10) && l.local===(l.global-1)%10+1 &&
             l.ticket===Math.ceil(l.global/20) && l.question===(l.global-1)%20+1 &&
