@@ -16,3 +16,15 @@ await build({
   charset: 'utf8',
   legalComments: 'none',
 });
+
+// The Telegram bridge only runs for Mini App launches.
+await build({
+  absWorkingDir: root,
+  entryPoints: ['bridge.js'],
+  outdir,
+  bundle: true,
+  format: 'iife',
+  minify: true,
+  target: ['chrome90', 'safari14.1', 'firefox90'],
+  legalComments: 'none',
+});

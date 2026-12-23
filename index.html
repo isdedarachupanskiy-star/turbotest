@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8">
@@ -9,88 +9,96 @@
   <meta property="og:site_name" content="TurboTest">
   <meta property="og:title" content="TurboTest — Подготовка к экзамену ПДД">
   <meta property="og:description" content="TurboTest — подготовка к экзамену ПДД по билетам на русском и узбекском языках.">
-  <link rel="stylesheet" href="./fonts.css">
-  <script id="telegramSdk" async src="https://telegram.org/js/telegram-web-app.js" onload="this.dataset.done = 'true'" onerror="this.dataset.done = 'true'"></script>
   <script>
-  // Start only one presentation. A failed Mini App download leaves the classic site available.
+  // Start the hero downloads while the rest of the document is still arriving.
   (() => {
-    const sdk = document.getElementById('telegramSdk');
-    const version = 'v8-20261223a';
-    const file = name => './assets/mini-v8/' + name + '?v=' + version;
-    const signal = () => !!window.Telegram?.WebApp?.initData;
-    let reloading=false;
-    try { reloading=sessionStorage.getItem("tt.mini")==="1"; } catch {}
-    const hinted = reloading || /(?:^|[?#&])tgWebAppData=./.test(location.hash) || signal();
+    let reload = false;
+    try { reload = sessionStorage.getItem('tt.mini') === '1'; } catch {}
+    window.ttMiniLaunch = reload || /(?:^|[?#&])tgWebAppData=./.test(location.hash)
+      || !!window.Telegram?.WebApp?.initData;
+    if (!window.ttMiniLaunch) return;
+    document.documentElement.style.backgroundColor = '#080d17';
+    document.documentElement.style.visibility = 'hidden';
+    if (new URLSearchParams(location.search).has('open')) return;
+    for (const name of ['empty-road', 'malibu-rear', 'practice', 'perks']) {
+      const hint = document.createElement('link');
+      hint.rel = 'preload';
+      hint.as = 'image';
+      hint.type = 'image/avif';
+      hint.href = './assets/mini-v8/' + name + '.avif';
+      if (name === 'practice' || name === 'perks') hint.fetchPriority = 'low';
+      document.head.append(hint);
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" id="miniStyle" media="not all" href="./assets/mini-v8/ui.css">
+  <script src="./config.js?v=pro-access-1"></script>
+  <script src="./assets/mini-v8/bridge.js"></script>
+  <script type="module" src="./assets/mini-v8/main.js"></script>
+  <script>
+  (() => {
+    const html = document.documentElement;
+    const skin = document.getElementById('miniStyle');
     const styles = [];
-    function style(url) {
-      const el = document.createElement('link');
-      el.rel = 'stylesheet'; el.href = url;
-      const loaded = new Promise(resolve => {el.onload = () => resolve(true); el.onerror = () => resolve(false);});
-      document.head.append(el);
-      return { el, loaded };
-    }
     function classicStyles() {
-      if (!styles.length) for (const href of ["./style.css", "./redesign.css?v=lessons-astra-2", "./mini-app.css?v=guides-metrics4-inline-referral-2-mode-1"]) styles.push(style(href));
-    }
-    let skin;
-    function preload() {
-      skin = style(file('ui.css'));
-      {
-        const hint = document.createElement('link');
-        hint.rel = 'modulepreload';
-        hint.href = file('main.js');
-        document.head.append(hint);
+      if (styles.length) return;
+      for (const url of ['./style.css', './redesign.css?v=lessons-astra-2', './mini-app.css?v=guides-metrics4-inline-referral-2-mode-1']) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = url;
+        document.head.append(link);
+        styles.push(link);
       }
     }
-    if (hinted) {
-      document.documentElement.style.backgroundColor='#080d17';
-      document.documentElement.style.visibility='hidden';
-      preload();
-      if (!new URLSearchParams(location.search).has('open')) {
-        for (const image of ['empty-road','malibu-rear','practice','perks']) {
-          const hint=document.createElement('link');
-          hint.rel='preload';hint.as='image';hint.type='image/avif';
-          hint.href='./assets/mini-v8/'+image+'.avif';
-          document.head.append(hint);
-        }
-      }
-    } else classicStyles();
+    const hinted = window.ttMiniLaunch;
+    if (hinted) skin.media = 'all';
+    else classicStyles();
+
+    // Keep the CDN path for the ordinary website and SDK initialization failures.
+    const sdk = document.createElement('script');
+    sdk.id = 'telegramSdk';
     const ready = new Promise(resolve => {
-      if (signal() || sdk.dataset.done) return resolve();
-      sdk.addEventListener('load',resolve,{once:true});
-      sdk.addEventListener('error',resolve,{once:true});
+      const done = () => { sdk.dataset.done = 'true'; resolve(); };
+      if (window.Telegram?.WebApp?.initData) return done();
+      sdk.async = true;
+      sdk.onload = sdk.onerror = done;
+      sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+      document.head.append(sdk);
       setTimeout(resolve, 5500);
     });
-    document.addEventListener('DOMContentLoaded',async () => {
-      const html=document.documentElement;
-      const original=document.body;
+    document.addEventListener('DOMContentLoaded', async () => {
+      const original = document.body;
       if (hinted || window.Telegram?.WebView || /tgWebApp/.test(location.hash)) await ready;
-      const mini = signal();
-      try { if (mini) sessionStorage.setItem('tt.mini','1'); else sessionStorage.removeItem('tt.mini'); } catch {}
-      if (mini) {
+      const tg = window.Telegram?.WebApp;
+      try {
+        if (tg?.initData) sessionStorage.setItem('tt.mini', '1');
+        else sessionStorage.removeItem('tt.mini');
+      } catch {}
+      if (tg?.initData && window.ttMount && skin.sheet) {
         try {
-          if (!skin) preload();
-          const [module,ok] = await Promise.all([import(file('main.js')),skin.loaded]);
-          if (!ok) throw new Error('Missing Mini App styles');
-          styles.forEach(item=>item.el.disabled=true);
+          skin.media = 'all';
+          styles.forEach(el => el.disabled = true);
           const body = document.createElement('body');
-          body.innerHTML='<header></header><main tabindex="-1"></main><dialog></dialog><div id="notice" role="status"></div>';
+          body.innerHTML = '<header></header><main tabindex="-1"></main><dialog></dialog><div id="notice" role="status"></div>';
           original.replaceWith(body);
-          module.mount(window.Telegram.WebApp, window.TURBOTEST_CONFIG);
-          html.style.visibility=''; html.style.backgroundColor='';
+          window.ttMount(tg, window.TURBOTEST_CONFIG);
+          html.style.visibility = '';
+          html.style.backgroundColor = '';
           return;
         } catch {
-          if (document.body!==original) document.body.replaceWith(original);
+          if (document.body !== original) document.body.replaceWith(original);
         }
       }
-      skin?.el.remove();
+      skin.remove();
       classicStyles();
-      styles.forEach(item=>item.el.disabled=false);
-      html.style.visibility=''; html.style.backgroundColor='';
+      styles.forEach(el => el.disabled = false);
+      html.style.visibility = '';
+      html.style.backgroundColor = '';
       const legacy = document.createElement('script');
       legacy.src = "./app.js?v=mini-v7-3-lessons-astra-2-guides-1-ticket1-modes-referral-3-pro-copy-1-mini-catalog-1-thematic-road-1-mode-1-clean-1-mini-blocks-36-40-v1-mini-blocks-41-50-v1-telegram-question-voice-ui-v2-thematic-550-v1-audit-r1";
       document.body.append(legacy);
-    },{once:true});
+    }, {once: true});
   })();
   </script>
 </head>
@@ -451,7 +459,7 @@
 
   </div>
 
-  <script src="./config.js?v=pro-access-1"></script>
+
   <dialog id="channelGate" class="subscription-dialog" aria-labelledby="channelGateTitle">
     <h2 id="channelGateTitle"></h2>
     <a id="channelGateJoin" class="btn btn-primary" href="https://t.me/turbotest_uz" target="_blank" rel="noopener"></a>

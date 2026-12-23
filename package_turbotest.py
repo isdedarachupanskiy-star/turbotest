@@ -11,6 +11,29 @@ def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def startup_document(root):
+    """Serve the complete Mini App startup path in a single cacheable response."""
+    page = (root / "index.html").read_text(encoding="utf-8")
+    mini = root / "assets/mini-v8"
+    parts = [
+        ('<link rel="stylesheet" href="./fonts.css">', 'style', root / "fonts.css"),
+        ('<link rel="stylesheet" id="miniStyle" media="not all" href="./assets/mini-v8/ui.css">',
+         'style id="miniStyle" media="not all"', mini / "ui.css"),
+        ('<script src="./config.js?v=pro-access-1"></script>', 'script', root / "config.js"),
+        ('<script src="./assets/mini-v8/bridge.js"></script>', 'script', mini / "bridge.js"),
+        ('<script type="module" src="./assets/mini-v8/main.js"></script>', 'script type="module"', mini / "main.js"),
+    ]
+    for marker, tag, path in parts:
+        code = path.read_text(encoding="utf-8")
+        if path.name == "ui.css":
+            code = code.replace("url(./", "url(./assets/mini-v8/")
+        element = tag.split()[0]
+        if page.count(marker) != 1 or f"</{element}" in code.lower():
+            raise ValueError(f"Cannot inline {path.name} into index.html")
+        page = page.replace(marker, f"<{tag}>{code}</{element}>")
+    return page
+
+
 def package(output):
     root = Path(__file__).resolve().parent
     source = (root / "avtotestu_uz_source/app-data.js").read_text(encoding="utf-8")
@@ -22,7 +45,8 @@ def package(output):
         raise SystemExit("Choose an empty output directory.")
     site = output / "site"
     site.mkdir()
-    for name in ("index.html", "config.js", "app.js", "fonts.css", "style.css", "redesign.css", "mini-app.css"):
+    (site / "index.html").write_text(startup_document(root), encoding="utf-8")
+    for name in ("config.js", "app.js", "fonts.css", "style.css", "redesign.css", "mini-app.css"):
         shutil.copyfile(root / name, site / name)
     shutil.copytree(root / "assets", site / "assets")
     audio_dir = root / "audio/uz"

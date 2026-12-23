@@ -1,7 +1,12 @@
 {
-  "name":"turbotest-mini-ui",
-  "private":true,
-  "type":"module",
-  "scripts":{"build":"node build.mjs"},
-  "devDependencies":{"esbuild":"0.28.2"}
+  "name": "turbotest-mini-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@twa-dev/sdk": "8.0.2",
+    "esbuild": "0.28.2"
+  }
 }

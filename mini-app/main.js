@@ -3123,3 +3123,6 @@ export function mount(tg, CONFIG) {
   });
   setupBrowser();
 }
+
+// Inline modules run before DOMContentLoaded. Preserve the export for older clients.
+window.ttMount = mount;
