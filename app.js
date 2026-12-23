@@ -494,7 +494,7 @@
   async function enableV7() {
     if (!isTelegramMiniApp() || v7Ui) return;
     try {
-      const module = await import('./assets/mini-v7/mini-v7.js?v=7-1');
+      const module = await import('./assets/mini-v7/mini-v7.js?v=7-2');
       await module.loadV7Style();
       v7Module = module;
       const telegram = getTelegramWebApp();

@@ -28,6 +28,12 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ${{ runner.temp }}/turbotest/site
+      # Pages' internal artifact index can lag behind a successful upload (deploy-pages#451).
+      - name: Wait for Pages artifact visibility
+        run: sleep 75
       - uses: actions/deploy-pages@v4
         id: deploy
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

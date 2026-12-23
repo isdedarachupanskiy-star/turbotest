@@ -118,7 +118,7 @@ export function mountV7(api) {
 
   const legacyHome=home.querySelector('.mini-home');
   legacyHome.classList.add('v7-old-home');
-  for (const el of [legacyHome,home.querySelector('.home-modes')]) el.style.setProperty('display','none','important');
+  for (const el of [legacyHome,home.querySelector('.home-modes'),home.querySelector(':scope>.hero')]) el.style.setProperty('display','none','important');
   const dash=node('div','v7-dashboard');
   const hero=node('section','hero v7-hero');
   const heroBody=node('div');
