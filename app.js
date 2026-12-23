@@ -1354,7 +1354,7 @@
       }
     });
   }
-  function lessonVoiceCredit() {
+  function lessonVoiceCredit(includeQuestionVoice = false) {
     const credit = document.createElement('p');
     credit.className = 'learning-credit';
     const license = document.createElement('a');
@@ -1367,7 +1367,16 @@
     voice.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
     voice.rel = license.rel;
     voice.target = '_blank';
-    credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
+    if (includeQuestionVoice) {
+      const originalModel = document.createElement('a');
+      originalModel.href = 'https://huggingface.co/kyutai/pocket-tts';
+      originalModel.rel = license.rel; originalModel.target = '_blank';
+      originalModel.textContent = 'Kyutai Pocket TTS';
+      const heading = {ru:'Озвучка видео и вопросов: ', uz:'Video va savollar ovozi: ', uz_cyrl:'Видео ва саволлар овози: '}[activeLang];
+      credit.replaceChildren(heading, voice, ' · ', originalModel, ', adapted for TurboTest ·', license);
+    } else {
+      credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
+    }
     return credit;
   }
 
@@ -1670,7 +1679,7 @@
     });
     if (shown.length) list.append(rows);
     paintLessonProgress();
-    list.append(lessonVoiceCredit());
+    list.append(lessonVoiceCredit(miniModes));
   }
 
   async function startLessonPractice(onlyList = null, block = activeLessonBlock) {
@@ -3179,19 +3188,21 @@
   let questionVoice = null;
   function questionVoiceCopy() {
     return activeLang === 'uz_cyrl'
-      ? {listen:'Саволни тинглаш', stop:'Овозни тўхтатиш', wait:'Овоз юкланмоқда…', pro:'Савол аудиоси · PRO', retry:'Қайта уриниш', adapted:'TurboTest учун мослаштирилган'}
-      : {listen:'Savolni tinglash', stop:'Ovozni to‘xtatish', wait:'Ovoz yuklanmoqda…', pro:'Savol audiosi · PRO', retry:'Qayta urinish', adapted:'TurboTest uchun moslashtirilgan'};
+      ? {listen:'Саволни тинглаш', stop:'Овозни тўхтатиш', wait:'Овоз юкланмоқда…', pro:'Савол аудиоси · PRO', retry:'Қайта уриниш'}
+      : {listen:'Savolni tinglash', stop:'Ovozni to‘xtatish', wait:'Ovoz yuklanmoqda…', pro:'Savol audiosi · PRO', retry:'Qayta urinish'};
   }
   function refreshQuestionVoiceButton() {
     const state = questionVoice;
     if (!state || !state.id) return;
     const words = questionVoiceCopy();
     const locked = state.ticket !== 1 && !hasAccess();
-    state.button.textContent = locked ? words.pro : state.abort ? words.wait :
-      !state.player.paused ? words.stop : state.error ? words.retry : words.listen;
-    state.button.setAttribute('aria-pressed', String(Boolean(state.url && !state.player.paused)));
+    const playing = Boolean(state.url && !state.player.paused);
+    state.label.textContent = locked ? words.pro : state.abort ? words.wait :
+      playing ? words.stop : state.error ? words.retry : words.listen;
+    state.glyph.setAttribute('d', locked ? 'M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4' :
+      playing ? 'M7 7h10v10H7z' : 'M11 5 6 9H3v6h3l5 4z M15 9a4 4 0 0 1 0 6 M18 6a8 8 0 0 1 0 12');
+    state.button.setAttribute('aria-pressed', String(playing));
     state.button.setAttribute('aria-busy', String(Boolean(state.abort)));
-    state.attribution.title = words.adapted;
   }
   function stopQuestionVoice(hide = false) {
     const state = questionVoice;
@@ -3225,21 +3236,30 @@
       const row = document.createElement('div');
       row.style.margin = '0 0 12px';
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'btn btn-ghost';
-      const attribution = document.createElement('small');
-      attribution.style.marginInlineStart = '8px';
-      const name = document.createElement('a');
-      name.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
-      name.target = '_blank'; name.rel = 'noopener noreferrer'; name.textContent = 'Gapiring v2 by Gapi';
-      const licence = document.createElement('a');
-      licence.href = 'https://creativecommons.org/licenses/by/4.0/';
-      licence.target = '_blank'; licence.rel = 'noopener noreferrer'; licence.textContent = 'CC BY 4.0';
-      attribution.append(name, ' · ', licence);
-      row.append(button, attribution);
+      button.type = 'button'; button.className = 'btn';
+      Object.assign(button.style, {
+        display:'inline-flex', alignItems:'center', justifyContent:'center',
+        gap:'8px', minHeight:'44px', maxWidth:'100%', padding:'8px 14px',
+        borderRadius:'12px', border:'1px solid #38bdf8', background:'#7dd3fc',
+        color:'#082f49', fontWeight:'750', whiteSpace:'nowrap'
+      });
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const icon = document.createElementNS(svgNS, 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('width', '18'); icon.setAttribute('height', '18');
+      icon.setAttribute('aria-hidden', 'true'); icon.setAttribute('focusable', 'false');
+      icon.setAttribute('fill', 'none'); icon.setAttribute('stroke', 'currentColor');
+      icon.setAttribute('stroke-width', '2'); icon.setAttribute('stroke-linecap', 'round');
+      icon.setAttribute('stroke-linejoin', 'round'); icon.style.flexShrink = '0';
+      const glyph = document.createElementNS(svgNS, 'path');
+      icon.append(glyph);
+      const label = document.createElement('span');
+      button.append(icon, label);
+      row.append(button);
       $('qText').after(row);
       const player = new Audio();
       player.preload = 'none';
-      questionVoice = {row, button, attribution, player, epoch:0, id:'', ticket:0, text:'', lang:'', abort:null, url:'', error:false};
+      questionVoice = {row, button, label, glyph, player, epoch:0, id:'', ticket:0, text:'', lang:'', abort:null, url:'', error:false};
       button.addEventListener('click', playQuestionVoice);
       for (const event of ['playing','pause','ended']) player.addEventListener(event, refreshQuestionVoiceButton);
       $('izohAudio')?.addEventListener('playing', () => { if (questionVoice?.url || questionVoice?.abort) stopQuestionVoice(); });
