@@ -1,5 +1,5 @@
 
-export function mountRoad({items, watched, lang, open, select, icon, data, jump}) {
+export function mountRoad({items, watched, lang, open, select, icon, data, jump, preview}) {
   const locale = {ru:0,uz:1,uz_cyrl:2}[lang] ?? 0;
   const say = (ru,uz,cy) => [ru,uz,cy][locale];
   const elem = (tag, name, value) => {
@@ -50,10 +50,15 @@ export function mountRoad({items, watched, lang, open, select, icon, data, jump}
       button.addEventListener('click',()=>select(item,button));stop.append(button);
       if(title!==index)stop.append(elem('span','tpr-title',title));
       const image=m?.[1]&&data.thumbs[m[1]];
-      if(image){
-        const fig=elem('figure','tpr-side '+(x>50?'to-left':'to-right')+(data.wide.includes(+m[1])?' is-wide':data.portrait.includes(+m[1])?' is-portrait':''));
-        const photo=elem('img');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.src='data:image/webp;base64,'+image;
-        if(data.crop[m[1]]) photo.style.setProperty('--tpr-crop','inset('+data.crop[m[1]]+')');
+      const themed=preview?.(n);
+      if(image||themed){
+        const kind=themed?'':data.wide.includes(+m[1])?' is-wide':data.portrait.includes(+m[1])?' is-portrait':'';
+        const fig=elem('figure','tpr-side '+(x>50?'to-left':'to-right')+kind);
+        const photo=themed||elem('img');
+        if(!themed){
+          photo.alt='';photo.loading='lazy';photo.decoding='async';photo.src='data:image/webp;base64,'+image;
+          if(data.crop[m[1]]) photo.style.setProperty('--tpr-crop','inset('+data.crop[m[1]]+')');
+        }
         fig.append(photo);stop.append(fig);
       }
       road.append(stop);

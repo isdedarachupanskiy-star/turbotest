@@ -1307,12 +1307,12 @@
     if (!session || !CONFIG.API_URL) return base;
     try {
       const privateResponse = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/mini-lesson-catalog',{
-        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:session,lessonCatalogMax:500})
+        method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:session,lessonCatalogMax:550})
       });
       if (!privateResponse.ok) return base;
       const extra = await privateResponse.json();
       if (!Array.isArray(extra.lessons) || !Array.isArray(extra.practice) || extra.lessons.length!==extra.practice.length ||
-          !extra.lessons.every((l,i)=>Number.isInteger(l.global) && l.global>130 && l.global<=500 &&
+          !extra.lessons.every((l,i)=>Number.isInteger(l.global) && l.global>130 && l.global<=550 &&
             (i===0 || l.global>extra.lessons[i-1].global) && l.free===false && !l.src &&
             l.block===Math.ceil(l.global/10) && l.local===(l.global-1)%10+1 &&
             l.ticket===Math.ceil(l.global/20) && l.question===(l.global-1)%20+1 &&
@@ -1321,6 +1321,101 @@
       return {lessons:[...base.lessons,...extra.lessons],practice:[...base.practice,...extra.practice]};
     } catch { return base; }
   }
+
+
+  // Optional authenticated thumbnails and short titles. Ordinary web never calls this route.
+  let lessonVisuals = null;
+  let lessonVisualObserver = null;
+  const lessonVisualLocale = { ru:2,uz:3,uz_cyrl:4 };
+  function prepareLessonVisuals(items) {
+    const auth=getTelegramWebApp()?.initData;
+    if(!isTelegramMiniApp()||!auth||!CONFIG.API_URL) return;
+    const pro=hasAccess(), key=String(items.at(-1)?.global||0)+':'+Number(pro);
+    if(lessonVisuals?.auth===auth&&lessonVisuals.key===key)return;
+    if(lessonVisuals){
+      lessonVisuals.abort.abort();
+      for(const uri of lessonVisuals.urls.values())URL.revokeObjectURL(uri);
+    }
+    const state={auth,key,pro,abort:new AbortController(),rows:new Map(),urls:new Map(),blocks:new Map()};
+    lessonVisuals=state;
+    const allow=new Set(items.map(i=>i.global));
+    const api=String(CONFIG.API_URL).replace(/\/$/, '')+'/api/mini-lesson-visuals';
+    fetch(api,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'catalog',pro,initData:auth}),signal:state.abort.signal})
+      .then(r=>{if(!r.ok)throw Error('Previews unavailable');return r.json();})
+      .then(out=>{
+        if(lessonVisuals!==state||!Array.isArray(out.rows)||out.rows.length<allow.size||out.rows.length>550)return;
+        const found=new Map();
+        for(const r of out.rows){
+          if(!Array.isArray(r)||r.length!==8||!Number.isInteger(r[0]))return;
+          if(!allow.has(r[0]))continue;
+          if(found.has(r[0])||!r.slice(2,5).every(t=>typeof t==='string'&&t.trim()&&t.length<=160)||
+             !Number.isInteger(r[5])||r[5]<0||!Number.isInteger(r[6])||r[6]<1||r[6]>8500||(r[7]!==0&&r[7]!==1))return;
+          found.set(r[0],r);
+        }
+        if(found.size!==allow.size)return;
+        state.rows=found;
+        if(!viewLessons.hidden){delete $('lessonList').dataset.signature;renderLessons();}
+      }).catch(()=>{});
+  }
+  function currentLessonVisual(global) {
+    const state=lessonVisuals;
+    if(!state||!isTelegramMiniApp()||state.pro!==hasAccess())return null;
+    return state.rows.get(global)||null;
+  }
+  function lessonRoadVisualData(base) {
+    const state=lessonVisuals;
+    if(!state?.rows.size||state.pro!==hasAccess())return base;
+    const original=new Map(base.lessons.map(t=>[t[0],t]));
+    for(const row of state.rows.values())original.set(row[0],[row[0],original.get(row[0])?.[1]??null,row[2],row[3],row[4]]);
+    const categories=base.categories.map(x=>[x[0],x[1],x[2],x[3],x[4].slice()]);
+    const known=new Set(categories.flatMap(x=>x[4]));
+    const byKey=new Map(categories.map(x=>[x[0],x[4]]));
+    for(const row of state.rows.values())if(!known.has(row[0]))byKey.get(row[1])?.push(row[0]);
+    return {...base, lessons:[...original.values()],categories};
+  }
+  function lessonVisualImage(global, compact = false) {
+    const row=currentLessonVisual(global), state=lessonVisuals;
+    if(!row)return null;
+    const img=document.createElement('img');
+    img.alt='';img.decoding='async';img.loading='lazy';
+    img.width=compact?48:216;img.height=compact?32:144;
+    if(compact)Object.assign(img.style,{flexShrink:'0',width:'48px',height:'32px',objectFit:'cover',borderRadius:'6px'});
+    const apply=async()=>{
+      if(lessonVisuals!==state||!img.isConnected)return;
+      try{
+        if(!state.urls.has(global)){
+          const b=Math.ceil(global/10);
+          if(!state.blocks.has(b)){
+            const api=String(CONFIG.API_URL).replace(/\/$/, '')+'/api/mini-lesson-visuals';
+            const request=fetch(api,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({kind:'block',block:b,initData:state.auth}),signal:state.abort.signal})
+              .then(r=>{
+                if(!r.ok||!r.headers.get('Content-Type')?.startsWith('application/octet-stream'))throw Error('Preview block unavailable');
+                return r.arrayBuffer();
+              }).catch(e=>{state.blocks.delete(b);throw e;});
+            state.blocks.set(b,request);
+          }
+          const bytes=await state.blocks.get(b);
+          if(lessonVisuals!==state||state.abort.signal.aborted)return;
+          const offset=row[5], end=offset+row[6];
+          if(end>bytes.byteLength)throw Error('Invalid preview range');
+          if(!state.urls.has(global)){
+            const mime=row[7]?'image/svg+xml':'image/webp';
+            state.urls.set(global,URL.createObjectURL(new Blob([bytes.slice(offset,end)],{type:mime})));
+          }
+        }
+        if(img.isConnected&&lessonVisuals===state)img.src=state.urls.get(global);
+      }catch{if(img.isConnected)img.hidden=true;}
+    };
+    if(typeof IntersectionObserver==='function'){
+      if(!lessonVisualObserver)lessonVisualObserver=new IntersectionObserver(entries=>{
+        for(const item of entries)if(item.isIntersecting){lessonVisualObserver.unobserve(item.target);item.target.loadLessonVisual();}
+      },{rootMargin:'180px'});
+      img.loadLessonVisual=apply;lessonVisualObserver.observe(img);
+    }else queueMicrotask(apply);
+    return img;
+  }
+
 
   let lessonRoadPack;
   let lessonRoadRequest;
@@ -1334,7 +1429,7 @@
     css.href = './assets/lesson-road/road.css?v=1';
     document.head.append(css);
     lessonRoadRequest = Promise.all([
-      import('./assets/lesson-road/road.js?v=3'),
+      import('./assets/lesson-road/road.js?v=4'),
       fetch('./assets/lesson-road/road.json?v=1').then(response => {
         if (!response.ok) throw new Error('Lesson road unavailable');
         return response.json();
@@ -1463,12 +1558,14 @@
       activeLessonBlock = lessonCatalog.items.find(item => local.difficult.has(item.global))?.block ?? activeLessonBlock;
     }
     const miniModes = miniActive() && isTelegramMiniApp();
+    if(miniModes)prepareLessonVisuals(lessonCatalog.items);
     const showRoad = miniModes && lessonDisplay === 'road' && lessonFilter === null && !lessonRoadFailed;
     const signature = [activeLang, open, activeLessonBlock, miniModes ? (showRoad ? 'road' : 'blocks') : '', Array.isArray(lessonFilter) ? lessonFilter.join(',') : lessonFilter,
       difficultOnly ? [...local.difficult].join(',') : ''].join('|');
     if (list.dataset.signature === signature) return;
     closeLessonMedia();
     list.dataset.signature = signature;
+    if(miniModes)lessonVisualObserver?.disconnect();
     list.replaceChildren();
     function textNode(tag, value, css) {
       const el = document.createElement(tag);
@@ -1519,7 +1616,7 @@
             list.append(saved, lessonRoadPack.mountRoad({
               items: lessonCatalog.items, watched: local.watched, lang: activeLang,
               open, select: focusRoadLesson, icon: lessonMiniIcon,
-              data: lessonRoadPack.data,
+              data: lessonRoadVisualData(lessonRoadPack.data), preview: n => lessonVisualImage(n),
               jump: section => section?.scrollIntoView({ block: 'start' })
             }));
           } catch {
@@ -1647,12 +1744,13 @@
       row.dataset.global = String(item.global);
       const title = availableAnswers.get(item.global);
       const question = title ? getQuestionText(title) : tx.question + ' ' + String(item.local).padStart(2, '0');
+      const thematicTitle=miniModes?(currentLessonVisual(item.global)?.[lessonVisualLocale[activeLang]??2]||question):question;
       const slot = document.createElement('div');
       slot.className = 'learning-media ld-player';
       slot.id = 'lesson-media-' + item.local;
       const unlocked = item.free || open;
       const play = button('', 'ld-video-row learning-watch', () => openLessonMedia(item, play, slot));
-      play.setAttribute('aria-label', (unlocked ? ui.watch : tx.pro) + ' · ' + tx.question + ' ' + item.local + ' · ' + question);
+      play.setAttribute('aria-label', (unlocked ? ui.watch : tx.pro) + ' · ' + tx.question + ' ' + item.local + ' · ' + thematicTitle);
       play.title = question;
       const number = textNode('span', String(item.local).padStart(2, '0'), 'ld-row-number');
       const detail = document.createElement('span');
@@ -1665,7 +1763,13 @@
       watched.title = ui.watchedLabel;
       watched.hidden = true;
       meta.append(watched);
-      detail.append(textNode('span', question, 'ld-row-title'), meta);
+      const label=textNode('span',thematicTitle,'ld-row-title');
+      const preview=miniModes?lessonVisualImage(item.global,true):null;
+      if(preview){
+        const titleRow=document.createElement('span');
+        Object.assign(titleRow.style,{display:'flex',alignItems:'center',gap:'8px',minWidth:'0'});
+        titleRow.append(preview,label);detail.append(titleRow,meta);
+      }else detail.append(label,meta);
       const glyph = document.createElement('span');
       glyph.className = 'ld-play-glyph' + (!unlocked ? ' ld-locked' : '');
       glyph.append(lessonMiniIcon(unlocked ? 'play' : 'lock'));
