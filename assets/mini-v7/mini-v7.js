@@ -1,5 +1,5 @@
 import './mini-v7-art.js';
-import {createMarathon, size, validateMarathonBank} from './marathon.js';
+import {createMarathon, size, validateMarathonBank} from './marathon.js?v=answer-lang-1';
 export {createMarathon, size, validateMarathonBank};
 const art = globalThis.TurboTestV7Art;
 const $ = id => document.getElementById(id);

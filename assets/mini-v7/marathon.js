@@ -79,10 +79,11 @@ export function createMarathon({account, cloud, getLocal, setLocal, onChange}) {
     changed(true);
     return data.run;
   }
-  function restore(questions, reset = false) {
+  function restore(questions, reset = false, fallback = 'r') {
     const run = begin(reset);
     const answers = Object.fromEntries(Array.from(run.picks, (digit, index) => [index, Number(digit) - 1]));
-    return {answers, revealed:{...Object.fromEntries(Object.keys(answers).map(k=>[k,true]))},
+    const answerLangs = Object.fromEntries(Object.keys(answers).map(i => [i, /^[ruc]$/.test(run.langs?.[i] || '') ? run.langs[i] : fallback]));
+    return {answers, answerLangs, revealed:{...Object.fromEntries(Object.keys(answers).map(k=>[k,true]))},
       index:run.index, startedAt:run.began, finished:run.done, questions};
   }
   function checkpoint(session) {
@@ -92,8 +93,9 @@ export function createMarathon({account, cloud, getLocal, setLocal, onChange}) {
     let picks = run.picks;
     for (let i = picks.length; Number.isInteger(a[i]) && a[i] >= 0 && a[i] < 9; i++) picks += String(a[i]+1);
     const index = Math.min(session.index, picks.length, size - 1);
-    if (picks === run.picks && index === run.index) return;
-    data.run = {...run, picks, index, at:Date.now()};
+    const langs = Array.from(picks, (_, i) => session.answerLangs?.[i] || run.langs?.[i] || 'r').join('');
+    if (picks === run.picks && index === run.index && langs === run.langs) return;
+    data.run = {...run, picks, langs, index, at:Date.now()};
     changed();
   }
   function finish(session, correct) {

@@ -494,7 +494,7 @@
   async function enableV7() {
     if (!isTelegramMiniApp() || v7Ui) return;
     try {
-      const module = await import('./assets/mini-v7/mini-v7.js?v=7-3');
+      const module = await import('./assets/mini-v7/mini-v7.js?v=7-4-quiz-keys');
       await module.loadV7Style();
       v7Module = module;
       const telegram = getTelegramWebApp();
@@ -550,6 +550,7 @@
     renderLessons();
   }
   async function startMarathon(reset = false) {
+    if (waitingForMiniKeys(() => startMarathon(reset))) return;
     if (!v7Ui || !v7Marathon || !isTelegramMiniApp()) return;
     const requestId = ++ticketOpenRequest;
     const eligible = () => requestId === ticketOpenRequest && !document.hidden &&
@@ -560,7 +561,7 @@
       if (!ready) throw Error('Bank unavailable');
       const questions = v7Module.validateMarathonBank(QUESTIONS);
       const copy = v7Module.v7Copy(activeLang);
-      const run = v7Marathon.restore(questions, reset);
+      const run = v7Marathon.restore(questions, reset, answerLangCode());
       currentSession = {mode:'marathon', title:copy.names[2], modeLabel:copy.names[2],
         ticketIndex:null, examEndsAt:null, ...run};
       if (run.finished) return finishSession(false, {preview:true});
@@ -742,7 +743,7 @@
     if (session.mode === 'marathon') { v7Marathon?.checkpoint(session); return; }
     if (!miniActive() || session.mode !== 'ticket') return;
     const { ticketIndex, index, answers, startedAt } = session;
-    writeStorage(MINI_DRAFT_KEY, JSON.stringify({ ticketIndex, index, answers, elapsedMs: Date.now() - startedAt }));
+    writeStorage(MINI_DRAFT_KEY, JSON.stringify({ ticketIndex, index, answers, answerLangs: session.answerLangs, elapsedMs: Date.now() - startedAt }));
   }
 
   function renderMiniHome() {
@@ -1872,6 +1873,7 @@
   }
 
   async function startLessonPractice(onlyList = null, block = activeLessonBlock) {
+    if (waitingForMiniKeys(() => startLessonPractice(onlyList, block))) return;
     const tx = lessonCopy();
     const chosen = lessonCatalog.practice.filter(q => q.block === block);
     if (!onlyList && !chosen.length) return;
@@ -3127,6 +3129,7 @@
 
   // ---------- Session ----------
   async function startTicket(ticketIndex, jumpToNumber, draft = null) {
+    if (waitingForMiniKeys(() => startTicket(ticketIndex, jumpToNumber, draft))) return;
     const number = ticketIndex + 1;
     if (!isTicketUnlocked(number)) { pendingLockedTicket = number; openSubscription(number); return; }
     const opening = ++ticketOpenRequest;
@@ -3180,6 +3183,7 @@
       for (const [index, answer] of Object.entries(draft.answers)) {
         if (!/^\d+$/.test(index) || !questions[index] || !Number.isInteger(answer)
             || answer < 0 || answer >= getQuestionOptions(questions[index]).length) continue;
+        (currentSession.answerLangs ??= {})[index] = /^[ruc]$/.test(draft.answerLangs?.[index] || '') ? draft.answerLangs[index] : answerLangCode();
         currentSession.answers[index] = answer;
         currentSession.revealed[index] = true;
       }
@@ -3195,6 +3199,7 @@
   }
 
   function startRandomTicket() {
+    if (waitingForMiniKeys(() => startRandomTicket())) return;
     if (!DATA || fullQuestionBank !== hasAccess()) return runWithQuestions(startRandomTicket);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
@@ -3218,6 +3223,7 @@
   }
 
   function startExam() {
+    if (waitingForMiniKeys(() => startExam())) return;
     if (!DATA || fullQuestionBank !== hasAccess()) return runWithQuestions(startExam);
     if (QUESTIONS.length === 0) return;
     const shuffled = shuffledCopy(QUESTIONS);
@@ -3253,6 +3259,7 @@
   }
 
   function startErrorsMode(onlyList) {
+    if (waitingForMiniKeys(() => startErrorsMode(onlyList))) return;
     if (!hasAccess()) return openSubscription();
     if (!fullQuestionBank) return runWithQuestions(() => startErrorsMode(onlyList));
     const list = onlyList || getWrongQuestions();
@@ -3355,15 +3362,36 @@
     for (const [idxStr, selected] of Object.entries(s.answers)) {
       const q = s.questions[Number(idxStr)];
       if (!q) continue;
-      if (isCorrect(q, selected)) c++;
+      if (isCorrect(q, selected, answerLang(s, idxStr))) c++;
     }
     return c;
   }
 
-  function isCorrect(q, selectedIndex) {
-    // correct_option is 1-based in our data
-    return (selectedIndex + 1) === q.correct_option;
+  // This module is never loaded on the ordinary website. A failed download must not start a misgraded quiz.
+  let miniGrader = null, miniGraderRequest = null, gradeIntent = 0;
+  function waitingForMiniKeys(resume) {
+    if (!miniActive() || miniGrader) return false;
+    const intent = ++gradeIntent, before = currentSession, view = document.documentElement.dataset.miniView;
+    miniGraderRequest ??= import('./assets/mini-v7/answer-keys-open1.js?v=1')
+      .then(m => { miniGrader = m.correctOptionForQuestion; })
+      .finally(() => { miniGraderRequest = null; });
+    miniGraderRequest.then(() => {
+      if (intent === gradeIntent && before === currentSession && view === document.documentElement.dataset.miniView) resume();
+    }).catch(() => {
+      if (intent !== gradeIntent) return;
+      const el = $('questionsStatus'); el.hidden = false; el.textContent = QUESTION_STATUS[activeLang][1];
+    });
+    return true;
   }
+  function correctOption(q, lang = activeLang) {
+    return miniActive() ? miniGrader?.(q, lang) ?? null : q.correct_option;
+  }
+  function answerLang(session, index) {
+    const code = miniActive() && session.answerLangs?.[index];
+    return code === 'r' ? 'ru' : code === 'u' ? 'uz' : code === 'c' ? 'uz_cyrl' : activeLang;
+  }
+  function answerLangCode() { return activeLang === 'uz' ? 'u' : activeLang === 'uz_cyrl' ? 'c' : 'r'; }
+  function isCorrect(q, selectedIndex, lang = activeLang) { return (selectedIndex + 1) === correctOption(q, lang); }
 
   function renderDots() {
     const s = currentSession;
@@ -3376,7 +3404,7 @@
       b.className = 'q-dot';
       if (i === s.index) b.classList.add('current');
       if (s.answers[i] !== undefined) {
-        b.classList.add(isCorrect(q, s.answers[i]) ? 'answered-ok' : 'answered-bad');
+        b.classList.add(isCorrect(q, s.answers[i], answerLang(s, i)) ? 'answered-ok' : 'answered-bad');
       }
       b.textContent = String(i + 1);
       b.title = `${t('question')} ${i + 1}`;
@@ -3532,12 +3560,13 @@
     if (!s) return;
     const q = s.questions[s.index];
     if (!q) return;
+    const lang = answerLang(s, s.index);
 
     $('qBadge').textContent = miniActive() ? `${t('question')} ${s.index + 1}` : `Вопрос ${s.index + 1}`;
     $('qNumber').textContent = Number.isInteger(q.ticket_number) && Number.isInteger(q.ticket_order)
       ? `${t('ticketN', q.ticket_number)} · ${t('question')} ${q.ticket_order}`
       : (q.number ? `№ ${q.number}` : '');
-    $('qText').textContent = getQuestionText(q);
+    $('qText').textContent = getQuestionText(q, lang);
     showQuestionVoice(q);
     setDifficultLabel(s, q);
 
@@ -3556,7 +3585,7 @@
     }
 
     // options
-    const options = getQuestionOptions(q);
+    const options = getQuestionOptions(q, lang);
     const selected = s.answers[s.index];
     const revealed = !!s.revealed[s.index];
     const list = $('optionsList');
@@ -3570,7 +3599,7 @@
 
       if (revealed) {
         btn.disabled = true;
-        const correct = isCorrect(q, i);
+        const correct = isCorrect(q, i, lang);
         const isSelected = selected === i;
         if (correct) btn.classList.add('correct');
         if (isSelected && !correct) btn.classList.add('wrong');
@@ -3591,20 +3620,20 @@
     explText.hidden = false;
     if (revealed && selected !== undefined) {
       fb.style.display = '';
-      const ok = isCorrect(q, selected);
+      const ok = isCorrect(q, selected, lang);
       banner.className = 'feedback-banner ' + (ok ? 'ok' : 'bad');
       if (miniActive() && !hasAccess()) banner.classList.add('mini-feedback-sr');
       if (ok) {
         banner.textContent = t('correct');
       } else {
-        const correctIdx = (q.correct_option || 1) - 1;
+        const correctIdx = (correctOption(q, lang) || 1) - 1;
         const correctText = options[correctIdx] || '';
         banner.textContent = `Неправильно. Правильный ответ: ${String.fromCharCode(65 + correctIdx)}.`;
         // also show correct text in banner for clarity
         if (correctText) banner.textContent = `Неправильно. Правильный ответ: ${String.fromCharCode(65 + correctIdx)} — ${correctText}`;
         if (miniActive()) banner.textContent = `${t('correctAnswer')} · ${String.fromCharCode(65 + correctIdx)}${correctText ? ' — ' + correctText : ''}`;
       }
-      const expl = getQuestionExplanation(q);
+      const expl = getQuestionExplanation(q, lang);
       if (expl) {
         explBox.style.display = '';
         explText.textContent = expl;
@@ -3629,8 +3658,8 @@
     if (revealed && hasAccess() && s.mode === 'ticket' && !fullQuestionBank && !questionDataRequest) {
       void ensureQuestions(true, true);
     }
-    const canListen = hasAccess() && s.mode === 'ticket' && activeLang !== 'ru' && (byNumber.get(q.number) || q).explanation_uz
-      && revealed && selected !== undefined && !isCorrect(q, selected);
+    const canListen = hasAccess() && s.mode === 'ticket' && lang !== 'ru' && (byNumber.get(q.number) || q).explanation_uz
+      && revealed && selected !== undefined && !isCorrect(q, selected, lang);
     setExplanationAudio(canListen ? q.number : null);
     updateProgress();
   }
@@ -3664,14 +3693,14 @@
     });
   }
 
-  function getQuestionText(q) {
-    if (activeLang === 'uz') return q.text_uz || q.text || '';
-    if (activeLang === 'uz_cyrl') return q.text_uz_cyrl || q.text_uz || q.text || '';
+  function getQuestionText(q, lang = activeLang) {
+    if (lang === 'uz') return q.text_uz || q.text || '';
+    if (lang === 'uz_cyrl') return q.text_uz_cyrl || q.text_uz || q.text || '';
     return q.text || '';
   }
-  function getQuestionOptions(q) {
-    if (activeLang === 'uz') return (Array.isArray(q.options_uz) && q.options_uz.length ? q.options_uz : q.options) || [];
-    if (activeLang === 'uz_cyrl') return (Array.isArray(q.options_uz_cyrl) && q.options_uz_cyrl.length ? q.options_uz_cyrl : (Array.isArray(q.options_uz) && q.options_uz.length ? q.options_uz : q.options)) || [];
+  function getQuestionOptions(q, lang = activeLang) {
+    if (lang === 'uz') return (Array.isArray(q.options_uz) && q.options_uz.length ? q.options_uz : q.options) || [];
+    if (lang === 'uz_cyrl') return (Array.isArray(q.options_uz_cyrl) && q.options_uz_cyrl.length ? q.options_uz_cyrl : (Array.isArray(q.options_uz) && q.options_uz.length ? q.options_uz : q.options)) || [];
     return q.options || [];
   }
   function isFirstTicketExplanation(q) {
@@ -3679,12 +3708,12 @@
       && q.ticket_index === 0 && q.ticket_number === 1;
   }
 
-  function getQuestionExplanation(q) {
+  function getQuestionExplanation(q, lang = activeLang) {
     if (currentSession?.lessonBlock) return ''; // This test uses the explanations inside its matching video lessons.
     if (!hasAccess() && !isFirstTicketExplanation(q)) return '';
     if (hasAccess() && fullQuestionBank) q = byNumber.get(q.number) || q;
-    if (activeLang === 'uz') return q.explanation_uz || q.explanation || '';
-    if (activeLang === 'uz_cyrl') return q.explanation_uz_cyrl || q.explanation_uz || q.explanation || '';
+    if (lang === 'uz') return q.explanation_uz || q.explanation || '';
+    if (lang === 'uz_cyrl') return q.explanation_uz_cyrl || q.explanation_uz || q.explanation || '';
     return q.explanation || '';
   }
   function resolveImage(q) {
@@ -3723,6 +3752,7 @@
     if (!s || s.finished) return;
     if (s.revealed[s.index]) return; // already answered
     const q = s.questions[s.index];
+    if (miniActive()) (s.answerLangs ??= {})[s.index] = answerLangCode();
     s.answers[s.index] = optionIndex;
     s.revealed[s.index] = true;
     if (s.mode === 'ticket' && Number.isInteger(s.ticketIndex) && s.ticketIndex >= 0
@@ -3791,7 +3821,7 @@
         mistakes.push({ q, selected: null, index: i });
         // mark as wrong in global errors? only if user actually saw/answered - better mark as wrong so they repeat
         if (!preview && !s.lessonBlock && s.mode !== 'marathon') markAnswer(q.number, -1, false);
-      } else if (isCorrect(q, sel)) {
+      } else if (isCorrect(q, sel, answerLang(s, i))) {
         correct++;
       } else {
         wrong++;
@@ -3899,9 +3929,10 @@
       block.style.display = 'none';
     } else {
       block.style.display = '';
-      mistakes.forEach(({ q, selected }) => {
-        const opts = getQuestionOptions(q);
-        const correctIdx = (q.correct_option || 1) - 1;
+      mistakes.forEach(({ q, selected, index }) => {
+        const lang = answerLang(s, index);
+        const opts = getQuestionOptions(q, lang);
+        const correctIdx = (correctOption(q, lang) || 1) - 1;
         const item = document.createElement('div');
         item.className = 'mistake-card';
 
@@ -3918,7 +3949,7 @@
         const questionLabel = `${miniActive() ? t('question') : 'Вопрос'} № ${q.number || ''}`;
         const imgAlt = miniActive() ? questionLabel : `Иллюстрация к вопросу ${q.number}`;
         const imgHtml = imgSrc ? `<img class="mistake-img" src="${escapeAttr(imgSrc)}" alt="${escapeAttr(imgAlt)}" loading="lazy" onerror="this.style.display='none'">` : '';
-        const expl = getQuestionExplanation(q);
+        const expl = getQuestionExplanation(q, lang);
         const autoNote = q.explanation_type === 'auto' ? `<div class="explanation-note">${escapeHtml(t('autoNote'))}</div>` : '';
         const explanation = miniActive() ? escapeHtml(t('explanation')) : 'Пояснение:';
         const explHtml = expl ? `<div class="mistake-expl"><strong>${explanation}</strong> ${escapeHtml(expl)}${autoNote}</div>` : '';
@@ -3929,7 +3960,7 @@
             ${miniActive() ? '' : '<span class="mistake-badge">Ошибка</span>'}
           </div>
           ${imgHtml}
-          <div class="mistake-text">${escapeHtml(getQuestionText(q))}</div>
+          <div class="mistake-text">${escapeHtml(getQuestionText(q, lang))}</div>
           <div class="mistake-answers">${answersHtml}</div>
           ${explHtml}
         `;
@@ -4006,7 +4037,7 @@
     const wrong = [];
     s.questions.forEach((q, i) => {
       const sel = s.answers[i];
-      if (sel === undefined || !isCorrect(q, sel)) wrong.push(q);
+      if (sel === undefined || !isCorrect(q, sel, answerLang(s, i))) wrong.push(q);
     });
     if (wrong.length === 0) {
       alert(t('noErrorsSession'));
