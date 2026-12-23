@@ -3465,7 +3465,6 @@
     const id = q?.source_global_id || q?.sourceId || '';
     const pair = /^t_([1-9]|[1-5][0-9]|6[0-5])_q_([1-9]|1[0-9]|20)$/.exec(id);
     if (!isTelegramMiniApp() || !CONFIG.API_URL || !['uz','uz_cyrl'].includes(activeLang)
-        || ['t_16_q_20','t_48_q_8','t_50_q_18','t_54_q_1','t_55_q_9','t_61_q_3','t_61_q_20','t_62_q_6'].includes(id)
         || !pair || (Number(pair[1]) === 65 && Number(pair[2]) > 7)
         || typeof q.text_uz !== 'string' || !q.text_uz.trim()
         || (q.ticket_number != null && q.ticket_number !== Number(pair[1]))
