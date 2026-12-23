@@ -494,7 +494,7 @@
   async function enableV7() {
     if (!isTelegramMiniApp() || v7Ui) return;
     try {
-      const module = await import('./assets/mini-v7/mini-v7.js?v=7-2');
+      const module = await import('./assets/mini-v7/mini-v7.js?v=7-3');
       await module.loadV7Style();
       v7Module = module;
       const telegram = getTelegramWebApp();
@@ -1538,7 +1538,7 @@
       }
     });
   }
-  function lessonVoiceCredit(includeQuestionVoice = false) {
+  function lessonVoiceCredit() {
     const credit = document.createElement('p');
     credit.className = 'learning-credit';
     const license = document.createElement('a');
@@ -1551,16 +1551,7 @@
     voice.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
     voice.rel = license.rel;
     voice.target = '_blank';
-    if (includeQuestionVoice) {
-      const originalModel = document.createElement('a');
-      originalModel.href = 'https://huggingface.co/kyutai/pocket-tts';
-      originalModel.rel = license.rel; originalModel.target = '_blank';
-      originalModel.textContent = 'Kyutai Pocket TTS';
-      const heading = {ru:'Озвучка видео и вопросов: ', uz:'Video va savollar ovozi: ', uz_cyrl:'Видео ва саволлар овози: '}[activeLang];
-      credit.replaceChildren(heading, voice, ' · ', originalModel, ', adapted for TurboTest ·', license);
-    } else {
-      credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
-    }
+    credit.replaceChildren('Voice: ', voice, ', adapted for TurboTest ·', license);
     return credit;
   }
 
@@ -1578,7 +1569,8 @@
     dialog.setAttribute('aria-label', trigger.getAttribute('aria-label') || lessonDesignCopy().watch);
     const slot = document.createElement('div');
     slot.className = 'learning-media ld-player';
-    dialog.append(slot, lessonVoiceCredit());
+    dialog.append(slot);
+    if (!miniActive()) dialog.append(lessonVoiceCredit());
     $('lessonList').append(dialog);
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
@@ -1872,7 +1864,7 @@
     });
     if (shown.length) list.append(rows);
     paintLessonProgress();
-    list.append(lessonVoiceCredit(miniModes));
+    if (!miniActive()) list.append(lessonVoiceCredit());
     if (v7PendingTrial) {
       v7PendingTrial = false;
       list.querySelector('[data-global="1"] .learning-watch')?.click();

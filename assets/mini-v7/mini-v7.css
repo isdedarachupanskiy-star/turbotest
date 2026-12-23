@@ -99,3 +99,4 @@ html[data-mini-v7] .section-banner h1{max-width:calc(100% - clamp(68px,17vw,106p
 html[data-mini-v7] .subscription-dialog .banner-pro h1{font-size:clamp(23px,6.3vw,38px)}
 
 html[data-mini-v7] .hero.v7-hero{justify-content:flex-start;text-align:left}
+html[data-mini-v7] .v7-licenses-link{display:inline-flex;align-items:center;min-height:44px;margin-top:5px;padding:0 6px;color:#aabdce;font-size:12px;text-decoration:underline}

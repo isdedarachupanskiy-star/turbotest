@@ -86,7 +86,7 @@ export function loadV7Style() {
   return Promise.all(['mini-v7-art.css','mini-v7.css'].map(name => new Promise((resolve,reject) => {
     const link = node('link');
     link.rel = 'stylesheet';
-    link.href = new URL(name+'?v=7-1',import.meta.url);
+    link.href = new URL(name+'?v=7-3',import.meta.url);
     link.onload = resolve; link.onerror = reject;
     document.head.append(link);
   })));
@@ -216,7 +216,9 @@ export function mountV7(api) {
   const profileBookmarks=row('','',art.perks.video,api.saved);
   const profileMenuTitle=node('h2');
   profileMenu.append(profileMenuTitle,profilePro,profileErrors,profileBookmarks,lastResult,$('miniReferral'));
-  profile.append(banners.profile,profileName,profileProgress,profileMenu);
+  const licenses = node('a','v7-licenses-link');
+  licenses.target = '_blank'; licenses.rel = 'noopener noreferrer';
+  profile.append(banners.profile,profileName,profileProgress,profileMenu,licenses);
   main.append(guide,profile);
   const sub=$('subscriptionTitle');
   sub.before(banners.pro);
@@ -233,6 +235,9 @@ export function mountV7(api) {
     banners.pro.querySelector('h1').id='v7-pro-title';
     $('subscriptionModal').querySelector('[role="dialog"]').setAttribute('aria-labelledby','v7-pro-title');
     profileName.textContent=api.name();
+    const lang=api.lang();
+    licenses.textContent={ru:'Лицензии',uz:'Litsenziyalar',uz_cyrl:'Лицензиялар'}[lang];
+    licenses.href=new URL('licenses.html#'+({ru:'ru',uz:'uz',uz_cyrl:'uz-cyrl'})[lang],import.meta.url);
     guideRows.forEach((b,i)=>{
       const title=b.querySelector('b');
       title.textContent=c.guides[i]; b.querySelector('.v7-chip').textContent=i===0?c.free:'PRO';
