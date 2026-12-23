@@ -2873,7 +2873,7 @@
   }
 
   function showView(name, scrollBehavior = 'smooth') {
-    if (name !== 'quiz') setExplanationAudio(null);
+    if (name !== 'quiz') { stopQuestionVoice(true); setExplanationAudio(null); }
     if (name !== 'lessons') closeLessonMedia();
     if (miniActive()) {
       document.documentElement.dataset.miniView = name;
@@ -3174,6 +3174,136 @@
       wrap.appendChild(b);
     });
   }
+
+  // Question narration is independent of answer explanations and only exists for Telegram Uzbek questions.
+  let questionVoice = null;
+  function questionVoiceCopy() {
+    return activeLang === 'uz_cyrl'
+      ? {listen:'Саволни тинглаш', stop:'Овозни тўхтатиш', wait:'Овоз юкланмоқда…', pro:'Савол аудиоси · PRO', retry:'Қайта уриниш', adapted:'TurboTest учун мослаштирилган'}
+      : {listen:'Savolni tinglash', stop:'Ovozni to‘xtatish', wait:'Ovoz yuklanmoqda…', pro:'Savol audiosi · PRO', retry:'Qayta urinish', adapted:'TurboTest uchun moslashtirilgan'};
+  }
+  function refreshQuestionVoiceButton() {
+    const state = questionVoice;
+    if (!state || !state.id) return;
+    const words = questionVoiceCopy();
+    const locked = state.ticket !== 1 && !hasAccess();
+    state.button.textContent = locked ? words.pro : state.abort ? words.wait :
+      !state.player.paused ? words.stop : state.error ? words.retry : words.listen;
+    state.button.setAttribute('aria-pressed', String(Boolean(state.url && !state.player.paused)));
+    state.button.setAttribute('aria-busy', String(Boolean(state.abort)));
+    state.attribution.title = words.adapted;
+  }
+  function stopQuestionVoice(hide = false) {
+    const state = questionVoice;
+    if (!state) return;
+    state.epoch++;
+    state.abort?.abort();
+    state.abort = null;
+    state.player.pause();
+    if (state.url) {
+      state.player.removeAttribute('src');
+      state.player.load();
+      URL.revokeObjectURL(state.url);
+      state.url = '';
+    }
+    state.error = false;
+    if (hide) { state.row.hidden = true; state.id = ''; }
+    refreshQuestionVoiceButton();
+  }
+  function showQuestionVoice(q) {
+    const id = q?.source_global_id || q?.sourceId || '';
+    const pair = /^t_([1-9]|[1-5][0-9]|6[0-5])_q_([1-9]|1[0-9]|20)$/.exec(id);
+    if (!isTelegramMiniApp() || !CONFIG.API_URL || !['uz','uz_cyrl'].includes(activeLang)
+        || !pair || (Number(pair[1]) === 65 && Number(pair[2]) > 7)
+        || typeof q.text_uz !== 'string' || !q.text_uz.trim()
+        || (q.ticket_number != null && q.ticket_number !== Number(pair[1]))
+        || (q.ticket_order != null && q.ticket_order !== Number(pair[2]))) {
+      stopQuestionVoice(true);
+      return;
+    }
+    if (!questionVoice) {
+      const row = document.createElement('div');
+      row.style.margin = '0 0 12px';
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'btn btn-ghost';
+      const attribution = document.createElement('small');
+      attribution.style.marginInlineStart = '8px';
+      const name = document.createElement('a');
+      name.href = 'https://huggingface.co/islomov/gapi-uz-gapiring-v2';
+      name.target = '_blank'; name.rel = 'noopener noreferrer'; name.textContent = 'Gapiring v2 by Gapi';
+      const licence = document.createElement('a');
+      licence.href = 'https://creativecommons.org/licenses/by/4.0/';
+      licence.target = '_blank'; licence.rel = 'noopener noreferrer'; licence.textContent = 'CC BY 4.0';
+      attribution.append(name, ' · ', licence);
+      row.append(button, attribution);
+      $('qText').after(row);
+      const player = new Audio();
+      player.preload = 'none';
+      questionVoice = {row, button, attribution, player, epoch:0, id:'', ticket:0, text:'', lang:'', abort:null, url:'', error:false};
+      button.addEventListener('click', playQuestionVoice);
+      for (const event of ['playing','pause','ended']) player.addEventListener(event, refreshQuestionVoiceButton);
+      $('izohAudio')?.addEventListener('playing', () => { if (questionVoice?.url || questionVoice?.abort) stopQuestionVoice(); });
+      player.addEventListener('error', () => {
+        if (!questionVoice?.url) return;
+        stopQuestionVoice(); questionVoice.error = true; refreshQuestionVoiceButton();
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopQuestionVoice(); });
+    }
+    const state = questionVoice;
+    if (state.id !== id || state.text !== q.text_uz || state.lang !== activeLang ||
+        (state.ticket !== 1 && !hasAccess() && (state.abort || state.url))) {
+      stopQuestionVoice();
+    }
+    state.id = id; state.ticket = Number(pair[1]); state.text = q.text_uz; state.lang = activeLang;
+    state.row.hidden = false;
+    refreshQuestionVoiceButton();
+  }
+  async function playQuestionVoice() {
+    const state = questionVoice;
+    if (!state?.id || !isTelegramMiniApp()) return;
+    if (state.ticket !== 1 && !hasAccess()) { stopQuestionVoice(); openSubscription(); return; }
+    if (state.abort || !state.player.paused) { stopQuestionVoice(); return; }
+    $('izohAudio')?.pause();
+    state.error = false;
+    const epoch = state.epoch;
+    if (!state.url) {
+      const controller = new AbortController();
+      state.abort = controller;
+      refreshQuestionVoiceButton();
+      try {
+        const r = await fetch(String(CONFIG.API_URL).replace(/\/$/, '') + '/api/question-voice', {
+          method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({questionId:state.id,questionText:state.text,language:state.lang,initData:getTelegramWebApp()?.initData}),
+          signal:controller.signal
+        });
+        if (controller.signal.aborted || epoch !== state.epoch) return;
+        if (r.status === 403 && state.ticket !== 1) { openSubscription(); return; }
+        if (r.status === 409) { stopQuestionVoice(true); return; }
+        if (!r.ok || !(r.headers.get('content-type') || '').startsWith('audio/mpeg')) throw new Error('Voice unavailable');
+        const audio = await r.blob();
+        if (controller.signal.aborted || epoch !== state.epoch || (state.ticket !== 1 && !hasAccess())) return;
+        state.url = URL.createObjectURL(audio);
+        state.player.src = state.url;
+      } catch {
+        if (!controller.signal.aborted && epoch === state.epoch) state.error = true;
+        return;
+      } finally {
+        if (state.abort === controller) state.abort = null;
+        if (epoch === state.epoch) refreshQuestionVoiceButton();
+      }
+    }
+    if (epoch !== state.epoch || !state.url) return;
+    if (state.player.ended) state.player.currentTime = 0;
+    try { await state.player.play(); } catch (e) {
+      // A WebView may need a second tap once the authenticated download is ready.
+      if (epoch === state.epoch && e?.name !== 'NotAllowedError') {
+        stopQuestionVoice(); state.error = true;
+      }
+    }
+    if (epoch === state.epoch) refreshQuestionVoiceButton();
+  }
+
+
   function renderQuestion() {
     const s = currentSession;
     if (!s) return;
@@ -3185,6 +3315,7 @@
       ? `${t('ticketN', q.ticket_number)} · ${t('question')} ${q.ticket_order}`
       : (q.number ? `№ ${q.number}` : '');
     $('qText').textContent = getQuestionText(q);
+    showQuestionVoice(q);
     setDifficultLabel(s, q);
 
     // image
