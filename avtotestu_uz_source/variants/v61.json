@@ -194,70 +194,70 @@
         "media_url": "u690uz.webp",
         "content": {
             "uz_lat": {
-                "text": "Yotiq uzluksiz sariq chiziq «To'xtash taqiqlangan» belgisi bilan birga to'xtashga ruxsat etadi:",
+                "text": "Rasmdagi sariq 1.4 chizig‘i 3.27 belgisi bilan birga qo‘llanishi mumkin. Aynan 3.27 belgisining ta’siri haqida qaysi javob to‘g‘ri?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Faqat belgilangan yo'nalishdagi transport vositalariga va yo'nalishsiz yengil taksilarga",
+                        "text": "Belgi yo‘nalishli transport vositalariga ta’sir qilmaydi. Yo‘nalishsiz yengil taksilar uchun esa yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida istisno bor",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Avtobuslarga va trolleybuslarga",
+                        "text": "Belgi har qanday avtobusga, hatto yo‘nalishli bo‘lmagan avtobusga ham ta’sir qilmaydi",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Yo'lovchilarni tushiradigan barcha transport vositalariga",
+                        "text": "Yo‘lovchi tushirish vaqtida belgi hech bir transport vositasiga ta’sir qilmaydi",
                         "is_correct": false
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Ётиқ узлуксиз сариқ чизиқ «Тўхташ тақиқланган» белгиси билан бирга тўхташга рухсат этади:",
+                "text": "Расмдаги сариқ 1.4 чизиғи 3.27 белгиси билан бирга қўлланиши мумкин. Айнан 3.27 белгисининг таъсири ҳақида қайси жавоб тўғри?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Фақат белгиланган йўналишдаги транспорт воситаларига ва йўналишсиз енгил таксиларга",
+                        "text": "Белги йўналишли транспорт воситаларига таъсир қилмайди. Йўналишсиз енгил таксилар учун эса йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида истисно бор",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Автобусларга ва троллейбусларга",
+                        "text": "Белги ҳар қандай автобусга, ҳатто йўналишли бўлмаган автобусга ҳам таъсир қилмайди",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Йўловчиларни туширадиган барча транспорт воситаларига",
+                        "text": "Йўловчи тушириш вақтида белги ҳеч бир транспорт воситасига таъсир қилмайди",
                         "is_correct": false
                     }
                 ]
             },
             "ru": {
-                "text": "Сплошная желтая линия горизонтальной разметки в сочетании со знаком «Остановка запрещена» разрешает остановку:",
+                "text": "Показанная жёлтая линия 1.4 может применяться вместе со знаком 3.27. Какое утверждение о действии самого знака 3.27 верно?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Только маршрутным транспортным средствам и немаршрутным легковым такси",
+                        "text": "Знак не действует на маршрутные транспортные средства; для немаршрутного легкового такси есть исключение при посадке или высадке пассажиров, погрузке или выгрузке груза",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Автобусам и троллейбусам",
+                        "text": "Знак не действует на любой автобус, даже если тот не является маршрутным",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Всем транспортным средствам, производящим высадку пассажиров",
+                        "text": "При высадке пассажиров знак не действует ни на какое транспортное средство",
                         "is_correct": false
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 2-ilovasi 1-bo‘limining oltinchi xatboshisiga asosan: 1.4 - to‘xtash taqiqlangan joyni bildiradi. Yakka holda yoki 3.27 “To‘xtash taqiqlangan” yo‘l belgisi bilan qo‘llaniladi hamda yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi. YHQ 1-ilovasi 3-bo‘limining o‘ttiz sakkizinchi xatboshisiga asosan: 3.27 belgisiga amal qilish yo‘nalishli transport vositalariga ta'sir qilmaydi.",
-            "uz_cyr": "ЙҲҚ 2-иловаси 1-бўлимининг олтинчи хатбошисига асосан: 1.4 - тўхташ тақиқланган жойни билдиради. Якка ҳолда ёки 3.27 “Тўхташ тақиқланган” йўл белгиси билан қўлланилади ҳамда йўлнинг қатнов қисми четига ёки йўл четидаги тўсиқ устидан чизилади. ЙҲҚ 1-иловаси 3-бўлимининг ўттиз саккизинчи хатбошисига асосан: 3.27 белгисига амал қилиш йўналишли транспорт воситаларига таъсир қилмайди.",
-            "ru": "Согласно абзацу шестому раздела 1 приложения 2 ПДД: 1.4 — обозначает место, где остановка запрещена. Применяется отдельно или вместе с дорожным знаком 3.27 «Остановка запрещена» и наносится на край проезжей части либо на придорожное ограждение. Согласно абзацу тридцать восьмому раздела 3 приложения 1 ПДД: действие знака 3.27 не распространяется на маршрутные транспортные средства."
+            "uz_lat": "YHQning 1-ilovasida 3.27 belgisi bo‘yicha yo‘nalishli transport vositalari uchun, shuningdek, yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida yo‘nalishsiz yengil taksilar uchun istisno belgilangan. To‘xtashga oid boshqa cheklovlar saqlanadi.",
+            "uz_cyr": "ЙҲҚнинг 1-иловасида 3.27 белгиси бўйича йўналишли транспорт воситалари учун, шунингдек, йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида йўналишсиз енгил таксилар учун истисно белгиланган. Тўхташга оид бошқа чекловлар сақланади.",
+            "ru": "В приложении 1 к ПДД указаны исключения из действия знака 3.27 для маршрутного транспорта и отдельно для немаршрутного легкового такси во время посадки или высадки пассажиров, погрузки или выгрузки груза. Они не отменяют другие ограничения на остановку."
         }
     },
     {
@@ -536,7 +536,7 @@
                     },
                     {
                         "id": 4,
-                        "text": "Bevosita shu trotuar yoki yo'lkalarda joylashgan savdo yoki boshqa korxonalarga xizmat ko'rsatishda yo'l qo'yiladi",
+                        "text": "Bevosita trotuar yoki piyodalar yo‘lkasi yonidagi obyektga yuk yetkazish uchun boshqa kirish yo‘li bo‘lmasa va harakat xavfsizligi ta’minlansa, eng yaqin yo‘ldan kirish mumkin",
                         "is_correct": true
                     }
                 ]
@@ -561,7 +561,7 @@
                     },
                     {
                         "id": 4,
-                        "text": "Бевосита шу тротуар ёки йўлкаларда жойлашган савдо ёки бошқа корхоналарга хизмат кўрсатишда йўл қўйилади",
+                        "text": "Бевосита тротуар ёки пиёдалар йўлкаси ёнидаги объектга юк етказиш учун бошқа кириш йўли бўлмаса ва ҳаракат хавфсизлиги таъминланса, энг яқин йўлдан кириш мумкин",
                         "is_correct": true
                     }
                 ]
@@ -576,7 +576,7 @@
                     },
                     {
                         "id": 2,
-                        "text": "Допускается при обслуживании торговых и других предприятий расположенных непосредственно у этих тротуаров или дорожек",
+                        "text": "Для подвоза груза к объекту непосредственно у тротуара или дорожки можно подъехать по кратчайшему пути, если другого подъезда нет и обеспечена безопасность движения",
                         "is_correct": true
                     },
                     {
@@ -1578,55 +1578,55 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "Yuk avtomobilining yukxonasida 8 nafardan ko'p odamlarni tashish qaysi haydovchilarga ruxsat beriladi?",
+                "text": "Yuk avtomobilining odam tashish uchun jihozlangan yukxonasida yo‘lovchilarni kim tashishi mumkin, agar kabinadagi yo‘lovchilar bilan birga ularning soni sakkiz nafardan ortiq bo‘lsa?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "«D» va «C» toifadagi transport vositalarini boshqarish huquqiga ega bo'lgan va shu toifadagi transport vositalaridan birini 3 yildan ortiq boshqargan haydovchilarga",
+                        "text": "C va D toifalarini boshqarish huquqiga ega hamda C toifasidagi transport vositasini kamida uch yil boshqargan haydovchi",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "«C» toifadagi transport vositasini boshqarish huquqi guvohnomasi bo'lib, shu avtomobilda uch yillik ish davriga ega bo'lgan haydovchilarga",
+                        "text": "Faqat C toifasiga ega va shu toifadagi transport vositasini uch yil boshqargan haydovchi",
                         "is_correct": false
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Юк автомобилининг юкхонасида 8 нафардан кўп одамларни ташиш қайси ҳайдовчиларга рухсат берилади?",
+                "text": "Юк автомобилининг одам ташиш учун жиҳозланган юкхонасида йўловчиларни ким ташиши мумкин, агар кабинадаги йўловчилар билан бирга уларнинг сони саккиз нафардан ортиқ бўлса?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "«D» ва «С» тоифадаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган ва шу тоифадаги транспорт воситаларидан бирини 3 йилдан ортиқ бошқарган ҳайдовчиларга",
+                        "text": "C ва D тоифаларини бошқариш ҳуқуқига эга ҳамда C тоифасидаги транспорт воситасини камида уч йил бошқарган ҳайдовчи",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "«С» тоифадаги транспорт воситасини бошқариш ҳуқуқи гувоҳномаси бўлиб, шу автомобилда уч йиллик иш даврига эга бўлган ҳайдовчиларга",
+                        "text": "Фақат C тоифасига эга ва шу тоифадаги транспорт воситасини уч йил бошқарган ҳайдовчи",
                         "is_correct": false
                     }
                 ]
             },
             "ru": {
-                "text": "Каким водителям разрешается перевозка людей в кузове грузового автомобиля более 8 человек?",
+                "text": "Кто вправе перевозить пассажиров в оборудованном для этого кузове грузовика, если общее число пассажиров в кузове и кабине превышает восемь?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Водителям, имеющим удостоверение на право управления транспортными средствами категорий «D» и «C» и стаж управления транспортными средствами одной из этих категорий более 3 лет",
+                        "text": "Водитель с правом управления категориями C и D и стажем управления транспортом категории C не менее трёх лет",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Водителям, имеющим удостоверение на право управления транспортным средством категории «C» и трёхлетний стаж управления этим автомобилем",
+                        "text": "Водитель только с категорией C и трёхлетним стажем управления транспортом этой категории",
                         "is_correct": false
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 26-bobi 152-bandiga asosan: Yuk avtomobilining yukxonasida odam tashish “C” toifasidagi transport vositalarini boshqarish huquqiga ega bo‘lgan, odamlar soni kabinadagi yo‘lovchilarni ham qo‘shib hisoblaganda 8 nafardan ortiq bo‘lganda esa, “C” va “D” toifalaridagi transport vositalarini boshqarish huquqiga ega bo‘lgan va shu toifaga taalluqli transport vositalaridan birini 3 yildan ortiq boshqargan haydovchilar tomonidan amalga oshirilishi kerak. Harbiy haydovchilarga yuk avtomobillarida odam tashishga ruxsat berish O‘zbekiston Respublikasi Mudofaa vazirligi tomonidan belgilangan tartibda amalga oshiriladi.",
-            "uz_cyr": "ЙҲҚ 26-боби 152-бандига асосан: Юк автомобилининг юкхонасида одам ташиш “С” тоифасидаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган, одамлар сони кабинадаги йўловчиларни ҳам қўшиб ҳисоблаганда 8 нафардан ортиқ бўлганда эса, “С” ва “D” тоифаларидаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган ва шу тоифага тааллуқли транспорт воситаларидан бирини 3 йилдан ортиқ бошқарган ҳайдовчилар томонидан амалга оширилиши керак. Ҳарбий ҳайдовчиларга юк автомобилларида одам ташишга рухсат бериш Ўзбекистон Республикаси Мудофаа вазирлиги томонидан белгиланган тартибда амалга оширилади.",
-            "ru": "Согласно пункту 152 главы 26 ПДД: перевозка людей в кузове грузового автомобиля должна осуществляться водителями, имеющими право управления транспортными средствами категории «C», а при количестве людей, включая пассажиров в кабине, более 8 — водителями, имеющими право управления транспортными средствами категорий «C» и «D» и управлявшими одним из транспортных средств этих категорий более 3 лет. Допуск военных водителей к перевозке людей на грузовых автомобилях осуществляется в порядке, установленном Министерством обороны Республики Узбекистан."
+            "uz_lat": "YHQning 152-bandiga ko‘ra, haydovchi C toifasidagi transport vositasini kamida uch yil boshqargan bo‘lishi kerak. Kabinadagi yo‘lovchilar bilan birga sakkiz nafardan ortiq odam tashilsa, D toifasi ham talab etiladi.",
+            "uz_cyr": "ЙҲҚнинг 152-бандига кўра, ҳайдовчи C тоифасидаги транспорт воситасини камида уч йил бошқарган бўлиши керак. Кабинадаги йўловчилар билан бирга саккиз нафардан ортиқ одам ташилса, D тоифаси ҳам талаб этилади.",
+            "ru": "По пункту 152 ПДД требуется минимум три года управления транспортом категории C. Если вместе с пассажирами в кабине перевозят более восьми человек, дополнительно нужна категория D."
         }
     }
 ]

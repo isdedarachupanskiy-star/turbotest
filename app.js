@@ -1878,17 +1878,25 @@
     const chosen = lessonCatalog.practice.filter(q => q.block === block);
     if (!onlyList && !chosen.length) return;
     const previous = currentSession;
-    const images = new Map();
+    const originalsByNumber = new Map();
     const requestBlock = activeLessonBlock;
     if (!onlyList) {
       try {
         const tickets = [...new Set(chosen.map(q => q.ticket_number))];
         const originals = (await Promise.all(tickets.map(ticket => getTicketQuestions(ticket) || loadPublicTicket(ticket)))).flat();
-        for (const item of originals) images.set(item.number, item.image);
+        for (const item of originals) originalsByNumber.set(item.number, item);
       } catch { alert(tx.error); return; }
       if (previous !== currentSession || requestBlock !== activeLessonBlock || (viewLessons.hidden && !previous?.lessonBlock)) return;
     }
-    const questions = onlyList || chosen.map(q => ({ ...q, image: images.get(q.number) || '' }));
+    const questions = onlyList || chosen.map(q => {
+      const original = originalsByNumber.get(q.number);
+      if (miniActive() && (q.number === 320 || q.number === 444)) {
+        if (!original || original.source_global_id !== q.sourceId) return null;
+        return { ...q, ...original };
+      }
+      return { ...q, image: original?.image || '' };
+    });
+    if (questions.some(q => !q)) { alert(tx.error); return; }
     if (questions.some(q => q.needsImage && !q.image)) { alert(tx.error); return; }
     currentSession = {
       lessonBlock: block, mode: onlyList ? 'errors' : 'lesson-test', ticketIndex: null,
@@ -1917,10 +1925,11 @@
     return bankTicket || publicTickets.get(number) || null;
   }
 
+  const auditedTickets = new Set([16, 23, 29, 31, 41, 44, 48, 49, 50, 54, 55, 56, 61, 62, 64, 65]);
   function loadPublicTicket(number) {
     if (publicTickets.has(number)) return Promise.resolve(publicTickets.get(number));
     if (publicTicketRequests.has(number)) return publicTicketRequests.get(number);
-    const request = fetch('./question-tickets/open-1/' + number + '.json' + (number === 1 ? '?v=first-explanations-1' : ''))
+    const request = fetch('./question-tickets/open-1/' + number + '.json' + (number === 1 ? '?v=first-explanations-1' : auditedTickets.has(number) ? '?v=audit-r1' : ''))
       .then(response => {
         if (!response.ok) throw new Error('Ticket unavailable');
         return response.json();
@@ -3456,6 +3465,7 @@
     const id = q?.source_global_id || q?.sourceId || '';
     const pair = /^t_([1-9]|[1-5][0-9]|6[0-5])_q_([1-9]|1[0-9]|20)$/.exec(id);
     if (!isTelegramMiniApp() || !CONFIG.API_URL || !['uz','uz_cyrl'].includes(activeLang)
+        || ['t_16_q_20','t_48_q_8','t_50_q_18','t_54_q_1','t_55_q_9','t_61_q_3','t_61_q_20','t_62_q_6'].includes(id)
         || !pair || (Number(pair[1]) === 65 && Number(pair[2]) > 7)
         || typeof q.text_uz !== 'string' || !q.text_uz.trim()
         || (q.ticket_number != null && q.ticket_number !== Number(pair[1]))
@@ -4114,7 +4124,7 @@
     }
     questionDataRequest = (async () => {
       const base = String(CONFIG.API_URL).replace(/\/$/, '');
-      const response = await fetch(`${base}/api/questions?bank=open-1`, full ? {
+      const response = await fetch(`${base}/api/questions?bank=open-1${miniActive() ? '&edition=audit-r1' : ''}`, full ? {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ initData: getTelegramWebApp()?.initData })
       } : undefined);

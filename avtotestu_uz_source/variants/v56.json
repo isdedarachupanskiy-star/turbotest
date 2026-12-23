@@ -1068,7 +1068,7 @@
                     },
                     {
                         "id": 3,
-                        "text": "Faqat yengil avtomobillarga va mototsikllarga, piyodalarning harakatiga xalaqit bermasa, ruxsat etiladi",
+                        "text": "YHQning 89-bandida sanalgan transport vositalariga 5.15 belgisi 7.6.2, 7.6.3 yoki 7.6.6–7.6.9 belgilaridan biri bilan birga o‘rnatilgan joylarda ruxsat etiladi",
                         "is_correct": true
                     }
                 ]
@@ -1088,7 +1088,7 @@
                     },
                     {
                         "id": 3,
-                        "text": "Фақат енгил автомобилларга ва мотоциклларга, пиёдаларнинг ҳаракатига халақит бермаса, рухсат этилади",
+                        "text": "ЙҲҚнинг 89-бандида саналган транспорт воситаларига 5.15 белгиси 7.6.2, 7.6.3 ёки 7.6.6–7.6.9 белгиларидан бири билан бирга ўрнатилган жойларда рухсат этилади",
                         "is_correct": true
                     }
                 ]
@@ -1108,16 +1108,16 @@
                     },
                     {
                         "id": 3,
-                        "text": "Разрешается только легковым автомобилям и мотоциклам при условии, что это не создаст помех движению пешеходов",
+                        "text": "Разрешается для видов транспорта, перечисленных в пункте 89 ПДД, там, где знак 5.15 установлен с табличкой 7.6.2, 7.6.3 или 7.6.6–7.6.9",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 4-bobi 15-bandi 2-xatboshiga muvofiq, piyodalar harakatiga xalaqit bermaslik sharti bilan qatnov qismiga chegaradosh trotuar chetida faqat yengil avtomobillar, mototsikllar, mopedlar va velosipedlarga to‘xtab turishga ruxsat etiladi.",
-            "uz_cyr": "ЙҲҚ 4-боби 15-банди 2-хатбошига мувофиқ, пиёдалар ҳаракатига халақит бермаслик шарти билан қатнов қисмига чегарадош тротуар четида фақат енгил автомобиллар, мотоцикллар, мопедлар ва велосипедларга тўхтаб туришга рухсат этилади.",
-            "ru": "В соответствии с абзацем 2 пункта 15 главы 4 ПДД на краю тротуара, граничащего с проезжей частью, допускается стоянка только легковых автомобилей, мотоциклов, мопедов и велосипедов при условии, что они не мешают движению пешеходов."
+            "uz_lat": "YHQning 89-bandiga ko‘ra, bunday joyda yengil avtomobillar, mototsikllar, elektromototsikllar, mopedlar, skuterlar, kichik hajmdagi mototransport vositalari, velosipedlar va individual harakatlanish vositalari to‘xtab turishi mumkin. 5.15 belgisi bilan birga 7.6.2, 7.6.3 yoki 7.6.6–7.6.9 belgilaridan biri o‘rnatilgan bo‘lishi kerak. Transport vositasi unda ko‘rsatilgan usulda qo‘yiladi.",
+            "uz_cyr": "ЙҲҚнинг 89-бандига кўра, бундай жойда енгил автомобиллар, мотоцикллар, электромотоцикллар, мопедлар, скутерлар, кичик ҳажмдаги мототранспорт воситалари, велосипедлар ва индивидуал ҳаракатланиш воситалари тўхтаб туриши мумкин. 5.15 белгиси билан бирга 7.6.2, 7.6.3 ёки 7.6.6–7.6.9 белгиларидан бири ўрнатилган бўлиши керак. Транспорт воситаси унда кўрсатилган усулда қўйилади.",
+            "ru": "По пункту 89 на таком краю тротуара могут стоять легковые автомобили, мотоциклы, электромотоциклы, мопеды, скутеры, малогабаритные мототранспортные средства, велосипеды и средства индивидуального передвижения. Место должно быть обозначено знаком 5.15 с табличкой 7.6.2, 7.6.3 или 7.6.6–7.6.9; стоять нужно указанным способом."
         }
     },
     {

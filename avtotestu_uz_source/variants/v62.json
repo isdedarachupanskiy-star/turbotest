@@ -455,7 +455,7 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "Ikki tomonlama yo'lda harakatsiz holda bo'lgan jism bor (bo'chka, meshok, ...). Siz bu narsalarni qaysi tomonidan aylanib o'tasiz?",
+                "text": "Ajratuvchi bo‘lagi bo‘lmagan ikki tomonlama yo‘lning qatnov qismi o‘rtasida xavfsizlik orolchasi bor. Belgilar va chiziqlar boshqa yo‘nalishni ko‘rsatmasa, uni qaysi tomondan aylanib o‘tish kerak?",
                 "options": [
                     {
                         "id": 1,
@@ -475,7 +475,7 @@
                 ]
             },
             "uz_cyr": {
-                "text": "Икки томонлама йўлда ҳаракатсиз ҳолда бўлган жисм бор (бўчка, мешок, ...). Сиз бу нарсаларни қайси томонидан айланиб ўтасиз?",
+                "text": "Ажратувчи бўлаги бўлмаган икки томонлама йўлнинг қатнов қисми ўртасида хавфсизлик оролчаси бор. Белгилар ва чизиқлар бошқа йўналишни кўрсатмаса, уни қайси томондан айланиб ўтиш керак?",
                 "options": [
                     {
                         "id": 1,
@@ -495,7 +495,7 @@
                 ]
             },
             "ru": {
-                "text": "На дороге с двусторонним движением находится неподвижный предмет (бочка, мешок и т.д.). С какой стороны вы объезжаете эти предметы?",
+                "text": "На дороге с двусторонним движением без разделительной полосы посередине проезжей части находится островок безопасности. С какой стороны его объезжают, если знаки и разметка не указывают иное?",
                 "options": [
                     {
                         "id": 1,
@@ -516,9 +516,9 @@
             }
         },
         "izoh": {
-            "uz_lat": "YHQning 10-bob. 76-bandiga asosan: 76. Agar yo‘l belgilari va chiziqlari boshqa yo‘nalishni ko‘rsatmagan bo‘lsa, haydovchilar ajratuvchi bo‘lagi bo‘lmagan ikki tomonlama harakat tashkil etilgan yo‘llardagi xavfsizlik orolchalari, ustunchalar va yo‘l inshooti qismlari (ko‘prik, yo‘l o‘tkazgich ustunlari va shunga o‘xshashlar)ni o‘ng tomondan aylanib o‘tishlari kerak.",
-            "uz_cyr": "ЙҲҚнинг 10-боб. 76-бандига асосан: 76. Агар йўл белгилари ва чизиқлари бошқа йўналишни кўрсатмаган бўлса, ҳайдовчилар ажратувчи бўлаги бўлмаган икки томонлама ҳаракат ташкил этилган йўллардаги хавфсизлик оролчалари, устунчалар ва йўл иншооти қисмлари (кўприк, йўл ўтказгич устунлари ва шунга ўхшашлар)ни ўнг томондан айланиб ўтишлари керак.",
-            "ru": "Согласно пункту 76 главы 10 ПДД: 76. Если дорожные знаки и разметка не указывают иное направление, водители должны объезжать островки безопасности, столбы и части дорожных сооружений (мосты, эстакады и т.п.) на дорогах с двусторонним движением без разделительной полосы с правой стороны."
+            "uz_lat": "YHQning 76-bandiga ko‘ra, bunday yo‘lning o‘rtasidagi xavfsizlik orolchasi belgilar yoki chiziqlar boshqa yo‘nalishni ko‘rsatmasa, o‘ng tomondan aylanib o‘tiladi. Bu qoida yo‘ldagi har qanday tasodifiy to‘siqqa tatbiq etilmaydi.",
+            "uz_cyr": "ЙҲҚнинг 76-бандига кўра, бундай йўлнинг ўртасидаги хавфсизлик оролчаси белгилар ёки чизиқлар бошқа йўналишни кўрсатмаса, ўнг томондан айланиб ўтилади. Бу қоида йўлдаги ҳар қандай тасодифий тўсиққа татбиқ этилмайди.",
+            "ru": "По пункту 76 ПДД островок безопасности в середине такой дороги объезжают справа, если знаки или разметка не предписывают иное. Это правило не относится автоматически к любому случайному препятствию."
         }
     },
     {

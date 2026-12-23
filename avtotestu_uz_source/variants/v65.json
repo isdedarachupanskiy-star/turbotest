@@ -521,7 +521,7 @@
         "options": [
           {
             "id": 1,
-            "text": "my.gov.uz portali yoki Davlat xizmatlari markazlari (DXM) orqali",
+            "text": "DYHXX organiga yoki Davlat xizmatlari markaziga shaxsan murojaat qilish yoxud YIDXP (my.gov.uz) orqali ariza berish mumkin",
             "is_correct": true
           },
           {
@@ -546,7 +546,7 @@
         "options": [
           {
             "id": 1,
-            "text": "my.gov.uz портали ёки Давлат хизматлари марказлари (ДХМ) орқали",
+            "text": "ДЙҲХХ органига ёки Давлат хизматлари марказига шахсан мурожаат қилиш ёхуд ЯИДХП (my.gov.uz) орқали ариза бериш мумкин",
             "is_correct": true
           },
           {
@@ -571,7 +571,7 @@
         "options": [
           {
             "id": 1,
-            "text": "Через портал my.gov.uz или Центры государственных услуг (ЦГУ)",
+            "text": "Лично обратиться в орган ГСБДД или в центр государственных услуг либо воспользоваться ЕПИГУ (my.gov.uz)",
             "is_correct": true
           },
           {
@@ -593,9 +593,9 @@
       }
     },
     "izoh": {
-      "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan “Avtomototransport vositalari va shahar elektr transporti vositalari haydovchiligiga nomzodlardan imtihonlarni qabul qilish uchun hujjatlarni va milliy haydovchilik guvohnomasini rasmiylashtirish bo'yicha davlat xizmatlari ko'rsatishning Ma'muriy reglamenti” 1-bob 2-band 2-xatboshiga asosan, milliy haydovchilik guvohnomalarini berish, almashtirish va yo'qolgani o'rniga yangisini berish YIDXP (Yagona interaktiv davlat xizmatlari portali, my.gov.uz) orqali DYHXX organlari yoki Davlat xizmatlari markazlari tomonidan ko'rsatiladi.",
-      "uz_cyr": "Вазирлар Маҳкамасининг 2021-йил 4-майдаги 271-сон қарори билан тасдиқланган “Автомототранспорт воситалари ва шаҳар электр транспорти воситалари ҳайдовчилигига номзодлардан имтиҳонларни қабул қилиш учун ҳужжатларни ва миллий ҳайдовчилик гувоҳномасини расмийлаштириш бўйича давлат хизматлари кўрсатишнинг Маъмурий регламенти” 1-боб 2-банд 2-хатбошига асосан, миллий ҳайдовчилик гувоҳномаларини бериш, алмаштириш ва йўқолгани ўрнига янгисини бериш ЯИДХП (Ягона интерактив давлат хизматлари портали, my.gov.uz) орқали ДЙҲХХ органлари ёки Давлат хизматлари марказлари томонидан кўрсатилади.",
-      "ru": "Согласно абзацу 2 пункта 2 главы 1 Административного регламента оказания государственных услуг по приёму экзаменов у кандидатов в водители автомототранспортных средств и городского электрического транспорта, оформлению документов и национального водительского удостоверения, утверждённого постановлением Кабинета Министров от 4 мая 2021 года № 271, выдача, замена национальных водительских удостоверений и выдача нового взамен утерянного осуществляются через ЕПИГУ (Единый портал интерактивных государственных услуг, my.gov.uz) органами Государственной службы безопасности дорожного движения или Центрами государственных услуг."
+      "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan ma’muriy reglamentning 24-bandiga ko‘ra, guvohnomani almashtirish uchun DYHXX organi yoki Davlat xizmatlari markaziga shaxsan murojaat qilish yoxud YIDXP orqali ariza berish mumkin.",
+      "uz_cyr": "Вазирлар Маҳкамасининг 2021 йил 4 майдаги 271-сон қарори билан тасдиқланган маъмурий регламентнинг 24-бандига кўра, гувоҳномани алмаштириш учун ДЙҲХХ органи ёки Давлат хизматлари марказига шахсан мурожаат қилиш ёхуд ЯИДХП орқали ариза бериш мумкин.",
+      "ru": "Пункт 24 административного регламента, утверждённого постановлением Кабинета Министров № 271 от 4 мая 2021 года, предусматривает личное обращение в орган ГСБДД или центр государственных услуг, а также электронное обращение через ЕПИГУ."
     }
   }
 ]

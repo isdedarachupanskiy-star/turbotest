@@ -777,9 +777,9 @@
       }
     },
     "izoh": {
-      "uz_lat": "Tartibga solinmagan teng ahamiyatli yo'llar kesishmasida yashil avtomobil o'ngdan kelayotgan transport vositalariga yo'l berishi shart. Rasmga ko'ra yashil avtomobilning o'ng tomonidan ikkala transport vositasi ham kelayotgani sababli, u har ikkisiga ham yo'l berishi kerak.",
-      "uz_cyr": "Тартибга солинмаган тенг аҳамиятли йўллар кесишмасида яшил автомобиль ўнгдан келаётган транспорт воситаларига йўл бериши шарт. Расмга кўра яшил автомобилнинг ўнг томонидан иккала транспорт воситаси ҳам келаётгани сабабли, у ҳар иккисига ҳам йўл бериши керак.",
-      "ru": "На нерегулируемом перекрёстке равнозначных дорог зелёный автомобиль обязан уступить дорогу транспортным средствам, приближающимся справа. Так как оба транспортных средства на рисунке приближаются справа от зелёного автомобиля, он должен уступить дорогу обоим."
+      "uz_lat": "Yashil avtomobil tuproqli yo‘ldan qattiq qoplamali yo‘lga chiqmoqda. YHQning 6 va 104-bandlariga ko‘ra, qattiq qoplamali yo‘l tuproqli yo‘lga nisbatan asosiy hisoblanadi. Undagi ikkala avtomobilga ham qaysi tomondan kelayotganidan qat’i nazar yo‘l berish kerak.",
+      "uz_cyr": "Яшил автомобиль тупроқли йўлдан қаттиқ қопламали йўлга чиқмоқда. ЙҲҚнинг 6 ва 104-бандларига кўра, қаттиқ қопламали йўл тупроқли йўлга нисбатан асосий ҳисобланади. Ундаги иккала автомобилга ҳам қайси томондан келаётганидан қатъи назар йўл бериш керак.",
+      "ru": "Зелёный автомобиль выезжает с грунтовой дороги на дорогу с твёрдым покрытием. По пунктам 6 и 104 ПДД она главная по отношению к грунтовой: нужно уступить обоим автомобилям на ней независимо от стороны их приближения."
     }
   },
   {

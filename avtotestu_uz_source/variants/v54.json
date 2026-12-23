@@ -10,70 +10,70 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "Agar yo'l-transport hodisasi natijasida hech kim jabrlanmasa, moddiy zarar esa ahamiyatsiz bo'lsa, haydovchilarning o'zlari hodisa ro'y bergan joyni tark etib, DYHXXning eng yaqin yoki IIO idorasiga hodisani qayd qilish uchun bora oladilarmi?",
+                "text": "YTHda hech kim jabrlanmadi, haydovchilar zararni kichik deb hisoblashmoqda. DYHXX yoki ichki ishlar organlariga xabar bermaslik uchun hodisa chizmasini imzolashning o‘zi yetarlimi?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Hodisa chizmasini taxminiy tuzib va uni imzolab bora oladilar",
+                        "text": "Yo‘q. Imzolangan chizmaning o‘zi majburiy sug‘urta tartibida tuziladigan YTH to‘g‘risidagi xabarnoma o‘rnini bosmaydi",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Bora olmaydilar",
+                        "text": "Ha, agar ikkala haydovchi ham chizmani imzolagan bo‘lsa",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Bora oladilar",
+                        "text": "Ha, zarar kichik bo‘lsa, og‘zaki kelishuv ham yetarli",
                         "is_correct": false
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Агар йўл-транспорт ҳодисаси натижасида ҳеч ким жабрланмаса, моддий зарар эса аҳамиятсиз бўлса, ҳайдовчиларнинг ўзлари ҳодиса рўй берган жойни тарк этиб, ДЙҲХХнинг энг яқин ёки ИИО идорасига ҳодисани қайд қилиш учун бора оладиларми?",
+                "text": "ЙТҲда ҳеч ким жабрланмади, ҳайдовчилар зарарни кичик деб ҳисоблашмоқда. ДЙҲХХ ёки ички ишлар органларига хабар бермаслик учун ҳодиса чизмасини имзолашнинг ўзи етарлими?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Ҳодиса чизмасини тахминий тузиб ва уни имзолаб бора оладилар",
+                        "text": "Йўқ. Имзоланган чизманинг ўзи мажбурий суғурта тартибида тузиладиган ЙТҲ тўғрисидаги хабарнома ўрнини босмайди",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Бора олмайдилар",
+                        "text": "Ҳа, агар иккала ҳайдовчи ҳам чизмани имзолаган бўлса",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Бора оладилар",
+                        "text": "Ҳа, зарар кичик бўлса, оғзаки келишув ҳам етарли",
                         "is_correct": false
                     }
                 ]
             },
             "ru": {
-                "text": "Если в результате дорожно-транспортного происшествия нет пострадавших, а материальный ущерб несущественен, могут ли водители сами покинуть место происшествия и прибыть на ближайший пост ГСБДД или в органы внутренних дел для оформления происшествия?",
+                "text": "После ДТП без пострадавших водители согласны, что ущерб невелик. Достаточно ли подписать схему происшествия, чтобы не сообщать о нём в ГСБДД или органы внутренних дел?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Могут, предварительно составив схему происшествия и подписав ее",
+                        "text": "Нет. Одна лишь подписанная схема не заменяет уведомление о ДТП, оформленное по правилам обязательного страхования",
                         "is_correct": true
                     },
                     {
                         "id": 2,
-                        "text": "Не могут",
+                        "text": "Да, если оба водителя подписали схему",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Могут",
+                        "text": "Да, при небольшом ущербе достаточно и устной договорённости",
                         "is_correct": false
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 3-bobi 14-bandiga asosan: Agar yo‘l-transport hodisasida shikastlanganlar bo‘lmasa va haydovchilar hodisaga baho berishda o‘zaro kelisha olsalar, dastlabki hodisa chizmasini chizib, uni imzolab, yaqin oradagi DYHXX maskani yoki militsiyaga borishlari mumkin.",
-            "uz_cyr": "ЙҲҚ 3-боби 14-бандига асосан: Агар йўл-транспорт ҳодисасида шикастланганлар бўлмаса ва ҳайдовчилар ҳодисага баҳо беришда ўзаро келиша олсалар, дастлабки ҳодиса чизмасини чизиб, уни имзолаб, яқин орадаги ДЙҲХХ маскани ёки милицияга боришлари мумкин.",
-            "ru": "Согласно пункту 14 главы 3 ПДД: если в результате дорожно-транспортного происшествия нет пострадавших и водители могут договориться об оценке происшествия, они могут составить предварительную схему происшествия, подписать её и отправиться в ближайшее подразделение ГСБДД или в милицию."
+            "uz_lat": "Umumiy qoida bo‘yicha haydovchi YTH haqida xabar beradi va xodimlarni kutadi. YHQning 14-bandida majburiy sug‘urta qonunchiligida belgilangan tartibda YTH to‘g‘risida xabarnoma tuziladigan hollarda xabar bermaslikka ruxsat berilgan. Imzolangan chizmaning o‘zi yetarli emas.",
+            "uz_cyr": "Умумий қоида бўйича ҳайдовчи ЙТҲ ҳақида хабар беради ва ходимларни кутади. ЙҲҚнинг 14-бандида мажбурий суғурта қонунчилигида белгиланган тартибда ЙТҲ тўғрисида хабарнома тузиладиган ҳолларда хабар бермасликка рухсат берилган. Имзоланган чизманинг ўзи етарли эмас.",
+            "ru": "По общему правилу водитель сообщает о ДТП и ожидает сотрудников. Пункт 14 ПДД допускает не сообщать лишь в случаях оформления уведомления о ДТП по законодательству об обязательном страховании. Схемы с подписями самой по себе недостаточно."
         }
     },
     {

@@ -260,7 +260,7 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Avtomobil shifokor haydovchiga tegishli ekanini",
+                        "text": "Avtomobilni shifokor-haydovchi boshqarmoqda",
                         "is_correct": true
                     },
                     {
@@ -280,7 +280,7 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Автомобил шифокор ҳайдовчига тегишли эканини",
+                        "text": "Автомобилни шифокор-ҳайдовчи бошқармоқда",
                         "is_correct": true
                     },
                     {
@@ -310,16 +310,16 @@
                     },
                     {
                         "id": 3,
-                        "text": "Автомобиль принадлежит водителю-врачу",
+                        "text": "Автомобилем управляет водитель-врач",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 26-bobi 176-bandining o‘n uchinchi xatboshisiga asosan: “Shifokor” shifokor-haydovchi boshqarayotgan transport vositasining old va orqa tomoniga o‘rnatiladigan, tomonlari 140 millimetr bo‘lgan, ko‘k rangli, to‘rtburchak ichida diametri 90 millimetrli oq doiraga qalinligi 25 millimetrli qizil xoch tasviri tushirilgan belgi.",
-            "uz_cyr": "ЙҲҚ 26-боби 176-бандининг ўн учинчи хатбошисига асосан: “Шифокор” шифокор-ҳайдовчи бошқараётган транспорт воситасининг олд ва орқа томонига ўрнатиладиган, томонлари 140 миллиметр бўлган, кўк рангли, тўртбурчак ичида диаметри 90 миллиметрли оқ доирага қалинлиги 25 миллиметрли қизил хоч тасвири туширилган белги.",
-            "ru": "Согласно абзацу тринадцатому пункта 176 главы 26 ПДД: знак «Врач» устанавливается спереди и сзади на транспортном средстве, которым управляет водитель-врач, и представляет собой синий квадрат со стороной 140 миллиметров с белым кругом диаметром 90 миллиметров, в котором изображён красный крест толщиной 25 миллиметров."
+            "uz_lat": "YHQning 176-bandiga ko‘ra, «Shifokor» belgisi transport vositasini shifokor-haydovchi boshqarayotganini bildiradi. Belgining asosi tomoni 140 mm bo‘lgan ko‘k kvadrat, oq doiraning diametri 125 mm, qizil xochning balandligi 90 mm va chizig‘ining eni 25 mm. Belgi avtomobil kimga tegishli ekanini bildirmaydi.",
+            "uz_cyr": "ЙҲҚнинг 176-бандига кўра, «Шифокор» белгиси транспорт воситасини шифокор-ҳайдовчи бошқараётганини билдиради. Белгининг асоси томони 140 мм бўлган кўк квадрат, оқ доиранинг диаметри 125 мм, қизил хочнинг баландлиги 90 мм ва чизиғининг эни 25 мм. Белги автомобиль кимга тегишли эканини билдирмайди.",
+            "ru": "По пункту 176 ПДД знак «Врач» обозначает транспорт, которым управляет водитель-врач. Это синий квадрат со стороной 140 мм, белым кругом диаметром 125 мм и красным крестом высотой 90 мм с шириной штриха 25 мм. Знак не указывает, кому автомобиль принадлежит."
         }
     },
     {

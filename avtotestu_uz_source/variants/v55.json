@@ -626,7 +626,7 @@
         "media_url": "u637uz.webp",
         "content": {
             "uz_lat": {
-                "text": "Tyagach haydovchisi nima qilishi kerak?",
+                "text": "Aholi punktidan tashqarida sekin harakatlanayotgan tyagachni quvib o‘tish qiyin. Orqada avtomobillar to‘planib qolsa, tyagach haydovchisi nima qilishi kerak?",
                 "options": [
                     {
                         "id": 1,
@@ -640,13 +640,13 @@
                     },
                     {
                         "id": 3,
-                        "text": "Xavfli burilishdan 100 metr o'tib turib to'xtash va orqasida to'plangan transport vositalarini o'tkazib yuborishi",
+                        "text": "Iloji boricha o‘ngroqqa olishi va zarur bo‘lsa, orqada to‘plangan avtomobillarni o‘tkazish uchun ruxsat etilgan joyda to‘xtashi kerak",
                         "is_correct": true
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Тягач ҳайдовчиси нима қилиши керак?",
+                "text": "Аҳоли пунктидан ташқарида секин ҳаракатланаётган тягачни қувиб ўтиш қийин. Орқада автомобиллар тўпланиб қолса, тягач ҳайдовчиси нима қилиши керак?",
                 "options": [
                     {
                         "id": 1,
@@ -660,13 +660,13 @@
                     },
                     {
                         "id": 3,
-                        "text": "Хавфли бурилишдан 100 метр ўтиб туриб тўхташ ва орқасида тўпланган транспорт воситаларини ўтказиб юбориши",
+                        "text": "Иложи борича ўнгроққа олиши ва зарур бўлса, орқада тўпланган автомобилларни ўтказиш учун рухсат этилган жойда тўхташи керак",
                         "is_correct": true
                     }
                 ]
             },
             "ru": {
-                "text": "Что должен сделать водитель тягача?",
+                "text": "Вне населённого пункта обгон тихоходного тягача затруднён. Что должен сделать его водитель, если сзади скопились автомобили?",
                 "options": [
                     {
                         "id": 1,
@@ -680,7 +680,7 @@
                     },
                     {
                         "id": 3,
-                        "text": "Проехав 100 метров после опасного поворота, остановиться и пропустить скопившиеся сзади транспортные средства",
+                        "text": "Принять как можно правее и при необходимости остановиться там, где это разрешено, чтобы пропустить скопившиеся сзади автомобили",
                         "is_correct": true
                     }
                 ]

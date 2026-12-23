@@ -519,7 +519,7 @@
         "media_url": "u549uz.webp",
         "content": {
             "uz_lat": {
-                "text": "Yuk avtomobili haydovchisi rasmda ko'rsatilgan holatda maxsus tovush ishorasini eshitib yoki miltillovchi ishorani ko'rib nima qilishi kerak?",
+                "text": "Ko‘k mayoqchasi va maxsus tovushli ishorasi yoqilgan maxsus xizmat avtomobili yaqinlashmoqda. Yuk avtomobili haydovchisi nima qilishi kerak?",
                 "options": [
                     {
                         "id": 1,
@@ -528,13 +528,13 @@
                     },
                     {
                         "id": 2,
-                        "text": "Haydovchi maxsus tovushli ishoralarini yoqqan holda yaqinlashib kelayotgan transport vositalariga yo'l berishlari, zarur bo'lgan hollarda ularning to'siqsiz o'tib ketishlari uchun o'zlarini yo'lning o'ng tomoniga olib to'xtashlari shart",
+                        "text": "Maxsus xizmat avtomobiliga yo‘l berishi kerak",
                         "is_correct": true
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Юк автомобили ҳайдовчиси расмда кўрсатилган ҳолатда махсус товуш ишорасини эшитиб ёки милтилловчи ишорани кўриб нима қилиши керак?",
+                "text": "Кўк маёқчаси ва махсус товушли ишораси ёқилган махсус хизмат автомобили яқинлашмоқда. Юк автомобили ҳайдовчиси нима қилиши керак?",
                 "options": [
                     {
                         "id": 1,
@@ -543,13 +543,13 @@
                     },
                     {
                         "id": 2,
-                        "text": "Ҳайдовчи махсус товушли ишораларини ёққан ҳолда яқинлашиб келаётган транспорт воситаларига йўл беришлари, зарур бўлган ҳолларда уларнинг тўсиқсиз ўтиб кетишлари учун ўзларини йўлнинг ўнг томонига олиб тўхташлари шарт",
+                        "text": "Махсус хизмат автомобилига йўл бериши керак",
                         "is_correct": true
                     }
                 ]
             },
             "ru": {
-                "text": "Что должен сделать водитель грузового автомобиля в ситуации, показанной на рисунке, услышав специальный звуковой сигнал или увидев проблесковый маячок?",
+                "text": "Как должен поступить водитель грузовика, если приближается автомобиль спецслужбы с включёнными проблесковым маячком синего цвета и специальным звуковым сигналом?",
                 "options": [
                     {
                         "id": 1,
@@ -558,7 +558,7 @@
                     },
                     {
                         "id": 2,
-                        "text": "Водитель обязан уступить дорогу приближающимся транспортным средствам с включёнными проблесковым маячком и специальным звуковым сигналом, при необходимости остановиться у правого края проезжей части, чтобы не препятствовать их проезду",
+                        "text": "Уступить дорогу автомобилю спецслужбы",
                         "is_correct": true
                     }
                 ]

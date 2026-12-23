@@ -1053,9 +1053,9 @@
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 3 – ilovasi 153 – bandiga asosan:\r\nShina protektori naqshlarining qoldiq balandligi N2, N3, O3, O4 toifadagi avtotransport vositalari uchun - 1,0 mm dan kam bo‘lsa; M1, N1, O1, O2 toifadagi avtotransport vositalari uchun - 1,6 mm dan, kam bo‘lsa; M2, M3 toifadagi avtotransport vositalari uchun - 2,0 mm dan kam bo‘lsa;\r\nMototsikl, elektromototsikl, moped va skuterlar uchun - 0,8 mm dan kam bo‘lsa.\r\nIzoh: tirkamalar shinasi naqshlarining qoldiq balandligi shatakchi transport vositasi shinalari uchun belgilangan me’yor kabidir.",
-            "uz_cyr": "ЙҲҚ 3 – иловаси 153 – бандига асосан:\r\nШина протектори нақшларининг қолдиқ баландлиги Н2, Н3, О3, О4 тоифадаги автотранспорт воситалари учун - 1,0 мм дан кам бўлса; М1, Н1, О1, О2 тоифадаги автотранспорт воситалари учун - 1,6 мм дан, кам бўлса; М2, М3 тоифадаги автотранспорт воситалари учун - 2,0 мм дан кам бўлса;\r\nМотоцикл, электромотоцикл, мопед ва скутерлар учун - 0,8 мм дан кам бўлса.\r\nИзоҳ: тиркамалар шинаси нақшларининг қолдиқ баландлиги шатакчи транспорт воситаси шиналари учун белгиланган меъёр кабидир.",
-            "ru": "Согласно пункту 153 приложения 3 ПДД:\r\nЕсли остаточная высота рисунка протектора шин менее 1,0 мм для транспортных средств категорий N2, N3, O3, O4; для транспортных средств категорий M1, N1, O1, O2 - менее 1,6 мм; для автомобилей категорий M2, M3 - если она менее 2,0 мм; \r\nДля мотоциклов, электромотоциклов, мопедов и скутеров – если она меньше 0,8 мм. \r\nПримечание: остаточная высота рисунка протектора шин прицепов должна быть такой же, как установлена для шин буксирующего транспортного средства."
+            "uz_lat": "YHQning 3-ilovasi 5.1-bandiga ko‘ra, M2 va M3 toifalarida shina protektori naqshining qoldiq balandligi 2,0 mm dan kam bo‘lsa, transport vositasidan foydalanish taqiqlanadi. Eng kam ruxsat etilgan balandlik — 2,0 mm.",
+            "uz_cyr": "ЙҲҚнинг 3-иловаси 5.1-бандига кўра, M2 ва M3 тоифаларида шина протектори нақшининг қолдиқ баландлиги 2,0 мм дан кам бўлса, транспорт воситасидан фойдаланиш тақиқланади. Энг кам рухсат этилган баландлик — 2,0 мм.",
+            "ru": "По подпункту 5.1 приложения 3 к ПДД эксплуатация транспорта категорий M2 и M3 запрещена, если остаточная высота рисунка протектора меньше 2,0 мм. Значит, минимум — 2,0 мм."
         }
     },
     {

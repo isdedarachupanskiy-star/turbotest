@@ -25821,70 +25821,70 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "Faqat belgilangan yo'nalishli transport vositalariga qatnov qismida ajratilgan tasmasida boshqa turdagi transport vositalari harakatlanishga ruxsat etiladimi?",
+            "text": "Yo‘nalishli transport uchun ajratilgan tasma 5.9 belgisi bilan ko‘rsatilgan va uzuq-uzuq chiziq bilan ajratilgan. Shu tasma orqali burilmoqchi bo‘lgan yengil avtomobil haydovchisi nima qilishi kerak?",
             "options": [
               {
                 "id": 1,
-                "text": "Taqiqlanadi",
+                "text": "Ajratilgan tasmaga o‘tmasdan qo‘shni tasmadan burilishi kerak",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Ruxsat etiladi",
+                "text": "Yo‘nalishli transport qatnovi tugashini kutishi kerak, chunki faqat shundan keyin burilishga ruxsat etiladi",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Faqat belgilangan yo'nalishli transport vositasining harakatlanish vaqti tugaganida ruxsat etiladi",
+                "text": "Burilishdan oldin uzuq-uzuq chiziq orqali ajratilgan tasmaga qayta tizilishi kerak",
                 "is_correct": true
               }
             ]
           },
           "uz_cyr": {
-            "text": "Фақат белгиланган йўналишли транспорт воситаларига қатнов қисмида ажратилган тасмасида бошқа турдаги транспорт воситалари ҳаракатланишга рухсат этиладими?",
+            "text": "Йўналишли транспорт учун ажратилган тасма 5.9 белгиси билан кўрсатилган ва узуқ-узуқ чизиқ билан ажратилган. Шу тасма орқали бурилмоқчи бўлган енгил автомобиль ҳайдовчиси нима қилиши керак?",
             "options": [
               {
                 "id": 1,
-                "text": "Тақиқланади",
+                "text": "Ажратилган тасмага ўтмасдан қўшни тасмадан бурилиши керак",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Рухсат этилади",
+                "text": "Йўналишли транспорт қатнови тугашини кутиши керак, чунки фақат шундан кейин бурилишга рухсат этилади",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Фақат белгиланган йўналишли транспорт воситасининг ҳаракатланиш вақти тугаганида рухсат этилади",
+                "text": "Бурилишдан олдин узуқ-узуқ чизиқ орқали ажратилган тасмага қайта тизилиши керак",
                 "is_correct": true
               }
             ]
           },
           "ru": {
-            "text": "Разрешается ли движение других видов транспортных средств по полосе проезжей части, выделенной только для маршрутных транспортных средств?",
+            "text": "Полоса для маршрутного транспорта обозначена знаком 5.9 и отделена прерывистой линией. Как должен поступить водитель обычного автомобиля перед поворотом через эту полосу?",
             "options": [
               {
                 "id": 1,
-                "text": "Запрещено",
+                "text": "Повернуть прямо из соседней полосы, не перестраиваясь в выделенную",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Разрешено",
+                "text": "Ждать окончания работы маршрута, так как только после этого разрешён поворот",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Разрешается только по истечении времени движения маршрутных транспортных средств",
+                "text": "Перед поворотом перестроиться в выделенную полосу через прерывистую линию",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 22-bobi 132-bandiga asosan, yo‘nalishli transport vositalari uchun 5.9, 5.10.1–5.10.3 belgilari bilan ajratilgan tasmada boshqa transport vositalarining harakatlanishi va to‘xtashi taqiqlanadi. Yo‘nalishli transport vositalari harakatlanish vaqti tugaganida (tegishli tartibda) boshqa transport vositalariga ruxsat etilishi mumkin.",
-          "uz_cyr": "ЙҲҚ 22-боби 132-бандига асосан, йўналишли транспорт воситалари учун 5.9, 5.10.1–5.10.3 белгилари билан ажратилган тасмада бошқа транспорт воситаларининг ҳаракатланиши ва тўхташи тақиқланади. Йўналишли транспорт воситалари ҳаракатланиш вақти тугаганида (тегишли тартибда) бошқа транспорт воситаларига рухсат этилиши мумкин.",
-          "ru": "Согласно пункту 132 главы 22 ПДД на полосе, выделенной для маршрутных транспортных средств знаками 5.9, 5.10.1–5.10.3, движение и остановка других транспортных средств запрещены. Когда время движения маршрутных транспортных средств закончилось (в установленном порядке), движение иных транспортных средств может быть разрешено."
+          "uz_lat": "YHQning 132-bandiga ko‘ra, 5.9 belgisi bilan ko‘rsatilgan tasma uzuq-uzuq chiziq bilan ajratilgan bo‘lsa, burilishdan oldin shu tasmaga qayta tizilish kerak. Qatnov tugashining o‘zi boshqa avtomobillarga ajratilgan tasmada yurish huquqini bermaydi.",
+          "uz_cyr": "ЙҲҚнинг 132-бандига кўра, 5.9 белгиси билан кўрсатилган тасма узуқ-узуқ чизиқ билан ажратилган бўлса, бурилишдан олдин шу тасмага қайта тизилиш керак. Қатнов тугашининг ўзи бошқа автомобилларга ажратилган тасмада юриш ҳуқуқини бермайди.",
+          "ru": "Пункт 132 ПДД прямо требует перестроиться перед поворотом, если полоса обозначена знаком 5.9 и отделена прерывистой линией. Само по себе окончание рейсов не разрешает обычным автомобилям ездить по выделенной полосе."
         }
       }
     ]
@@ -35978,7 +35978,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Avtomobil shifokor haydovchiga tegishli ekanini",
+                "text": "Avtomobilni shifokor-haydovchi boshqarmoqda",
                 "is_correct": true
               },
               {
@@ -35998,7 +35998,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Автомобил шифокор ҳайдовчига тегишли эканини",
+                "text": "Автомобилни шифокор-ҳайдовчи бошқармоқда",
                 "is_correct": true
               },
               {
@@ -36028,16 +36028,16 @@
               },
               {
                 "id": 3,
-                "text": "Автомобиль принадлежит водителю-врачу",
+                "text": "Автомобилем управляет водитель-врач",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 26-bobi 176-bandining o‘n uchinchi xatboshisiga asosan: “Shifokor” shifokor-haydovchi boshqarayotgan transport vositasining old va orqa tomoniga o‘rnatiladigan, tomonlari 140 millimetr bo‘lgan, ko‘k rangli, to‘rtburchak ichida diametri 90 millimetrli oq doiraga qalinligi 25 millimetrli qizil xoch tasviri tushirilgan belgi.",
-          "uz_cyr": "ЙҲҚ 26-боби 176-бандининг ўн учинчи хатбошисига асосан: “Шифокор” шифокор-ҳайдовчи бошқараётган транспорт воситасининг олд ва орқа томонига ўрнатиладиган, томонлари 140 миллиметр бўлган, кўк рангли, тўртбурчак ичида диаметри 90 миллиметрли оқ доирага қалинлиги 25 миллиметрли қизил хоч тасвири туширилган белги.",
-          "ru": "Согласно абзацу тринадцатому пункта 176 главы 26 ПДД: знак «Врач» устанавливается спереди и сзади на транспортном средстве, которым управляет водитель-врач, и представляет собой синий квадрат со стороной 140 миллиметров с белым кругом диаметром 90 миллиметров, в котором изображён красный крест толщиной 25 миллиметров."
+          "uz_lat": "YHQning 176-bandiga ko‘ra, «Shifokor» belgisi transport vositasini shifokor-haydovchi boshqarayotganini bildiradi. Belgining asosi tomoni 140 mm bo‘lgan ko‘k kvadrat, oq doiraning diametri 125 mm, qizil xochning balandligi 90 mm va chizig‘ining eni 25 mm. Belgi avtomobil kimga tegishli ekanini bildirmaydi.",
+          "uz_cyr": "ЙҲҚнинг 176-бандига кўра, «Шифокор» белгиси транспорт воситасини шифокор-ҳайдовчи бошқараётганини билдиради. Белгининг асоси томони 140 мм бўлган кўк квадрат, оқ доиранинг диаметри 125 мм, қизил хочнинг баландлиги 90 мм ва чизиғининг эни 25 мм. Белги автомобиль кимга тегишли эканини билдирмайди.",
+          "ru": "По пункту 176 ПДД знак «Врач» обозначает транспорт, которым управляет водитель-врач. Это синий квадрат со стороной 140 мм, белым кругом диаметром 125 мм и красным крестом высотой 90 мм с шириной штриха 25 мм. Знак не указывает, кому автомобиль принадлежит."
         }
       },
       {
@@ -46359,7 +46359,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Barcha transport vositalariga",
+                "text": "Yo‘l harakatining barcha boshqa ishtirokchilariga",
                 "is_correct": true
               },
               {
@@ -46384,7 +46384,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Барча транспорт воситаларига",
+                "text": "Йўл ҳаракатининг барча бошқа иштирокчиларига",
                 "is_correct": true
               },
               {
@@ -46409,7 +46409,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Всем транспортным средствам",
+                "text": "Всем другим участникам дорожного движения",
                 "is_correct": true
               },
               {
@@ -49302,7 +49302,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Avtomobillarga, avtobuslarga va mototsikllarga",
+                "text": "Avtomobillar, avtobuslar, mototsikllar, elektromototsikllar, mopedlar va skuterlarga",
                 "is_correct": true
               },
               {
@@ -49327,7 +49327,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Автомобилларга, автобусларга ва мотоциклларга",
+                "text": "Автомобиллар, автобуслар, мотоцикллар, электромотоцикллар, мопедлар ва скутерларга",
                 "is_correct": true
               },
               {
@@ -49352,7 +49352,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Автомобилям, автобусам и мотоциклам",
+                "text": "Автомобилям, автобусам, мотоциклам, электромотоциклам, мопедам и скутерам",
                 "is_correct": true
               },
               {
@@ -49933,7 +49933,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Turgan transport vositasining eshigini ochish taqiqlanadi; agar bu xavf tug'dirsa va harakatlanishning boshqa ishtirokchilariga xalaqit bersa",
+                "text": "Agar eshikni ochish boshqa yo‘l harakati ishtirokchilariga xalaqit bersa yoki xavf tug‘dirsa, turgan transport vositasining eshigini ochish taqiqlanadi",
                 "is_correct": true
               },
               {
@@ -49953,7 +49953,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Турган транспорт воситасининг эшигини очиш тақиқланади; агар бу хавф туғдирса ва ҳаракатланишнинг бошқа иштирокчиларига халақит берса",
+                "text": "Агар эшикни очиш бошқа йўл ҳаракати иштирокчиларига халақит берса ёки хавф туғдирса, турган транспорт воситасининг эшигини очиш тақиқланади",
                 "is_correct": true
               },
               {
@@ -49973,7 +49973,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Запрещается открывать двери стоящего транспортного средства, если это угрожает безопасности и создает помехи другим участникам дорожного движения",
+                "text": "Нельзя открывать дверь стоящего транспорта, если это создаёт помеху или опасность для других участников движения",
                 "is_correct": true
               },
               {
@@ -66321,9 +66321,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 3 – ilovasi 153 – bandiga asosan:\r\nShina protektori naqshlarining qoldiq balandligi N2, N3, O3, O4 toifadagi avtotransport vositalari uchun - 1,0 mm dan kam bo‘lsa; M1, N1, O1, O2 toifadagi avtotransport vositalari uchun - 1,6 mm dan, kam bo‘lsa; M2, M3 toifadagi avtotransport vositalari uchun - 2,0 mm dan kam bo‘lsa;\r\nMototsikl, elektromototsikl, moped va skuterlar uchun - 0,8 mm dan kam bo‘lsa.\r\nIzoh: tirkamalar shinasi naqshlarining qoldiq balandligi shatakchi transport vositasi shinalari uchun belgilangan me’yor kabidir.",
-          "uz_cyr": "ЙҲҚ 3 – иловаси 153 – бандига асосан:\r\nШина протектори нақшларининг қолдиқ баландлиги Н2, Н3, О3, О4 тоифадаги автотранспорт воситалари учун - 1,0 мм дан кам бўлса; М1, Н1, О1, О2 тоифадаги автотранспорт воситалари учун - 1,6 мм дан, кам бўлса; М2, М3 тоифадаги автотранспорт воситалари учун - 2,0 мм дан кам бўлса;\r\nМотоцикл, электромотоцикл, мопед ва скутерлар учун - 0,8 мм дан кам бўлса.\r\nИзоҳ: тиркамалар шинаси нақшларининг қолдиқ баландлиги шатакчи транспорт воситаси шиналари учун белгиланган меъёр кабидир.",
-          "ru": "Согласно пункту 153 приложения 3 ПДД:\r\nЕсли остаточная высота рисунка протектора шин менее 1,0 мм для транспортных средств категорий N2, N3, O3, O4; для транспортных средств категорий M1, N1, O1, O2 - менее 1,6 мм; для автомобилей категорий M2, M3 - если она менее 2,0 мм; \r\nДля мотоциклов, электромотоциклов, мопедов и скутеров – если она меньше 0,8 мм. \r\nПримечание: остаточная высота рисунка протектора шин прицепов должна быть такой же, как установлена для шин буксирующего транспортного средства."
+          "uz_lat": "YHQning 3-ilovasi 5.1-bandiga ko‘ra, M2 va M3 toifalarida shina protektori naqshining qoldiq balandligi 2,0 mm dan kam bo‘lsa, transport vositasidan foydalanish taqiqlanadi. Eng kam ruxsat etilgan balandlik — 2,0 mm.",
+          "uz_cyr": "ЙҲҚнинг 3-иловаси 5.1-бандига кўра, M2 ва M3 тоифаларида шина протектори нақшининг қолдиқ баландлиги 2,0 мм дан кам бўлса, транспорт воситасидан фойдаланиш тақиқланади. Энг кам рухсат этилган баландлик — 2,0 мм.",
+          "ru": "По подпункту 5.1 приложения 3 к ПДД эксплуатация транспорта категорий M2 и M3 запрещена, если остаточная высота рисунка протектора меньше 2,0 мм. Значит, минимум — 2,0 мм."
         }
       },
       {
@@ -71519,9 +71519,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 16-bobi 104 bandiga asosan, teng ahamiyatga ega bo'lmagan yo'llar kesishgan chorrahada ikkinchi darajali yo'ldan harakatlanayotgan transport vositasining haydovchisi asosiy yo'ldan yaqinlashayotgan transport vositalariga ularning keyingi harakatlanish yo'nalishidan qat'i nazar, yo'l berishi kerak.",
-          "uz_cyr": "ЙҲҚ 16-боби 104 бандига асосан, тенг аҳамиятга эга бўлмаган йўллар кесишган чорраҳада иккинчи даражали йўлдан ҳаракатланаётган транспорт воситасининг ҳайдовчиси асосий йўлдан яқинлашаётган транспорт воситаларига уларнинг кейинги ҳаракатланиш йўналишидан қатъи назар, йўл бериши керак.",
-          "ru": "Согласно пункту 104 главы 16 ПДД, водитель транспортного средства, движущегося по второстепенной дороге, на перекрёстке неравнозначных дорог обязан уступить дорогу транспортным средствам, приближающимся по главной дороге, независимо от направления их дальнейшего движения."
+          "uz_lat": "2.5 belgisi to‘xtash chizig‘i oldida to‘liq to‘xtashni talab qiladi. Rasmda chiziq bor: kesishayotgan yo‘lda transport bo‘lmasa ham, shu chiziq oldida to‘xtash kerak.",
+          "uz_cyr": "2.5 белгиси тўхташ чизиғи олдида тўлиқ тўхташни талаб қилади. Расмда чизиқ бор: кесишаётган йўлда транспорт бўлмаса ҳам, шу чизиқ олдида тўхташ керак.",
+          "ru": "Знак 2.5 требует полной остановки перед стоп-линией. На рисунке линия есть, поэтому остановиться нужно перед ней, даже если на пересекаемой дороге нет машин."
         }
       },
       {
@@ -77187,7 +77187,7 @@
         "media_url": "u549uz.webp",
         "content": {
           "uz_lat": {
-            "text": "Yuk avtomobili haydovchisi rasmda ko'rsatilgan holatda maxsus tovush ishorasini eshitib yoki miltillovchi ishorani ko'rib nima qilishi kerak?",
+            "text": "Ko‘k mayoqchasi va maxsus tovushli ishorasi yoqilgan maxsus xizmat avtomobili yaqinlashmoqda. Yuk avtomobili haydovchisi nima qilishi kerak?",
             "options": [
               {
                 "id": 1,
@@ -77196,13 +77196,13 @@
               },
               {
                 "id": 2,
-                "text": "Haydovchi maxsus tovushli ishoralarini yoqqan holda yaqinlashib kelayotgan transport vositalariga yo'l berishlari, zarur bo'lgan hollarda ularning to'siqsiz o'tib ketishlari uchun o'zlarini yo'lning o'ng tomoniga olib to'xtashlari shart",
+                "text": "Maxsus xizmat avtomobiliga yo‘l berishi kerak",
                 "is_correct": true
               }
             ]
           },
           "uz_cyr": {
-            "text": "Юк автомобили ҳайдовчиси расмда кўрсатилган ҳолатда махсус товуш ишорасини эшитиб ёки милтилловчи ишорани кўриб нима қилиши керак?",
+            "text": "Кўк маёқчаси ва махсус товушли ишораси ёқилган махсус хизмат автомобили яқинлашмоқда. Юк автомобили ҳайдовчиси нима қилиши керак?",
             "options": [
               {
                 "id": 1,
@@ -77211,13 +77211,13 @@
               },
               {
                 "id": 2,
-                "text": "Ҳайдовчи махсус товушли ишораларини ёққан ҳолда яқинлашиб келаётган транспорт воситаларига йўл беришлари, зарур бўлган ҳолларда уларнинг тўсиқсиз ўтиб кетишлари учун ўзларини йўлнинг ўнг томонига олиб тўхташлари шарт",
+                "text": "Махсус хизмат автомобилига йўл бериши керак",
                 "is_correct": true
               }
             ]
           },
           "ru": {
-            "text": "Что должен сделать водитель грузового автомобиля в ситуации, показанной на рисунке, услышав специальный звуковой сигнал или увидев проблесковый маячок?",
+            "text": "Как должен поступить водитель грузовика, если приближается автомобиль спецслужбы с включёнными проблесковым маячком синего цвета и специальным звуковым сигналом?",
             "options": [
               {
                 "id": 1,
@@ -77226,7 +77226,7 @@
               },
               {
                 "id": 2,
-                "text": "Водитель обязан уступить дорогу приближающимся транспортным средствам с включёнными проблесковым маячком и специальным звуковым сигналом, при необходимости остановиться у правого края проезжей части, чтобы не препятствовать их проезду",
+                "text": "Уступить дорогу автомобилю спецслужбы",
                 "is_correct": true
               }
             ]
@@ -79005,9 +79005,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 12-bobi 86-bandi 6-xatboshiga asosan, tepalikning oxirida va yo‘lning ko‘rinishi cheklangan joylarida quvib o‘tish taqiqlanadi.",
-          "uz_cyr": "ЙҲҚ 12-боби 86-банди 6-хатбошига асосан, тепаликнинг охирида ва йўлнинг кўриниши чекланган жойларида қувиб ўтиш тақиқланади.",
-          "ru": "В соответствии с абзацем 6 пункта 86 главы 12 ПДД обгон в конце подъёма и в местах с ограниченной видимостью запрещён."
+          "uz_lat": "YHQning 86-bandiga ko‘ra, temir yo‘l kesishmasida va unga 100 metrdan kam masofa qolganda quvib o‘tish taqiqlanadi. Rasmda avtomobillar temir yo‘l izlariga bevosita yaqinlashgan.",
+          "uz_cyr": "ЙҲҚнинг 86-бандига кўра, темир йўл кесишмасида ва унга 100 метрдан кам масофа қолганда қувиб ўтиш тақиқланади. Расмда автомобиллар темир йўл изларига бевосита яқинлашган.",
+          "ru": "По пункту 86 ПДД обгон запрещён на самом железнодорожном переезде и ближе чем за 100 метров перед ним. На рисунке автомобили уже непосредственно перед путями."
         }
       },
       {
@@ -81437,85 +81437,85 @@
         "media_url": "u575uz.webp",
         "content": {
           "uz_lat": {
-            "text": "«To'xtash taqiqlangan» belgisi bilan birga to'siqning usti bo'ylab uzluksiz sariq chiziq chizilgan joyda yo'lovchilarni tushirishga ruxsat beriladimi?",
+            "text": "Sariq 1.4 chizig‘i 3.27 «To‘xtash taqiqlangan» belgisi bilan birga qo‘llanishi mumkin. Shu belgining o‘zi yo‘lovchi tushirayotgan yo‘nalishsiz yengil taksiga ta’sir qiladimi?",
             "options": [
               {
                 "id": 1,
-                "text": "Belgilangan yo'nalishdagi transport vositalari yo'q bo'lganda ruxsat beriladi",
+                "text": "Ha, agar yaqinida yo‘nalishli transport vositasi bo‘lsa",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Belgilangan yo'nalishdagi transport vositalariga ruxsat beriladi",
+                "text": "Yo‘q, yo‘lovchini tushirish vaqtida bu taksiga 3.27 belgisining talabi tatbiq etilmaydi",
                 "is_correct": true
               },
               {
                 "id": 3,
-                "text": "Ruxsat beriladi",
+                "text": "Ha, 3.27 belgisi uchun istisno yo‘q",
                 "is_correct": false
               },
               {
                 "id": 4,
-                "text": "Taqiqlanadi",
+                "text": "Yo‘q, 3.27 belgisi bunday taksiga hech qachon ta’sir qilmaydi",
                 "is_correct": false
               }
             ]
           },
           "uz_cyr": {
-            "text": "«Тўхташ тақиқланган» белгиси билан бирга тўсиқнинг усти бўйлаб узлуксиз сариқ чизиқ чизилган жойда йўловчиларни туширишга рухсат бериладими?",
+            "text": "Сариқ 1.4 чизиғи 3.27 «Тўхташ тақиқланган» белгиси билан бирга қўлланиши мумкин. Шу белгининг ўзи йўловчи тушираётган йўналишсиз енгил таксига таъсир қиладими?",
             "options": [
               {
                 "id": 1,
-                "text": "Белгиланган йўналишдаги транспорт воситалари йўқ бўлганда рухсат берилади",
+                "text": "Ҳа, агар яқинида йўналишли транспорт воситаси бўлса",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Белгиланган йўналишдаги транспорт воситаларига рухсат берилади",
+                "text": "Йўқ, йўловчини тушириш вақтида бу таксига 3.27 белгисининг талаби татбиқ этилмайди",
                 "is_correct": true
               },
               {
                 "id": 3,
-                "text": "Рухсат берилади",
+                "text": "Ҳа, 3.27 белгиси учун истисно йўқ",
                 "is_correct": false
               },
               {
                 "id": 4,
-                "text": "Тақиқланади",
+                "text": "Йўқ, 3.27 белгиси бундай таксига ҳеч қачон таъсир қилмайди",
                 "is_correct": false
               }
             ]
           },
           "ru": {
-            "text": "Разрешается ли произвести высадку пассажиров в месте, где нанесена по верху бордюра сплошная желтая линия в сочетании со знаком «Остановка запрещена»?",
+            "text": "Жёлтая линия 1.4 может применяться вместе со знаком 3.27 «Остановка запрещена». Распространяется ли сам знак 3.27 на немаршрутное легковое такси во время высадки пассажира?",
             "options": [
               {
                 "id": 1,
-                "text": "Разрешается при отсутствии маршрутных транспортных средств",
+                "text": "Да, если рядом есть маршрутное транспортное средство",
                 "is_correct": false
               },
               {
                 "id": 2,
-                "text": "Разрешается только маршрутным транспортным средствам",
+                "text": "Нет, во время высадки пассажира это такси освобождено от требования знака 3.27",
                 "is_correct": true
               },
               {
                 "id": 3,
-                "text": "Разрешается",
+                "text": "Да, знак 3.27 не предусматривает исключений",
                 "is_correct": false
               },
               {
                 "id": 4,
-                "text": "Запрещается",
+                "text": "Нет, на такое такси знак 3.27 никогда не распространяется",
                 "is_correct": false
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 2 – ilovasi 1 – bo‘limining oltinchi xatboshisiga asosan: 1.4 – to‘xtash taqiqlangan joyni bildiradi. Yakka holda yoki 3.27 “To‘xtash taqiqlangan” yo‘l belgisi bilan qo‘llaniladi hamda yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi.\r\nYHQ 1 – ilovasi 3 – bo‘limining o‘ttiz sakkizinchi xatboshisiga asosan: 3.27 belgisiga amal qilish yo‘nalishli transport vositalariga ta‘sir qilmaydi.\r\nShunga ko‘ra, yo‘lovchilarni tushirishni to‘xtash taqiqlangan joyni bildiruvchi 3.27 belgisi bilan birgalikda sariq sidirg‘a chiziq chizilgan joyda faqatgina belgilangan yo‘nalishdagi transport vositalari amalga oshirishi mumkin.",
-          "uz_cyr": "ЙҲҚ 2 – иловаси 1 – бўлимининг олтинчи хатбошисига асосан: 1.4 – тўхташ тақиқланган жойни билдиради. Якка ҳолда ёки 3.27 “Тўхташ тақиқланган” йўл белгиси билан қўлланилади ҳамда йўлнинг қатнов қисми четига ёки йўл четидаги тўсиқ устидан чизилади.\r\nЙҲҚ 1 – иловаси 3 – бўлимининг ўттиз саккизинчи хатбошисига асосан: 3.27 белгисига амал қилиш йўналишли транспорт воситаларига таъсир қилмайди.\r\nШунга кўра, йўловчиларни туширишни тўхташ тақиқланган жойни билдирувчи 3.27 белгиси билан биргаликда сариқ сидирға чизиқ чизилган жойда фақатгина белгиланган йўналишдаги транспорт воситалари амалга ошириши мумкин.",
-          "ru": "Согласно абзацу шестому раздела 1 приложения 2 ПДД: 1.4 — обозначает место, где остановка запрещена. Применяется отдельно или вместе с дорожным знаком 3.27 «Остановка запрещена» и наносится на край проезжей части либо на придорожное ограждение. \r\nВ соответствии с абзацем тридцать восьмым раздела 3 приложения 1 ПДД: действие знака 3.27 не распространяется на маршрутные транспортные средства. \r\nСоответственно, в месте, где сплошная жёлтая линия применена вместе со знаком 3.27, обозначающим место, где остановка запрещена, высадку пассажиров могут производить только маршрутные транспортные средства."
+          "uz_lat": "YHQning 1-ilovasiga ko‘ra, yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida 3.27 belgisi yo‘nalishsiz yengil taksilarga ta’sir qilmaydi. Istisno aynan shu belgiga tegishli; to‘xtashga oid boshqa qoidalar o‘z kuchida qoladi.",
+          "uz_cyr": "ЙҲҚнинг 1-иловасига кўра, йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида 3.27 белгиси йўналишсиз енгил таксиларга таъсир қилмайди. Истисно айнан шу белгига тегишли; тўхташга оид бошқа қоидалар ўз кучида қолади.",
+          "ru": "Приложение 1 к ПДД прямо исключает немаршрутные легковые такси из действия знака 3.27 при посадке или высадке пассажиров и погрузке или выгрузке груза. Это исключение относится именно к знаку, а не отменяет остальные правила остановки."
         }
       },
       {
@@ -86593,70 +86593,70 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "Agar yo'l-transport hodisasi natijasida hech kim jabrlanmasa, moddiy zarar esa ahamiyatsiz bo'lsa, haydovchilarning o'zlari hodisa ro'y bergan joyni tark etib, DYHXXning eng yaqin yoki IIO idorasiga hodisani qayd qilish uchun bora oladilarmi?",
+            "text": "YTHda hech kim jabrlanmadi, haydovchilar zararni kichik deb hisoblashmoqda. DYHXX yoki ichki ishlar organlariga xabar bermaslik uchun hodisa chizmasini imzolashning o‘zi yetarlimi?",
             "options": [
               {
                 "id": 1,
-                "text": "Hodisa chizmasini taxminiy tuzib va uni imzolab bora oladilar",
+                "text": "Yo‘q. Imzolangan chizmaning o‘zi majburiy sug‘urta tartibida tuziladigan YTH to‘g‘risidagi xabarnoma o‘rnini bosmaydi",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Bora olmaydilar",
+                "text": "Ha, agar ikkala haydovchi ham chizmani imzolagan bo‘lsa",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Bora oladilar",
+                "text": "Ha, zarar kichik bo‘lsa, og‘zaki kelishuv ham yetarli",
                 "is_correct": false
               }
             ]
           },
           "uz_cyr": {
-            "text": "Агар йўл-транспорт ҳодисаси натижасида ҳеч ким жабрланмаса, моддий зарар эса аҳамиятсиз бўлса, ҳайдовчиларнинг ўзлари ҳодиса рўй берган жойни тарк этиб, ДЙҲХХнинг энг яқин ёки ИИО идорасига ҳодисани қайд қилиш учун бора оладиларми?",
+            "text": "ЙТҲда ҳеч ким жабрланмади, ҳайдовчилар зарарни кичик деб ҳисоблашмоқда. ДЙҲХХ ёки ички ишлар органларига хабар бермаслик учун ҳодиса чизмасини имзолашнинг ўзи етарлими?",
             "options": [
               {
                 "id": 1,
-                "text": "Ҳодиса чизмасини тахминий тузиб ва уни имзолаб бора оладилар",
+                "text": "Йўқ. Имзоланган чизманинг ўзи мажбурий суғурта тартибида тузиладиган ЙТҲ тўғрисидаги хабарнома ўрнини босмайди",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Бора олмайдилар",
+                "text": "Ҳа, агар иккала ҳайдовчи ҳам чизмани имзолаган бўлса",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Бора оладилар",
+                "text": "Ҳа, зарар кичик бўлса, оғзаки келишув ҳам етарли",
                 "is_correct": false
               }
             ]
           },
           "ru": {
-            "text": "Если в результате дорожно-транспортного происшествия нет пострадавших, а материальный ущерб несущественен, могут ли водители сами покинуть место происшествия и прибыть на ближайший пост ГСБДД или в органы внутренних дел для оформления происшествия?",
+            "text": "После ДТП без пострадавших водители согласны, что ущерб невелик. Достаточно ли подписать схему происшествия, чтобы не сообщать о нём в ГСБДД или органы внутренних дел?",
             "options": [
               {
                 "id": 1,
-                "text": "Могут, предварительно составив схему происшествия и подписав ее",
+                "text": "Нет. Одна лишь подписанная схема не заменяет уведомление о ДТП, оформленное по правилам обязательного страхования",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Не могут",
+                "text": "Да, если оба водителя подписали схему",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Могут",
+                "text": "Да, при небольшом ущербе достаточно и устной договорённости",
                 "is_correct": false
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 3-bobi 14-bandiga asosan: Agar yo‘l-transport hodisasida shikastlanganlar bo‘lmasa va haydovchilar hodisaga baho berishda o‘zaro kelisha olsalar, dastlabki hodisa chizmasini chizib, uni imzolab, yaqin oradagi DYHXX maskani yoki militsiyaga borishlari mumkin.",
-          "uz_cyr": "ЙҲҚ 3-боби 14-бандига асосан: Агар йўл-транспорт ҳодисасида шикастланганлар бўлмаса ва ҳайдовчилар ҳодисага баҳо беришда ўзаро келиша олсалар, дастлабки ҳодиса чизмасини чизиб, уни имзолаб, яқин орадаги ДЙҲХХ маскани ёки милицияга боришлари мумкин.",
-          "ru": "Согласно пункту 14 главы 3 ПДД: если в результате дорожно-транспортного происшествия нет пострадавших и водители могут договориться об оценке происшествия, они могут составить предварительную схему происшествия, подписать её и отправиться в ближайшее подразделение ГСБДД или в милицию."
+          "uz_lat": "Umumiy qoida bo‘yicha haydovchi YTH haqida xabar beradi va xodimlarni kutadi. YHQning 14-bandida majburiy sug‘urta qonunchiligida belgilangan tartibda YTH to‘g‘risida xabarnoma tuziladigan hollarda xabar bermaslikka ruxsat berilgan. Imzolangan chizmaning o‘zi yetarli emas.",
+          "uz_cyr": "Умумий қоида бўйича ҳайдовчи ЙТҲ ҳақида хабар беради ва ходимларни кутади. ЙҲҚнинг 14-бандида мажбурий суғурта қонунчилигида белгиланган тартибда ЙТҲ тўғрисида хабарнома тузиладиган ҳолларда хабар бермасликка рухсат берилган. Имзоланган чизманинг ўзи етарли эмас.",
+          "ru": "По общему правилу водитель сообщает о ДТП и ожидает сотрудников. Пункт 14 ПДД допускает не сообщать лишь в случаях оформления уведомления о ДТП по законодательству об обязательном страховании. Схемы с подписями самой по себе недостаточно."
         }
       },
       {
@@ -88769,7 +88769,7 @@
         "media_url": "u637uz.webp",
         "content": {
           "uz_lat": {
-            "text": "Tyagach haydovchisi nima qilishi kerak?",
+            "text": "Aholi punktidan tashqarida sekin harakatlanayotgan tyagachni quvib o‘tish qiyin. Orqada avtomobillar to‘planib qolsa, tyagach haydovchisi nima qilishi kerak?",
             "options": [
               {
                 "id": 1,
@@ -88783,13 +88783,13 @@
               },
               {
                 "id": 3,
-                "text": "Xavfli burilishdan 100 metr o'tib turib to'xtash va orqasida to'plangan transport vositalarini o'tkazib yuborishi",
+                "text": "Iloji boricha o‘ngroqqa olishi va zarur bo‘lsa, orqada to‘plangan avtomobillarni o‘tkazish uchun ruxsat etilgan joyda to‘xtashi kerak",
                 "is_correct": true
               }
             ]
           },
           "uz_cyr": {
-            "text": "Тягач ҳайдовчиси нима қилиши керак?",
+            "text": "Аҳоли пунктидан ташқарида секин ҳаракатланаётган тягачни қувиб ўтиш қийин. Орқада автомобиллар тўпланиб қолса, тягач ҳайдовчиси нима қилиши керак?",
             "options": [
               {
                 "id": 1,
@@ -88803,13 +88803,13 @@
               },
               {
                 "id": 3,
-                "text": "Хавфли бурилишдан 100 метр ўтиб туриб тўхташ ва орқасида тўпланган транспорт воситаларини ўтказиб юбориши",
+                "text": "Иложи борича ўнгроққа олиши ва зарур бўлса, орқада тўпланган автомобилларни ўтказиш учун рухсат этилган жойда тўхташи керак",
                 "is_correct": true
               }
             ]
           },
           "ru": {
-            "text": "Что должен сделать водитель тягача?",
+            "text": "Вне населённого пункта обгон тихоходного тягача затруднён. Что должен сделать его водитель, если сзади скопились автомобили?",
             "options": [
               {
                 "id": 1,
@@ -88823,7 +88823,7 @@
               },
               {
                 "id": 3,
-                "text": "Проехав 100 метров после опасного поворота, остановиться и пропустить скопившиеся сзади транспортные средства",
+                "text": "Принять как можно правее и при необходимости остановиться там, где это разрешено, чтобы пропустить скопившиеся сзади автомобили",
                 "is_correct": true
               }
             ]
@@ -90816,7 +90816,7 @@
               },
               {
                 "id": 3,
-                "text": "Faqat yengil avtomobillarga va mototsikllarga, piyodalarning harakatiga xalaqit bermasa, ruxsat etiladi",
+                "text": "YHQning 89-bandida sanalgan transport vositalariga 5.15 belgisi 7.6.2, 7.6.3 yoki 7.6.6–7.6.9 belgilaridan biri bilan birga o‘rnatilgan joylarda ruxsat etiladi",
                 "is_correct": true
               }
             ]
@@ -90836,7 +90836,7 @@
               },
               {
                 "id": 3,
-                "text": "Фақат енгил автомобилларга ва мотоциклларга, пиёдаларнинг ҳаракатига халақит бермаса, рухсат этилади",
+                "text": "ЙҲҚнинг 89-бандида саналган транспорт воситаларига 5.15 белгиси 7.6.2, 7.6.3 ёки 7.6.6–7.6.9 белгиларидан бири билан бирга ўрнатилган жойларда рухсат этилади",
                 "is_correct": true
               }
             ]
@@ -90856,16 +90856,16 @@
               },
               {
                 "id": 3,
-                "text": "Разрешается только легковым автомобилям и мотоциклам при условии, что это не создаст помех движению пешеходов",
+                "text": "Разрешается для видов транспорта, перечисленных в пункте 89 ПДД, там, где знак 5.15 установлен с табличкой 7.6.2, 7.6.3 или 7.6.6–7.6.9",
                 "is_correct": true
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 4-bobi 15-bandi 2-xatboshiga muvofiq, piyodalar harakatiga xalaqit bermaslik sharti bilan qatnov qismiga chegaradosh trotuar chetida faqat yengil avtomobillar, mototsikllar, mopedlar va velosipedlarga to‘xtab turishga ruxsat etiladi.",
-          "uz_cyr": "ЙҲҚ 4-боби 15-банди 2-хатбошига мувофиқ, пиёдалар ҳаракатига халақит бермаслик шарти билан қатнов қисмига чегарадош тротуар четида фақат енгил автомобиллар, мотоцикллар, мопедлар ва велосипедларга тўхтаб туришга рухсат этилади.",
-          "ru": "В соответствии с абзацем 2 пункта 15 главы 4 ПДД на краю тротуара, граничащего с проезжей частью, допускается стоянка только легковых автомобилей, мотоциклов, мопедов и велосипедов при условии, что они не мешают движению пешеходов."
+          "uz_lat": "YHQning 89-bandiga ko‘ra, bunday joyda yengil avtomobillar, mototsikllar, elektromototsikllar, mopedlar, skuterlar, kichik hajmdagi mototransport vositalari, velosipedlar va individual harakatlanish vositalari to‘xtab turishi mumkin. 5.15 belgisi bilan birga 7.6.2, 7.6.3 yoki 7.6.6–7.6.9 belgilaridan biri o‘rnatilgan bo‘lishi kerak. Transport vositasi unda ko‘rsatilgan usulda qo‘yiladi.",
+          "uz_cyr": "ЙҲҚнинг 89-бандига кўра, бундай жойда енгил автомобиллар, мотоцикллар, электромотоцикллар, мопедлар, скутерлар, кичик ҳажмдаги мототранспорт воситалари, велосипедлар ва индивидуал ҳаракатланиш воситалари тўхтаб туриши мумкин. 5.15 белгиси билан бирга 7.6.2, 7.6.3 ёки 7.6.6–7.6.9 белгиларидан бири ўрнатилган бўлиши керак. Транспорт воситаси унда кўрсатилган усулда қўйилади.",
+          "ru": "По пункту 89 на таком краю тротуара могут стоять легковые автомобили, мотоциклы, электромотоциклы, мопеды, скутеры, малогабаритные мототранспортные средства, велосипеды и средства индивидуального передвижения. Место должно быть обозначено знаком 5.15 с табличкой 7.6.2, 7.6.3 или 7.6.6–7.6.9; стоять нужно указанным способом."
         }
       },
       {
@@ -97802,70 +97802,70 @@
         "media_url": "u690uz.webp",
         "content": {
           "uz_lat": {
-            "text": "Yotiq uzluksiz sariq chiziq «To'xtash taqiqlangan» belgisi bilan birga to'xtashga ruxsat etadi:",
+            "text": "Rasmdagi sariq 1.4 chizig‘i 3.27 belgisi bilan birga qo‘llanishi mumkin. Aynan 3.27 belgisining ta’siri haqida qaysi javob to‘g‘ri?",
             "options": [
               {
                 "id": 1,
-                "text": "Faqat belgilangan yo'nalishdagi transport vositalariga va yo'nalishsiz yengil taksilarga",
+                "text": "Belgi yo‘nalishli transport vositalariga ta’sir qilmaydi. Yo‘nalishsiz yengil taksilar uchun esa yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida istisno bor",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Avtobuslarga va trolleybuslarga",
+                "text": "Belgi har qanday avtobusga, hatto yo‘nalishli bo‘lmagan avtobusga ham ta’sir qilmaydi",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Yo'lovchilarni tushiradigan barcha transport vositalariga",
+                "text": "Yo‘lovchi tushirish vaqtida belgi hech bir transport vositasiga ta’sir qilmaydi",
                 "is_correct": false
               }
             ]
           },
           "uz_cyr": {
-            "text": "Ётиқ узлуксиз сариқ чизиқ «Тўхташ тақиқланган» белгиси билан бирга тўхташга рухсат этади:",
+            "text": "Расмдаги сариқ 1.4 чизиғи 3.27 белгиси билан бирга қўлланиши мумкин. Айнан 3.27 белгисининг таъсири ҳақида қайси жавоб тўғри?",
             "options": [
               {
                 "id": 1,
-                "text": "Фақат белгиланган йўналишдаги транспорт воситаларига ва йўналишсиз енгил таксиларга",
+                "text": "Белги йўналишли транспорт воситаларига таъсир қилмайди. Йўналишсиз енгил таксилар учун эса йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида истисно бор",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Автобусларга ва троллейбусларга",
+                "text": "Белги ҳар қандай автобусга, ҳатто йўналишли бўлмаган автобусга ҳам таъсир қилмайди",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Йўловчиларни туширадиган барча транспорт воситаларига",
+                "text": "Йўловчи тушириш вақтида белги ҳеч бир транспорт воситасига таъсир қилмайди",
                 "is_correct": false
               }
             ]
           },
           "ru": {
-            "text": "Сплошная желтая линия горизонтальной разметки в сочетании со знаком «Остановка запрещена» разрешает остановку:",
+            "text": "Показанная жёлтая линия 1.4 может применяться вместе со знаком 3.27. Какое утверждение о действии самого знака 3.27 верно?",
             "options": [
               {
                 "id": 1,
-                "text": "Только маршрутным транспортным средствам и немаршрутным легковым такси",
+                "text": "Знак не действует на маршрутные транспортные средства; для немаршрутного легкового такси есть исключение при посадке или высадке пассажиров, погрузке или выгрузке груза",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Автобусам и троллейбусам",
+                "text": "Знак не действует на любой автобус, даже если тот не является маршрутным",
                 "is_correct": false
               },
               {
                 "id": 3,
-                "text": "Всем транспортным средствам, производящим высадку пассажиров",
+                "text": "При высадке пассажиров знак не действует ни на какое транспортное средство",
                 "is_correct": false
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 2-ilovasi 1-bo‘limining oltinchi xatboshisiga asosan: 1.4 - to‘xtash taqiqlangan joyni bildiradi. Yakka holda yoki 3.27 “To‘xtash taqiqlangan” yo‘l belgisi bilan qo‘llaniladi hamda yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi. YHQ 1-ilovasi 3-bo‘limining o‘ttiz sakkizinchi xatboshisiga asosan: 3.27 belgisiga amal qilish yo‘nalishli transport vositalariga ta'sir qilmaydi.",
-          "uz_cyr": "ЙҲҚ 2-иловаси 1-бўлимининг олтинчи хатбошисига асосан: 1.4 - тўхташ тақиқланган жойни билдиради. Якка ҳолда ёки 3.27 “Тўхташ тақиқланган” йўл белгиси билан қўлланилади ҳамда йўлнинг қатнов қисми четига ёки йўл четидаги тўсиқ устидан чизилади. ЙҲҚ 1-иловаси 3-бўлимининг ўттиз саккизинчи хатбошисига асосан: 3.27 белгисига амал қилиш йўналишли транспорт воситаларига таъсир қилмайди.",
-          "ru": "Согласно абзацу шестому раздела 1 приложения 2 ПДД: 1.4 — обозначает место, где остановка запрещена. Применяется отдельно или вместе с дорожным знаком 3.27 «Остановка запрещена» и наносится на край проезжей части либо на придорожное ограждение. Согласно абзацу тридцать восьмому раздела 3 приложения 1 ПДД: действие знака 3.27 не распространяется на маршрутные транспортные средства."
+          "uz_lat": "YHQning 1-ilovasida 3.27 belgisi bo‘yicha yo‘nalishli transport vositalari uchun, shuningdek, yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida yo‘nalishsiz yengil taksilar uchun istisno belgilangan. To‘xtashga oid boshqa cheklovlar saqlanadi.",
+          "uz_cyr": "ЙҲҚнинг 1-иловасида 3.27 белгиси бўйича йўналишли транспорт воситалари учун, шунингдек, йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида йўналишсиз енгил таксилар учун истисно белгиланган. Тўхташга оид бошқа чекловлар сақланади.",
+          "ru": "В приложении 1 к ПДД указаны исключения из действия знака 3.27 для маршрутного транспорта и отдельно для немаршрутного легкового такси во время посадки или высадки пассажиров, погрузки или выгрузки груза. Они не отменяют другие ограничения на остановку."
         }
       },
       {
@@ -98144,7 +98144,7 @@
               },
               {
                 "id": 4,
-                "text": "Bevosita shu trotuar yoki yo'lkalarda joylashgan savdo yoki boshqa korxonalarga xizmat ko'rsatishda yo'l qo'yiladi",
+                "text": "Bevosita trotuar yoki piyodalar yo‘lkasi yonidagi obyektga yuk yetkazish uchun boshqa kirish yo‘li bo‘lmasa va harakat xavfsizligi ta’minlansa, eng yaqin yo‘ldan kirish mumkin",
                 "is_correct": true
               }
             ]
@@ -98169,7 +98169,7 @@
               },
               {
                 "id": 4,
-                "text": "Бевосита шу тротуар ёки йўлкаларда жойлашган савдо ёки бошқа корхоналарга хизмат кўрсатишда йўл қўйилади",
+                "text": "Бевосита тротуар ёки пиёдалар йўлкаси ёнидаги объектга юк етказиш учун бошқа кириш йўли бўлмаса ва ҳаракат хавфсизлиги таъминланса, энг яқин йўлдан кириш мумкин",
                 "is_correct": true
               }
             ]
@@ -98184,7 +98184,7 @@
               },
               {
                 "id": 2,
-                "text": "Допускается при обслуживании торговых и других предприятий расположенных непосредственно у этих тротуаров или дорожек",
+                "text": "Для подвоза груза к объекту непосредственно у тротуара или дорожки можно подъехать по кратчайшему пути, если другого подъезда нет и обеспечена безопасность движения",
                 "is_correct": true
               },
               {
@@ -99186,55 +99186,55 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "Yuk avtomobilining yukxonasida 8 nafardan ko'p odamlarni tashish qaysi haydovchilarga ruxsat beriladi?",
+            "text": "Yuk avtomobilining odam tashish uchun jihozlangan yukxonasida yo‘lovchilarni kim tashishi mumkin, agar kabinadagi yo‘lovchilar bilan birga ularning soni sakkiz nafardan ortiq bo‘lsa?",
             "options": [
               {
                 "id": 1,
-                "text": "«D» va «C» toifadagi transport vositalarini boshqarish huquqiga ega bo'lgan va shu toifadagi transport vositalaridan birini 3 yildan ortiq boshqargan haydovchilarga",
+                "text": "C va D toifalarini boshqarish huquqiga ega hamda C toifasidagi transport vositasini kamida uch yil boshqargan haydovchi",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "«C» toifadagi transport vositasini boshqarish huquqi guvohnomasi bo'lib, shu avtomobilda uch yillik ish davriga ega bo'lgan haydovchilarga",
+                "text": "Faqat C toifasiga ega va shu toifadagi transport vositasini uch yil boshqargan haydovchi",
                 "is_correct": false
               }
             ]
           },
           "uz_cyr": {
-            "text": "Юк автомобилининг юкхонасида 8 нафардан кўп одамларни ташиш қайси ҳайдовчиларга рухсат берилади?",
+            "text": "Юк автомобилининг одам ташиш учун жиҳозланган юкхонасида йўловчиларни ким ташиши мумкин, агар кабинадаги йўловчилар билан бирга уларнинг сони саккиз нафардан ортиқ бўлса?",
             "options": [
               {
                 "id": 1,
-                "text": "«D» ва «С» тоифадаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган ва шу тоифадаги транспорт воситаларидан бирини 3 йилдан ортиқ бошқарган ҳайдовчиларга",
+                "text": "C ва D тоифаларини бошқариш ҳуқуқига эга ҳамда C тоифасидаги транспорт воситасини камида уч йил бошқарган ҳайдовчи",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "«С» тоифадаги транспорт воситасини бошқариш ҳуқуқи гувоҳномаси бўлиб, шу автомобилда уч йиллик иш даврига эга бўлган ҳайдовчиларга",
+                "text": "Фақат C тоифасига эга ва шу тоифадаги транспорт воситасини уч йил бошқарган ҳайдовчи",
                 "is_correct": false
               }
             ]
           },
           "ru": {
-            "text": "Каким водителям разрешается перевозка людей в кузове грузового автомобиля более 8 человек?",
+            "text": "Кто вправе перевозить пассажиров в оборудованном для этого кузове грузовика, если общее число пассажиров в кузове и кабине превышает восемь?",
             "options": [
               {
                 "id": 1,
-                "text": "Водителям, имеющим удостоверение на право управления транспортными средствами категорий «D» и «C» и стаж управления транспортными средствами одной из этих категорий более 3 лет",
+                "text": "Водитель с правом управления категориями C и D и стажем управления транспортом категории C не менее трёх лет",
                 "is_correct": true
               },
               {
                 "id": 2,
-                "text": "Водителям, имеющим удостоверение на право управления транспортным средством категории «C» и трёхлетний стаж управления этим автомобилем",
+                "text": "Водитель только с категорией C и трёхлетним стажем управления транспортом этой категории",
                 "is_correct": false
               }
             ]
           }
         },
         "izoh": {
-          "uz_lat": "YHQ 26-bobi 152-bandiga asosan: Yuk avtomobilining yukxonasida odam tashish “C” toifasidagi transport vositalarini boshqarish huquqiga ega bo‘lgan, odamlar soni kabinadagi yo‘lovchilarni ham qo‘shib hisoblaganda 8 nafardan ortiq bo‘lganda esa, “C” va “D” toifalaridagi transport vositalarini boshqarish huquqiga ega bo‘lgan va shu toifaga taalluqli transport vositalaridan birini 3 yildan ortiq boshqargan haydovchilar tomonidan amalga oshirilishi kerak. Harbiy haydovchilarga yuk avtomobillarida odam tashishga ruxsat berish O‘zbekiston Respublikasi Mudofaa vazirligi tomonidan belgilangan tartibda amalga oshiriladi.",
-          "uz_cyr": "ЙҲҚ 26-боби 152-бандига асосан: Юк автомобилининг юкхонасида одам ташиш “С” тоифасидаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган, одамлар сони кабинадаги йўловчиларни ҳам қўшиб ҳисоблаганда 8 нафардан ортиқ бўлганда эса, “С” ва “D” тоифаларидаги транспорт воситаларини бошқариш ҳуқуқига эга бўлган ва шу тоифага тааллуқли транспорт воситаларидан бирини 3 йилдан ортиқ бошқарган ҳайдовчилар томонидан амалга оширилиши керак. Ҳарбий ҳайдовчиларга юк автомобилларида одам ташишга рухсат бериш Ўзбекистон Республикаси Мудофаа вазирлиги томонидан белгиланган тартибда амалга оширилади.",
-          "ru": "Согласно пункту 152 главы 26 ПДД: перевозка людей в кузове грузового автомобиля должна осуществляться водителями, имеющими право управления транспортными средствами категории «C», а при количестве людей, включая пассажиров в кабине, более 8 — водителями, имеющими право управления транспортными средствами категорий «C» и «D» и управлявшими одним из транспортных средств этих категорий более 3 лет. Допуск военных водителей к перевозке людей на грузовых автомобилях осуществляется в порядке, установленном Министерством обороны Республики Узбекистан."
+          "uz_lat": "YHQning 152-bandiga ko‘ra, haydovchi C toifasidagi transport vositasini kamida uch yil boshqargan bo‘lishi kerak. Kabinadagi yo‘lovchilar bilan birga sakkiz nafardan ortiq odam tashilsa, D toifasi ham talab etiladi.",
+          "uz_cyr": "ЙҲҚнинг 152-бандига кўра, ҳайдовчи C тоифасидаги транспорт воситасини камида уч йил бошқарган бўлиши керак. Кабинадаги йўловчилар билан бирга саккиз нафардан ортиқ одам ташилса, D тоифаси ҳам талаб этилади.",
+          "ru": "По пункту 152 ПДД требуется минимум три года управления транспортом категории C. Если вместе с пассажирами в кабине перевозят более восьми человек, дополнительно нужна категория D."
         }
       }
     ]
@@ -99698,7 +99698,7 @@
         "media_url": "",
         "content": {
           "uz_lat": {
-            "text": "Ikki tomonlama yo'lda harakatsiz holda bo'lgan jism bor (bo'chka, meshok, ...). Siz bu narsalarni qaysi tomonidan aylanib o'tasiz?",
+            "text": "Ajratuvchi bo‘lagi bo‘lmagan ikki tomonlama yo‘lning qatnov qismi o‘rtasida xavfsizlik orolchasi bor. Belgilar va chiziqlar boshqa yo‘nalishni ko‘rsatmasa, uni qaysi tomondan aylanib o‘tish kerak?",
             "options": [
               {
                 "id": 1,
@@ -99718,7 +99718,7 @@
             ]
           },
           "uz_cyr": {
-            "text": "Икки томонлама йўлда ҳаракатсиз ҳолда бўлган жисм бор (бўчка, мешок, ...). Сиз бу нарсаларни қайси томонидан айланиб ўтасиз?",
+            "text": "Ажратувчи бўлаги бўлмаган икки томонлама йўлнинг қатнов қисми ўртасида хавфсизлик оролчаси бор. Белгилар ва чизиқлар бошқа йўналишни кўрсатмаса, уни қайси томондан айланиб ўтиш керак?",
             "options": [
               {
                 "id": 1,
@@ -99738,7 +99738,7 @@
             ]
           },
           "ru": {
-            "text": "На дороге с двусторонним движением находится неподвижный предмет (бочка, мешок и т.д.). С какой стороны вы объезжаете эти предметы?",
+            "text": "На дороге с двусторонним движением без разделительной полосы посередине проезжей части находится островок безопасности. С какой стороны его объезжают, если знаки и разметка не указывают иное?",
             "options": [
               {
                 "id": 1,
@@ -99759,9 +99759,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "YHQning 10-bob. 76-bandiga asosan: 76. Agar yo‘l belgilari va chiziqlari boshqa yo‘nalishni ko‘rsatmagan bo‘lsa, haydovchilar ajratuvchi bo‘lagi bo‘lmagan ikki tomonlama harakat tashkil etilgan yo‘llardagi xavfsizlik orolchalari, ustunchalar va yo‘l inshooti qismlari (ko‘prik, yo‘l o‘tkazgich ustunlari va shunga o‘xshashlar)ni o‘ng tomondan aylanib o‘tishlari kerak.",
-          "uz_cyr": "ЙҲҚнинг 10-боб. 76-бандига асосан: 76. Агар йўл белгилари ва чизиқлари бошқа йўналишни кўрсатмаган бўлса, ҳайдовчилар ажратувчи бўлаги бўлмаган икки томонлама ҳаракат ташкил этилган йўллардаги хавфсизлик оролчалари, устунчалар ва йўл иншооти қисмлари (кўприк, йўл ўтказгич устунлари ва шунга ўхшашлар)ни ўнг томондан айланиб ўтишлари керак.",
-          "ru": "Согласно пункту 76 главы 10 ПДД: 76. Если дорожные знаки и разметка не указывают иное направление, водители должны объезжать островки безопасности, столбы и части дорожных сооружений (мосты, эстакады и т.п.) на дорогах с двусторонним движением без разделительной полосы с правой стороны."
+          "uz_lat": "YHQning 76-bandiga ko‘ra, bunday yo‘lning o‘rtasidagi xavfsizlik orolchasi belgilar yoki chiziqlar boshqa yo‘nalishni ko‘rsatmasa, o‘ng tomondan aylanib o‘tiladi. Bu qoida yo‘ldagi har qanday tasodifiy to‘siqqa tatbiq etilmaydi.",
+          "uz_cyr": "ЙҲҚнинг 76-бандига кўра, бундай йўлнинг ўртасидаги хавфсизлик оролчаси белгилар ёки чизиқлар бошқа йўналишни кўрсатмаса, ўнг томондан айланиб ўтилади. Бу қоида йўлдаги ҳар қандай тасодифий тўсиққа татбиқ этилмайди.",
+          "ru": "По пункту 76 ПДД островок безопасности в середине такой дороги объезжают справа, если знаки или разметка не предписывают иное. Это правило не относится автоматически к любому случайному препятствию."
         }
       },
       {
@@ -103355,9 +103355,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "Tartibga solinmagan teng ahamiyatli yo'llar kesishmasida yashil avtomobil o'ngdan kelayotgan transport vositalariga yo'l berishi shart. Rasmga ko'ra yashil avtomobilning o'ng tomonidan ikkala transport vositasi ham kelayotgani sababli, u har ikkisiga ham yo'l berishi kerak.",
-          "uz_cyr": "Тартибга солинмаган тенг аҳамиятли йўллар кесишмасида яшил автомобиль ўнгдан келаётган транспорт воситаларига йўл бериши шарт. Расмга кўра яшил автомобилнинг ўнг томонидан иккала транспорт воситаси ҳам келаётгани сабабли, у ҳар иккисига ҳам йўл бериши керак.",
-          "ru": "На нерегулируемом перекрёстке равнозначных дорог зелёный автомобиль обязан уступить дорогу транспортным средствам, приближающимся справа. Так как оба транспортных средства на рисунке приближаются справа от зелёного автомобиля, он должен уступить дорогу обоим."
+          "uz_lat": "Yashil avtomobil tuproqli yo‘ldan qattiq qoplamali yo‘lga chiqmoqda. YHQning 6 va 104-bandlariga ko‘ra, qattiq qoplamali yo‘l tuproqli yo‘lga nisbatan asosiy hisoblanadi. Undagi ikkala avtomobilga ham qaysi tomondan kelayotganidan qat’i nazar yo‘l berish kerak.",
+          "uz_cyr": "Яшил автомобиль тупроқли йўлдан қаттиқ қопламали йўлга чиқмоқда. ЙҲҚнинг 6 ва 104-бандларига кўра, қаттиқ қопламали йўл тупроқли йўлга нисбатан асосий ҳисобланади. Ундаги иккала автомобилга ҳам қайси томондан келаётганидан қатъи назар йўл бериш керак.",
+          "ru": "Зелёный автомобиль выезжает с грунтовой дороги на дорогу с твёрдым покрытием. По пунктам 6 и 104 ПДД она главная по отношению к грунтовой: нужно уступить обоим автомобилям на ней независимо от стороны их приближения."
         }
       },
       {
@@ -104719,7 +104719,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "my.gov.uz portali yoki Davlat xizmatlari markazlari (DXM) orqali",
+                "text": "DYHXX organiga yoki Davlat xizmatlari markaziga shaxsan murojaat qilish yoxud YIDXP (my.gov.uz) orqali ariza berish mumkin",
                 "is_correct": true
               },
               {
@@ -104744,7 +104744,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "my.gov.uz портали ёки Давлат хизматлари марказлари (ДХМ) орқали",
+                "text": "ДЙҲХХ органига ёки Давлат хизматлари марказига шахсан мурожаат қилиш ёхуд ЯИДХП (my.gov.uz) орқали ариза бериш мумкин",
                 "is_correct": true
               },
               {
@@ -104769,7 +104769,7 @@
             "options": [
               {
                 "id": 1,
-                "text": "Через портал my.gov.uz или Центры государственных услуг (ЦГУ)",
+                "text": "Лично обратиться в орган ГСБДД или в центр государственных услуг либо воспользоваться ЕПИГУ (my.gov.uz)",
                 "is_correct": true
               },
               {
@@ -104791,9 +104791,9 @@
           }
         },
         "izoh": {
-          "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan “Avtomototransport vositalari va shahar elektr transporti vositalari haydovchiligiga nomzodlardan imtihonlarni qabul qilish uchun hujjatlarni va milliy haydovchilik guvohnomasini rasmiylashtirish bo'yicha davlat xizmatlari ko'rsatishning Ma'muriy reglamenti” 1-bob 2-band 2-xatboshiga asosan, milliy haydovchilik guvohnomalarini berish, almashtirish va yo'qolgani o'rniga yangisini berish YIDXP (Yagona interaktiv davlat xizmatlari portali, my.gov.uz) orqali DYHXX organlari yoki Davlat xizmatlari markazlari tomonidan ko'rsatiladi.",
-          "uz_cyr": "Вазирлар Маҳкамасининг 2021-йил 4-майдаги 271-сон қарори билан тасдиқланган “Автомототранспорт воситалари ва шаҳар электр транспорти воситалари ҳайдовчилигига номзодлардан имтиҳонларни қабул қилиш учун ҳужжатларни ва миллий ҳайдовчилик гувоҳномасини расмийлаштириш бўйича давлат хизматлари кўрсатишнинг Маъмурий регламенти” 1-боб 2-банд 2-хатбошига асосан, миллий ҳайдовчилик гувоҳномаларини бериш, алмаштириш ва йўқолгани ўрнига янгисини бериш ЯИДХП (Ягона интерактив давлат хизматлари портали, my.gov.uz) орқали ДЙҲХХ органлари ёки Давлат хизматлари марказлари томонидан кўрсатилади.",
-          "ru": "Согласно абзацу 2 пункта 2 главы 1 Административного регламента оказания государственных услуг по приёму экзаменов у кандидатов в водители автомототранспортных средств и городского электрического транспорта, оформлению документов и национального водительского удостоверения, утверждённого постановлением Кабинета Министров от 4 мая 2021 года № 271, выдача, замена национальных водительских удостоверений и выдача нового взамен утерянного осуществляются через ЕПИГУ (Единый портал интерактивных государственных услуг, my.gov.uz) органами Государственной службы безопасности дорожного движения или Центрами государственных услуг."
+          "uz_lat": "Vazirlar Mahkamasining 2021-yil 4-maydagi 271-son qarori bilan tasdiqlangan ma’muriy reglamentning 24-bandiga ko‘ra, guvohnomani almashtirish uchun DYHXX organi yoki Davlat xizmatlari markaziga shaxsan murojaat qilish yoxud YIDXP orqali ariza berish mumkin.",
+          "uz_cyr": "Вазирлар Маҳкамасининг 2021 йил 4 майдаги 271-сон қарори билан тасдиқланган маъмурий регламентнинг 24-бандига кўра, гувоҳномани алмаштириш учун ДЙҲХХ органи ёки Давлат хизматлари марказига шахсан мурожаат қилиш ёхуд ЯИДХП орқали ариза бериш мумкин.",
+          "ru": "Пункт 24 административного регламента, утверждённого постановлением Кабинета Министров № 271 от 4 мая 2021 года, предусматривает личное обращение в орган ГСБДД или центр государственных услуг, а также электронное обращение через ЕПИГУ."
         }
       }
     ]

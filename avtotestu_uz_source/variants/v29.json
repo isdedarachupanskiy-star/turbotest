@@ -951,7 +951,7 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Barcha transport vositalariga",
+                        "text": "Yo‘l harakatining barcha boshqa ishtirokchilariga",
                         "is_correct": true
                     },
                     {
@@ -976,7 +976,7 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Барча транспорт воситаларига",
+                        "text": "Йўл ҳаракатининг барча бошқа иштирокчиларига",
                         "is_correct": true
                     },
                     {
@@ -1001,7 +1001,7 @@
                 "options": [
                     {
                         "id": 1,
-                        "text": "Всем транспортным средствам",
+                        "text": "Всем другим участникам дорожного движения",
                         "is_correct": true
                     },
                     {

@@ -1514,85 +1514,85 @@
         "media_url": "u575uz.webp",
         "content": {
             "uz_lat": {
-                "text": "«To'xtash taqiqlangan» belgisi bilan birga to'siqning usti bo'ylab uzluksiz sariq chiziq chizilgan joyda yo'lovchilarni tushirishga ruxsat beriladimi?",
+                "text": "Sariq 1.4 chizig‘i 3.27 «To‘xtash taqiqlangan» belgisi bilan birga qo‘llanishi mumkin. Shu belgining o‘zi yo‘lovchi tushirayotgan yo‘nalishsiz yengil taksiga ta’sir qiladimi?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Belgilangan yo'nalishdagi transport vositalari yo'q bo'lganda ruxsat beriladi",
+                        "text": "Ha, agar yaqinida yo‘nalishli transport vositasi bo‘lsa",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Belgilangan yo'nalishdagi transport vositalariga ruxsat beriladi",
+                        "text": "Yo‘q, yo‘lovchini tushirish vaqtida bu taksiga 3.27 belgisining talabi tatbiq etilmaydi",
                         "is_correct": true
                     },
                     {
                         "id": 3,
-                        "text": "Ruxsat beriladi",
+                        "text": "Ha, 3.27 belgisi uchun istisno yo‘q",
                         "is_correct": false
                     },
                     {
                         "id": 4,
-                        "text": "Taqiqlanadi",
+                        "text": "Yo‘q, 3.27 belgisi bunday taksiga hech qachon ta’sir qilmaydi",
                         "is_correct": false
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "«Тўхташ тақиқланган» белгиси билан бирга тўсиқнинг усти бўйлаб узлуксиз сариқ чизиқ чизилган жойда йўловчиларни туширишга рухсат бериладими?",
+                "text": "Сариқ 1.4 чизиғи 3.27 «Тўхташ тақиқланган» белгиси билан бирга қўлланиши мумкин. Шу белгининг ўзи йўловчи тушираётган йўналишсиз енгил таксига таъсир қиладими?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Белгиланган йўналишдаги транспорт воситалари йўқ бўлганда рухсат берилади",
+                        "text": "Ҳа, агар яқинида йўналишли транспорт воситаси бўлса",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Белгиланган йўналишдаги транспорт воситаларига рухсат берилади",
+                        "text": "Йўқ, йўловчини тушириш вақтида бу таксига 3.27 белгисининг талаби татбиқ этилмайди",
                         "is_correct": true
                     },
                     {
                         "id": 3,
-                        "text": "Рухсат берилади",
+                        "text": "Ҳа, 3.27 белгиси учун истисно йўқ",
                         "is_correct": false
                     },
                     {
                         "id": 4,
-                        "text": "Тақиқланади",
+                        "text": "Йўқ, 3.27 белгиси бундай таксига ҳеч қачон таъсир қилмайди",
                         "is_correct": false
                     }
                 ]
             },
             "ru": {
-                "text": "Разрешается ли произвести высадку пассажиров в месте, где нанесена по верху бордюра сплошная желтая линия в сочетании со знаком «Остановка запрещена»?",
+                "text": "Жёлтая линия 1.4 может применяться вместе со знаком 3.27 «Остановка запрещена». Распространяется ли сам знак 3.27 на немаршрутное легковое такси во время высадки пассажира?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Разрешается при отсутствии маршрутных транспортных средств",
+                        "text": "Да, если рядом есть маршрутное транспортное средство",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Разрешается только маршрутным транспортным средствам",
+                        "text": "Нет, во время высадки пассажира это такси освобождено от требования знака 3.27",
                         "is_correct": true
                     },
                     {
                         "id": 3,
-                        "text": "Разрешается",
+                        "text": "Да, знак 3.27 не предусматривает исключений",
                         "is_correct": false
                     },
                     {
                         "id": 4,
-                        "text": "Запрещается",
+                        "text": "Нет, на такое такси знак 3.27 никогда не распространяется",
                         "is_correct": false
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 2 – ilovasi 1 – bo‘limining oltinchi xatboshisiga asosan: 1.4 – to‘xtash taqiqlangan joyni bildiradi. Yakka holda yoki 3.27 “To‘xtash taqiqlangan” yo‘l belgisi bilan qo‘llaniladi hamda yo‘lning qatnov qismi chetiga yoki yo‘l chetidagi to‘siq ustidan chiziladi.\r\nYHQ 1 – ilovasi 3 – bo‘limining o‘ttiz sakkizinchi xatboshisiga asosan: 3.27 belgisiga amal qilish yo‘nalishli transport vositalariga ta‘sir qilmaydi.\r\nShunga ko‘ra, yo‘lovchilarni tushirishni to‘xtash taqiqlangan joyni bildiruvchi 3.27 belgisi bilan birgalikda sariq sidirg‘a chiziq chizilgan joyda faqatgina belgilangan yo‘nalishdagi transport vositalari amalga oshirishi mumkin.",
-            "uz_cyr": "ЙҲҚ 2 – иловаси 1 – бўлимининг олтинчи хатбошисига асосан: 1.4 – тўхташ тақиқланган жойни билдиради. Якка ҳолда ёки 3.27 “Тўхташ тақиқланган” йўл белгиси билан қўлланилади ҳамда йўлнинг қатнов қисми четига ёки йўл четидаги тўсиқ устидан чизилади.\r\nЙҲҚ 1 – иловаси 3 – бўлимининг ўттиз саккизинчи хатбошисига асосан: 3.27 белгисига амал қилиш йўналишли транспорт воситаларига таъсир қилмайди.\r\nШунга кўра, йўловчиларни туширишни тўхташ тақиқланган жойни билдирувчи 3.27 белгиси билан биргаликда сариқ сидирға чизиқ чизилган жойда фақатгина белгиланган йўналишдаги транспорт воситалари амалга ошириши мумкин.",
-            "ru": "Согласно абзацу шестому раздела 1 приложения 2 ПДД: 1.4 — обозначает место, где остановка запрещена. Применяется отдельно или вместе с дорожным знаком 3.27 «Остановка запрещена» и наносится на край проезжей части либо на придорожное ограждение. \r\nВ соответствии с абзацем тридцать восьмым раздела 3 приложения 1 ПДД: действие знака 3.27 не распространяется на маршрутные транспортные средства. \r\nСоответственно, в месте, где сплошная жёлтая линия применена вместе со знаком 3.27, обозначающим место, где остановка запрещена, высадку пассажиров могут производить только маршрутные транспортные средства."
+            "uz_lat": "YHQning 1-ilovasiga ko‘ra, yo‘lovchi chiqarish yoki tushirish, yuk ortish yoki tushirish vaqtida 3.27 belgisi yo‘nalishsiz yengil taksilarga ta’sir qilmaydi. Istisno aynan shu belgiga tegishli; to‘xtashga oid boshqa qoidalar o‘z kuchida qoladi.",
+            "uz_cyr": "ЙҲҚнинг 1-иловасига кўра, йўловчи чиқариш ёки тушириш, юк ортиш ёки тушириш вақтида 3.27 белгиси йўналишсиз енгил таксиларга таъсир қилмайди. Истисно айнан шу белгига тегишли; тўхташга оид бошқа қоидалар ўз кучида қолади.",
+            "ru": "Приложение 1 к ПДД прямо исключает немаршрутные легковые такси из действия знака 3.27 при посадке или высадке пассажиров и погрузке или выгрузке груза. Это исключение относится именно к знаку, а не отменяет остальные правила остановки."
         }
     },
     {

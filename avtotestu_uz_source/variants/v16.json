@@ -1443,70 +1443,70 @@
         "media_url": "",
         "content": {
             "uz_lat": {
-                "text": "Faqat belgilangan yo'nalishli transport vositalariga qatnov qismida ajratilgan tasmasida boshqa turdagi transport vositalari harakatlanishga ruxsat etiladimi?",
+                "text": "Yo‘nalishli transport uchun ajratilgan tasma 5.9 belgisi bilan ko‘rsatilgan va uzuq-uzuq chiziq bilan ajratilgan. Shu tasma orqali burilmoqchi bo‘lgan yengil avtomobil haydovchisi nima qilishi kerak?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Taqiqlanadi",
+                        "text": "Ajratilgan tasmaga o‘tmasdan qo‘shni tasmadan burilishi kerak",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Ruxsat etiladi",
+                        "text": "Yo‘nalishli transport qatnovi tugashini kutishi kerak, chunki faqat shundan keyin burilishga ruxsat etiladi",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Faqat belgilangan yo'nalishli transport vositasining harakatlanish vaqti tugaganida ruxsat etiladi",
+                        "text": "Burilishdan oldin uzuq-uzuq chiziq orqali ajratilgan tasmaga qayta tizilishi kerak",
                         "is_correct": true
                     }
                 ]
             },
             "uz_cyr": {
-                "text": "Фақат белгиланган йўналишли транспорт воситаларига қатнов қисмида ажратилган тасмасида бошқа турдаги транспорт воситалари ҳаракатланишга рухсат этиладими?",
+                "text": "Йўналишли транспорт учун ажратилган тасма 5.9 белгиси билан кўрсатилган ва узуқ-узуқ чизиқ билан ажратилган. Шу тасма орқали бурилмоқчи бўлган енгил автомобиль ҳайдовчиси нима қилиши керак?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Тақиқланади",
+                        "text": "Ажратилган тасмага ўтмасдан қўшни тасмадан бурилиши керак",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Рухсат этилади",
+                        "text": "Йўналишли транспорт қатнови тугашини кутиши керак, чунки фақат шундан кейин бурилишга рухсат этилади",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Фақат белгиланган йўналишли транспорт воситасининг ҳаракатланиш вақти тугаганида рухсат этилади",
+                        "text": "Бурилишдан олдин узуқ-узуқ чизиқ орқали ажратилган тасмага қайта тизилиши керак",
                         "is_correct": true
                     }
                 ]
             },
             "ru": {
-                "text": "Разрешается ли движение других видов транспортных средств по полосе проезжей части, выделенной только для маршрутных транспортных средств?",
+                "text": "Полоса для маршрутного транспорта обозначена знаком 5.9 и отделена прерывистой линией. Как должен поступить водитель обычного автомобиля перед поворотом через эту полосу?",
                 "options": [
                     {
                         "id": 1,
-                        "text": "Запрещено",
+                        "text": "Повернуть прямо из соседней полосы, не перестраиваясь в выделенную",
                         "is_correct": false
                     },
                     {
                         "id": 2,
-                        "text": "Разрешено",
+                        "text": "Ждать окончания работы маршрута, так как только после этого разрешён поворот",
                         "is_correct": false
                     },
                     {
                         "id": 3,
-                        "text": "Разрешается только по истечении времени движения маршрутных транспортных средств",
+                        "text": "Перед поворотом перестроиться в выделенную полосу через прерывистую линию",
                         "is_correct": true
                     }
                 ]
             }
         },
         "izoh": {
-            "uz_lat": "YHQ 22-bobi 132-bandiga asosan, yo‘nalishli transport vositalari uchun 5.9, 5.10.1–5.10.3 belgilari bilan ajratilgan tasmada boshqa transport vositalarining harakatlanishi va to‘xtashi taqiqlanadi. Yo‘nalishli transport vositalari harakatlanish vaqti tugaganida (tegishli tartibda) boshqa transport vositalariga ruxsat etilishi mumkin.",
-            "uz_cyr": "ЙҲҚ 22-боби 132-бандига асосан, йўналишли транспорт воситалари учун 5.9, 5.10.1–5.10.3 белгилари билан ажратилган тасмада бошқа транспорт воситаларининг ҳаракатланиши ва тўхташи тақиқланади. Йўналишли транспорт воситалари ҳаракатланиш вақти тугаганида (тегишли тартибда) бошқа транспорт воситаларига рухсат этилиши мумкин.",
-            "ru": "Согласно пункту 132 главы 22 ПДД на полосе, выделенной для маршрутных транспортных средств знаками 5.9, 5.10.1–5.10.3, движение и остановка других транспортных средств запрещены. Когда время движения маршрутных транспортных средств закончилось (в установленном порядке), движение иных транспортных средств может быть разрешено."
+            "uz_lat": "YHQning 132-bandiga ko‘ra, 5.9 belgisi bilan ko‘rsatilgan tasma uzuq-uzuq chiziq bilan ajratilgan bo‘lsa, burilishdan oldin shu tasmaga qayta tizilish kerak. Qatnov tugashining o‘zi boshqa avtomobillarga ajratilgan tasmada yurish huquqini bermaydi.",
+            "uz_cyr": "ЙҲҚнинг 132-бандига кўра, 5.9 белгиси билан кўрсатилган тасма узуқ-узуқ чизиқ билан ажратилган бўлса, бурилишдан олдин шу тасмага қайта тизилиш керак. Қатнов тугашининг ўзи бошқа автомобилларга ажратилган тасмада юриш ҳуқуқини бермайди.",
+            "ru": "Пункт 132 ПДД прямо требует перестроиться перед поворотом, если полоса обозначена знаком 5.9 и отделена прерывистой линией. Само по себе окончание рейсов не разрешает обычным автомобилям ездить по выделенной полосе."
         }
     }
 ]
