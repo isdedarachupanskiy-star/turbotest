@@ -1,4 +1,6 @@
 import argparse
+import base64
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -34,6 +36,29 @@ def startup_document(root):
     return page
 
 
+def write_startup(root, site):
+    # Derive the worker version from the exact public files to invalidate old releases.
+    document = startup_document(root).encode("utf-8")
+    (site / "index.html").write_bytes(document)
+    digest = hashlib.sha256(document)
+    integrity = "sha256-" + base64.b64encode(digest.digest()).decode("ascii")
+    files = sorted((root / "assets/fonts").glob("manrope-*.woff2"))
+    art = root / "assets/mini-v8"
+    files.append(art / "logo.svg")
+    for name in ("empty-road", "malibu-rear", "practice", "perks"):
+        files.extend([art / (name + ".avif"), art / (name + ".webp")])
+    names = [file.relative_to(root).as_posix() for file in files]
+    source = (root / "mini-app/start-sw.js").read_text(encoding="utf-8")
+    digest.update(source.encode("utf-8"))
+    for name, file in zip(names, files):
+        digest.update(name.encode("utf-8"))
+        digest.update(file.read_bytes())
+    header = (f"const RELEASE = '{digest.hexdigest()[:20]}';\n"
+              f"const SHELL_INTEGRITY = '{integrity}';\n"
+              f"const HOME_FILES = {json.dumps(names)};\n")
+    (site / "start-sw.js").write_text(header + source, encoding="utf-8")
+
+
 def package(output):
     root = Path(__file__).resolve().parent
     source = (root / "avtotestu_uz_source/app-data.js").read_text(encoding="utf-8")
@@ -45,7 +70,7 @@ def package(output):
         raise SystemExit("Choose an empty output directory.")
     site = output / "site"
     site.mkdir()
-    (site / "index.html").write_text(startup_document(root), encoding="utf-8")
+    write_startup(root, site)
     for name in ("config.js", "app.js", "fonts.css", "style.css", "redesign.css", "mini-app.css"):
         shutil.copyfile(root / name, site / name)
     shutil.copytree(root / "assets", site / "assets")

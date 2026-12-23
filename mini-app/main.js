@@ -2693,6 +2693,26 @@ export function mount(tg, CONFIG) {
     launchSound.preload = 'auto';
     launchSound.load();
   }
+  async function prepareNextLaunch() {
+    // Cache Storage is optional in embedded browsers. Never hold up Telegram.ready().
+    try {
+      if (!navigator.serviceWorker || !window.isSecureContext) return;
+      const registration = await navigator.serviceWorker.register('./start-sw.js', { updateViaCache: 'none' });
+      const warm = async () => {
+        await document.fonts?.ready;
+        const urls = performance
+          .getEntriesByType('resource')
+          .map((entry) => entry.name)
+          .filter((url) => url.startsWith(registration.scope + 'assets/') && /\.(?:woff2|avif|webp|svg)$/.test(url));
+        registration.active?.postMessage({ type: 'warm-home', urls });
+      };
+      if (registration.active) void warm().catch(() => {});
+      navigator.serviceWorker.addEventListener('controllerchange', () => void warm().catch(() => {}));
+    } catch {
+      // The regular HTTPS startup path still works without a service worker.
+    }
+  }
+
   function setupBrowser() {
     const launch = qp.get('open');
     if (!Object.hasOwn(views, location.hash.slice(1).split('/')[0])) {
@@ -2754,6 +2774,8 @@ export function mount(tg, CONFIG) {
       tg.BackButton?.onClick?.(onBack);
     } catch {}
     void refreshAccess();
+    if (document.readyState === 'complete') void prepareNextLaunch();
+    else window.addEventListener('load', prepareNextLaunch, { once: true });
     void marStore.load().then(() => {
       if (page === 'marathon' && !marathon && marStore.data.run) render(false);
     });
