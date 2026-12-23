@@ -1,0 +1,101 @@
+/* Telegram V7: never turn on these rules in standalone browser. */
+html[data-mini-v7] {--bg:#080d17;--panel:#111b2d;--tt-v7-edge:#29394f;--tt-v7-cyan:#80dbff;--tt-v7-sub:#aab9c9;--tt-v7-muted:#9db0c3;color-scheme:dark}
+html[data-mini-v7] .header-inner{max-width:650px}
+html[data-mini-v7] .brand-title{display:inline-flex;line-height:1;align-items:center;gap:7px;font-size:0}
+html[data-mini-v7] .brand-title span{display:none}
+html[data-mini-v7] .brand-title img{object-fit:contain}
+html[data-mini-v7] .header .brandmark{height:33px;width:33px}
+html[data-mini-v7] .header .brandword{height:23px;width:auto;max-width:125px}
+html[data-mini-v7] .brand .v7-old-brand,html[data-mini-v7] .brand-powered{display:none}
+html[data-mini-v7] #view-home > .v7-old-home,html[data-mini-v7] #view-home > .home-modes,
+html[data-mini-v7] #view-home > :is(.toolbar,#premiumStatus,#freeTickets,#ticketsHead,#ticketsGrid,#searchResults,.mini-tickets-title),
+html[data-mini-v7] nav.mobile-nav,html[data-mini-v7] #lessonsTitle,
+html[data-mini-v7] #subscriptionTitle,html[data-mini-v7] #subscriptionEyebrow,
+html[data-mini-v7] #proOfferLabel,html[data-mini-v7] #miniProBenefitsTitle{display:none!important}
+html[data-mini-v7] #view-home > :is(.v7-dashboard,.v7-home-pro,.ticket-heading,.v7-ticket-filters,.v7-ticket-grid,.v7-ticket-empty){display:none!important}
+html[data-mini-v7][data-mini-page="home"] #view-home > .v7-dashboard{display:grid!important;gap:14px}
+html[data-mini-v7][data-mini-page="home"] #view-home > .v7-home-pro:not([hidden]){display:grid!important;margin-top:15px}
+html[data-mini-v7][data-mini-page="tickets"] #view-home > :is(.ticket-heading,.v7-ticket-empty:not([hidden])){display:block!important}
+html[data-mini-v7][data-mini-page="tickets"] #view-home > .v7-ticket-filters{display:flex!important}
+html[data-mini-v7][data-mini-page="tickets"] #view-home > .v7-ticket-grid{display:grid!important}
+html[data-mini-v7] #nav{padding-bottom:max(env(safe-area-inset-bottom),var(--mini-bottom,0px));z-index:32}
+html[data-mini-v7] :is(.is-quiz,.subscription-open) #nav{display:none}
+html[data-mini-v7] #nav .navin{grid-template-columns:repeat(5,minmax(0,1fr))}
+html[data-mini-v7] #nav button{border:0;background:transparent;text-align:center;white-space:normal;overflow-wrap:anywhere}
+html[data-mini-v7] #nav button.active{background:#152b40}
+html[data-mini-v7] .main{padding-bottom:calc(89px + var(--mini-bottom,0px))}
+html[data-mini-v7] .v7-dashleft,html[data-mini-v7] .v7-dashright{min-width:0}
+html[data-mini-v7] .hero.v7-hero{max-width:none;margin:0;min-height:216px}
+html[data-mini-v7] .v7-hero h1{color:#f3f8ff;font-weight:850;line-height:1.05}
+html[data-mini-v7] .v7-hero #miniPractice svg{width:18px;height:18px}
+html[data-mini-v7] .v7-dashboard .v7-all{display:flex!important;align-items:center;justify-content:center;width:fit-content;max-width:100%;gap:8px;margin:8px 0 0;border:0;background:none;padding:4px 12px;min-height:43px;text-align:left;color:#a7def6}
+html[data-mini-v7] .v7-all small{display:none}
+html[data-mini-v7] .v7-dashright h2,html[data-mini-v7] .v7-profile-menu h2{font-size:19px;color:#f0f6fc;margin:0 0 9px}
+html[data-mini-v7] .v7-modegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-mini-v7] .v7-mode{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px;min-height:74px;padding:8px;border:1px solid #293e56;border-radius:13px;background:#121f31;color:#edf5fb;text-align:left;cursor:pointer}
+html[data-mini-v7] .v7-glyph{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#17354b;color:#a7e9fd}
+html[data-mini-v7] .v7-glyph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[data-mini-v7] .v7-mode-copy,html[data-mini-v7] .v7-row-copy{min-width:0;display:grid;gap:4px}
+html[data-mini-v7] .v7-mode-copy b{overflow-wrap:anywhere;line-height:1.16;font-size:13px;color:#edf5fb}
+html[data-mini-v7] .v7-mode-copy small,html[data-mini-v7] .v7-row-copy small{font-size:11px;line-height:1.24;color:#adbdcf}
+html[data-mini-v7] .ticket-heading{margin:0 0 15px}
+html[data-mini-v7] .ticket-heading h1{font-size:34px;margin:0}
+html[data-mini-v7] .ticket-heading p{font-size:13px;color:#aebdd0;margin:5px 0 0}
+html[data-mini-v7] .ticket-filterbar{min-width:0;gap:4px;border:1px solid #273b53;border-radius:13px;padding:4px;background:#0e1826;margin:0 0 13px}
+html[data-mini-v7] .ticket-filterbar button{flex:1 1 0;min-width:0;min-height:44px;border:0;border-radius:9px;background:none;color:#adbdcf;text-align:center;font-size:11px;font-weight:750;overflow-wrap:anywhere}
+html[data-mini-v7] .ticket-filterbar [aria-pressed="true"]{background:#223e55;color:#b3e9fd}
+html[data-mini-v7] .v7-ticket-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+html[data-mini-v7] .v7-ticket{display:grid;align-content:center;gap:4px;min-height:97px;width:100%;text-align:left;padding:10px 8px;justify-items:start;box-sizing:border-box;border-radius:13px;border:1px solid #2a3d54;background:#122033;color:#edf5fb}
+html[data-mini-v7] .v7-ticket .cap{color:#a5bad1;font-size:10px;line-height:1;letter-spacing:.07em}
+html[data-mini-v7] .v7-ticket .num{font-size:25px;font-weight:850;line-height:1}
+html[data-mini-v7] .v7-ticket small{color:#aabdd1;font-size:11px;line-height:1.2}
+html[data-mini-v7] .v7-ticket-meter{display:block;width:100%;height:4px;background:#20354c;border-radius:5px}
+html[data-mini-v7] .v7-ticket-meter i{display:block;height:100%;background:#64d2f7;border-radius:5px}
+html[data-mini-v7] .v7-ticket.ticketdone .v7-ticket-meter i{background:#4cceb1}
+html[data-mini-v7] .v7-ticket[hidden]{display:none!important}
+html[data-mini-v7] .v7-ticket-empty{margin:10px 0;color:#aabdd1;padding:12px}
+html[data-mini-v7] #view-lessons[hidden],html[data-mini-v7] .v7-view[hidden]{display:none!important}
+html[data-mini-v7] #view-lessons .section-banner{margin:0 0 13px}
+html[data-mini-v7] .v7-guide-list,html[data-mini-v7] .v7-profile-menu{display:grid;gap:8px;margin-top:13px}
+html[data-mini-v7] .v7-row{display:grid;width:100%;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:9px 11px;min-height:58px;border:1px solid #2a3d54;border-radius:13px;background:#121f31;color:#edf5fb;text-align:left;cursor:pointer}
+html[data-mini-v7] .v7-row .symbol{display:grid;width:39px;height:39px;border-radius:10px;place-items:center;background:#18354a;color:#b1e6f6}
+html[data-mini-v7] .v7-row .symbol svg{width:23px;height:23px;stroke:currentColor;fill:none}
+html[data-mini-v7] .v7-row-copy b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+html[data-mini-v7] .v7-chip{padding:3px 6px;border:1px solid #34536a;border-radius:7px;color:#b5d8e8;font-size:10px}
+html[data-mini-v7] .v7-chev{font-size:19px;color:#8cc7e1}
+html[data-mini-v7] .v7-back{display:inline-flex;align-items:center;min-height:42px;border:0;padding:0 10px;margin-bottom:4px;background:none;color:#a8def0;cursor:pointer}
+html[data-mini-v7] .v7-profile-name{margin:8px 0;color:#c5dced;font-size:15px;overflow-wrap:anywhere}
+html[data-mini-v7] .v7-marathon-result{border:1px solid #304961;border-radius:12px;background:#14273a;color:#b4e7f9;padding:13px}
+html[data-mini-v7] .v7-marathon-result[hidden]{display:none}
+html[data-mini-v7] .subscription-dialog .banner-pro{margin:0 0 15px}
+html[data-mini-v7] .subscription-dialog .perks{display:grid!important;padding:0;gap:8px;max-width:none;list-style:none}
+html[data-mini-v7] .subscription-dialog .perks .perk{display:block;overflow:hidden;min-width:0;width:auto;text-align:center;padding:10px}
+html[data-mini-v7] .subscription-dialog .perks .perk h3{font-size:14px;line-height:1.22;margin:4px 0;text-align:center}
+html[data-mini-v7] .subscription-dialog .perks .perk p{font-size:11px;line-height:1.35;text-align:center}
+html[data-mini-v7] .subscription-dialog .perks .perk .perkhead{justify-content:center}
+html[data-mini-v7] .subscription-dialog .perks .perk .perkicon{display:grid;place-items:center;margin:0}
+html[data-mini-v7] .subscription-dialog .perks .perk svg{box-sizing:content-box}
+html[data-mini-v7] .subscription-dialog .perks .featurefilm{opacity:.3}
+html[data-mini-v7] .subscription-dialog .perklink{display:inline-block;border:1px solid #46708e;border-radius:9px;background:#254557;color:#d4f6ff;min-height:42px;padding:7px 11px;cursor:pointer}
+html[data-mini-v7] .subscription-dialog .v7-rule-link{color:#a7e6fd;font-size:11px}
+html[data-mini-v7] [data-v7-marathon] .mini-jump,html[data-mini-v7] [data-v7-marathon] .quiz-score{display:none}
+html[data-mini-v7] #view-quiz[data-v7-marathon] .question-card{border-color:#2c4761}
+@media(min-width:720px){
+  html[data-mini-v7][data-mini-page="home"] #view-home > .v7-dashboard{grid-template-columns:1.08fr 1fr}
+  html[data-mini-v7] .v7-ticket-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:345px){
+  html[data-mini-v7] .v7-mode{grid-template-columns:26px minmax(0,1fr);gap:6px;padding:7px}
+  html[data-mini-v7] .v7-glyph{width:26px;height:27px}
+  html[data-mini-v7] .v7-mode-copy b{font-size:12px}
+}
+
+html[data-mini-v7] .section-emblem{pointer-events:none}
+html[data-mini-v7] #btnCloseSubscription{z-index:3}
+
+html[data-mini-v7] .v7-profile-menu #miniReferral:not([hidden]){display:block!important;border:1px solid #304961;border-radius:12px;overflow:hidden}
+
+html[data-mini-v7] .section-banner h1{max-width:calc(100% - clamp(68px,17vw,106px));overflow-wrap:anywhere}
+html[data-mini-v7] .subscription-dialog .banner-pro h1{font-size:clamp(23px,6.3vw,38px)}
+
+html[data-mini-v7] .hero.v7-hero{justify-content:flex-start;text-align:left}

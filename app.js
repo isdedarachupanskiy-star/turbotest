@@ -461,8 +461,9 @@
     const launch = new URLSearchParams(window.location.search);
     if (launch.get('open') === 'guides') window.requestAnimationFrame(openSpeedGuide);
     const sdk = $('telegramSdk');
-    const connect = () => {
+    const connect = async () => {
       initTelegramWebApp();
+      if (isTelegramMiniApp()) await enableV7();
       if (launch.get('open') === 'lessons' || (!launch.has('open') && location.hash === '#view-lessons')) selectNavPage('lessons');
       else openTicketLanding(launch);
       void refreshAccess();
@@ -485,6 +486,91 @@
   function isTelegramMiniApp() {
     const telegram = getTelegramWebApp();
     return Boolean(telegram && typeof telegram.initData === 'string' && telegram.initData.length > 0);
+  }
+
+
+  // V7 presentation is loaded only after a Telegram launch. Retain the existing app as a fallback.
+  let v7Ui = null, v7Module = null, v7Marathon = null, v7PendingTrial = false;
+  async function enableV7() {
+    if (!isTelegramMiniApp() || v7Ui) return;
+    try {
+      const module = await import('./assets/mini-v7/mini-v7.js?v=7-1');
+      await module.loadV7Style();
+      v7Module = module;
+      const telegram = getTelegramWebApp();
+      v7Marathon = module.createMarathon({
+        account: telegramUserId(),
+        cloud: telegram.isVersionAtLeast?.('6.9') ? telegram.CloudStorage : null,
+        getLocal: readStorage, setLocal: writeStorage,
+        onChange: () => v7Ui?.paint(),
+      });
+      v7Ui = module.mountV7({
+        lang: () => activeLang, nav: page => goHome(page),
+        hasAccess, pro: () => openSubscription(),
+        name: () => [telegram.initDataUnsafe?.user?.first_name, telegram.initDataUnsafe?.user?.last_name].filter(Boolean).join(' '),
+        proUntil: () => hasAccess() ? formatAccessDate(accessState.until) : '',
+        ticketStatus, marathonData: () => v7Marathon.data,
+        homeTicket: () => (miniDraft()?.ticketIndex ?? 0) + 1, draftExists: () => Boolean(miniDraft()),
+        marathon: () => void startMarathon(), guide: openV7GuideTopic,
+        preview: previewV7Trial, saved: () => {
+          lessonFilter = 'saved';
+          goHome('lessons');
+          renderLessons();
+        },
+      });
+      renderHome();
+      window.addEventListener('pagehide', () => void v7Marathon.flush());
+      document.addEventListener('visibilitychange', () => { if(document.hidden) void v7Marathon.flush(); });
+      void v7Marathon.load();
+    } catch {
+      // Asset network failure leaves the previous Mini App fully usable.
+      v7Module = null;
+      v7Marathon = null;
+    }
+  }
+  function openV7GuideTopic(topic) {
+    if (topic !== 1 && !hasAccess()) return openSubscription();
+    const guide = $('speedGuide');
+    const selector = topic === 1 ? 'summary:not([data-guide-paid])' : 'summary[data-guide-paid="' + topic + '"]';
+    const summary = guide.querySelector(selector);
+    if (!summary) return;
+    openSpeedGuide();
+    for(const card of guide.querySelectorAll('.guide-topic')) card.open = card === summary.parentElement;
+    summary.focus({preventScroll:true});
+    summary.scrollIntoView({block:'nearest'});
+  }
+  function previewV7Trial() {
+    closeSubscription();
+    v7PendingTrial = true;
+    lessonDisplay = 'blocks';
+    activeLessonBlock = 1;
+    lessonFilter = null;
+    delete $('lessonList').dataset.signature;
+    goHome('lessons');
+    renderLessons();
+  }
+  async function startMarathon(reset = false) {
+    if (!v7Ui || !v7Marathon || !isTelegramMiniApp()) return;
+    const requestId = ++ticketOpenRequest;
+    const eligible = () => requestId === ticketOpenRequest && !document.hidden &&
+      (!currentSession || (currentSession.mode === 'marathon' && currentSession.finished));
+    try {
+      const [, ready] = await Promise.all([v7Marathon.load(), ensureQuestions(false)]);
+      if (!eligible()) return;
+      if (!ready) throw Error('Bank unavailable');
+      const questions = v7Module.validateMarathonBank(QUESTIONS);
+      const copy = v7Module.v7Copy(activeLang);
+      const run = v7Marathon.restore(questions, reset);
+      currentSession = {mode:'marathon', title:copy.names[2], modeLabel:copy.names[2],
+        ticketIndex:null, examEndsAt:null, ...run};
+      if (run.finished) return finishSession(false, {preview:true});
+      showView('quiz'); renderSessionChrome(); renderQuestion();
+    } catch {
+      if (!eligible()) return;
+      const status = $('questionsStatus');
+      status.hidden = false;
+      status.textContent = v7Module.v7Copy(activeLang).marquee;
+    }
   }
 
   const MINI_DRAFT_KEY = 'turbotest.mini.ticket-draft';
@@ -653,6 +739,7 @@
   }
 
   function saveMiniDraft(session) {
+    if (session.mode === 'marathon') { v7Marathon?.checkpoint(session); return; }
     if (!miniActive() || session.mode !== 'ticket') return;
     const { ticketIndex, index, answers, startedAt } = session;
     writeStorage(MINI_DRAFT_KEY, JSON.stringify({ ticketIndex, index, answers, elapsedMs: Date.now() - startedAt }));
@@ -673,6 +760,7 @@
   }
 
   function renderMiniProBenefits(list) {
+    if (v7Ui) return v7Ui.perks(list);
     const copy = miniUx[activeLang];
     const benefits = [
       ['check', [copy.errors, copy.errorsHelp]],
@@ -741,6 +829,7 @@
     });
     renderMiniHome();
     renderMiniReferral();
+    v7Ui?.paint();
   }
 
   function renderMiniReferral() {
@@ -777,7 +866,7 @@
   function goToMiniReferral() {
     if ($('miniReferral').hidden) return;
     if (!$('subscriptionModal').hidden) closeSubscription();
-    selectNavPage('home');
+    selectNavPage(v7Ui ? 'profile' : 'home');
     requestAnimationFrame(() => {
       setMiniReferralExpanded(true);
       $('miniReferralToggle').scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -940,7 +1029,7 @@
       $('quizBack').click();
     } else if (viewResult.style.display !== 'none') {
       if (currentSession?.lessonBlock) return returnToLessons();
-      goHome(miniActive() ? 'tickets' : 'home');
+      goHome(currentSession?.mode === 'marathon' ? 'home' : (miniActive() ? 'tickets' : 'home'));
     } else if (miniActive()) {
       selectNavPage('home');
     }
@@ -1784,6 +1873,10 @@
     if (shown.length) list.append(rows);
     paintLessonProgress();
     list.append(lessonVoiceCredit(miniModes));
+    if (v7PendingTrial) {
+      v7PendingTrial = false;
+      list.querySelector('[data-global="1"] .learning-watch')?.click();
+    }
   }
 
   async function startLessonPractice(onlyList = null, block = activeLessonBlock) {
@@ -1867,6 +1960,7 @@
   }
 
   function renderAccessStatus() {
+    v7Ui?.paint();
     const copy = miniCopy[activeLang];
     $('miniReviewLabel').textContent = hasAccess() ? copy.review : copy.reviewLocked;
     const guide = $('speedGuide');
@@ -2542,6 +2636,8 @@
       const grid = i < FREE_TICKET_COUNT ? freeTicketsGrid : ticketsGrid;
       grid.appendChild(btn);
     });
+    v7Ui?.restyleTickets();
+    v7Ui?.paint();
     if (/^ticket-card-[1-9]\d?$/.test(focusedTicket || '') && !$('channelGate').open) {
       $(focusedTicket)?.focus({ preventScroll: true });
     }
@@ -2817,11 +2913,12 @@
       }
       stopTimer();
       if (currentSession?.lessonBlock) return returnToLessons();
-      goHome(miniActive() ? document.documentElement.dataset.miniPage : 'home');
+      goHome(currentSession?.mode === 'marathon' ? 'home' : (miniActive() ? document.documentElement.dataset.miniPage : 'home'));
     });
     $('prevQ').addEventListener('click', () => goToQuestion(currentSession.index - 1));
     $('nextQ').addEventListener('click', () => {
       if (!currentSession) return;
+      if (currentSession.mode === 'marathon' && !currentSession.revealed[currentSession.index]) return;
       if (currentSession.index < currentSession.questions.length - 1) {
         goToQuestion(currentSession.index + 1);
       } else {
@@ -2844,7 +2941,7 @@
     $('btnRetry').addEventListener('click', retrySession);
     $('btnRetryErrors').addEventListener('click', retryOnlyErrors);
     $('btnShareResult').addEventListener('click', shareResult);
-    $('btnResultHome').addEventListener('click', () => currentSession?.lessonBlock ? returnToLessons() : goHome(miniActive() ? 'tickets' : 'home'));
+    $('btnResultHome').addEventListener('click', () => currentSession?.lessonBlock ? returnToLessons() : goHome(currentSession?.mode === 'marathon' ? 'home' : (miniActive() ? 'tickets' : 'home')));
   }
 
   function handleSearch() {
@@ -2937,6 +3034,10 @@
 
   function selectNavPage(page) {
     const views = { home: viewHome, lessons: viewLessons, autodrom: viewAutodrom };
+    if (v7Ui) {
+      views.guides = $('view-guides'); views.profile = $('view-profile');
+      if (page === 'progress') page = 'profile';
+    }
     const previous = !viewLessons.hidden ? 'lessons' : !viewAutodrom.hidden ? 'autodrom' : 'home';
     const next = Object.hasOwn(views, page) ? page : 'home';
     const changedView = previous !== next;
@@ -2986,6 +3087,11 @@
   }
 
   function showView(name, scrollBehavior = 'smooth') {
+    if (v7Ui) {
+      viewQuiz.toggleAttribute('data-v7-marathon',name==='quiz' && currentSession?.mode==='marathon');
+      v7Ui.show(document.documentElement.dataset.miniPage, name);
+      if (name !== 'lessons') v7PendingTrial = false;
+    }
     if (name !== 'quiz') { stopQuestionVoice(true); setExplanationAudio(null); }
     if (name !== 'lessons') closeLessonMedia();
     if (miniActive()) {
@@ -3217,8 +3323,8 @@
   // ---------- Render Quiz ----------
   function renderSessionChrome() {
     const s = currentSession;
-    $('quizModeLabel').textContent = s.modeLabel;
-    $('quizTitle').textContent = s.title;
+    $('quizModeLabel').textContent = s.mode === 'marathon' ? v7Module.v7Copy(activeLang).names[2] : s.modeLabel;
+    $('quizTitle').textContent = s.mode === 'marathon' ? v7Module.v7Copy(activeLang).names[2] : s.title;
     $('timerBox').style.display = s.mode === 'exam' ? '' : 'none';
     updateProgress();
   }
@@ -3248,6 +3354,7 @@
     }
     $('prevQ').disabled = s.index === 0;
     nextQ.textContent = s.index === total - 1 ? t('finish') : t('next');
+    if (v7Ui) nextQ.disabled = s.mode === 'marathon' && !s.revealed[s.index];
     renderDots();
   }
 
@@ -3632,7 +3739,7 @@
     }
 
     const correct = isCorrect(q, optionIndex);
-    if (!s.lessonBlock) markAnswer(q.number, optionIndex, correct);
+    if (!s.lessonBlock && s.mode !== 'marathon') markAnswer(q.number, optionIndex, correct);
     saveMiniDraft(s);
     triggerAnswerHaptic(correct);
 
@@ -3649,7 +3756,7 @@
   function goToQuestion(index) {
     const s = currentSession;
     if (!s) return;
-    if (index < 0 || index >= s.questions.length) return;
+    if (index < 0 || index >= s.questions.length || (s.mode === 'marathon' && index > s.index && !s.revealed[s.index])) return;
     const direction = Math.sign(index - s.index);
     s.index = index;
     saveMiniDraft(s);
@@ -3673,7 +3780,7 @@
   // ---------- Finish ----------
   function finishSession(timeUp, { preview = false } = {}) {
     const s = currentSession;
-    if (!s) return;
+    if (!s || (s.mode === 'marathon' && Object.keys(s.answers).length !== s.questions.length)) return;
     s.finished = true;
     s._lastTimeUp = !!timeUp;
     stopTimer();
@@ -3691,7 +3798,7 @@
         wrong++;
         mistakes.push({ q, selected: null, index: i });
         // mark as wrong in global errors? only if user actually saw/answered - better mark as wrong so they repeat
-        if (!preview && !s.lessonBlock) markAnswer(q.number, -1, false);
+        if (!preview && !s.lessonBlock && s.mode !== 'marathon') markAnswer(q.number, -1, false);
       } else if (isCorrect(q, sel)) {
         correct++;
       } else {
@@ -3719,6 +3826,7 @@
       if (miniActive() && miniDraft()?.ticketIndex === s.ticketIndex) writeStorage(MINI_DRAFT_KEY, 'null');
     }
 
+    if (!preview && s.mode === 'marathon') v7Marathon?.finish(s,correct);
     renderResult({ total, correct, wrong, mistakes, timeUp: !!timeUp });
     showView('result');
   }
@@ -3795,7 +3903,7 @@
     const block = $('mistakesBlock');
     const list = $('mistakesList');
     list.innerHTML = '';
-    if (mistakes.length === 0) {
+    if (mistakes.length === 0 || mode === 'marathon') {
       block.style.display = 'none';
     } else {
       block.style.display = '';
@@ -3855,7 +3963,17 @@
     $('i18nRetryErrors').textContent = learning ? tx.repeat : t('retryErrors');
     $('i18nToTickets').textContent = learning ? tx.back : t('toTickets');
     // buttons visibility
-    $('btnRetryErrors').style.display = !learning && mistakes.length > 0 ? '' : 'none';
+    $('btnRetryErrors').style.display = !learning && mode !== 'marathon' && mistakes.length > 0 ? '' : 'none';
+    if (v7Ui) {
+      $('btnShareResult').hidden = mode === 'marathon';
+      if (mode === 'marathon') {
+        const copy = v7Module.v7Copy(activeLang);
+        resultModeLabel.textContent = copy.names[2];
+        resultTitle.textContent = copy.finished;
+        $('i18nRetry').textContent = copy.restart;
+        $('i18nToTickets').textContent = copy.nav[0];
+      }
+    }
   }
 
   function formatDuration(ms) {
@@ -3867,6 +3985,7 @@
   function retrySession() {
     const s = currentSession;
     if (!s) { goHome(); return; }
+    if (s.mode === 'marathon') { void startMarathon(true); return; }
     if (s.lessonBlock) {
       const missed = new Set(s.lessonMissed || []);
       const questions = s.questions.filter(q => missed.has(q.number));
@@ -4010,7 +4129,7 @@
 
   function runWithQuestions(action, full = hasAccess()) {
     void ensureQuestions(false, full).then(ready => {
-      if (ready && !currentSession && viewHome.style.display !== 'none') action();
+      if (ready && !currentSession && (viewHome.style.display !== 'none' || (v7Ui && document.documentElement.dataset.miniPage === 'profile'))) action();
     });
   }
 
