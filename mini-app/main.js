@@ -963,9 +963,7 @@ export function mount(tg, CONFIG) {
         (draft ? L('Продолжить', 'Davom etish') : L('Начать', 'Boshlash')) + I('arrow-right', 19),
         'primary',
       ) +
-      '</section>' +
-      metrics() +
-      '</div>' +
+      '</section></div>' +
       section(c.practice, goBtn('tickets', c.ticket + I('arrow-right', 17), 'link')) +
       '<div class="benefitGallery practice">' +
       ['go:exam', 'random', 'go:marathon', 'go:lessons', 'go:errors', 'go:guides']

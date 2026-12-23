@@ -334,8 +334,6 @@ nav [aria-current]:after {
 }
 .dashboard {
   display: grid;
-  grid-template-columns: 2.04fr 1fr;
-  gap: var(--gap);
 }
 .hero {
   border: 1px solid #294966;
@@ -1056,9 +1054,6 @@ input {
   .ring b {
     font-size: 26px;
   }
-  .dashboard {
-    grid-template-columns: 1.9fr 1fr;
-  }
   .hero {
     min-height: 263px;
     padding: 28px;
@@ -1119,40 +1114,11 @@ input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
-  .dashboard {
-    grid-template-columns: 1fr;
-  }
   .hero {
     min-height: 290px;
   }
   .metrics {
     gap: 12px;
-  }
-  .dashboard .metrics > .between {
-    display: none;
-  }
-  .dashboard .ring svg {
-    display: none;
-  }
-  .dashboard .ring {
-    width: auto;
-    aspect-ratio: auto;
-    flex-direction: column-reverse;
-    align-items: start;
-  }
-  .dashboard .ring b {
-    font-size: 18px;
-    color: var(--blue);
-  }
-  .dashboard .details {
-    display: flex;
-    justify-content: space-between;
-  }
-  .dashboard .details > span {
-    flex-direction: column;
-  }
-  .dashboard .metricbody {
-    gap: 9%;
   }
   .profile {
     gap: 18px;
@@ -1258,24 +1224,6 @@ input {
   .center {
     padding: 18px;
     border-radius: var(--radius);
-  }
-  .dashboard .metrics {
-    padding: 13px 16px;
-    gap: 11px;
-  }
-  .dashboard .metricbody {
-    gap: 7%;
-  }
-  .dashboard .ring b,
-  .dashboard .details b {
-    font-size: 16px;
-    margin-top: 3px;
-  }
-  .dashboard small {
-    font-size: 12px;
-  }
-  .dashboard .track {
-    height: 4px;
   }
   .section {
     margin: 16px 0 10px;
@@ -1529,12 +1477,6 @@ input {
   nav a {
     font-size: 9px;
   }
-  .dashboard .metrics {
-    padding: 12px;
-  }
-  .dashboard small {
-    font-size: 11px;
-  }
   .tabs button {
     font-size: 11px;
     padding-inline: 3px;
@@ -1551,9 +1493,6 @@ input {
   }
   .metrics .ring {
     width: 96px;
-  }
-  .dashboard .ring {
-    width: auto;
   }
   .gridnums {
     grid-template-columns: repeat(5, 1fr);
@@ -1609,14 +1548,6 @@ input {
   .hero {
     background-size: cover;
     min-height: 236px;
-  }
-}
-@media (min-width: 681px) and (max-width: 980px) {
-  .dashboard .details {
-    flex: 1;
-  }
-  .dashboard .ring {
-    flex: 0 0 auto;
   }
 }
 
