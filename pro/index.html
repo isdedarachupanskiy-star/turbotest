@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurboTest · Pro</title>
+<style>
+body{font:1rem/1.5 system-ui;background:#0a182a;color:white;margin:0}
+main{max-width:30rem;margin:8vh auto;padding:1.5rem}
+fieldset,select,button{font:inherit;padding:.65rem;border-radius:.6rem}
+fieldset{margin:1rem 0;border:1px solid #59728a} label{display:block;padding:.35rem}
+button{background:#8edbff;color:#072137;border:0}
+</style>
+<main><h1>TurboTest Pro</h1><p>Войдите с тем Telegram-аккаунтом, в котором проходите билеты.</p>
+<div id="login"></div><form id="order" hidden><label>Тариф <select id="plan"></select></label>
+<fieldset><legend>Способ оплаты</legend><label><input type="radio" name="provider" value="click" required> Click</label>
+<label><input type="radio" name="provider" value="payme" required> Payme</label></fieldset>
+<button>Перейти к оплате</button></form><p id="notice" role="status"></p></main>
+<script src="../config.js"></script><script src="./checkout.js"></script></html>
